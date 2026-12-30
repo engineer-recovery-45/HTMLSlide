@@ -1,473 +1,243 @@
 <!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HTMLスライドをAIに作ってもらう</title>
 <style>
-:root{--ink:#162b38;--muted:#495e68;--paper:#fcfbf6;--accent:#0d625e;--warm:#f1cc72;--line:#d2ded8;--soft:#e9f2ee;--dark:#173844}
-*{box-sizing:border-box}
-html{scroll-padding-top:5.1rem}
-body{margin:0;background:#e6ebe7;color:var(--ink);font:1rem/1.65 "Noto Sans CJK JP","Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,system-ui,sans-serif;text-size-adjust:100%}
-nav{position:sticky;top:0;z-index:9;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.65rem max(1rem,calc((100% - 70rem)/2));flex-wrap:wrap}
-nav .buttons{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
-nav button{font:inherit;font-weight:700;color:#fff;border:1px solid #8aadb3;background:transparent;border-radius:.35rem;padding:.25rem .7rem;min-height:44px;cursor:pointer}
-nav button:disabled{opacity:.55;cursor:default}
-nav .count{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:6.5ch;text-align:center}
-:focus-visible{outline:3px solid #b5720b;outline-offset:4px}
-main{max-width:72rem;margin:auto;padding:1.25rem}
-section{position:relative;background:var(--paper);border:1px solid #cfdbd5;border-top:5px solid var(--accent);padding:clamp(1.15rem,4.2vw,3.25rem);min-height:36rem;margin:0 0 1.4rem;display:flex;flex-direction:column;gap:1.05rem;scroll-margin-top:.25rem}
-section>*{min-width:0}
-p,h1,h2,h3,ul,ol,dl,figure{margin:0}
-h1,h2{font-weight:800;line-height:1.24;letter-spacing:.015em}
-h1{font-size:clamp(2.05rem,5.1vw,3.6rem);max-width:23ch}
-h2{font-size:clamp(1.6rem,3.2vw,2.6rem)}
-h3{font-size:clamp(1.13rem,1.65vw,1.35rem);line-height:1.45}
-p,li,dd{font-size:clamp(1.03rem,1.55vw,1.22rem);line-height:1.7}
-ul,ol{padding-left:1.3rem}
-li+li{margin-top:.5rem}
-.kicker{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.8rem;color:var(--accent);letter-spacing:.09em;font-weight:800;border-bottom:1px solid var(--line);padding-bottom:.75rem}
-.kicker span:last-child{letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.lead{max-width:65ch}.lead>p{font-size:clamp(1.14rem,2vw,1.5rem);font-weight:650}
-.note{font-size:.87rem;color:var(--muted);line-height:1.55}
-.foot{margin-top:auto;padding-top:.85rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted);line-height:1.55}
-.sref{color:var(--accent);font-weight:800;white-space:nowrap}
-a{color:#075c65;text-decoration-thickness:.09em;text-underline-offset:.17em;overflow-wrap:anywhere}
-.cover{background:var(--dark);color:#f9fbf7;border:0;border-top:5px solid var(--warm);min-height:36rem;justify-content:center}
-.cover .kicker,.cover .foot{color:#c6ded7;border-color:#547278}
-.cover .lead{color:#e2f1e9}
-.cover h1{margin:.6rem 0;line-height:1.18}
-.cover .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:2rem;align-items:center}
-.cover .hero-flow{list-style:none;display:grid;gap:.6rem;padding:0}
-.hero-flow li{padding:.85rem 1rem;border:1px solid #69918d;border-radius:.5rem;background:#234b52;font-weight:700;font-size:1.12rem}
-.hero-flow li+li{margin:0}
-.hero-flow li span{display:inline-block;color:#173844;background:var(--warm);width:1.65rem;height:1.65rem;border-radius:50%;text-align:center;line-height:1.65rem;vertical-align:middle;margin-right:.6rem;font-size:.9rem}
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem;align-items:start}
-.rule{border-left:4px solid var(--accent);padding:.8rem 1rem;background:var(--soft)}
-.rule strong{color:var(--accent)}
-.layers{display:grid;gap:.65rem}
-.layer{display:grid;grid-template-columns:minmax(6rem, .6fr) minmax(0,1.4fr);gap:.9rem;align-items:center;border-left:5px solid var(--accent);padding:.8rem 1rem;background:var(--soft)}
-.layer:nth-child(2){border-color:#a57314;background:#f7efd9}
-.layer:nth-child(3){border-color:#49687e;background:#e8edf2}
-.layer h3{font-size:1.25rem}
-.layer p{font-size:1rem}
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;padding:0;list-style:none}
-.flow li{border-top:4px solid var(--accent);background:var(--soft);padding:1rem;margin:0;font-size:1rem;min-width:0}
-.flow li strong{display:block;color:var(--accent);font-size:1.15rem;margin-bottom:.3rem}
-.flow li span{display:block;font-size:.95rem;color:var(--muted)}
-.compare{border-top:4px solid #8f7758;background:#f3ede3;padding:1.1rem}
-.compare.good{border-color:var(--accent);background:var(--soft)}
-.compare h3{margin:0 0 .65rem}
-.compare p+p{margin-top:.65rem}
-.prompt{background:#edf2ec;border:1px solid #c7d9cc;border-left:5px solid var(--accent);padding:1rem 1.2rem;overflow-wrap:anywhere}
-.prompt p{font-size:clamp(1.02rem,1.5vw,1.15rem)}
-.prompt p+p{margin-top:.5rem}
-.prompt b{color:#0c605b}
-.filetree{background:#e8f0ec;border-left:4px solid var(--accent);padding:1rem 1.15rem;overflow-wrap:anywhere}
-.filetree p{font:1rem/1.75 "DejaVu Sans Mono","Noto Sans Mono CJK JP",monospace}
-.filetree p+p{margin-top:.38rem}
-.step-list{list-style:none;padding:0;display:grid;gap:.7rem}
-.step-list li{display:flex;gap:.9rem;align-items:flex-start;margin:0;border-bottom:1px solid var(--line);padding-bottom:.65rem}
-.step-list li:last-child{border-bottom:0;padding-bottom:0}
-.step-list li .num{flex:0 0 2rem;background:var(--accent);color:white;border-radius:.3rem;text-align:center;font-weight:800;font-size:1rem;line-height:2rem}
-.step-list li div{min-width:0}
-.step-list li p{font-size:1rem;color:var(--muted)}
-.glossary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.5rem;row-gap:.6rem}
-.glossary div{border-bottom:1px solid var(--line);padding-bottom:.65rem}
-.glossary dt{font-weight:800;color:var(--accent);font-size:1.08rem}
-.glossary dd{margin:0;font-size:1rem;line-height:1.55}
-.source-list{list-style:none;padding:0;display:grid;gap:.8rem}
-.source-list li{margin:0;padding:0 0 .7rem;border-bottom:1px solid var(--line);font-size:.96rem;line-height:1.55}
-.source-list li:last-child{border-bottom:0}
-.source-list a{font-weight:700}
-.source-list small{display:block;color:var(--muted);font-size:.82rem;margin:.2rem 0}
-.source-list p{font-size:.94rem}
-@media(max-width:48rem){
-  nav{padding:.45rem .6rem;gap:.4rem}
-  nav .nav-title{font-size:.84rem}
-  nav button{font-size:.85rem;padding:.3rem .55rem}
-  html{scroll-padding-top:7rem}
-  main{padding:.65rem}
-  section{min-height:0;margin-bottom:.85rem;gap:.8rem}
-  .cover{min-height:0}
-  .cover .hero,.split,.glossary{grid-template-columns:minmax(0,1fr);gap:.8rem}
-  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .layer{grid-template-columns:minmax(0,1fr);gap:.25rem}
-  .kicker{font-size:.74rem}
-}
-@media(max-width:25rem){.flow{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-@page{size:A4 landscape;margin:8mm}
-@media print{
-  html,body{background:white!important}
-  body{font-size:11pt;line-height:1.45}
-  nav{display:none!important}
-  main{max-width:none;margin:0;padding:0}
-  section{margin:0;padding:8mm;border:1px solid #b9c8bf;border-top:3px solid var(--accent);min-height:182mm;break-inside:avoid;break-after:page;gap:3.8mm}
-  section:last-child{break-after:auto}
-  .cover{min-height:182mm;background:white;color:var(--ink);border:1px solid #b9c8bf;border-top:3px solid var(--accent)}
-  .cover .kicker,.cover .foot{color:var(--muted);border-color:var(--line)}
-  .cover .lead{color:var(--ink)}
-  .hero-flow li{background:var(--soft);color:var(--ink);border-color:#a8bcb2}
-  h1{font-size:32pt} h2{font-size:23pt} h3{font-size:14pt}
-  p,li,dd{font-size:12pt;line-height:1.48}
-  .lead>p{font-size:15pt}
-  .note,.foot,.kicker{font-size:9pt}
-  .split,.glossary{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cover .hero{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
-  .flow{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .layer{grid-template-columns:minmax(6rem,.6fr) minmax(0,1.4fr)}
-  .source-list li{font-size:10pt}
-  .source-list p{font-size:10pt}
-  .source-list small{font-size:9pt}
-  a{color:#075c65}
-}
-</style>
-</head>
-<body>
-<nav aria-label="スライド操作">
-<span class="nav-title">HTMLスライドをAIに作ってもらう</span>
-<div class="buttons">
-<button type="button" id="prev" aria-label="前のスライド" disabled>前へ</button>
-<span class="count" id="count" aria-live="polite">1 / 11</span>
-<button type="button" id="next" aria-label="次のスライド">次へ</button>
-<button type="button" id="print">印刷</button>
-</div>
-</nav>
-<main>
-<section class="cover" data-slide-id="opening">
-<div class="kicker"><span>実践ガイド</span><span>01 / 11</span></div>
-<div class="hero">
-<div>
 
+*{box-sizing:border-box} html{color-scheme:light;scroll-behavior:auto}body{margin:0;background:#dce6e4;color:#182c37;font-family:"Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif;line-height:1.8;overflow-wrap:anywhere}main{max-width:49rem;margin:auto;padding:1rem .8rem}section{position:relative;background:#fffdf7;max-width:47rem;min-height:66rem;margin:0 auto 1.25rem;padding:clamp(18px,5.5vw,61px);display:flex;flex-direction:column;gap:1rem;border:1px solid #b8c8c8}*{min-width:0}h1,h2,h3,p,figure,ol,dl{margin:0}h1,h2{font-family:"Noto Serif CJK JP","Yu Mincho",serif;font-weight:720;color:#102f40;line-height:1.38;letter-spacing:-.025em;text-wrap:pretty}h1{font-size:clamp(2rem,5.4vw,3.25rem)}h2{font-size:clamp(1.65rem,4.3vw,2.5rem)}h3{font-size:1.1rem;line-height:1.5}.running,.pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;font-size:.88rem;line-height:1.5}.running{border-top:4px solid #164657;padding-top:.45rem;color:#34525e}.running span:last-child{font-variant-numeric:tabular-nums}.lead p{font-size:1.13rem;line-height:1.82}p{max-width:40em}a{color:#005368;text-decoration-thickness:.08em;text-underline-offset:.17em}a:focus-visible,summary:focus-visible,.diagram:focus-visible{outline:3px solid #8a472d;outline-offset:2px}.refs{font-size:.9rem;color:#3b555f}.refs a{display:inline-block;padding:1px 4px}figure{margin:.3rem 0;break-inside:avoid}.diagram{background:#f1f4ec;border-left:4px solid #155b64;padding:clamp(8px,2.4vw,18px);overflow:auto;color:#182c37}.diagram svg{width:100%;max-width:24rem;height:auto;display:block;margin:0 auto;font-family:"Noto Sans CJK JP","Yu Gothic",sans-serif}figure figcaption{font-size:1rem;margin-top:.4rem;line-height:1.6;color:#364f58}figcaption b{color:#005368;margin-right:.5em;white-space:nowrap}.zoom{display:none}details[open]~.diagram svg{min-width:34rem;max-width:none}.pager{margin-top:auto;padding-top:1rem;border-top:1px solid #a7bbba}.pager a,.toc a,summary{min-height:44px;display:inline-flex;align-items:center}.toc ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .85rem}.toc a{font-size:.96rem}.indexterm{display:grid;grid-template-columns:8.3rem 1fr;border-bottom:1px solid #c5d0cc;padding:.32rem 0;gap:.6rem}.indexterm dt{font-weight:bold;color:#164657}.indexterm dd{margin:0}.bibliography{list-style:none;padding:0;display:grid;gap:.48rem}.bibliography b{display:block;font-size:.98rem}.bibliography small{display:block;font-size:.88rem;line-height:1.48;color:#3b555f}.notice{font-size:.91rem;color:#4d5d5f}.topic{margin-top:.6rem}.source-scope{margin:.3rem 0}.end{margin-bottom:1rem}.end h3{border-left:3px solid #915138;padding-left:.55em;margin-bottom:.3rem;color:#764126}.toc h3{margin-bottom:.15rem}.diagram g{forced-color-adjust:auto}
+@media(max-width:45rem){main{max-width:none;padding:0}section{min-height:0;margin:0 auto .6rem;padding:clamp(12px,4vw,22px);gap:.78rem;border:0}.zoom{display:block;text-align:right;line-height:1.45}.zoom summary{cursor:pointer;color:#005368;font-size:.9rem;text-decoration:underline;min-height:40px}.zoom summary::before{content:"＋ ";padding-right:.2em}.zoom[open] summary::before{content:"− "}.pager{margin-top:.55rem}.toc ol,.indexterm{grid-template-columns:1fr}.indexterm{gap:0}.lead p{font-size:1.07rem}.diagram svg{max-width:21rem}.running{font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}@media(forced-colors:active){.diagram,.running,.pager{border-color:CanvasText}svg{forced-color-adjust:none;background:#f1f4ec}.diagram:focus-visible{outline:3px solid Highlight}}
+@page{size:A4 portrait;margin:12mm 15mm}@media print{body{background:#fff;font-size:12pt;line-height:1.65}main{max-width:none;padding:0}section{border:0;padding:8mm 6mm 2mm;margin:0;max-width:none;min-height:0;gap:3.8mm;break-after:page;background:white}section:last-child{break-after:auto}.running{font-size:10pt}h1{font-size:26pt}h2{font-size:22pt}.pager,.zoom{display:none}.diagram{overflow:visible;padding:3mm}.diagram svg,details[open]~.diagram svg{max-width:86mm;min-width:0}.diagram,.running{print-color-adjust:exact}.toc a{min-height:5mm}.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}.bibliography{gap:2.8mm}.bibliography small{font-size:10pt}.lead p{font-size:13pt}figcaption{font-size:11pt}.end{margin-bottom:0}}
+
+section{min-height:59rem}.lead p{font-size:1.12rem;line-height:1.7}.diagram{background:#f3f4ec}.end h3{font-size:1.02rem}.refs{line-height:1.6}.caption{font-size:.95rem}.brief{border-left:4px solid #a76636;padding:.45rem .85rem;background:#faf3e5}.brief p{font-size:1rem}code{white-space:pre-wrap;overflow-wrap:anywhere}section:target{scroll-margin-top:0}.running span:first-child{font-weight:650} @media(max-width:45rem){section{min-height:0}.lead p{font-size:1.06rem}.running{font-size:.83rem}}@media print{section{min-height:0}.lead p{font-size:13pt}}</style></head><body><main>
+<section id="opening" data-slide-id="opening"><header class="running"><span>扉　読む仕事から始める</span><span>1 / 22</span></header>
 <h1 data-edit-id="opening-title">HTMLスライドをAIに作ってもらう</h1>
-
 <div class="lead">
-<p data-edit-id="opening-lead">AI（人工知能）にキーワードを渡して、調査・構成・作成・検証まで進めるための手順。</p>
+<p data-edit-id="opening-lead">AIには何を渡せば、読み手が理由まで確かめられる資料になるでしょうか。キーワードの隣に「読後に答えてほしい問い」を置き、根拠を開き直せる形で納品を頼みます。</p>
 </div>
-
-
-<p data-edit-id="opening-body">完成したファイルはブラウザーで開き、内容を確かめてから使います。</p>
-
-</div>
-<ol class="hero-flow">
-<li><span>1</span>伝えたいテーマを決める</li>
-<li><span>2</span>指示と資料を渡す</li>
-<li><span>3</span>HTMLを開いて確認する</li>
-</ol>
-</div>
-<p class="foot">矢印キーの ← / → または前後ボタンで移動できます。縦スクロールで続けて読むこともできます。</p>
-</section>
-
-<section data-slide-id="mechanism">
-<div class="kicker"><span>01　仕組み</span><span>02 / 11</span></div>
-
-<h2 data-edit-id="mechanism-title">HTMLスライドは、ブラウザーで開く説明資料</h2>
-
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図1の拡大領域"><svg viewBox="0 0 278 155" role="img" aria-labelledby="svg-opening-title svg-opening-desc"><title id="svg-opening-title">HTMLスライドをAIに作ってもらう</title><desc id="svg-opening-desc">AIに渡すものと、完成後に人が確かめるものを結ぶ。</desc><rect x="9" y="8" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="29" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">依頼：読者が答える問い</text><line x1="36" y1="38" x2="36" y2="59" stroke="#156368" stroke-width="2"/><polygon points="32,55 40,55 36,61" fill="#156368"/><text x="53" y="56" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">何を読み取るか指定</text><rect x="9" y="64" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="85" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">制作：原典から説明と図へ</text><line x1="36" y1="94" x2="36" y2="115" stroke="#156368" stroke-width="2"/><polygon points="32,111 40,111 36,117" fill="#156368"/><text x="53" y="112" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">答えが本文から出せるか試す</text><rect x="9" y="120" width="259" height="30" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="19" y="141" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">確認：別の条件で判断</text></svg></div><figcaption><b>図1</b>AIに渡すものと、完成後に人が確かめるものを結ぶ。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-3" aria-label="出典3">[3]</a></figcaption></figure>
+<p data-edit-id="opening-p-0">この本の作例は気象庁の速報記録です。「6秒」が何から何までを指すかを資料から読み取り、図にし、スマートフォンでも意味を保つまでをたどります。</p>
+<div class="refs">参照 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-3" aria-label="出典3">[3]</a></div>
+<nav class="pager" aria-label="ページ移動"> <a href="#contents">目次</a> <a href="#reading-map">次へ →</a></nav></section>
+<section id="reading-map" data-slide-id="reading-map"><header class="running"><span>読み方</span><span>2 / 22</span></header>
+<h2 data-edit-id="reading-map-title">作りたい人は依頼文へ、直したい人は現物へ</h2>
 <div class="lead">
-<p data-edit-id="mechanism-lead">紙の発表資料を作るように、文章・見た目・ページ操作を組み合わせます。</p>
+<p data-edit-id="reading-map-lead">最初の一冊なら第1章から。AIに渡す文面を先に用意したいなら第3章へ。すでに資料があるなら第4章で本文と図を同じ条件に照らしてください。</p>
 </div>
-
-<div class="layers">
-<div class="layer"><h3>HTML：内容</h3>
-<p data-edit-id="mechanism-html">見出し、本文、表などの構造を決める言語。</p>
-</div>
-<div class="layer"><h3>CSS：見た目</h3>
-<p data-edit-id="mechanism-css">文字の大きさ、配色、配置を指定する仕組み。</p>
-</div>
-<div class="layer"><h3>JavaScript：動作</h3>
-<p data-edit-id="mechanism-js">ボタンを押して次へ進む、といった操作を実現する言語。</p>
-</div>
-</div>
-<div class="rule">
-<p data-edit-id="mechanism-rule">自己完結型HTMLとして、必要な内容とスタイルを1ファイルにまとめれば、この資料のように外部素材の取得なしで開けます。</p>
-</div>
-
-<p class="foot"><span class="sref">[1]</span> HTML・CSS・JavaScript の役割は技術資料で確認済み。1ファイル化は本資料で採用した設計です。</p>
-</section>
-
-<section data-slide-id="workflow">
-<div class="kicker"><span>02　作る順番</span><span>03 / 11</span></div>
-
-<h2 data-edit-id="workflow-title">完成までを4つの工程に分けて頼む</h2>
-
+<p data-edit-id="reading-map-p-0">第2章の数値は実在する公開記録です。第5章の別条件の練習と読み比べると、どこまで原典が支え、どこからが推測かを自分で点検できます。</p>
+<nav id="contents" class="toc" aria-label="章の目次"><h3>目次</h3><ol><li><a href="#mechanism">01　一枚の仕組み</a></li><li><a href="#verify-facts">02　原典を一枚にする</a></li><li><a href="#codex-skills">03　AIに手渡す</a></li><li><a href="#diagram">04　図と画面を点検する</a></li><li><a href="#offline">05　渡せる状態を判断する</a></li><li><a href="#glossary">語句一覧</a></li><li><a href="#sources-general">出典：Webと観測記録</a></li><li><a href="#sources-project">出典：このリポジトリの見本と道具</a></li></ol></nav>
+<nav class="pager" aria-label="ページ移動"><a href="#opening">← 前へ</a> <a href="#contents">目次</a> <a href="#mechanism">次へ →</a></nav></section>
+<section id="mechanism" data-slide-id="mechanism"><header class="running"><span>01　一枚の仕組み</span><span>3 / 22</span></header>
+<h2 data-edit-id="mechanism-title">HTML・CSS・JavaScriptには別の仕事がある</h2>
 <div class="lead">
-<p data-edit-id="workflow-lead">プロンプトとは、AIに渡す依頼文です。何を調べ、何を作り、何を確認するか書きます。[2]</p>
+<p data-edit-id="mechanism-lead">画面に文章を表示する土台がHTMLです。見出しと本文の関係をHTMLに書き、余白や文字の見え方をCSSで決めます。矢印キーなどの操作を加えるときはJavaScriptを使えます。</p>
 </div>
-
-<ol class="flow">
-<li><strong>1　調査</strong><span>一次資料（発行元の原文）から事実と出典を拾う。</span></li>
-<li><strong>2　構成</strong><span>読み手の疑問を並べ、1枚に一つの要点を置く。</span></li>
-<li><strong>3　HTML化</strong><span>文章、図表、移動操作を1ファイルにまとめる。</span></li>
-<li><strong>4　検証</strong><span>出典、画面、印刷、編集して保存できるかを試す。</span></li>
-</ol>
-<div class="rule">
-<p data-edit-id="workflow-rule">AIが文章やコードを出した時点を完成とせず、ファイルを開いて使えることまでを完了条件にします。</p>
-</div>
-
-<p class="foot"><span class="sref">[2]</span> 具体的な指示と結果を見ながらの改善はOpenAIの案内に基づく。4工程は本資料の提案。</p>
-</section>
-
-<section data-slide-id="compare-prompts">
-<div class="kicker"><span>03　指示の違い</span><span>04 / 11</span></div>
-
-<h2 data-edit-id="compare-title">「作って」だけでなく、完成の条件を伝える</h2>
-
-
-<p data-edit-id="compare-lead">同じテーマでも、読み手と判断基準を書けば、何を直せばよいか確かめやすくなります。</p>
-
-<div class="split">
-<div class="compare">
-<h3>条件が少ない依頼</h3>
-
-<p data-edit-id="compare-short">「防災のHTMLスライドを作って」</p>
-
-<p class="note">対象者、目的、必要な根拠、ファイル形式が決まっていません。</p>
-</div>
-<div class="compare good">
-<h3>条件が具体的な依頼</h3>
-
-<p data-edit-id="compare-good">「家族で避難先を決めるための資料。公的資料から調べ、避難前の行動を順に図解し、出典と語句一覧を付ける。HTML1ファイルで保存する」</p>
-
-<p class="note">誰が何を判断する資料かが明確です。</p>
-</div>
-</div>
-<div class="rule">
-<p data-edit-id="compare-rule">指定するのは、テーマ・読み手・目的・根拠・出力形式・確認手順の6項目。</p>
-</div>
-
-<p class="foot"><span class="sref">[2]</span> 具体的で必要な背景を含めた指示が推奨されている。上の依頼文は架空の作例で、生成結果の比較実験ではありません。</p>
-</section>
-
-<section data-slide-id="ready-prompt">
-<div class="kicker"><span>04　そのまま使える依頼文</span><span>05 / 11</span></div>
-
-<h2 data-edit-id="prompt-title">キーワードを書き換えて、作成を依頼する</h2>
-
-<div class="prompt" aria-label="コピーして使うプロンプト">
-
-<p data-edit-id="prompt-line1">キーワード：［ここを書き換える］</p>
-
-
-<p data-edit-id="prompt-line2">読み手：このテーマに詳しくない人。目的：仕組みを理解し、次の行動を選べること。</p>
-
-
-<p data-edit-id="prompt-line3">公式資料を確認し、身近な例から順に説明してください。事実と推論、未確認を分け、主要な主張には出典番号を付けてください。</p>
-
-
-<p data-edit-id="prompt-line4">1枚1要点。必要に応じ図・表を使い、語句一覧と出典を含めてください。</p>
-
-
-<p data-edit-id="prompt-line5">日本語の自己完結型HTML1ファイルを作り、スマートフォン幅、キーボード移動、印刷を確認してください。</p>
-
-
-<p data-edit-id="prompt-line6">できなかった確認は明記。保存したファイルを渡してください。公開やコミットは別の依頼があるまで行わないでください。</p>
-
-</div>
-<p class="note">作例：この文章は依頼文のひな型。目的や条件に合わせて変更できます。作成・検証用の機能があるAIで実行してください。</p>
-<p class="foot"><span class="sref">[7]</span> リポジトリのキーワード生成プロンプトを、単独で使える形に整理。次のページにCodexで使う場合の指定を示します。</p>
-</section>
-
-<section data-slide-id="codex-skills">
-<div class="kicker"><span>05　Codexで繰り返し使う</span><span>06 / 11</span></div>
-
-<h2 data-edit-id="codex-title">2つのスキルで同じ作り方を再利用する</h2>
-
-
-<p data-edit-id="codex-lead">Codexはコード作成を支援するAIです。[8] スキルは、繰り返し使う手順や資料をまとめたものです。[5]</p>
-
-<div class="split">
-<div>
-<h3>作成時に指定するスキル</h3>
-<ul>
-
-<li data-edit-id="codex-authoring">html-slide-authoring：構成、HTML、出典、表示検証を扱う。</li>
-
-
-<li data-edit-id="codex-copy">japanese-slide-copy：事実を保ちながら自然で具体的な日本語に整える。</li>
-
-</ul>
-</div>
-<div class="filetree">
-<p>HTMLSlide/</p><p>├ prompts/</p><p>│　keyword-to-html-slides.md</p><p>├ slide/</p><p>│　YYYYMMDD_theme.html</p><p>└ editor.html</p>
-</div>
-</div>
-<div class="rule">
-<p data-edit-id="codex-rule">GitHub上の保管場所（リポジトリ）HTMLSlideを開き、2つのスキルを指定。保存先はslide/、日付は作成日の日本時間。既存ファイルは上書きしません。</p>
-</div>
-
-<p class="foot"><span class="sref">[5]</span> スキルの仕組み。<span class="sref">[8]</span> Codexの製品案内。<span class="sref">[6][7]</span> このリポジトリ固有の使い方と保存規則。右のファイル名は例。</p>
-</section>
-
-<section data-slide-id="verify-facts">
-<div class="kicker"><span>06　内容を確かめる</span><span>07 / 11</span></div>
-
-<h2 data-edit-id="facts-title">もっともらしい説明でも、根拠を開いて確かめる</h2>
-
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図2の拡大領域"><svg viewBox="0 0 278 155" role="img" aria-labelledby="svg-mechanism-title svg-mechanism-desc"><title id="svg-mechanism-title">HTML・CSS・JavaScriptには別の仕事がある</title><desc id="svg-mechanism-desc">役割の重なりを示す模式図。JavaScriptを切っても読む内容は残す。</desc><rect x="9" y="8" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="29" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">HTML：読み順と本文</text><line x1="36" y1="38" x2="36" y2="59" stroke="#156368" stroke-width="2"/><polygon points="32,55 40,55 36,61" fill="#156368"/><text x="53" y="56" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">本文をどう見せるか</text><rect x="9" y="64" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="85" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">CSS：紙面と折返し</text><line x1="36" y1="94" x2="36" y2="115" stroke="#156368" stroke-width="2"/><polygon points="32,111 40,111 36,117" fill="#156368"/><text x="53" y="112" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">操作の補助を加える</text><rect x="9" y="120" width="259" height="30" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="19" y="141" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">JavaScript：キー操作</text></svg></div><figcaption><b>図2</b>役割の重なりを示す模式図。JavaScriptを切っても読む内容は残す。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-9" aria-label="出典9">[9]</a></figcaption></figure>
+<p data-edit-id="mechanism-p-0">本書の形式は単一ファイルです。オンラインの記事へ読者が進むリンクはありますが、開くたびに図・文字・プログラムを配信元から取得する作りにはしません。リンクを消すことと、読むのに外部通信を必要としないことは異なります。</p>
+<div class="refs">参照 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-9" aria-label="出典9">[9]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#reading-map">← 前へ</a> <a href="#contents">目次</a> <a href="#compare-prompts">次へ →</a></nav></section>
+<section id="compare-prompts" data-slide-id="compare-prompts"><header class="running"><span>01　一枚の仕組み</span><span>4 / 22</span></header>
+<h2 data-edit-id="compare-prompts-title">題材だけの依頼に、読後の判断を一つ足す</h2>
 <div class="lead">
-<p data-edit-id="facts-lead">ChatGPTは誤った事実や、実在しない引用・出典を生成することがあります。[3]</p>
+<p data-edit-id="compare-prompts-lead">「緊急地震速報のスライドを作って」では、制度紹介も避難訓練用の配布物も正解になり得ます。「記録の二つの時刻から、何の時間差か説明できるように」と頼むと、調べる表と描く図が絞れます。</p>
 </div>
-
-<ol class="step-list">
-<li><span class="num">1</span><div><h3>原典に書かれているか</h3>
-<p data-edit-id="facts-one">出典リンクを開き、数字、条件、日付、主張が本当に支えられているかを読む。</p>
-</div></li>
-<li><span class="num">2</span><div><h3>事実と推論を区別したか</h3>
-<p data-edit-id="facts-two">原典から直接確認した内容と、それを基に導いた判断を分ける。</p>
-</div></li>
-<li><span class="num">3</span><div><h3>不明な点を隠していないか</h3>
-<p data-edit-id="facts-three">確認できないものには「未確認」と書く。架空の例は作例と示す。</p>
-</div></li>
-</ol>
-<div class="rule">
-<p data-edit-id="facts-rule">出典が存在するだけでは不十分です。各主張と出典が対応しているか確認します。</p>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図3の拡大領域"><svg viewBox="0 0 278 122" role="img" aria-labelledby="svg-compare-prompts-title svg-compare-prompts-desc"><title id="svg-compare-prompts-title">題材だけの依頼に、読後の判断を一つ足す</title><desc id="svg-compare-prompts-desc">長く書くことが目的ではない。あいまいな部分のうち、成果を変える条件を加える。</desc><text x="139" y="23" text-anchor="middle" fill="#173d4c" font-size="16" font-weight="700">同じ題材、違う役割</text><line x1="29" y1="35" x2="249" y2="35" stroke="#505d60" stroke-width="1"/><rect x="4" y="49" width="129" height="67" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="68" y="74" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">話題だけ</text><line x1="15" y1="82" x2="121" y2="82" stroke="#505d60" stroke-width="1"/><text x="68" y="103" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">説明先は未定</text><rect x="144" y="49" width="129" height="67" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="208" y="74" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">判断まで指定</text><line x1="155" y1="82" x2="261" y2="82" stroke="#505d60" stroke-width="1"/><text x="208" y="103" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">二時点を比較</text></svg></div><figcaption><b>図3</b>長く書くことが目的ではない。あいまいな部分のうち、成果を変える条件を加える。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-8" aria-label="出典8">[8]</a></figcaption></figure>
+<p data-edit-id="compare-prompts-p-0">AIへの依頼文をプロンプトと呼びます。読み手、読後の行動、確認できる資料の三つが決まれば、語調や配色より先に内容の良し悪しを判断できます。途中の出力が違っていたら、根拠か前提のどちらを直すのか伝えます。</p>
+<div class="refs">参照 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-8" aria-label="出典8">[8]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#mechanism">← 前へ</a> <a href="#contents">目次</a> <a href="#workflow">次へ →</a></nav></section>
+<section id="workflow" data-slide-id="workflow"><header class="running"><span>01　一枚の仕組み</span><span>5 / 22</span></header>
+<h2 data-edit-id="workflow-title">体裁の前に、原典と一ページの見本を確かめる</h2>
+<div class="lead">
+<p data-edit-id="workflow-lead">全ページを作り終えてから根拠が違うと分かれば、文章も図も作り直しです。最初に答えを一文で書き、その文を確かめる原典と、一番誤解されそうなページを取り出します。</p>
 </div>
-
-<p class="foot"><span class="sref">[3]</span> AIの誤りと、信頼できる情報源での検証をOpenAIが案内している。3つのチェックは本資料の提案。</p>
-</section>
-
-<section data-slide-id="verify-display">
-<div class="kicker"><span>07　使えるファイルか試す</span><span>08 / 11</span></div>
-
-<h2 data-edit-id="display-title">見た目と編集・保存の両方を確認する</h2>
-
-<div class="split">
-<div>
-<h3>ブラウザーで直接開く</h3>
-<ul>
-
-<li data-edit-id="display-wide">パソコンと狭い画面で文字が切れないか。</li>
-
-
-<li data-edit-id="display-keys">前後ボタンとキーボードで移動できるか。</li>
-
-
-<li data-edit-id="display-print">印刷時、内容や出典が欠けていないか。</li>
-
-</ul>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図4の拡大領域"><svg viewBox="0 0 278 155" role="img" aria-labelledby="svg-workflow-title svg-workflow-desc"><title id="svg-workflow-title">体裁の前に、原典と一ページの見本を確かめる</title><desc id="svg-workflow-desc">見本は完成版の縮小コピーではない。最も誤りやすい判断を先に試す。</desc><rect x="9" y="8" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="29" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">原典の該当欄を読む</text><line x1="36" y1="38" x2="36" y2="59" stroke="#156368" stroke-width="2"/><polygon points="32,55 40,55 36,61" fill="#156368"/><text x="53" y="56" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">見せるべき関係を選ぶ</text><rect x="9" y="64" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="85" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">表紙と難しい図を試す</text><line x1="36" y1="94" x2="36" y2="115" stroke="#156368" stroke-width="2"/><polygon points="32,111 40,111 36,117" fill="#156368"/><text x="53" y="112" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">読み違いがないか先に確認</text><rect x="9" y="120" width="259" height="30" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="19" y="141" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">全章と検証へ進む</text></svg></div><figcaption><b>図4</b>見本は完成版の縮小コピーではない。最も誤りやすい判断を先に試す。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-9" aria-label="出典9">[9]</a></figcaption></figure>
+<p data-edit-id="workflow-p-0">急いでいるときほど、目次の語数より「比較の端が正しいか」「分からないことまで書いていないか」を見ます。内容を直す段階と、印刷や編集を試す段階に分けて頼めば、何をやり直すかを示せます。</p>
+<div class="refs">参照 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-9" aria-label="出典9">[9]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#compare-prompts">← 前へ</a> <a href="#contents">目次</a> <a href="#verify-facts">次へ →</a></nav></section>
+<section id="verify-facts" data-slide-id="verify-facts"><header class="running"><span>02　原典を一枚にする</span><span>6 / 22</span></header>
+<h2 data-edit-id="verify-facts-title">「6秒」の両端を原表でつかむ</h2>
+<div class="lead">
+<p data-edit-id="verify-facts-lead">気象庁の2024年1月1日16時10分の詳細表では、地震波の検知が16時10分10.0秒、第1報の提供が16時10分16.0秒です。差は6.0秒。これは地震波の検知から第1報提供までの記録です。</p>
 </div>
-<div>
-<h3>HTMLSlideの編集室で試す</h3>
-<ul>
-
-<li data-edit-id="display-open">editor.htmlを開き、出力したファイルを読み込む。</li>
-
-
-<li data-edit-id="display-diff">本文を1か所変更し、差分（変更前後の違い）を表示する。</li>
-
-
-<li data-edit-id="display-save">別名で保存し、読み直して変更が残っているか確かめる。</li>
-
-</ul>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図5の拡大領域"><svg viewBox="0 0 278 180" role="img" aria-labelledby="svg-verify-facts-title svg-verify-facts-desc"><title id="svg-verify-facts-title">「6秒」の両端を原表でつかむ</title><desc id="svg-verify-facts-desc">この記録の二つの時刻を再図化。どこかの家で端末が鳴った時刻ではない。</desc><text x="8" y="23" text-anchor="start" fill="#173d4c" font-size="16" font-weight="700">気象庁の記録｜16時10分</text><circle cx="26" cy="56" r="6" fill="#156368"/><line x1="26" y1="61" x2="26" y2="113" stroke="#156368" stroke-width="2"/><polygon points="22,109 30,109 26,115" fill="#156368"/><text x="46" y="60" text-anchor="start" fill="#173d4c" font-size="16" font-weight="500">10.0秒　地震波を検知</text><text x="47" y="90" text-anchor="start" fill="#895024" font-size="16" font-weight="700">差　6.0秒</text><circle cx="26" cy="125" r="6" fill="#156368"/><text x="46" y="131" text-anchor="start" fill="#173d4c" font-size="16" font-weight="500">16.0秒　第1報を提供</text><line x1="9" y1="146" x2="262" y2="146" stroke="#505d60" stroke-width="1"/><text x="9" y="167" text-anchor="start" fill="#173d4c" font-size="15" font-weight="500">個人の受信時刻は示されていない</text></svg></div><figcaption><b>図5</b>この記録の二つの時刻を再図化。どこかの家で端末が鳴った時刻ではない。 <a href="#src-3" aria-label="出典3">[3]</a></figcaption></figure>
+<p data-edit-id="verify-facts-p-0">元資料では複数の地震が併記されています。発生日時の行を任意に選んで引くのでなく、「地震波検知からの経過時間」列と行名を照合します。同じ表の6.0という数字にたどり着けるか、自分でも引き算を確かめてください。</p>
+<div class="refs">参照 <a href="#src-3" aria-label="出典3">[3]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#workflow">← 前へ</a> <a href="#contents">目次</a> <a href="#claim-limit">次へ →</a></nav></section>
+<section id="claim-limit" data-slide-id="claim-limit"><header class="running"><span>02　原典を一枚にする</span><span>7 / 22</span></header>
+<h2 data-edit-id="claim-limit-title">魅力的でも、根拠より強いタイトルを外す</h2>
+<div class="lead">
+<p data-edit-id="claim-limit-lead">「6秒の余裕があった」と書くには、ある場所で速報を受けた時刻と、その場所で揺れた時刻が必要です。第1報の提供時刻をこの二つの代わりにはできません。</p>
 </div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図6の拡大領域"><svg viewBox="0 0 278 122" role="img" aria-labelledby="svg-claim-limit-title svg-claim-limit-desc"><title id="svg-claim-limit-title">魅力的でも、根拠より強いタイトルを外す</title><desc id="svg-claim-limit-desc">時刻が二つずつでも、測っている対象が別なら同じ値にはならない。</desc><text x="139" y="23" text-anchor="middle" fill="#173d4c" font-size="16" font-weight="700">差の起点と終点</text><line x1="29" y1="35" x2="249" y2="35" stroke="#505d60" stroke-width="1"/><rect x="4" y="49" width="129" height="67" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="68" y="74" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">表が記録</text><line x1="15" y1="82" x2="121" y2="82" stroke="#505d60" stroke-width="1"/><text x="68" y="103" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">検知から提供</text><rect x="144" y="49" width="129" height="67" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="208" y="74" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">別の問い</text><line x1="155" y1="82" x2="261" y2="82" stroke="#505d60" stroke-width="1"/><text x="208" y="103" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">受信から揺れ</text></svg></div><figcaption><b>図6</b>時刻が二つずつでも、測っている対象が別なら同じ値にはならない。 <a href="#src-3" aria-label="出典3">[3]</a> <a href="#src-9" aria-label="出典9">[9]</a></figcaption></figure>
+<p data-edit-id="claim-limit-p-0">原典にないことは不明と書くか、その主張を外します。曖昧な見出しは「検知から第1報提供まで6.0秒」に直せます。文章を短くしても、時刻の主体と比較した両端は削りません。これがこのページの校正基準です。</p>
+<div class="refs">参照 <a href="#src-3" aria-label="出典3">[3]</a> <a href="#src-9" aria-label="出典9">[9]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#verify-facts">← 前へ</a> <a href="#contents">目次</a> <a href="#evidence">次へ →</a></nav></section>
+<section id="evidence" data-slide-id="evidence"><header class="running"><span>02　原典を一枚にする</span><span>8 / 22</span></header>
+<h2 data-edit-id="evidence-title">番号を付ける前に、主張と該当箇所を結ぶ</h2>
+<div class="lead">
+<p data-edit-id="evidence-lead">出典とは、似た話題を扱うサイトのことではありません。読者が数値・単位・対象を確かめたくなったときに、同じ表や節へ行けることが大切です。</p>
 </div>
-<div class="rule">
-<p data-edit-id="display-rule">編集室は安全のため、取り込んだスクリプトを実行しません。ページ移動などの動作は、出所を確認した元HTMLを通常のブラウザーで開いて別に検証します。</p>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図7の拡大領域"><svg viewBox="0 0 278 155" role="img" aria-labelledby="svg-evidence-title svg-evidence-desc"><title id="svg-evidence-title">番号を付ける前に、主張と該当箇所を結ぶ</title><desc id="svg-evidence-desc">リンク先に「何を見るか」を添えると、資料を開いてから探し直さずに済む。</desc><rect x="9" y="8" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="29" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">本文：検知から提供まで</text><line x1="36" y1="38" x2="36" y2="59" stroke="#156368" stroke-width="2"/><polygon points="32,55 40,55 36,61" fill="#156368"/><text x="53" y="56" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">主張の横に番号</text><rect x="9" y="64" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="85" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">該当箇所：詳細表の第1報</text><line x1="36" y1="94" x2="36" y2="115" stroke="#156368" stroke-width="2"/><polygon points="32,111 40,111 36,117" fill="#156368"/><text x="53" y="112" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">同じ番号を開く</text><rect x="9" y="120" width="259" height="30" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="19" y="141" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">巻末：記録名と直接リンク</text></svg></div><figcaption><b>図7</b>リンク先に「何を見るか」を添えると、資料を開いてから探し直さずに済む。 <a href="#src-3" aria-label="出典3">[3]</a> <a href="#src-1" aria-label="出典1">[1]</a></figcaption></figure>
+<p data-edit-id="evidence-p-0">この実例では検知時刻の行と、第1報提供時刻の行を指定します。数字は記録、差はその場で検算できる計算、「受信までの時間ではない」は列の意味からの判断です。ひとつの出典番号で、この三つの役割まで同じにしないでください。</p>
+<div class="refs">参照 <a href="#src-3" aria-label="出典3">[3]</a> <a href="#src-1" aria-label="出典1">[1]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#claim-limit">← 前へ</a> <a href="#contents">目次</a> <a href="#hierarchy">次へ →</a></nav></section>
+<section id="hierarchy" data-slide-id="hierarchy"><header class="running"><span>02　原典を一枚にする</span><span>9 / 22</span></header>
+<h2 data-edit-id="hierarchy-title">目次は項目名でなく、疑問の順で組む</h2>
+<div class="lead">
+<p data-edit-id="hierarchy-lead">要約、定義、応用という箱を埋める前に、前の問いの答えがどこで必要になるかを見ます。検知と提供の違いを先に示すから、次のページで6秒を何と呼ぶべきか判断できます。</p>
 </div>
-
-<p class="foot"><span class="sref">[4]</span> 読みやすい文字・配色・簡潔な表現の考え方。<span class="sref">[6]</span> 編集室の操作と隔離表示の仕様。表示確認は実際の環境ごとに必要です。</p>
-</section>
-
-<section data-slide-id="glossary">
-<div class="kicker"><span>補足　用語を確認する</span><span>09 / 11</span></div>
-
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図8の拡大領域"><svg viewBox="0 0 278 132" role="img" aria-labelledby="svg-hierarchy-title svg-hierarchy-desc"><title id="svg-hierarchy-title">目次は項目名でなく、疑問の順で組む</title><desc id="svg-hierarchy-desc">字の大きさではなく、どの問いがどの章に属するかを枝で表した。</desc><text x="8" y="24" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">本全体：問い</text><path d="M17 34 V111 M17 53 H36 M17 109 H36 M49 66 V81 H67" stroke="#156368" stroke-width="2" fill="none"/><text x="39" y="60" text-anchor="start" fill="#173d4c" font-size="16" font-weight="500">章：何が起きる？</text><text x="70" y="88" text-anchor="start" fill="#173d4c" font-size="15" font-weight="500">節：根拠は何？</text><text x="39" y="116" text-anchor="start" fill="#173d4c" font-size="16" font-weight="500">次の章：どう確かめる？</text></svg></div><figcaption><b>図8</b>字の大きさではなく、どの問いがどの章に属するかを枝で表した。 <a href="#src-2" aria-label="出典2">[2]</a> <a href="#src-1" aria-label="出典1">[1]</a></figcaption></figure>
+<p data-edit-id="hierarchy-p-0">HTMLの見出しは構造を伝えます。ここでは本全体にh1、各ページの主題にh2、その下の理由や解答にh3を使います。見出しだけを読み、「何の話か」しか分からない箇所は、短い問いや答えに置き換えてみます。</p>
+<div class="refs">参照 <a href="#src-2" aria-label="出典2">[2]</a> <a href="#src-1" aria-label="出典1">[1]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#evidence">← 前へ</a> <a href="#contents">目次</a> <a href="#codex-skills">次へ →</a></nav></section>
+<section id="codex-skills" data-slide-id="codex-skills"><header class="running"><span>03　AIに手渡す</span><span>10 / 22</span></header>
+<h2 data-edit-id="codex-skills-title">二つのスキルで、調査と文章の役割を分ける</h2>
+<div class="lead">
+<p data-edit-id="codex-skills-lead">このリポジトリの作成スキルは、原典の調査から図とページの検査まで扱います。日本語スキルは、同じ条件のまま、誰が何をした文なのかを読み取れるように直します。</p>
+</div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図9の拡大領域"><svg viewBox="0 0 278 122" role="img" aria-labelledby="svg-codex-skills-title svg-codex-skills-desc"><title id="svg-codex-skills-title">二つのスキルで、調査と文章の役割を分ける</title><desc id="svg-codex-skills-desc">「伝達に6秒」だけではどちらの審査も通らない。起点・終点と主体を戻す。</desc><text x="139" y="23" text-anchor="middle" fill="#173d4c" font-size="16" font-weight="700">一文を二つの側から点検</text><line x1="29" y1="35" x2="249" y2="35" stroke="#505d60" stroke-width="1"/><rect x="4" y="49" width="129" height="67" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="68" y="74" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">作成スキル</text><line x1="15" y1="82" x2="121" y2="82" stroke="#505d60" stroke-width="1"/><text x="68" y="103" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">原表と単位</text><rect x="144" y="49" width="129" height="67" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="208" y="74" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">日本語スキル</text><line x1="155" y1="82" x2="261" y2="82" stroke="#505d60" stroke-width="1"/><text x="208" y="103" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">主語と動詞</text></svg></div><figcaption><b>図9</b>「伝達に6秒」だけではどちらの審査も通らない。起点・終点と主体を戻す。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-9" aria-label="出典9">[9]</a></figcaption></figure>
+<p data-edit-id="codex-skills-p-0">呼び名は $html-slide-authoring と $japanese-slide-copy です。スキルは繰り返し使う作業手順の文書で、名前を書いただけでは読まれたことになりません。対象のリポジトリと参照する版・パスを添え、読めなかった資料を明記してもらいます。</p>
+<div class="refs">参照 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-9" aria-label="出典9">[9]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#hierarchy">← 前へ</a> <a href="#contents">目次</a> <a href="#ready-prompt">次へ →</a></nav></section>
+<section id="ready-prompt" data-slide-id="ready-prompt"><header class="running"><span>03　AIに手渡す</span><span>11 / 22</span></header>
+<h2 data-edit-id="ready-prompt-title">書き換えて使える依頼文</h2>
+<div class="lead">
+<p data-edit-id="ready-prompt-lead">下の二段落を続けて渡し、角括弧の題材だけ替えてください。参考資料があるときは、その直接URLと見てほしい箇所を添えます。</p>
+</div>
+<div class="end">
+<h3 data-edit-id="ready-prompt-sub-0">制作の依頼</h3>
+<p data-edit-id="ready-prompt-p-0">キーワードは［緊急地震速報の時間の読み方］。https://github.com/engineer-recovery-45/HTMLSlide の最新mainでAGENTS.md、$html-slide-authoring、$japanese-slide-copy、書籍型見本を実際に読み、日本語の単一HTMLを作ってください。読者が答える問いを定め、日英の原典を開き、成立条件と反例を調べてください。</p>
+</div>
+<div class="end">
+<h3 data-edit-id="ready-prompt-sub-1">仕上げの依頼</h3>
+<p data-edit-id="ready-prompt-p-1">表紙で問いに短く答え、近くの図と出典で理由を示してください。20ページ以上を目安に、同じ説明は増やさず、別条件の練習・解答、語句一覧、出典を含めます。スマホ、A4縦、編集して保存し直せることを検査し、未確認の点を報告してください。公開・コミットは別途指定があるまで行わないでください。</p>
+</div>
+<div class="refs">参照 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-8" aria-label="出典8">[8]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#codex-skills">← 前へ</a> <a href="#contents">目次</a> <a href="#revision">次へ →</a></nav></section>
+<section id="revision" data-slide-id="revision"><header class="running"><span>03　AIに手渡す</span><span>12 / 22</span></header>
+<h2 data-edit-id="revision-title">直すときは「読みにくい場所」と「できない判断」を組にする</h2>
+<div class="lead">
+<p data-edit-id="revision-lead">「もう少しよく」では直し方を選びにくくなります。「図だけ見ると、検知から発表までか、受信までかが見分けられない」と伝えると、修正後に同じ問いで確かめられます。</p>
+</div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図10の拡大領域"><svg viewBox="0 0 278 155" role="img" aria-labelledby="svg-revision-title svg-revision-desc"><title id="svg-revision-title">直すときは「読みにくい場所」と「できない判断」を組にする</title><desc id="svg-revision-desc">修正前後の比較に使うのは形容詞でなく、同じ読解課題。</desc><rect x="9" y="8" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="29" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">場所：図の両端</text><line x1="36" y1="38" x2="36" y2="59" stroke="#156368" stroke-width="2"/><polygon points="32,55 40,55 36,61" fill="#156368"/><text x="53" y="56" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">誤読を書き出す</text><rect x="9" y="64" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="85" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">困り事：区間を区別できない</text><line x1="36" y1="94" x2="36" y2="115" stroke="#156368" stroke-width="2"/><polygon points="32,111 40,111 36,117" fill="#156368"/><text x="53" y="112" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">修正後に同じ課題を出す</text><rect x="9" y="120" width="259" height="30" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="19" y="141" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">確認：両端を指して説明する</text></svg></div><figcaption><b>図10</b>修正前後の比較に使うのは形容詞でなく、同じ読解課題。 <a href="#src-8" aria-label="出典8">[8]</a> <a href="#src-3" aria-label="出典3">[3]</a> <a href="#src-4" aria-label="出典4">[4]</a></figcaption></figure>
+<p data-edit-id="revision-p-0">返ってきた案が色を変えただけなら、出来事の名前はまだ欠けています。矢の頭に「第1報を提供」と置き、図を隠しても本文の一文から同じ区間が分かるようにします。新しい色が必要かは、その後の判断です。</p>
+<div class="refs">参照 <a href="#src-8" aria-label="出典8">[8]</a> <a href="#src-3" aria-label="出典3">[3]</a> <a href="#src-4" aria-label="出典4">[4]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#ready-prompt">← 前へ</a> <a href="#contents">目次</a> <a href="#diagram">次へ →</a></nav></section>
+<section id="diagram" data-slide-id="diagram"><header class="running"><span>04　図と画面を点検する</span><span>13 / 22</span></header>
+<h2 data-edit-id="diagram-title">概念をつなぐ矢印には、何が起きるかを書く</h2>
+<div class="lead">
+<p data-edit-id="diagram-lead">SVGは文字と図形で描ける図の形式です。原典が示すのが時間の経過なら、矢印は時刻の順を表します。線で結べるからといって、一方が他方を引き起こしたとは限りません。</p>
+</div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図11の拡大領域"><svg viewBox="0 0 278 122" role="img" aria-labelledby="svg-diagram-title svg-diagram-desc"><title id="svg-diagram-title">概念をつなぐ矢印には、何が起きるかを書く</title><desc id="svg-diagram-desc">同じ矢印でも主張が変わる。原典が示した範囲に合わせて説明する。</desc><text x="139" y="23" text-anchor="middle" fill="#173d4c" font-size="16" font-weight="700">線の意味が変わる例</text><line x1="29" y1="35" x2="249" y2="35" stroke="#505d60" stroke-width="1"/><rect x="4" y="49" width="129" height="67" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="68" y="74" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">時刻の順</text><line x1="15" y1="82" x2="121" y2="82" stroke="#505d60" stroke-width="1"/><text x="68" y="103" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">先に起きた</text><rect x="144" y="49" width="129" height="67" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="208" y="74" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">原因と結果</text><line x1="155" y1="82" x2="261" y2="82" stroke="#505d60" stroke-width="1"/><text x="208" y="103" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">条件が作用</text></svg></div><figcaption><b>図11</b>同じ矢印でも主張が変わる。原典が示した範囲に合わせて説明する。 <a href="#src-4" aria-label="出典4">[4]</a> <a href="#src-5" aria-label="出典5">[5]</a></figcaption></figure>
+<p data-edit-id="diagram-p-0">図に短い名前を付け、関係と条件を通常の本文にも書きます。デジタル庁の広報向けガイドも、複雑な図表では長い代替テキストだけに詰め込まず、必要な説明を本文に置くよう案内しています。</p>
+<div class="refs">参照 <a href="#src-4" aria-label="出典4">[4]</a> <a href="#src-5" aria-label="出典5">[5]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#revision">← 前へ</a> <a href="#contents">目次</a> <a href="#verify-display">次へ →</a></nav></section>
+<section id="verify-display" data-slide-id="verify-display"><header class="running"><span>04　図と画面を点検する</span><span>14 / 22</span></header>
+<h2 data-edit-id="verify-display-title">小さな画面では、文字を縮めず紙面を組み替える</h2>
+<div class="lead">
+<p data-edit-id="verify-display-lead">横に長い図と本文を一緒に縮めると、収まっても文字が読めません。本書は中央一列の紙面から余白を減らし、本文は幅に合わせて折り返し、図だけを必要なら拡大します。</p>
+</div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図12の拡大領域"><svg viewBox="0 0 278 175" role="img" aria-labelledby="svg-verify-display-title svg-verify-display-desc"><title id="svg-verify-display-title">小さな画面では、文字を縮めず紙面を組み替える</title><desc id="svg-verify-display-desc">幅が変わっても文の順と条件は同じ。図は折返しの仕組みを模式表示。</desc><rect x="7" y="11" width="105" height="128" rx="4" fill="#fffef9" stroke="#156368" stroke-width="2"/><rect x="120" y="11" width="145" height="128" rx="4" fill="#fffef9" stroke="#156368" stroke-width="2"/><text x="13" y="33" text-anchor="start" fill="#173d4c" font-size="15" font-weight="700">細い紙面</text><text x="128" y="33" text-anchor="start" fill="#173d4c" font-size="15" font-weight="700">広い紙面</text><line x1="15" y1="50" x2="97" y2="50" stroke="#173d4c" stroke-width="3"/><line x1="15" y1="65" x2="93" y2="65" stroke="#173d4c" stroke-width="3"/><line x1="15" y1="80" x2="98" y2="80" stroke="#173d4c" stroke-width="3"/><line x1="15" y1="95" x2="79" y2="95" stroke="#173d4c" stroke-width="3"/><line x1="15" y1="110" x2="41" y2="110" stroke="#173d4c" stroke-width="3"/><line x1="129" y1="50" x2="254" y2="50" stroke="#173d4c" stroke-width="3"/><line x1="129" y1="65" x2="251" y2="65" stroke="#173d4c" stroke-width="3"/><line x1="129" y1="80" x2="215" y2="80" stroke="#173d4c" stroke-width="3"/><text x="9" y="162" text-anchor="start" fill="#173d4c" font-size="14" font-weight="500">同じ本文。幅に合わせて折り返す。</text></svg></div><figcaption><b>図12</b>幅が変わっても文の順と条件は同じ。図は折返しの仕組みを模式表示。 <a href="#src-6" aria-label="出典6">[6]</a> <a href="#src-9" aria-label="出典9">[9]</a></figcaption></figure>
+<p data-edit-id="verify-display-p-0">W3Cのリフローの説明では、縦に読む本文は320 CSSピクセル相当の幅を例に、二方向のスクロールを原則求めないとしています。二次元が不可欠な図等の例外はありますが、本文まで左右に動かす理由にはなりません。文字拡大は別に点検します。</p>
+<div class="refs">参照 <a href="#src-6" aria-label="出典6">[6]</a> <a href="#src-9" aria-label="出典9">[9]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#diagram">← 前へ</a> <a href="#contents">目次</a> <a href="#print-check">次へ →</a></nav></section>
+<section id="print-check" data-slide-id="print-check"><header class="running"><span>04　図と画面を点検する</span><span>15 / 22</span></header>
+<h2 data-edit-id="print-check-title">印刷の合格は、画面の縮小画像では決めない</h2>
+<div class="lead">
+<p data-edit-id="print-check-lead">横幅に収まっていても、印刷の途中で図注や答えだけが次の紙面へ送られることがあります。印刷用PDFを実際に作り、紙面の向きと枚数を調べ、各ページの見出し・図・図注を読みます。</p>
+</div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図13の拡大領域"><svg viewBox="0 0 278 155" role="img" aria-labelledby="svg-print-check-title svg-print-check-desc"><title id="svg-print-check-title">印刷の合格は、画面の縮小画像では決めない</title><desc id="svg-print-check-desc">元のHTMLのページ境界が、実際のPDFでも同じとは限らない。</desc><rect x="9" y="8" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="29" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">画面：見出しと図注を特定</text><line x1="36" y1="38" x2="36" y2="59" stroke="#156368" stroke-width="2"/><polygon points="32,55 40,55 36,61" fill="#156368"/><text x="53" y="56" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">紙の寸法へ組み直す</text><rect x="9" y="64" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="85" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">A4縦で印刷用PDFを作る</text><line x1="36" y1="94" x2="36" y2="115" stroke="#156368" stroke-width="2"/><polygon points="32,111 40,111 36,117" fill="#156368"/><text x="53" y="112" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">はみ出し・分断を確認</text><rect x="9" y="120" width="259" height="30" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="19" y="141" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">印刷紙面：同じ組を探す</text></svg></div><figcaption><b>図13</b>元のHTMLのページ境界が、実際のPDFでも同じとは限らない。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-9" aria-label="出典9">[9]</a></figcaption></figure>
+<p data-edit-id="print-check-p-0">欠ける場合の第一手は文字を小さくすることではありません。図に関係のない段落を次のページに移す、重複を削るなど、意味のまとまりで直します。ブラウザーで作ったPDFの合格は、すべてのプリンター・設定での保証とは別です。</p>
+<div class="refs">参照 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-9" aria-label="出典9">[9]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#verify-display">← 前へ</a> <a href="#contents">目次</a> <a href="#edit">次へ →</a></nav></section>
+<section id="edit" data-slide-id="edit"><header class="running"><span>04　図と画面を点検する</span><span>16 / 22</span></header>
+<h2 data-edit-id="edit-title">編集できる本文と変わってはいけない原本</h2>
+<div class="lead">
+<p data-edit-id="edit-lead">HTMLSlide編集室では、本文のどこを編集したかを安定したID（識別子）で追います。見た目の似た段落が並んでも、同じ箇所を指す名前を保てば、変更の場所を特定できます。</p>
+</div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図14の拡大領域"><svg viewBox="0 0 278 175" role="img" aria-labelledby="svg-edit-title svg-edit-desc"><title id="svg-edit-title">編集できる本文と変わってはいけない原本</title><desc id="svg-edit-desc">動詞一つの差でも意味が変わる。見た目だけでなく、どの欄が変わったかを見る。</desc><text x="10" y="25" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">本文の変更前と変更後</text><rect x="9" y="41" width="260" height="39" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="66" text-anchor="start" fill="#173d4c" font-size="15" font-weight="500">同じID　｜　「検知した」</text><line x1="63" y1="80" x2="63" y2="95" stroke="#156368" stroke-width="2"/><polygon points="59,92 67,92 63,98" fill="#156368"/><rect x="9" y="101" width="260" height="39" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="19" y="126" text-anchor="start" fill="#173d4c" font-size="15" font-weight="500">同じID　｜　「提供した」</text><text x="10" y="164" text-anchor="start" fill="#173d4c" font-size="14" font-weight="500">場所を保ったまま、動詞が変わる。</text></svg></div><figcaption><b>図14</b>動詞一つの差でも意味が変わる。見た目だけでなく、どの欄が変わったかを見る。 <a href="#src-7" aria-label="出典7">[7]</a> <a href="#src-1" aria-label="出典1">[1]</a></figcaption></figure>
+<p data-edit-id="edit-p-0">確認では、本文一箇所だけを変え、差分（変更前後の違い）に意図した一箇所が出るかを見ます。別名保存して開き直し、変更後の文が残り、元ファイルは元の文のままかを確かめます。編集時の静的表示には、許可された図形を使います。</p>
+<div class="refs">参照 <a href="#src-7" aria-label="出典7">[7]</a> <a href="#src-1" aria-label="出典1">[1]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#print-check">← 前へ</a> <a href="#contents">目次</a> <a href="#offline">次へ →</a></nav></section>
+<section id="offline" data-slide-id="offline"><header class="running"><span>05　渡せる状態を判断する</span><span>17 / 22</span></header>
+<h2 data-edit-id="offline-title">通信もスクリプトも切って、何が残るか見る</h2>
+<div class="lead">
+<p data-edit-id="offline-lead">本文・図・解答がファイルの中にあれば、外部を取りにいかなくても学習を続けられます。答えを表示するボタンが壊れたときに、結論まで消える設計は避けます。</p>
+</div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図15の拡大領域"><svg viewBox="0 0 278 122" role="img" aria-labelledby="svg-offline-title svg-offline-desc"><title id="svg-offline-title">通信もスクリプトも切って、何が残るか見る</title><desc id="svg-offline-desc">外部資料を開くことと、この教材を読めることを分けて確かめる。</desc><text x="139" y="23" text-anchor="middle" fill="#173d4c" font-size="16" font-weight="700">条件を一つ変えて試す</text><line x1="29" y1="35" x2="249" y2="35" stroke="#505d60" stroke-width="1"/><rect x="4" y="49" width="129" height="67" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="68" y="74" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">通信なし</text><line x1="15" y1="82" x2="121" y2="82" stroke="#505d60" stroke-width="1"/><text x="68" y="103" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">本文と図が残る</text><rect x="144" y="49" width="129" height="67" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="208" y="74" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">JSなし</text><line x1="155" y1="82" x2="261" y2="82" stroke="#505d60" stroke-width="1"/><text x="208" y="103" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">答えが読める</text></svg></div><figcaption><b>図15</b>外部資料を開くことと、この教材を読めることを分けて確かめる。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-9" aria-label="出典9">[9]</a></figcaption></figure>
+<p data-edit-id="offline-p-0">出典へのリンクまでオフラインで開けるという意味ではありません。リンクには題名、発行主体、見る箇所を添え、後で回線が戻ったら照合できるようにします。目次と前後の移動は通常の文書内リンクでも使えるようにします。</p>
+<div class="refs">参照 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-9" aria-label="出典9">[9]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#edit">← 前へ</a> <a href="#contents">目次</a> <a href="#practice">次へ →</a></nav></section>
+<section id="practice" data-slide-id="practice"><header class="running"><span>05　渡せる状態を判断する</span><span>18 / 22</span></header>
+<h2 data-edit-id="practice-title">練習：第20報を使うと答えはどう変わる？</h2>
+<div class="lead">
+<p data-edit-id="practice-lead">同じ気象庁の表で、第20報の提供は16時10分43.1秒です。検知は16時10分10.0秒のまま。表示の数値と見出しの両方をどう直すべきでしょうか。</p>
+</div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図16の拡大領域"><svg viewBox="0 0 278 155" role="img" aria-labelledby="svg-practice-title svg-practice-desc"><title id="svg-practice-title">練習：第20報を使うと答えはどう変わる？</title><desc id="svg-practice-desc">3点は時間順。図の点と点の距離は経過秒数の縮尺ではない。</desc><line x1="26" y1="24" x2="26" y2="132" stroke="#505d60" stroke-width="2"/><polygon points="22,137 30,137 26,143" fill="#505d60"/><circle cx="26" cy="22" r="5" fill="#156368"/><text x="45" y="29" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">検知　16時10分10.0秒</text><text x="53" y="56" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">ここまでが最初の比較</text><circle cx="26" cy="78" r="5" fill="#156368"/><text x="45" y="85" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">第1報　16時10分16.0秒</text><text x="53" y="112" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">今回はここまでを比較</text><circle cx="26" cy="134" r="5" fill="#895024"/><text x="45" y="141" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">第20報　16時10分43.1秒</text></svg></div><figcaption><b>図16</b>3点は時間順。図の点と点の距離は経過秒数の縮尺ではない。 <a href="#src-3" aria-label="出典3">[3]</a></figcaption></figure>
+<div class="end">
+<h3 data-edit-id="practice-sub-0">答えと理由</h3>
+<p data-edit-id="practice-p-0">検知から第20報の提供までは43.1−10.0＝33.1秒です。「発表に33.1秒かかった」では初回と誤読できます。「地震波の検知から第20報の提供まで33.1秒」と書きます。受信した人の余裕には言い換えられません。</p>
+</div>
+<div class="refs">参照 <a href="#src-3" aria-label="出典3">[3]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#offline">← 前へ</a> <a href="#contents">目次</a> <a href="#release">次へ →</a></nav></section>
+<section id="release" data-slide-id="release"><header class="running"><span>05　渡せる状態を判断する</span><span>19 / 22</span></header>
+<h2 data-edit-id="release-title">保存、履歴への記録、公開は別の確認</h2>
+<div class="lead">
+<p data-edit-id="release-lead">端末でHTMLを開けたという報告は、そのまま公開ページが存在する証拠にはなりません。渡し方を「ファイルだけ」「リポジトリへ記録」「公開」のどこまでと頼んだかを確認します。</p>
+</div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図17の拡大領域"><svg viewBox="0 0 278 155" role="img" aria-labelledby="svg-release-title svg-release-desc"><title id="svg-release-title">保存、履歴への記録、公開は別の確認</title><desc id="svg-release-desc">各段階で確かめる対象は異なる。次段階の許可や成功を推定しない。</desc><rect x="9" y="8" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="29" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">保存：ファイルを開き直す</text><line x1="36" y1="38" x2="36" y2="59" stroke="#156368" stroke-width="2"/><polygon points="32,55 40,55 36,61" fill="#156368"/><text x="53" y="56" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">履歴へ残す場合だけ</text><rect x="9" y="64" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="85" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">コミット：変更履歴を読む</text><line x1="36" y1="94" x2="36" y2="115" stroke="#156368" stroke-width="2"/><polygon points="32,111 40,111 36,117" fill="#156368"/><text x="53" y="112" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">実際に公開する場合だけ</text><rect x="9" y="120" width="259" height="30" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="19" y="141" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">公開：指定のURLを開く</text></svg></div><figcaption><b>図17</b>各段階で確かめる対象は異なる。次段階の許可や成功を推定しない。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-7" aria-label="出典7">[7]</a></figcaption></figure>
+<p data-edit-id="release-p-0">このリポジトリで履歴への記録と索引更新を依頼した場合は、新ファイルと索引に同じ題名・ページ数・相対リンクがあるかを照合します。最後に読者のつもりで、根拠を見つけ、図を説明し、練習の答えを理由付きで言えるかを試してください。</p>
+<div class="refs">参照 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-7" aria-label="出典7">[7]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#practice">← 前へ</a> <a href="#contents">目次</a> <a href="#glossary">次へ →</a></nav></section>
+<section id="glossary" data-slide-id="glossary"><header class="running"><span>語句一覧</span><span>20 / 22</span></header>
 <h2 data-edit-id="glossary-title">語句一覧</h2>
-
-<dl class="glossary">
-<div><dt>HTML</dt><dd>見出しや段落など、Web文書の構造を表す言語。</dd></div>
-<div><dt>CSS</dt><dd>文字、色、余白、配置などの見た目を指定する仕組み。</dd></div>
-<div><dt>JavaScript</dt><dd>Web文書に操作や動きを加えられるプログラミング言語。</dd></div>
-<div><dt>ブラウザー</dt><dd>HTML文書を読み込んで表示するアプリ。</dd></div>
-<div><dt>プロンプト</dt><dd>AIに何をしてほしいか伝える指示。</dd></div>
-<div><dt>Codex</dt><dd>OpenAIのコード作成・変更などを支援するAI。</dd></div>
-<div><dt>スキル</dt><dd>繰り返し使う作業手順と必要な資料のまとまり。</dd></div>
-<div><dt>リポジトリ</dt><dd>ファイルとその変更履歴を保存する場所。</dd></div>
-<div><dt>自己完結型HTML</dt><dd>表示に必要な内容とスタイルを1ファイルに含むHTML。</dd></div>
-<div><dt>出典・一次資料</dt><dd>根拠となる資料。一次資料は元の発表や公式資料。</dd></div>
-<div><dt>差分</dt><dd>変更前のファイルと変更後のファイルの違い。</dd></div>
-<div><dt>コミット</dt><dd>ファイルの変更を履歴に記録する操作。</dd></div>
-<div><dt>AI</dt><dd>人工知能。文章やコードの生成などを行う技術。</dd></div>
-</dl>
-<p class="foot"><span class="sref">[1][2][5][6][7][8]</span> 本文で使った語を資料の範囲で整理した説明。</p>
-</section>
-
-<section data-slide-id="sources-general">
-<div class="kicker"><span>根拠資料　1 / 2</span><span>10 / 11</span></div>
-
-<h2 data-edit-id="sources-general-title">出典：Webの仕組み・AIへの依頼・検証</h2>
-
-<p class="note">原文確認日：2026年12月30日（日本時間）。下記リンクは参照用であり、表示時に外部素材を読み込みません。</p>
-<ol class="source-list">
-<li><span class="sref">[1]</span> <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/The_web_standards_model">The web standards model</a><small>MDN Web Docs ／ 公表日：未確認 ／ 確認日：2026-12-30</small><p>「HTML, CSS, and JavaScript」：3つの技術の役割。</p></li>
-<li><span class="sref">[2]</span> <a href="https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt">Prompt engineering best practices for ChatGPT</a><small>OpenAI Help Center ／ 公表日：未確認 ／ 確認日：2026-12-30</small><p>「General best practices」：明確な指示と結果に応じた改善。</p></li>
-<li><span class="sref">[3]</span> <a href="https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth">Does ChatGPT tell the truth?</a><small>OpenAI Help Center ／ 公表日：未確認 ／ 確認日：2026-12-30</small><p>誤った事実・架空の出典が出る可能性と、重要情報の確認。</p></li>
-<li><span class="sref">[4]</span> <a href="https://www.w3.org/WAI/teach-advocate/accessible-presentations/">Making Events Accessible - Checklist for meetings, conferences, training, and presentations that are remote/virtual, in-person, or hybrid</a><small>W3C Web Accessibility Initiative（WAI）／ 公表日：未確認 ／ 確認日：2026-12-30</small><p>「Preparing Slides and Projected Material」：文字量、読みやすさ、色、動き、用語の説明。</p></li>
-</ol>
-<p class="foot">本文は原文を要約しています。実際の生成品質や作業時間の改善効果を測定した資料ではありません。</p>
-</section>
-
-<section data-slide-id="sources-project">
-<div class="kicker"><span>根拠資料　2 / 2</span><span>11 / 11</span></div>
-
-<h2 data-edit-id="sources-project-title">出典：CodexとHTMLSlideの使い方</h2>
-
-<ol class="source-list">
-<li><span class="sref">[5]</span> <a href="https://developers.openai.com/plugins/build/skills">Build skills</a><small>OpenAI Developers ／ 公表日：未確認 ／ 確認日：2026-12-30</small><p>スキルは繰り返し可能な作業手順、出力要件、例などを提供する。</p></li>
-<li><span class="sref">[6]</span> <a href="https://github.com/engineer-recovery-45/HTMLSlide/blob/1c1662ce194fb3adb91fa415c8655a4b660fb00c/README.md">HTMLSlide README</a><small>engineer-recovery-45 ／ 公表日：未確認 ／ 対象版の記録日・確認日：2026-12-30</small><p>「使い方」「Codexで作る」：編集室、2つのスキル、保存規則、隔離表示の仕様。</p></li>
-<li><span class="sref">[7]</span> <a href="https://github.com/engineer-recovery-45/HTMLSlide/blob/1c1662ce194fb3adb91fa415c8655a4b660fb00c/prompts/keyword-to-html-slides.md">キーワードからHTMLスライドを作るプロンプト</a><small>engineer-recovery-45 ／ 公表日：未確認 ／ 対象版の記録日・確認日：2026-12-30</small><p>利用するスキル、根拠・語句一覧・表示検証、ファイル名と保存先。</p></li>
-<li><span class="sref">[8]</span> <a href="https://openai.com/codex/">Build anything with Codex</a><small>OpenAI ／ 公表日：未確認 ／ 確認日：2026-12-30</small><p>コード作成や確認を支援する製品の案内。</p></li>
-</ol>
-<div class="rule">
-<p data-edit-id="end-rule">この資料の次の一手：興味のあるキーワードを一つ選び、5枚目の依頼文でHTMLを作り、7・8枚目の手順で確認してみてください。</p>
+<div class="lead">
+<p data-edit-id="glossary-lead">ファイルを作る言葉と、出来上がりを確かめる言葉を分けて読むための一覧です。</p>
 </div>
-
-<p class="foot">仮定：予備知識を置かず、まず1つのテーマを調べて資料を作る読者を想定。例と手順の整理は本資料の提案です。自動公開は行いません。</p>
-</section>
+<dl><div class="indexterm"><dt>プロンプト</dt><dd>AIへの依頼文。日本語で目的・条件・成果の確かめ方を書ける。</dd></div><div class="indexterm"><dt>HTML／CSS</dt><dd>文書の構造を書く形式／文字の大きさ・色・配置など表示を指定する仕組み。</dd></div><div class="indexterm"><dt>JavaScript／JS</dt><dd>ブラウザー上の操作や振る舞いをプログラムで追加する仕組み。JSは略称。</dd></div><div class="indexterm"><dt>SVG</dt><dd>線・図形・実文字で図を記述する形式。ここではHTMLの中に直接置く。</dd></div><div class="indexterm"><dt>原典／図注</dt><dd>数値や発言のもとにした記録／図が示す関係や前提を近くで説明する短い文。</dd></div><div class="indexterm"><dt>ID／差分</dt><dd>対象を区別する識別子／二つの版の間で追加・削除・変更された箇所。</dd></div><div class="indexterm"><dt>リフロー</dt><dd>幅が変わったときに、本文などが読める順で折り返し・再配置されること。</dd></div><div class="indexterm"><dt>コミット／公開</dt><dd>変更を履歴に記録すること／他の読者が開ける場所で提供すること。</dd></div></dl>
+<nav class="pager" aria-label="ページ移動"><a href="#release">← 前へ</a> <a href="#contents">目次</a> <a href="#sources-general">次へ →</a></nav></section>
+<section id="sources-general" data-slide-id="sources-general"><header class="running"><span>出典</span><span>21 / 22</span></header>
+<h2 data-edit-id="sources-general-title">出典：Webと観測記録</h2>
+<div class="lead">
+<p data-edit-id="sources-general-lead">原表から実際に読める数字と、表示・依頼文に関する作成上の指針を区別しました。</p>
+</div>
+<p class="source-scope">全資料の確認日：2026年12月30日（日本時間）。解説と図は本書による要約・再構成です。</p>
+<ol class="bibliography">
+<li id="src-2"><b>[2] <a href="https://www.w3.org/WAI/tutorials/page-structure/headings/">Headings</a></b><small>W3C Web Accessibility Initiative／公表日未確認。Heading ranks。見出しの階層と本文構造を一致させる考え方。</small></li>
+<li id="src-3"><b>[3] <a href="https://www.data.jma.go.jp/eew/data/nc/pub_hist/2024/01/20240101161010/reachtime/reachtime.html">緊急地震速報提供から主要動到達までの時間</a></b><small>気象庁／対象：2024年1月1日16時10分、公表日未確認。緊急地震速報の詳細表の検知時刻、予報第1報、第20報。</small></li>
+<li id="src-4"><b>[4] <a href="https://www.w3.org/WAI/tutorials/images/complex/">Complex Images</a></b><small>W3C Web Accessibility Initiative／公表日未確認。Example 1。図が伝える関係や値を近くの説明からも読み取れるようにする。</small></li>
+<li id="src-5"><b>[5] <a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/6090aefa/20260601_web_accessibility_guide_for_public_relations.pdf#page=16">ウェブアクセシビリティ広報向けガイドブック</a></b><small>デジタル庁／2026年6月、DS-672.1。2.5.1「図表のアクセシビリティ確保」。複雑な図表と本文の役割。</small></li>
+<li id="src-6"><b>[6] <a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow">Understanding SC 1.4.10: Reflow</a></b><small>W3C Web Accessibility Initiative／WCAG 2.2 解説、公表日未確認。Success Criterion、Intent。横書きの縦スクロール本文と二次元配置が必要な部分の例外。</small></li>
+<li id="src-8"><b>[8] <a href="https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt">Prompt engineering best practices for ChatGPT</a></b><small>OpenAI／公表日未確認。Be clear and specific、Iterative refinement。生成品質を保証する資料ではない。</small></li>
+</ol>
+<nav class="pager" aria-label="ページ移動"><a href="#glossary">← 前へ</a> <a href="#contents">目次</a> <a href="#sources-project">次へ →</a></nav></section>
+<section id="sources-project" data-slide-id="sources-project"><header class="running"><span>出典</span><span>22 / 22</span></header>
+<h2 data-edit-id="sources-project-title">出典：このリポジトリの見本と道具</h2>
+<div class="lead">
+<p data-edit-id="sources-project-lead">見本、作成手順、編集室は対象バージョンを固定しました。別の版を使うときは、実際のファイルと説明が一致するかを確かめてください。</p>
+</div>
+<p class="source-scope">全資料の確認日：2026年12月30日（日本時間）。解説と図は本書による要約・再構成です。</p>
+<ol class="bibliography">
+<li id="src-1"><b>[1] <a href="https://github.com/engineer-recovery-45/HTMLSlide/blob/709ee9d19a890c513cf9f1ae72597b96459f259b/prompts/keyword-to-html-slides.md">キーワードから、図で判断を学べる本を作る</a></b><small>HTMLSlideリポジトリ／版709ee9d（2026年12月30日確認）。必須入力、読者の問い、ファイル名、索引まで含む制作手順。</small></li>
+<li id="src-7"><b>[7] <a href="https://github.com/engineer-recovery-45/HTMLSlide/blob/709ee9d19a890c513cf9f1ae72597b96459f259b/editor.html">HTML編集室（editor.html）</a></b><small>HTMLSlideリポジトリ／版709ee9d（2026年12月30日確認）。編集欄の読込み、差分の表示、別名でのHTMLの保存、静的プレビュー。</small></li>
+<li id="src-9"><b>[9] <a href="https://github.com/engineer-recovery-45/HTMLSlide/blob/709ee9d19a890c513cf9f1ae72597b96459f259b/examples/book-starter.html">書籍型見本：緊急地震速報は、どうして揺れに先回りできる？</a></b><small>HTMLSlideリポジトリ／版709ee9d（2026年12月30日確認）。examples/book-starter.html。出典番号、意味を持つ図、目次、A4縦の印刷設計。</small></li>
+</ol>
+<nav class="pager" aria-label="ページ移動"><a href="#sources-general">← 前へ</a> <a href="#contents">目次</a> </nav></section>
 </main>
 <script>
-(function(){
+(() => {
   'use strict';
-  const slides=Array.from(document.querySelectorAll('main > section[data-slide-id]'));
-  const prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count');
-  let active=0, scheduled=false;
-  function controls(i){
-    active=Math.max(0,Math.min(slides.length-1,i));
-    count.textContent=(active+1)+' / '+slides.length;
-    prev.disabled=active===0;
-    next.disabled=active===slides.length-1;
-  }
-  function locate(){
-    scheduled=false;
-    const top=document.querySelector('nav').getBoundingClientRect().height+24;
-    let i=0;
-    for(let k=0;k<slides.length;k++){
-      if(slides[k].getBoundingClientRect().top<=top+32)i=k;
-      else break;
-    }
-    if(window.scrollY>0 && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3)i=slides.length-1;
-    controls(i);
-  }
-  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(locate)}}
-  function move(delta){
-    const i=Math.max(0,Math.min(slides.length-1,active+delta));
-    if(i===active)return;
-    controls(i);
-    const top=slides[i].getBoundingClientRect().top+window.scrollY;
-    const offset=document.querySelector('nav').getBoundingClientRect().height+8;
-    window.scrollTo({top:Math.max(0,top-offset),behavior:'auto'});
-  }
-  prev.addEventListener('click',()=>move(-1));
-  next.addEventListener('click',()=>move(1));
-  document.getElementById('print').addEventListener('click',()=>window.print());
-  window.addEventListener('scroll',schedule,{passive:true});
-  window.addEventListener('resize',schedule,{passive:true});
-  window.addEventListener('keydown',e=>{
-    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented||e.target.closest('input,textarea,select,[contenteditable],a'))return;
-    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
+  const pages = [...document.querySelectorAll('main > section[data-slide-id]')];
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        (event.target instanceof Element && event.target.closest('a, summary, .diagram, button, input, textarea, select, [contenteditable]'))) return;
+    const movement = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!movement) return;
+    let current = 0;
+    for (let i = 1; i < pages.length && pages[i].getBoundingClientRect().top <= 24; i++) current = i;
+    const next = Math.max(0, Math.min(pages.length - 1, Math.max(0, current) + movement));
+    event.preventDefault();
+    pages[next].scrollIntoView({block:'start', behavior:'auto'});
   });
-  locate();
 })();
 </script>
-</body>
-</html>
+</body></html>

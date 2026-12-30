@@ -1,600 +1,336 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
-<meta name="description" content="属人化の解消方法。週次報告を例に、仕事の優先順位、手順、判断、代替担当への引継ぎ、独力試験と改善を学ぶ縦長書籍型HTML教材。">
-<title>属人化の解消方法｜判断と仕事を引き継ぐ</title>
-<style>
-:root{color-scheme:light;--paper:#fffdf8;--ink:#22343e;--accent:#174854;--muted:#435961;--line:#c0d0cd;--soft:#eaf1ed;--warm:#f6ead6;--warn:#80401e;--ground:#e7ede8}
-*{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font:1.04rem/1.8 "Noto Sans CJK JP","Yu Gothic",Meiryo,system-ui,sans-serif;line-break:strict;overflow-wrap:anywhere}
-main{max-width:48rem;margin:auto;padding:1rem}
-section{background:var(--paper);border:1px solid var(--line);padding:clamp(1.1rem,4vw,2.5rem);min-height:min(65rem,calc((100vw - 2rem)*1.414));margin:0 0 1.35rem;display:flex;flex-direction:column;gap:1rem;scroll-margin-top:.6rem}
-section>*{min-width:0}
-h1,h2,h3,p,ol,ul,dl,figure{margin:0}
-h1,h2,h3{line-height:1.4;color:var(--accent);text-wrap:balance}
-h1,h2{font-family:"Noto Serif CJK JP","Yu Mincho",serif}
-h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;text-wrap:balance}
-h2{font-size:clamp(1.52rem,2.6vw,2.05rem)}
-h3{font-size:1.1rem;font-weight:700}
-p,li,dd{font-size:clamp(1.04rem,1.25vw,1.13rem);line-height:1.8}
-p{max-width:38em}
-.running{display:flex;justify-content:space-between;align-items:flex-start;gap:.65rem;border-bottom:1px solid var(--line);padding-bottom:.55rem;color:var(--accent);font-size:.85rem;font-weight:700}
-.running span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
-.cover,.chapter{border-top:.45rem solid var(--accent)}
-.cover-kicker{font-size:clamp(1.1rem,1.8vw,1.45rem);color:var(--accent);font-weight:700}
-.lead{border-left:.25rem solid var(--accent);padding:.1rem 0 .1rem .8rem}
-.lead>p{font-size:clamp(1.11rem,1.6vw,1.25rem);font-weight:600}
-.cover-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:.1rem 0}
-.cover-map span{padding:.55rem .1rem .15rem;border-top:3px solid var(--accent);font-weight:700;color:var(--accent)}
-.note,figcaption{font-size:.9rem;color:var(--muted);line-height:1.6}
-.figure{border-top:2px solid var(--accent);padding-top:.55rem;display:flex;flex-direction:column;gap:.55rem}
-.figure-title{font-size:.97rem;color:var(--accent);font-weight:700}
-.figure-title b{font-variant-numeric:tabular-nums}
-.branch{width:100%;height:auto;max-width:33rem;display:block;margin:auto}
-.diagram-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;font-size:.95rem;color:var(--accent);font-weight:700}
-figcaption{padding-bottom:.6rem;border-bottom:1px solid var(--line)}
-a{color:#104f49;text-underline-offset:.2em;overflow-wrap:anywhere}
-a:focus-visible{outline:3px solid #a25407;outline-offset:3px;background:var(--warm)}
-.toc{padding:0;list-style:none}
-.toc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65rem;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--line)}
-.toc li span{white-space:nowrap;color:var(--muted);font-size:.88rem}
-.toc a{font-weight:700}
-.flow,.proof{list-style:none;padding:0;display:grid;gap:.45rem}
-.flow li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);align-items:start;gap:.7rem;position:relative;padding:.65rem;background:var(--soft);border-left:.22rem solid var(--accent)}
-.flow li:not(:last-child){margin-bottom:.55rem}
-.flow li:not(:last-child)::after{content:"↓";color:var(--accent);position:absolute;left:1.1rem;bottom:-1.05rem;font-weight:700;line-height:1}
-.node-number{display:flex;align-items:center;justify-content:center;min-width:1.4rem;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--accent);color:white;font-weight:700;font-variant-numeric:tabular-nums}
-.flow strong,.proof b{color:var(--accent)}
-.flow p{font-size:.98rem;line-height:1.6;margin-top:.1rem}
-.callout{border-left:4px solid var(--warn);background:var(--warm);padding:.7rem .85rem;display:grid;gap:.3rem}
-.callout strong{font-size:.92rem;color:var(--warn)}
-.callout p{font-size:1rem}
-.revision{display:grid;gap:.45rem}
-.revision-before,.revision-after{padding:.85rem;border:1px solid var(--line);background:#f6f7f2}
-.revision-after{background:var(--soft);border:2px solid var(--accent)}
-.revision-label{font-size:.86rem;font-weight:700;color:var(--accent)}
-.revision p{font-size:clamp(1.15rem,1.8vw,1.35rem);font-weight:700;margin-top:.45rem}
-.revision-arrow{text-align:center;color:var(--accent);font-weight:700;font-size:.9rem}
-table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;line-height:1.6;font-size:1rem}
-table caption{text-align:left;font-weight:700;color:var(--accent);margin:.2rem 0}
-th,td{padding:.58rem .45rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}
-th{color:var(--accent);background:var(--soft)}
-table:not(:has(colgroup)) thead th:first-child{width:32%}
-.editor-map,.safety{display:grid;gap:.65rem}
-.editor-map{border:1px solid var(--line);padding:.7rem;background:#f2f5f0}
-.editor-bar,.safety-panel{display:grid;gap:.2rem;background:var(--paper);border-left:3px solid var(--accent);padding:.6rem .75rem}
-.editor-bar strong,.editor-area b,.safety-panel b{color:var(--accent)}
-.editor-bar span,.editor-area small{font-size:.9rem;color:var(--muted)}
-.editor-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
-.editor-area>div{display:grid;gap:.35rem;background:var(--paper);padding:.65rem;min-width:0}
-.editor-slot{border:1px dashed var(--accent);padding:.4rem;background:var(--soft);font-size:.92rem}
-.editor-code{background:var(--soft);padding:.4rem;font-size:.92rem}
-.editor-slot,.editor-code{min-width:0}
-.instruction{padding-left:1.4rem}
-.instruction li+li{margin-top:.4rem}
-.decision{display:grid;gap:.6rem}
-.decision-question{background:var(--accent);color:white;padding:.7rem;text-align:center}
-.decision-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
-.decision-branches>div{display:grid;gap:.4rem;border-top:3px solid var(--accent);background:var(--soft);padding:.65rem}
-.decision-branches>div.warn{border-color:var(--warn);background:var(--warm)}
-.branch-label{font-size:.9rem;font-weight:700;color:var(--accent)}
-.warn .branch-label{color:var(--warn)}
-.decision-branches span:last-child{font-size:.92rem}
-.safety-panel{background:var(--soft);border-top:1px solid var(--line)}
-.safety-panel p{font-size:.97rem}
-.safety-mid{text-align:center;color:var(--accent);font-weight:700}
-.proof li{border-bottom:1px solid var(--line);padding:.55rem .35rem}
-.proof p{margin-top:.2rem}
-.glossary div{border-bottom:1px solid var(--line);padding:.55rem 0}
-dt{font-weight:700;color:var(--accent)}
-dd{margin:0;font-size:1.03rem}
-.sources p+ p{margin:.3rem 0 .7rem}
-.question{border-top:2px solid var(--line);padding-top:.65rem;display:grid;gap:.5rem}.question h3{font-size:1.13rem}.question p{margin:0}.question+.question{margin-top:.25rem}
-.pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:auto;border-top:1px solid var(--line);padding-top:.6rem}
-.pager a,.pager span{display:inline-flex;align-items:center;min-height:44px;padding:.3rem;font-size:.9rem}
-@media(max-width:42rem){main{padding:.45rem}section{min-height:0;gap:.85rem;padding:.9rem}.cover-map{grid-template-columns:repeat(2,minmax(0,1fr))}.diagram-labels,.editor-area,.decision-branches{grid-template-columns:minmax(0,1fr)}.flow li{grid-template-columns:1.8rem minmax(0,1fr);gap:.45rem;padding:.6rem .4rem}.node-number{width:1.75rem;height:1.75rem}.flow li:not(:last-child)::after{left:.7rem}.running{gap:.35rem}section:last-child{min-height:calc(100vh - .9rem)}th,td{padding:.45rem .25rem}.pager a{font-size:.85rem}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-@page{size:A4 portrait;margin:12mm}
-@media print{
-body{background:#fff}main{max-width:none;padding:0}
-section,section:last-child{min-height:269mm;padding:8mm;margin:0;gap:3.5mm;break-after:page;break-inside:avoid}
-section:last-child{break-after:auto}
-.pager{display:none}a:focus-visible{outline:none;background:transparent}
-h1{font-size:29pt}h2{font-size:23pt}h3{font-size:15pt}
-p,li,dd{font-size:12.5pt;line-height:1.6}.lead>p{font-size:14pt}
-.note,figcaption,.running{font-size:9.8pt}.figure-title{font-size:11pt}
-.branch{max-width:145mm}.cover-map{grid-template-columns:repeat(4,minmax(0,1fr))}
-.diagram-labels,.editor-area,.decision-branches{grid-template-columns:repeat(2,minmax(0,1fr))}
-.flow{gap:1mm}.flow li{padding:2mm;grid-template-columns:8mm 1fr;gap:2mm}.node-number{width:7mm;height:7mm}.flow p,.safety-panel p,.callout p{font-size:11.5pt}.flow li:not(:last-child){margin-bottom:2mm}
-.callout{padding:2.5mm}.revision-before,.revision-after{padding:3mm}.revision p{font-size:15pt}
-.editor-map,.editor-area{gap:2mm}.editor-map{padding:2mm}.editor-map div,.editor-bar{padding:2mm}
-figure{break-inside:avoid}table{font-size:11pt}
-}
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>属人化の解消方法｜判断と仕事を引き継ぐ</title><style>
 
-.diagram-labels.three{grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:.4rem}
-.result{display:grid;gap:.3rem;padding:.8rem 1rem;border:2px solid var(--accent);background:var(--soft)}
-.result strong{font-size:clamp(1.3rem,2.7vw,1.85rem);color:var(--accent);font-variant-numeric:tabular-nums}
-.result span{font-size:.95rem;line-height:1.6}
-.table-wrap{min-width:0;max-width:100%;overflow-x:auto}.table-wrap:focus-visible{outline:3px solid #a25407;outline-offset:2px}
-.source-entry{border-bottom:1px solid var(--line);padding:.65rem 0;display:grid;gap:.28rem}
-.source-entry p{margin:0;max-width:100%}
-.source-entry p a{font-weight:700}
-.question{gap:.55rem}
-@media(max-width:42rem){table:has(colgroup){min-width:16rem}.diagram-labels.three{grid-template-columns:repeat(3,minmax(0,1fr));font-size:.78rem;line-height:1.45}.result{padding:.7rem}.source-entry{padding:.65rem 0}.toc li{padding:.55rem 0}.question h3{font-size:1.08rem}}
-@media print{.diagram-labels.three{grid-template-columns:repeat(3,minmax(0,1fr))}.result{padding:3mm}.result strong{font-size:18pt}.result span{font-size:11pt}.source-entry{padding:3mm 0}.source-entry p{font-size:11.5pt}.source-entry .note{font-size:10pt}.source-entry p+ p{margin:0}table th,table td{padding:2.3mm 2mm}.question h3{font-size:14pt}}
-</style>
-</head>
-<body>
-<main>
-<section class="cover" id="cover" data-slide-id="cover">
-<div class="running"><span>属人化の解消方法</span><span>1 / 27</span></div>
+*{box-sizing:border-box} html{color-scheme:light;scroll-behavior:auto}body{margin:0;background:#dce6e4;color:#182c37;font-family:"Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif;line-height:1.8;overflow-wrap:anywhere}main{max-width:49rem;margin:auto;padding:1rem .8rem}section{position:relative;background:#fffdf7;max-width:47rem;min-height:66rem;margin:0 auto 1.25rem;padding:clamp(18px,5.5vw,61px);display:flex;flex-direction:column;gap:1rem;border:1px solid #b8c8c8}*{min-width:0}h1,h2,h3,p,figure,ol,dl{margin:0}h1,h2{font-family:"Noto Serif CJK JP","Yu Mincho",serif;font-weight:720;color:#102f40;line-height:1.38;letter-spacing:-.025em;text-wrap:pretty}h1{font-size:clamp(2rem,5.4vw,3.25rem)}h2{font-size:clamp(1.65rem,4.3vw,2.5rem)}h3{font-size:1.1rem;line-height:1.5}.running,.pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;font-size:.88rem;line-height:1.5}.running{border-top:4px solid #164657;padding-top:.45rem;color:#34525e}.running span:last-child{font-variant-numeric:tabular-nums}.lead p{font-size:1.13rem;line-height:1.82}p{max-width:40em}a{color:#005368;text-decoration-thickness:.08em;text-underline-offset:.17em}a:focus-visible,summary:focus-visible,.diagram:focus-visible{outline:3px solid #8a472d;outline-offset:2px}.refs{font-size:.9rem;color:#3b555f}.refs a{display:inline-block;padding:1px 4px}figure{margin:.3rem 0;break-inside:avoid}.diagram{background:#f1f4ec;border-left:4px solid #155b64;padding:clamp(8px,2.4vw,18px);overflow:auto;color:#182c37}.diagram svg{width:100%;max-width:24rem;height:auto;display:block;margin:0 auto;font-family:"Noto Sans CJK JP","Yu Gothic",sans-serif}figure figcaption{font-size:1rem;margin-top:.4rem;line-height:1.6;color:#364f58}figcaption b{color:#005368;margin-right:.5em;white-space:nowrap}.zoom{display:none}details[open]~.diagram svg{min-width:34rem;max-width:none}.pager{margin-top:auto;padding-top:1rem;border-top:1px solid #a7bbba}.pager a,.toc a,summary{min-height:44px;display:inline-flex;align-items:center}.toc ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .85rem}.toc a{font-size:.96rem}.indexterm{display:grid;grid-template-columns:8.3rem 1fr;border-bottom:1px solid #c5d0cc;padding:.32rem 0;gap:.6rem}.indexterm dt{font-weight:bold;color:#164657}.indexterm dd{margin:0}.bibliography{list-style:none;padding:0;display:grid;gap:.48rem}.bibliography b{display:block;font-size:.98rem}.bibliography small{display:block;font-size:.88rem;line-height:1.48;color:#3b555f}.notice{font-size:.91rem;color:#4d5d5f}.topic{margin-top:.6rem}.source-scope{margin:.3rem 0}.end{margin-bottom:1rem}.end h3{border-left:3px solid #915138;padding-left:.55em;margin-bottom:.3rem;color:#764126}.toc h3{margin-bottom:.15rem}.diagram g{forced-color-adjust:auto}
+@media(max-width:45rem){main{max-width:none;padding:0}section{min-height:0;margin:0 auto .6rem;padding:clamp(12px,4vw,22px);gap:.78rem;border:0}.zoom{display:block;text-align:right;line-height:1.45}.zoom summary{cursor:pointer;color:#005368;font-size:.9rem;text-decoration:underline;min-height:40px}.zoom summary::before{content:"＋ ";padding-right:.2em}.zoom[open] summary::before{content:"− "}.pager{margin-top:.55rem}.toc ol,.indexterm{grid-template-columns:1fr}.indexterm{gap:0}.lead p{font-size:1.07rem}.diagram svg{max-width:21rem}.running{font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}@media(forced-colors:active){.diagram,.running,.pager{border-color:CanvasText}svg{forced-color-adjust:none;background:#f1f4ec}.diagram:focus-visible{outline:3px solid Highlight}}
+@page{size:A4 portrait;margin:12mm 15mm}@media print{body{background:#fff;font-size:12pt;line-height:1.65}main{max-width:none;padding:0}section{border:0;padding:8mm 6mm 2mm;margin:0;max-width:none;min-height:0;gap:3.8mm;break-after:page;background:white}section:last-child{break-after:auto}.running{font-size:10pt}h1{font-size:26pt}h2{font-size:22pt}.pager,.zoom{display:none}.diagram{overflow:visible;padding:3mm}.diagram svg,details[open]~.diagram svg{max-width:86mm;min-width:0}.diagram,.running{print-color-adjust:exact}.toc a{min-height:5mm}.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}.bibliography{gap:2.8mm}.bibliography small{font-size:10pt}.lead p{font-size:13pt}figcaption{font-size:11pt}.end{margin-bottom:0}}
+
+
+.diagram{background:#f4f5ed}.diagram svg{max-width:22rem}.source-scope{color:#3d575a}.running{letter-spacing:.02em}.refset{font-weight:650}.eyebrow{color:#705133;font-size:.89rem;font-weight:700}.advice{border-left:3px solid #915138;padding-left:.85rem}.chapter-map ol{margin-bottom:.4rem}.bibliography a{overflow-wrap:anywhere}.dataset{background:#f0f5ed;padding:.65em 1em;border-left:4px solid #255b53}.dataset strong{display:block}
+@media(max-width:45rem){.diagram{padding:.55rem}.diagram svg{max-width:19.2rem}}
+@media print{.diagram svg,details[open]~.diagram svg{max-width:82mm}.bibliography small{font-size:10pt;line-height:1.35}.bibliography{gap:2.5mm}.indexterm{padding:.25rem 0}}
+</style></head><body><main>
+<section id="cover" data-slide-id="cover"><header class="running"><span>はじめに</span><span>1 / 26</span></header>
 <h1 data-edit-id="cover-title">属人化の解消方法</h1>
-<div class="cover-kicker">担当者が休んでも、仕事を止めないために</div>
 <div class="lead">
-<p data-edit-id="cover-lead">詳しい人をなくすのではなく、その人がいなくても必要な仕事を進められるようにする。これが本書の目標です。</p>
+<p data-edit-id="cover-lead">後任に何を渡す？　操作の順だけでなく、進める条件と止める条件です。</p>
 </div>
-<figure id="cover-overview" class="figure"><p class="figure-title"><b>図1</b>　一人の知識を、チームが使えるかたちへ</p>
-<svg class="branch" viewBox="0 0 320 174" width="320" height="174" role="img" aria-labelledby="cover-svg-title cover-svg-desc">
-<title id="cover-svg-title">担当者からチームへ</title><desc id="cover-svg-desc">担当者Aから共有する手順と判断基準へ矢印が進み、代替担当Bがその情報を使って仕事を行う図。</desc>
-<rect x="9" y="12" width="302" height="150" rx="8" fill="#eef3ef"/>
-<g stroke="#174854" stroke-width="2.2" fill="none">
-<circle cx="47" cy="60" r="13" fill="#ffffff"/><path d="M27 105V93Q27 76 47 76Q67 76 67 93V105Z" fill="#ffffff"/>
-<path d="M77 86H115"/><polygon points="115,86 105,80 105,92" fill="#174854"/>
-<rect x="125" y="45" width="70" height="82" rx="5" fill="#ffffff"/><path d="M138 64H182M138 76H182M138 88H175M138 100H166"/>
-<path d="M205 86H243"/><polygon points="243,86 233,80 233,92" fill="#174854"/>
-<circle cx="270" cy="60" r="13" fill="#ffffff"/><path d="M250 105V93Q250 76 270 76Q290 76 290 93V105Z" fill="#ffffff"/></g>
-<g fill="#174854" font-family="system-ui,sans-serif" font-size="13" font-weight="700" text-anchor="middle"><text x="47" y="125">A</text><text x="160" y="145">手順・判断</text><text x="270" y="125">B</text></g></svg>
-<div class="diagram-labels three"><span>A　主担当</span><span>共同で使う資料</span><span>B　代替担当</span></div>
-<figcaption>自作概念図。知識を残すだけでなく、Bに必要な権限を与え、実際に使えるかを確認します。[1][3][5]</figcaption></figure>
-
-<div class="cover-map"><span>見つける</span><span>伝える</span><span>試す</span><span>育てる</span></div>
-<p data-edit-id="cover-range">週次の問い合わせ報告を架空例として、優先順位の決め方、手順書、判断の引継ぎ、検証と改善まで学びます。職場やシステム開発にも応用できます。</p>
-
-<p class="note">事例・数値は明記した架空の作例。本書の方法は原典に基づく実務上の提案で、効果を実測したものではありません。調査日：2026年12月30日（日本時間）。</p>
-<nav class="pager" aria-label="ページ移動"><span>最初のページ</span><a href="#contents">目次へ</a></nav>
-</section>
-
-<section id="contents" data-slide-id="contents">
-<div class="running"><span>読み進め方</span><span>2 / 27</span></div>
-<h2 data-edit-id="contents-title">目次</h2>
-<ol class="toc"><li><a href="#meaning">第1章　問題を見つける</a><span>3頁</span></li>
-<li><a href="#workflow">第2章　仕事の方法を残す</a><span>6頁</span></li>
-<li><a href="#roles">第3章　別の人ができるようにする</a><span>12頁</span></li>
-<li><a href="#measure">第4章　改善を続ける</a><span>15頁</span></li>
-<li><a href="#rollout">第5章　始めて、確かめる</a><span>20頁</span></li>
-<li><a href="#practice">練習</a><span>21頁</span></li>
-<li><a href="#answers">解答</a><span>22頁</span></li>
-<li><a href="#summary">まとめ・6項目の確認</a><span>23頁</span></li>
-<li><a href="#glossary">語句一覧</a><span>24頁</span></li>
-<li><a href="#sources">出典</a><span>25頁</span></li></ol>
-<p data-edit-id="contents-lead">初めから読むと、問題の発見から手順書、独力試験、更新まで順に進められます。関心のある章から読んでも構いません。練習は解答を読む前に考えてみましょう。</p>
-<p class="note">前後リンク・左右の矢印キー・縦スクロールで移動できます。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#cover">前へ</a><a href="#meaning">次へ</a></nav>
-</section>
-
-<section class="chapter" id="meaning" data-slide-id="meaning">
-<div class="running"><span>第1章　問題を見つける</span><span>3 / 27</span></div>
-<h2 data-edit-id="meaning-title">専門家がいることと属人化は違う</h2>
+<figure id="cover-overview"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図1。拡大時は横に移動できます"><svg viewBox="0 0 295 132" role="img" aria-labelledby="cover-svg-title cover-svg-desc"><title id="cover-svg-title">属人化の解消方法</title><desc id="cover-svg-desc">実行してよい条件はそろったか。条件ごとの行き先：そろう：結果を照合。欠ける：止めて相談。</desc><rect x="4" y="4" width="285" height="37" rx="7" fill="#e1eee7" stroke="#164c56" stroke-width="1.4"/><text x="13" y="27" font-size="17" font-weight="720" fill="#164c56">実行してよい条件はそろったか</text><text x="51" y="67" font-size="16" font-weight="500" fill="#172f38">そろう：結果を照合</text><text x="51" y="109" font-size="16" font-weight="720" fill="#164c56">欠ける：止めて相談</text><path d="M21 41L21 103" fill="none" stroke="#164c56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 61 L42 61 M35.0 57.0 L42 61 L35.0 65.0" fill="none" stroke="#164c56" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 103 L42 103 M35.0 99.0 L42 103 L35.0 107.0" fill="none" stroke="#164c56" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<figcaption><b>図1</b>実行してよい条件はそろったか。条件ごとの行き先：そろう：結果を照合。欠ける：止めて相談。 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-2" aria-label="出典2">[2]</a> <a href="#ref-4" aria-label="出典4">[4]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="cover-reading">本書では、特定の人だけが判断でき、その人がいないと進め方が分からなくなる状態を「属人化」と呼びます。Googleが公表した障害対応を手掛かりに、実行条件を渡し、判断の違いを安全に試す方法を学びます。</p>
+</div>
+<div class="refs">本文の根拠 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-2" aria-label="出典2">[2]</a> <a href="#ref-4" aria-label="出典4">[4]</a></div>
+<nav class="pager" aria-label="ページ移動"> <a href="#contents">目次</a> <a href="#contents">次へ →</a></nav></section>
+<section id="contents" data-slide-id="contents"><header class="running"><span>案内</span><span>2 / 26</span></header>
+<h2 data-edit-id="contents-title">急ぐときは、止まった場所から読む</h2>
 <div class="lead">
-<p data-edit-id="meaning-lead">毎週月曜日、Aさんが問い合わせ件数を集計しています。Aさんが休むと、誰も対象期間や除外ルールを知らず、報告が出せません。</p>
+<p data-edit-id="contents-lead">通常の担当者が不在なら第1章、手順書はあるのに結論が違うなら第2章、独力で任せられる範囲を確かめるなら第3章を開いてください。第4章では数字や自動化で見えなくなる例外を扱います。</p>
 </div>
-<p data-edit-id="meaning-definition">ここでいう属人化とは、仕事に必要な知識・判断・権限などが特定の人に集中し、その人がいないと仕事が止まったり、結果を確かめられなかったりする状態です。</p>
-
-<figure id="meaning-comparison" class="figure"><p class="figure-title"><b>図2</b>　専門性と依存を分けて見る</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="表（狭い画面では横方向にスクロール）"><table><caption>同じ担当者Aが詳しい場合でも、状態は違う</caption><thead><tr><th scope="col">状態</th><th scope="col">Aが休んだとき</th></tr></thead><tbody><tr><th scope="row">専門性を生かす</th><td>Bが合意した手順で報告し、例外は適切な人に相談できる。</td></tr><tr><th scope="row">属人化している</th><td>Bは条件や資料が分からず、報告を作れない。</td></tr></tbody></table></div>
-<figcaption>架空の職場の対比。米国航空宇宙局（NASA）の知識継承手引きは、専門知識や連絡先、業務上の知識の不足を把握する考え方を示しています。[1]</figcaption></figure>
-
-<aside class="callout"><strong>まず確かめること</strong>
-<p data-edit-id="meaning-rule">担当者が不在のとき、別の人が必要な品質と期限を守れるか。止めるべき例外では安全に止められるか。名前が二人あるだけでは判断しません。</p>
-</aside>
-<nav class="pager" aria-label="ページ移動"><a href="#contents">前へ</a><a href="#contents">目次</a><a href="#blockers">次へ</a></nav>
-</section>
-
-<section id="blockers" data-slide-id="blockers">
-<div class="running"><span>第1章　問題を見つける</span><span>4 / 27</span></div>
-<h2 data-edit-id="blockers-title">どこで仕事が止まるかを分ける</h2>
-<p data-edit-id="blockers-lead">手順書があっても同じ仕事ができない場合、原因は手順だけではありません。問い合わせ報告の例を、作業が進む条件に分けて調べます。</p>
-
-<figure id="blocker-flow" class="figure"><p class="figure-title"><b>図3</b>　担当者がいなくても通れる4つの場所</p>
-<ol class="flow"><li><span class="node-number">1</span><div><strong>情報を見つける</strong><p>正しい一覧の保存先、版、期間が分かる。</p></div></li><li><span class="node-number">2</span><div><strong>情報を使う</strong><p>自分のアカウントで必要な資料を読める。</p></div></li><li><span class="node-number">3</span><div><strong>判断して作る</strong><p>数える条件、除外・例外、結果の形式が分かる。</p></div></li><li><span class="node-number">4</span><div><strong>結果を渡す</strong><p>提出先、期限、確認者、相談先が分かる。</p></div></li></ol>
-<figcaption>これらは本書の点検項目。NASAの手引きでは、役割・知識・資料へのアクセス・支援先を調べることが推奨されています。[1]</figcaption></figure>
-
-<p data-edit-id="blockers-example">例えば一覧の場所が分からなければ第1段階、場所は分かるがアクセスできなければ第2段階で止まります。止まる場所を見つければ、必要な対策を選べます。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#meaning">前へ</a><a href="#contents">目次</a><a href="#priority">次へ</a></nav>
-</section>
-
-<section id="priority" data-slide-id="priority">
-<div class="running"><span>第1章　問題を見つける</span><span>5 / 27</span></div>
-<h2 data-edit-id="priority-title">止まったときの影響で順番を決める</h2>
+<nav class="toc" aria-label="章の目次"><ol><li><a href="#meaning">1　判断の入口を見つける</a></li><li><a href="#workflow">2　ベルギーの障害から読む</a></li><li><a href="#training">3　後任が自分で試す</a></li><li><a href="#measure">4　数字・自動化の限界</a></li><li><a href="#rollout">5　一つの仕事から始める</a></li><li><a href="#practice">演習と解答を読む</a></li><li><a href="#glossary">用語から引く</a></li><li><a href="#sources">手順と実例の出典</a></li><li><a href="#sources-2">権限・研究の出典</a></li></ol></nav>
+<nav class="pager" aria-label="ページ移動"><a href="#cover">← 前へ</a> <a href="#contents">目次</a> <a href="#meaning">次へ →</a></nav></section>
+<section id="meaning" data-slide-id="meaning"><header class="running"><span>第1章　判断の入口</span><span>3 / 26</span></header>
+<h2 data-edit-id="meaning-title">専門家の人数より、不在で失う判断を見る</h2>
 <div class="lead">
-<p data-edit-id="priority-lead">全部の業務を一度に調べる必要はありません。止まったときに困る人、遅れてもよい時間、代わりの人が実際にいるか、の順に考えます。</p>
+<p data-edit-id="meaning-lead">担当が一人という事実だけでは、仕事が止まるかは決まりません。判断条件が共有され、承認先が別に確保されていれば、専門家が一人でも引き継げる部分はあります。</p>
 </div>
-<figure id="priority-table" class="figure"><p class="figure-title"><b>図4</b>　同じ条件で3つの仕事を比べる</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="表（狭い画面では横方向にスクロール）"><table><caption>架空の職場。許容時間と代替状況は例です。</caption><colgroup><col style="width:30%"><col style="width:45%"><col style="width:25%"></colgroup><thead><tr><th scope="col">仕事</th><th scope="col">遅れの影響と期限</th><th scope="col">代替</th></tr></thead><tbody><tr><th scope="row">障害連絡</th><td>利用者への影響が続く。30分以内に連絡。</td><td>未確認</td></tr><tr><th scope="row">週次報告</th><td>チームの状況判断が遅れる。当日午前。</td><td>なし</td></tr><tr><th scope="row">資料整理</th><td>翌週でも支障が小さい。</td><td>確認済み</td></tr></tbody></table></div>
-<figcaption>事業継続力強化計画の手引きでは、リスクと人・物・資金・情報への影響を検討します。本書ではその視点を日常業務の選択に応用しています。[2]</figcaption></figure>
-
-<p data-edit-id="priority-example">この例では障害連絡の対策を優先します。一方、危険の少ない週次報告で引継ぎの型を練習し、その方法を重要な仕事へ広げます。</p>
-
-<aside class="callout"><strong>重要度と練習の順は別</strong>
-<p data-edit-id="priority-rule">重大な業務を後回しにするのではありません。管理者が当面の代替・相談先を確保し、実際の訓練は安全な環境から始めます。</p>
-</aside>
-<nav class="pager" aria-label="ページ移動"><a href="#blockers">前へ</a><a href="#contents">目次</a><a href="#workflow">次へ</a></nav>
-</section>
-
-<section class="chapter" id="workflow" data-slide-id="workflow">
-<div class="running"><span>第2章　仕事の方法を残す</span><span>6 / 27</span></div>
-<h2 data-edit-id="workflow-title">作業の始まりから成果までを記録する</h2>
+<figure id="meaning-comparison"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図2。拡大時は横に移動できます"><svg viewBox="0 0 295 162" role="img" aria-labelledby="diagram-title-meaning diagram-desc-meaning"><title id="diagram-title-meaning">専門家の人数より、不在で失う判断を見る</title><desc id="diagram-desc-meaning">同じ問いを二つの条件で比較：専門家を生かすは「通常は代替、例外は相談」、判断が一人に集中は「条件も相談先も分からない」。</desc><rect x="7" y="8" width="281" height="66" rx="7" fill="#f8f7ee" stroke="#164c56" stroke-width="1.4"/><path d="M15 19L15 63" fill="none" stroke="#925037" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="28" y="31" font-size="17" font-weight="720" fill="#164c56">専門家を生かす</text><text x="28" y="62" font-size="16" font-weight="500" fill="#172f38">通常は代替、例外は相談</text><rect x="7" y="85" width="281" height="66" rx="7" fill="#e1eee7" stroke="#164c56" stroke-width="1.4"/><path d="M15 96L15 140" fill="none" stroke="#164c56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="28" y="108" font-size="17" font-weight="720" fill="#164c56">判断が一人に集中</text><text x="28" y="139" font-size="16" font-weight="500" fill="#172f38">条件も相談先も分からない</text></svg></div>
+<figcaption><b>図2</b>同じ問いを二つの条件で比較：専門家を生かすは「通常は代替、例外は相談」、判断が一人に集中は「条件も相談先も分からない」。 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-8" aria-label="出典8">[8]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="meaning-reading">逆に作業者が何人いても、全員が最後に同じ一人に結論を聞くなら、その判断は一か所に集中したままです。人数ではなく「何が誰の判断を待つか」を仕事の順に書きます。</p>
+</div>
+<div class="refs">本文の根拠 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-8" aria-label="出典8">[8]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#contents">← 前へ</a> <a href="#contents">目次</a> <a href="#blockers">次へ →</a></nav></section>
+<section id="blockers" data-slide-id="blockers"><header class="running"><span>第1章　判断の入口</span><span>4 / 26</span></header>
+<h2 data-edit-id="blockers-title">つまずいた場所と、助ける人を対応させる</h2>
 <div class="lead">
-<p data-edit-id="workflow-lead">Bさんが引き継ぐときに最初に知りたいのは、何から始め、何を作れば完了なのかです。仕事を入口から出口までつないで書きます。</p>
+<p data-edit-id="blockers-lead">同じ「できない」でも、一覧が見つからない、開けない、採否を決められない、結果を承認できない、では必要な対策が違います。答えを教える前に、どこまで進めたかを確認します。</p>
 </div>
-<figure id="workflow-map" class="figure"><p class="figure-title"><b>図5</b>　仕事の地図：入力→判断→結果</p>
-<ol class="flow"><li><span class="node-number">1</span><div><strong>開始条件</strong><p>毎週月曜日、対象期間が終わったことを確かめる。</p></div></li><li><span class="node-number">2</span><div><strong>入力</strong><p>共有された問い合わせ一覧（受付番号、受付日、種別）。</p></div></li><li><span class="node-number">3</span><div><strong>判断と作業</strong><p>不足・重複を調べ、期間内の実問い合わせを数える。</p></div></li><li><span class="node-number">4</span><div><strong>成果物</strong><p>件数、対象期間、件数の根拠を報告書へ記録。</p></div></li><li><span class="node-number">5</span><div><strong>完了条件</strong><p>確認者が結果を照合し、合意した提出先へ渡す。</p></div></li></ol>
-<figcaption>架空の工程図。役割や約束事の棚卸し [1] と、成果・道具・権限・手順を記すAmazon Web Services（AWS）の運用指針 [3] を参考にした提案です。</figcaption></figure>
-
-<p data-edit-id="workflow-body">この地図があれば、手順が変わったときにどの段階が影響を受けるか調べられます。詳しい操作を書く前に、成果と条件を合意しておきます。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#priority">前へ</a><a href="#contents">目次</a><a href="#extract">次へ</a></nav>
-</section>
-
-<section id="extract" data-slide-id="extract">
-<div class="running"><span>第2章　仕事の方法を残す</span><span>7 / 27</span></div>
-<h2 data-edit-id="extract-title">経験者が自然に行う判断を言葉にする</h2>
-<p data-edit-id="extract-lead">Aさんは一覧に「テスト」とある行を毎回除外しています。しかし、そのことを本人は当然と思い、手順書に書いていません。</p>
-
-<p data-edit-id="extract-definition">経験から身につき、言葉だけでは伝えにくい知識を暗黙知と呼びます。すべてを書き残せるわけではありません。実際の作業を一緒に見て理由を聞き、記録できる部分を残します。[4]</p>
-
-<figure id="extract-map" class="figure"><p class="figure-title"><b>図6</b>　実際の画面を見ながら質問する</p>
-<ol class="flow"><li><span class="node-number">1</span><div><strong>何を見た？</strong><p>種別の欄を見て「テスト」を見つけた。</p></div></li><li><span class="node-number">2</span><div><strong>なぜ除外した？</strong><p>実際の利用者からの問い合わせを報告する目的だから。</p></div></li><li><span class="node-number">3</span><div><strong>違う場合は？</strong><p>未定義の種別なら数えずに進めるのではなく、責任者に確認する。</p></div></li></ol>
-<figcaption>架空の聞き取り例。NASAの管理者向け手引きは、一緒に仕事を見る方法、聞き取り、記録の引継ぎを紹介しています。[4]</figcaption></figure>
-
-<p data-edit-id="extract-body">聞き取った工夫が正式なルールとは限りません。例外を含めて責任者に確認し、根拠と合意した条件を残します。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#workflow">前へ</a><a href="#contents">目次</a><a href="#manuals">次へ</a></nav>
-</section>
-
-<section id="manuals" data-slide-id="manuals">
-<div class="running"><span>第2章　仕事の方法を残す</span><span>8 / 27</span></div>
-<h2 data-edit-id="manuals-title">決まった手順と、原因を調べる手順を分ける</h2>
-<p data-edit-id="manuals-lead">毎週同じ条件で行う報告と、なぜ件数が異常なのかを調べる作業では、必要な資料が違います。前者には実行手順、後者には調査の道筋が必要です。</p>
-
-<figure id="manuals-table" class="figure"><p class="figure-title"><b>図7</b>　目的の違う2種類の手順</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="表（狭い画面では横方向にスクロール）"><table><caption>AWSの使い分けを一般業務へ応用</caption><colgroup><col style="width:31%"><col style="width:38%"><col style="width:31%"></colgroup><thead><tr><th scope="col">種類</th><th scope="col">役割</th><th scope="col">例</th></tr></thead><tbody><tr><th scope="row">ランブック</th><td>決まった成果へ進む手順。</td><td>週次報告を作る。</td></tr><tr><th scope="row">プレイブック</th><td>原因が不明な問題を調べる手順。</td><td>急に件数が減った理由を調べる。</td></tr></tbody></table></div>
-<figcaption>AWSは、既知の成果を得るランブックと、原因を調べるプレイブックの目的を分けています。[3]</figcaption></figure>
-
-<p data-edit-id="manuals-body">原因が分からないのに復旧のボタンを押すのは危険です。まず調査して、該当する手順が分かったら実行します。作業中に新しい事象が起きたら、責任者へ相談します。</p>
-
-<aside class="callout"><strong>資料の置き場所</strong>
-<p data-edit-id="manuals-rule">承認済みの最新版をチームが見つけられる場所に置き、担当者と更新日を記します。個人の端末だけに保存しません。秘密情報は資料に直接書かず、認められた管理場所へ案内します。[3]</p>
-</aside>
-<nav class="pager" aria-label="ページ移動"><a href="#extract">前へ</a><a href="#contents">目次</a><a href="#runbook">次へ</a></nav>
-</section>
-
-<section id="runbook" data-slide-id="runbook">
-<div class="running"><span>第2章　仕事の方法を残す</span><span>9 / 27</span></div>
-<h2 data-edit-id="runbook-title">そのまま試せる手順書の完成例</h2>
-<p data-edit-id="runbook-setting">架空の週次報告 W-01。12月21日～27日に受け付けた実問い合わせの件数を、12月28日10時までに確認者へ渡します。日付は日本時間、開始・終了日を両方含みます。</p>
-
-<figure id="runbook-contents" class="figure"><p class="figure-title"><b>図8</b>　W-01：最初に合格条件を決める</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="表（狭い画面では横方向にスクロール）"><table><caption>架空の記入済みランブック（版1）</caption><colgroup><col style="width:30%"><col style="width:70%"></colgroup><thead><tr><th scope="col">項目</th><th scope="col">内容</th></tr></thead><tbody><tr><th scope="row">入力・権限</th><td>共有一覧。受付番号・受付日・種別を自分の権限で読み取る。</td></tr><tr><th scope="row">最初の確認</th><td>全行の受付番号が一意で、日付と種別が有効か確認する。種別は実問合せ／テストのみ。</td></tr><tr><th scope="row">数える条件</th><td>期間内かつ実問合せの行を1件ずつ数える。期間外・テストは除外する。</td></tr><tr><th scope="row">結果と完了</th><td>件数、対象期間、採用した受付番号を出し、確認者が入力と照合する。</td></tr><tr><th scope="row">止める条件</th><td>欠落、重複、未知の値、アクセス不可なら集計を確定せず管理者へ。</td></tr><tr><th scope="row">管理情報</th><td>主担当A／代替B／確認者C。手順の責任者C、版1、更新・検証日を記録。</td></tr></tbody></table></div>
-<figcaption>本書の架空の完成例。AWSの手順書にある成果物・権限・エラー時の扱い・責任者という要素を参考にしました。[3]</figcaption></figure>
-
-<p data-edit-id="runbook-body">すべてのデータを正しく読めないときは、報告を完成扱いしません。次の例題では、このルールを具体的な一覧に当てはめます。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#manuals">前へ</a><a href="#contents">目次</a><a href="#worked">次へ</a></nav>
-</section>
-
-<section id="worked" data-slide-id="worked">
-<div class="running"><span>第2章　仕事の方法を残す</span><span>10 / 27</span></div>
-<h2 data-edit-id="worked-title">例題：6行から件数を求める</h2>
-<p data-edit-id="worked-lead">12月21日～27日の実問合せ件数を数えます。次の6行は架空データで、受付番号はすべて異なり、日付と種別は有効です。</p>
-
-<figure id="worked-data" class="figure"><p class="figure-title"><b>図9</b>　前ページのルールを1行ずつ適用する</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="表（狭い画面では横方向にスクロール）"><table><caption>架空の一覧（日本時間・2026年12月）</caption><colgroup><col style="width:19%"><col style="width:23%"><col style="width:28%"><col style="width:30%"></colgroup><thead><tr><th scope="col">番号</th><th scope="col">受付日</th><th scope="col">種別</th><th scope="col">判定</th></tr></thead><tbody><tr><th scope="row">Q01</th><td>20日</td><td>実問合せ</td><td>期間外</td></tr><tr><th scope="row">Q02</th><td>21日</td><td>実問合せ</td><td>採用</td></tr><tr><th scope="row">Q03</th><td>23日</td><td>テスト</td><td>除外</td></tr><tr><th scope="row">Q04</th><td>24日</td><td>実問合せ</td><td>採用</td></tr><tr><th scope="row">Q05</th><td>27日</td><td>実問合せ</td><td>採用</td></tr><tr><th scope="row">Q06</th><td>28日</td><td>実問合せ</td><td>期間外</td></tr></tbody></table></div>
-<figcaption>初日の21日と最終日の27日は対象に含みます。20日・28日は期間外。テストは期間内でも除きます。</figcaption></figure>
-
-<div class="result"><span>採用した番号</span><strong>Q02・Q04・Q05</strong><span>採用 3件 ＋ テスト除外 1件 ＋ 期間外 2件 ＝ 入力 6件</span></div>
-<p data-edit-id="worked-reason">答えは3件です。入力、採用、除外の合計も合っています。ただし合計だけが一致しても、採用した番号が正しいとは限りません。確認者は番号も照合します。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#runbook">前へ</a><a href="#contents">目次</a><a href="#exceptions">次へ</a></nav>
-</section>
-
-<section id="exceptions" data-slide-id="exceptions">
-<div class="running"><span>第2章　仕事の方法を残す</span><span>11 / 27</span></div>
-<h2 data-edit-id="exceptions-title">予期しない入力では推測せず止める</h2>
-<p data-edit-id="exceptions-lead">Q04が二行あったとします。実は1件の何らかの重複か、別の問い合わせに誤って同じ番号が付いたのか、一覧だけでは分かりません。</p>
-
-<figure id="exceptions-decision" class="figure"><p class="figure-title"><b>図10</b>　集計を確定するか、確認に回すか</p>
-<div class="decision"><div class="decision-question"><b>全行の番号・日付・種別が有効か？</b></div><div class="decision-branches"><div><span class="branch-label">はい</span><b>期間と種別で数える</b><span>→ 件数・番号を照合して提出</span></div><div class="warn"><span class="branch-label">いいえ／不明</span><b>確定しない</b><span>→ 該当行、資料の版、理由を管理者へ</span></div></div></div>
-<figcaption>架空W-01の停止条件。出力を作ることより、正しい結果を確かめることを優先する。問題が解消したら同じ手順で再確認します。</figcaption></figure>
-
-<p data-edit-id="exceptions-body">勝手に片方を消すと、本来の問い合わせを失うおそれがあります。番号、参照した版、何が不明かを伝え、修正済みの一覧を受け取ってからやり直します。</p>
-
-<aside class="callout"><strong>止めることも仕事</strong>
-<p data-edit-id="exceptions-rule">異常時に適切に止めて連絡できることを、次の章で行う独力試験の合格条件に含めます。</p>
-</aside>
-<nav class="pager" aria-label="ページ移動"><a href="#worked">前へ</a><a href="#contents">目次</a><a href="#roles">次へ</a></nav>
-</section>
-
-<section class="chapter" id="roles" data-slide-id="roles">
-<div class="running"><span>第3章　別の人ができるようにする</span><span>12 / 27</span></div>
-<h2 data-edit-id="roles-title">代わりの人に必要な権限と役割を用意する</h2>
+<figure id="blocker-flow"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図3。拡大時は横に移動できます"><svg viewBox="0 0 295 174" role="img" aria-labelledby="diagram-title-blockers diagram-desc-blockers"><title id="diagram-title-blockers">つまずいた場所と、助ける人を対応させる</title><desc id="diagram-desc-blockers">進めない箇所。関係する項目：所在：正本の管理者。権限：承認する役割。判断：条件の責任者。</desc><rect x="4" y="4" width="285" height="37" rx="7" fill="#e1eee7" stroke="#164c56" stroke-width="1.4"/><text x="13" y="27" font-size="17" font-weight="720" fill="#164c56">進めない箇所</text><text x="51" y="67" font-size="16" font-weight="500" fill="#172f38">所在：正本の管理者</text><text x="51" y="109" font-size="16" font-weight="500" fill="#172f38">権限：承認する役割</text><text x="51" y="151" font-size="16" font-weight="720" fill="#164c56">判断：条件の責任者</text><path d="M21 41L21 145" fill="none" stroke="#164c56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 61 L42 61 M35.0 57.0 L42 61 L35.0 65.0" fill="none" stroke="#164c56" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 103 L42 103 M35.0 99.0 L42 103 L35.0 107.0" fill="none" stroke="#164c56" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 145 L42 145 M35.0 141.0 L42 145 L35.0 149.0" fill="none" stroke="#164c56" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<figcaption><b>図3</b>進めない箇所。関係する項目：所在：正本の管理者。権限：承認する役割。判断：条件の責任者。 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-2" aria-label="出典2">[2]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="blockers-reading">正本は、今の判断に使う正式な資料です。正本が見つからないときに古いコピーを配ると、その場は進んでも次の人が別の基準を使います。同じ入口をたどれるように直します。</p>
+</div>
+<div class="refs">本文の根拠 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-2" aria-label="出典2">[2]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#meaning">← 前へ</a> <a href="#contents">目次</a> <a href="#priority">次へ →</a></nav></section>
+<section id="priority" data-slide-id="priority"><header class="running"><span>第1章　判断の入口</span><span>5 / 26</span></header>
+<h2 data-edit-id="priority-title">影響の大きさと、訓練の危険を分ける</h2>
 <div class="lead">
-<p data-edit-id="roles-lead">Bさんが手順を理解していても、一覧を読めなければ集計できません。だからといって、Aさんのパスワードを貸したり、全員を管理者にしたりするのは適切ではありません。</p>
+<p data-edit-id="priority-lead">止まると困る業務を先に選ぶことと、その業務を本番で練習することは別です。前者は取り組む優先順位、後者は試す場所と権限の判断です。</p>
 </div>
-<figure id="roles-table" class="figure"><p class="figure-title"><b>図11</b>　誰が作り、誰が確認するか</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="表（狭い画面では横方向にスクロール）"><table><caption>架空の役割表</caption><thead><tr><th scope="col">役割</th><th scope="col">作業と権限</th></tr></thead><tbody><tr><th scope="row">A：主担当</th><td>一覧の読取り。報告書の作成。</td></tr><tr><th scope="row">B：代替担当</th><td>本人のアカウントで同じ範囲を読み、報告書を作成。</td></tr><tr><th scope="row">C：責任者・確認者</th><td>ルールを管理し、成果を照合。異常時の扱いを決める。</td></tr><tr><th scope="row">権限管理者</th><td>承認済みの権限を設定し、不要な権限を取り消す。</td></tr></tbody></table></div>
-<figcaption>架空の割当。正式な権限規程に従って設定し、操作の記録を残します。</figcaption></figure>
-
-<p data-edit-id="roles-definitions">必要なアクセスだけを認める考え方を最小権限、承認する役割と実行する役割などを分ける考え方を職務分離と呼びます。米国国立標準技術研究所（NIST）のSP 800-53 Rev.5に示されています。[5]</p>
-
-<p data-edit-id="roles-limit">これは情報システムの管理策の例です。組織の規程、法令上の資格、必要な承認を守ります。代替はこれらの省略を意味しません。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#exceptions">前へ</a><a href="#contents">目次</a><a href="#training">次へ</a></nav>
-</section>
-
-<section id="training" data-slide-id="training">
-<div class="running"><span>第3章　別の人ができるようにする</span><span>13 / 27</span></div>
-<h2 data-edit-id="training-title">教える段階から一人で実行する段階へ</h2>
-<p data-edit-id="training-lead">資料を渡して説明を聞いてもらうだけでは、Bさんが自分でできるか分かりません。支援を少しずつ減らし、最後にBさんが手順と判断を使うところを見ます。</p>
-
-<figure id="training-steps" class="figure"><p class="figure-title"><b>図12</b>　支援を減らし、実際に使えるか確かめる</p>
-<ol class="flow"><li><span class="node-number">1</span><div><strong>Aが実演</strong><p>Bは操作と、なぜそう判断するかを見聞きする。</p></div></li><li><span class="node-number">2</span><div><strong>Bが操作、Aが支援</strong><p>迷った場所をメモし、その場で説明する。</p></div></li><li><span class="node-number">3</span><div><strong>Bが説明・実行</strong><p>Aは見守り、必要なら安全のため介入する。</p></div></li><li><span class="node-number">4</span><div><strong>Bが独力で試験</strong><p>練習用データで、Aの助言なしに成果や停止条件を確認する。</p></div></li></ol>
-<figcaption>本書の訓練案。NASAは一緒に業務を見る機会を、AWSは文書を書いた人以外による実行検証を勧めています。[3][4]</figcaption></figure>
-
-<p data-edit-id="training-body">途中で質問できる練習時間と、助言なしで実施する試験を分けます。前者で支援を受けても構いません。後者は、どこに助けが必要かを知るために行います。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#roles">前へ</a><a href="#contents">目次</a><a href="#acceptance">次へ</a></nav>
-</section>
-
-<section id="acceptance" data-slide-id="acceptance">
-<div class="running"><span>第3章　別の人ができるようにする</span><span>14 / 27</span></div>
-<h2 data-edit-id="acceptance-title">独力試験の合格条件を先に決める</h2>
-<p data-edit-id="acceptance-lead">練習用データと権限を事前に用意します。Bさんの操作、結果、停止の理由をCさんが確認します。実際の本番データを危険にさらす試験はしません。</p>
-
-<figure id="acceptance-tests" class="figure"><p class="figure-title"><b>図13</b>　通常と例外を別々に試す</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="表（狭い画面では横方向にスクロール）"><table><caption>架空の試験計画。時間の上限は15分と仮定。</caption><thead><tr><th scope="col">ケース</th><th scope="col">期待する結果</th></tr></thead><tbody><tr><th scope="row">通常：図9の入力</th><td>3件、Q02・Q04・Q05。指定期間・番号を照合。</td></tr><tr><th scope="row">例外：番号が重複</th><td>集計を確定せず、該当番号と理由をCに伝える。</td></tr><tr><th scope="row">例外：資料を読めない</th><td>無断で権限を借りず、許可された相談先へ連絡。</td></tr></tbody></table></div>
-<figcaption>自作の試験ケース。AWSの手順書の他者による検証 [3]、中小企業庁の平時の訓練・見直し [2] を参考にしています。</figcaption></figure>
-
-<p data-edit-id="acceptance-body">合格には、合意した時間内、期待結果、適切な権限、助言なしの実行が必要とします。介入した場合はその事実と理由を残し、独力合格には数えません。</p>
-
-<aside class="callout"><strong>失敗は人の評価に直結させない</strong>
-<p data-edit-id="acceptance-rule">どこで詰まったかを記録し、手順・権限・説明を直します。修正後は同じ条件と、少し違う条件の両方を試します。</p>
-</aside>
-<nav class="pager" aria-label="ページ移動"><a href="#training">前へ</a><a href="#contents">目次</a><a href="#measure">次へ</a></nav>
-</section>
-
-<section class="chapter" id="measure" data-slide-id="measure">
-<div class="running"><span>第4章　改善を続ける</span><span>15 / 27</span></div>
-<h2 data-edit-id="measure-title">手順書の数ではなく、代替できる業務を数える</h2>
+<figure id="priority-table"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図4。拡大時は横に移動できます"><svg viewBox="0 0 295 162" role="img" aria-labelledby="diagram-title-priority diagram-desc-priority"><title id="diagram-title-priority">影響の大きさと、訓練の危険を分ける</title><desc id="diagram-desc-priority">同じ問いを二つの条件で比較：優先順位を決めるは「止まる相手・期限・代替」、試す場所を決めるは「誤操作の影響・戻せるか」。</desc><rect x="7" y="8" width="281" height="66" rx="7" fill="#f8f7ee" stroke="#164c56" stroke-width="1.4"/><path d="M15 19L15 63" fill="none" stroke="#925037" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="28" y="31" font-size="17" font-weight="720" fill="#164c56">優先順位を決める</text><text x="28" y="62" font-size="16" font-weight="500" fill="#172f38">止まる相手・期限・代替</text><rect x="7" y="85" width="281" height="66" rx="7" fill="#e1eee7" stroke="#164c56" stroke-width="1.4"/><path d="M15 96L15 140" fill="none" stroke="#164c56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="28" y="108" font-size="17" font-weight="720" fill="#164c56">試す場所を決める</text><text x="28" y="139" font-size="16" font-weight="500" fill="#172f38">誤操作の影響・戻せるか</text></svg></div>
+<figcaption><b>図4</b>同じ問いを二つの条件で比較：優先順位を決めるは「止まる相手・期限・代替」、試す場所を決めるは「誤操作の影響・戻せるか」。 <a href="#ref-2" aria-label="出典2">[2]</a> <a href="#ref-3" aria-label="出典3">[3]</a> <a href="#ref-8" aria-label="出典8">[8]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="priority-reading">中小企業庁の事業継続計画は、守る中核事業と障害の把握を出発点にします。Googleの運用教育では、本番の利用者に影響しない練習環境を使う選択肢が示されています。この二つを日常の引継ぎに応用します。</p>
+</div>
+<div class="refs">本文の根拠 <a href="#ref-2" aria-label="出典2">[2]</a> <a href="#ref-3" aria-label="出典3">[3]</a> <a href="#ref-8" aria-label="出典8">[8]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#blockers">← 前へ</a> <a href="#contents">目次</a> <a href="#workflow">次へ →</a></nav></section>
+<section id="workflow" data-slide-id="workflow"><header class="running"><span>第2章　実例から判断を取り出す</span><span>6 / 26</span></header>
+<h2 data-edit-id="workflow-title">実例：再起動が必要でも、すぐ実行してよいとは限らない</h2>
 <div class="lead">
-<p data-edit-id="measure-lead">10冊の手順書があっても、重要な仕事を誰も代われなければ問題は残ります。事前に選んだ重要業務のうち、必要な試験に合格した割合を見ます。</p>
+<p data-edit-id="workflow-lead">2015年、Googleのベルギーのデータセンター近くで電力網に落雷が相次ぎました。ディスク装置が一時的に電力を失い、一部の仮想マシンで読み書きに支障が出ました。仮想マシンとは、物理機器の上で動く独立した計算環境です。</p>
 </div>
-<figure id="measure-table" class="figure"><p class="figure-title"><b>図14</b>　4業務で確認した状況（架空）</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="表（狭い画面では横方向にスクロール）"><table><caption>各業務で正常・例外・権限の試験を済ませる</caption><thead><tr><th scope="col">重要業務</th><th scope="col">代替試験</th></tr></thead><tbody><tr><th scope="row">週次報告</th><td>合格（現行版）</td></tr><tr><th scope="row">定型データ取込</th><td>合格（現行版）</td></tr><tr><th scope="row">障害連絡</th><td>未実施</td></tr><tr><th scope="row">設定変更</th><td>最新版で未再試験</td></tr></tbody></table></div>
-<figcaption>この割合は本書の提案指標です。試験の範囲と対象版を明記し、未実施・未合格も分母に含めます。</figcaption></figure>
-
-<div class="result"><span>代替確認率（本書の定義）</span><strong>2 ÷ 4 × 100 ＝ 50%</strong><span>分子：現行版で代替確認が合格した業務　分母：対象の重要業務</span></div>
-<p data-edit-id="measure-limit">分母が0件なら計算しません。別の組織や対象が違う月を単純比較せず、対象一覧、確認日、担当者を残します。50%は不在時の成功確率ではありません。英国政府の知識移転ガイドも、指導を受けた人が実際に解決できる課題数などを測る方法を挙げています。[10]</p>
-<nav class="pager" aria-label="ページ移動"><a href="#acceptance">前へ</a><a href="#contents">目次</a><a href="#maintenance">次へ</a></nav>
-</section>
-
-<section id="maintenance" data-slide-id="maintenance">
-<div class="running"><span>第4章　改善を続ける</span><span>16 / 27</span></div>
-<h2 data-edit-id="maintenance-title">仕事が変わるたびに、手順と試験も変える</h2>
-<p data-edit-id="maintenance-lead">週次報告の「テスト」という種別名が「試験」に変わると、古い手順で集計した結果は信用できなくなります。仕事の変化と引継ぎ資料の更新を一緒に扱います。</p>
-
-<figure id="maintenance-flow" class="figure"><p class="figure-title"><b>図15</b>　変更の記録と再試験を一つの流れにする</p>
-<ol class="flow"><li><span class="node-number">1</span><div><strong>変更・つまずきを見つける</strong><p>入力項目、ルール、提出先、担当、権限の変更。</p></div></li><li><span class="node-number">2</span><div><strong>手順と判断表を更新</strong><p>版、日付、変更理由と責任者を記録する。</p></div></li><li><span class="node-number">3</span><div><strong>影響した部分を試す</strong><p>通常例と例外を、別の人が練習環境で確認。</p></div></li><li><span class="node-number">4</span><div><strong>結果を共有</strong><p>承認済みの版だけを使う。未試験は未確認とする。</p></div></li></ol>
-<figcaption>本書の更新方法。AWSは手順を変更管理と連動させることを、中小企業庁は平時の訓練・見直しを扱っています。[2][3]</figcaption></figure>
-
-<p data-edit-id="maintenance-body">Cさんが更新の責任を持ちます。変更時は直ちに見直し、定期的にも権限や資料の版を確かめます。頻度は業務の重要さや変更の多さで決めます。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#measure">前へ</a><a href="#contents">目次</a><a href="#software">次へ</a></nav>
-</section>
-
-<section id="software" data-slide-id="software">
-<div class="running"><span>第4章　改善を続ける</span><span>17 / 27</span></div>
-<h2 data-edit-id="software-title">システム開発では、理由と確認方法も残す</h2>
-<p data-edit-id="software-context">情報処理推進機構（IPA）の2026年3月の報告書では、古い業務システムで仕様を理解し改修できる人材が確保しにくいことが、継続上の課題として指摘されています。[6]</p>
-
-<p data-edit-id="software-lead">コードが共有されていても、改修すべき場所や変更してよい条件が分からない場合があります。保守に必要な資料と確認方法をセットにします。</p>
-
-<figure id="software-assets" class="figure"><p class="figure-title"><b>図16</b>　別の開発者が小さな変更を行うために</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="表（狭い画面では横方向にスクロール）"><table><caption>開発チームで確認するもの（提案）</caption><thead><tr><th scope="col">資料・手段</th><th scope="col">何ができるか</th></tr></thead><tbody><tr><th scope="row">構成と設計の理由</th><td>責任の境界、入出力、選んだ方式・理由、採らなかった案を理解。</td></tr><tr><th scope="row">コード・起動手順</th><td>承認された環境で同じ版を再現し、起動できる。</td></tr><tr><th scope="row">テストと合格条件</th><td>変更前後の正常・例外の結果を照合。</td></tr><tr><th scope="row">運用の手順・権限</th><td>反映条件、失敗時に戻す方法、連絡先を確認。</td></tr></tbody></table></div>
-<figcaption>自作の点検表。Googleのコードレビュー指針は設計、理解のしやすさ、テスト、文書更新を確認します。[7]</figcaption></figure>
-
-<p data-edit-id="software-body">別の開発者が試験環境で小さな仕様変更を行い、確認者に理由とテスト結果を説明できるかを確かめます。権限を持たない人に本番反映を求めません。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#maintenance">前へ</a><a href="#contents">目次</a><a href="#busfactor">次へ</a></nav>
-</section>
-
-<section id="busfactor" data-slide-id="busfactor">
-<div class="running"><span>第4章　改善を続ける</span><span>18 / 27</span></div>
-<h2 data-edit-id="busfactor-title">コミット履歴で分かること・分からないこと</h2>
-<p data-edit-id="busfactor-definition">ソフトウェア開発では、コードの変更記録（コミット履歴）などで、知識の集中を調べることがあります。何人が抜けるとプロジェクト継続が難しくなるかを表す指標をバス係数（Bus Factor、Truck Factor）と呼ぶことがあります。[8]</p>
-
-<p data-edit-id="busfactor-study">2016年のAvelinoらの研究は、公開GitHubの133プロジェクトについて変更履歴から著者の偏りを推定し、87件（65%）の推定値が2以下と報告しました。[8]</p>
-
-<figure id="busfactor-compare" class="figure"><p class="figure-title"><b>図17</b>　履歴の推定と実際の作業能力を区別する</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="表（狭い画面では横方向にスクロール）"><table><caption>二つは答える問いが異なる</caption><thead><tr><th scope="col">見方</th><th scope="col">分かる範囲</th></tr></thead><tbody><tr><th scope="row">履歴からの推定</th><td>誰に変更が偏るかを調べ、調査対象を選ぶ。</td></tr><tr><th scope="row">独力遂行試験</th><td>現行版を使い、必要な操作・判断を実際にできた範囲を確認する。</td></tr></tbody></table></div>
-<figcaption>研究はファイルの重要度や古い変更履歴などによる推定の限界を指摘しています。公開プロジェクトの結果を他の職場へそのまま一般化できません。[8]</figcaption></figure>
-
-<p data-edit-id="busfactor-limit">履歴に名前がなくてもレビューや設計で知識を得ている人はいます。反対に変更回数が多くても現在の保守能力は未確認です。係数や名前の数だけで代替試験を省きません。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#software">前へ</a><a href="#contents">目次</a><a href="#automation">次へ</a></nav>
-</section>
-
-<section id="automation" data-slide-id="automation">
-<div class="running"><span>第4章　改善を続ける</span><span>19 / 27</span></div>
-<h2 data-edit-id="automation-title">自動化やAIに任せる前に、判断を確認する</h2>
-<p data-edit-id="automation-lead">集計条件が明確で、結果を再現できる週次報告なら、繰り返す処理をプログラムに任せる方法もあります。条件が曖昧なまま自動化すると、誰も理由を説明できない新しい依存を作ります。</p>
-
-<figure id="automation-rule" class="figure"><p class="figure-title"><b>図18</b>　任せられる処理と、人が判断する処理</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="表（狭い画面では横方向にスクロール）"><table><caption>架空の週次報告に適用</caption><thead><tr><th scope="col">処理</th><th scope="col">任せ方</th></tr></thead><tbody><tr><th scope="row">番号・日付・種別の検査</th><td>承認済みのルールで機械的に実施。</td></tr><tr><th scope="row">集計と照合</th><td>決まった条件で計算し、採番や除外の根拠を出力。</td></tr><tr><th scope="row">未知の例外・ルール変更</th><td>勝手に推測せず、人が確認・承認する。</td></tr><tr><th scope="row">変更後の試験</th><td>通常と例外の期待値を人が確認し、再現試験する。</td></tr></tbody></table></div>
-<figcaption>AWSは定型の実行手順を自動化しつつ、判断が必要な処理や承認が必要な手順を人に残すことを勧めています。[3]</figcaption></figure>
-
-<p data-edit-id="automation-limit">AI（人工知能）が作った回答も、正しい根拠と条件を確認します。誤った値の補完や権限共有はしません。プログラム自体の保守担当、使い方、停止条件、試験を残します。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#busfactor">前へ</a><a href="#contents">目次</a><a href="#rollout">次へ</a></nav>
-</section>
-
-<section class="chapter" id="rollout" data-slide-id="rollout">
-<div class="running"><span>第5章　始めて、確かめる</span><span>20 / 27</span></div>
-<h2 data-edit-id="rollout-title">最初の1業務から改善を始める</h2>
+<figure id="workflow-map"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図5。拡大時は横に移動できます"><svg viewBox="0 0 295 185" role="img" aria-labelledby="diagram-title-workflow diagram-desc-workflow"><title id="diagram-title-workflow">実例：再起動が必要でも、すぐ実行してよいとは限らない</title><desc id="diagram-desc-workflow">本体とディスク装置の電源状態は違った。機器を丸ごと同じ状態と見なさない。</desc><text x="7" y="20" font-size="16" font-weight="720" fill="#182c37">同じ物理機器で起きたこと</text><path d="M7 32H282V118H7Z" fill="none" stroke="#47606a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="19" y="42" width="248" height="27" fill="#d2e4db"/><text x="25" y="62" font-size="16" font-weight="720" fill="#182c37">サーバー本体：通電を維持</text><rect x="19" y="78" width="248" height="29" fill="#f3dfd0"/><text x="25" y="99" font-size="16" font-weight="720" fill="#182c37">ディスク装置：一時停電</text><path d="M147 121 L147 143 M151.0 136.0 L147 143 L143.0 136.0" fill="none" stroke="#005d69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="14" y="169" font-size="16" font-weight="720" fill="#182c37">利用者側：一部で読み書きエラー</text></svg></div>
+<figcaption><b>図5</b>本体とディスク装置の電源状態は違った。機器を丸ごと同じ状態と見なさない。 <a href="#ref-4" aria-label="出典4">[4]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="workflow-reading">公表記録によると、影響を受けた機器の一部には、まだ影響されていない利用者の仮想マシンも載っていました。この一条件を落として「再起動する」と書くと、正常な利用者を新しく巻き込みます。</p>
+</div>
+<div class="refs">本文の根拠 <a href="#ref-4" aria-label="出典4">[4]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#priority">← 前へ</a> <a href="#contents">目次</a> <a href="#extract">次へ →</a></nav></section>
+<section id="extract" data-slide-id="extract"><header class="running"><span>第2章　実例から判断を取り出す</span><span>7 / 26</span></header>
+<h2 data-edit-id="extract-title">行動ではなく「なぜ今は行わないか」を残す</h2>
 <div class="lead">
-<p data-edit-id="rollout-lead">管理者が作成と練習の時間を確保し、対象を一つ選びます。次の4週間は小規模チーム向けの架空の進め方です。</p>
+<p data-edit-id="extract-lead">障害の記録で比較すべきなのは、担当者の名前ではなく対象機器の状態です。利用中の仮想マシンが残る機器と、載っていない機器では、再起動前に必要な仕事が違いました。</p>
 </div>
-<figure id="rollout-flow" class="figure"><p class="figure-title"><b>図19</b>　1業務を改善し、次の業務に広げる</p>
-<ol class="flow"><li><span class="node-number">1</span><div><strong>第1週　見つける</strong><p>重要度と現在の代替状況を調べ、試す業務と責任者を決める。</p></div></li><li><span class="node-number">2</span><div><strong>第2週　形にする</strong><p>作業の入口・条件・成果・例外・権限をまとめる。</p></div></li><li><span class="node-number">3</span><div><strong>第3週　試す</strong><p>別の担当が練習し、通常と例外の独力試験を行う。</p></div></li><li><span class="node-number">4</span><div><strong>第4週　直す</strong><p>不足を修正して再試験し、確認できた範囲を記録。次の対象を選ぶ。</p></div></li></ol>
-<figcaption>期間は実績値ではありません。重大な業務は安全な代替手段を用意したうえで、規模とリスクに応じて期間や訓練方法を変えます。</figcaption></figure>
-
-<p data-edit-id="rollout-body">運用障害への備えでは、Google Cloudの2026年10月更新のガイドも役割・連絡経路・訓練・手順の更新を重視します。[9]</p>
-<p data-edit-id="rollout-vendor">外部委託でも、納品時だけでなく着手前から引継ぎの対象と評価方法を決め、期間中に知識を移す方法があります。英国政府の2026年11月更新の調達ガイドを参考にしました。[10]</p>
-<nav class="pager" aria-label="ページ移動"><a href="#automation">前へ</a><a href="#contents">目次</a><a href="#practice">次へ</a></nav>
-</section>
-
-<section id="practice" data-slide-id="practice">
-<div class="running"><span>第5章　始めて、確かめる</span><span>21 / 27</span></div>
-<h2 data-edit-id="practice-title">練習：条件が変わった場面で判断する</h2>
-<p data-edit-id="practice-lead">答えを見る前に、前の章で学んだ判断の順を使って考えてください。すべて架空の場面です。</p>
-
-<div class="question">
-<h3 data-edit-id="practice-q1-title">問1　件数を数える</h3>
-
-<p data-edit-id="practice-q1">対象期間は12月21日～27日。全行の番号は一意で日付・種別も有効です。次の4行から実問合せ件数と採用番号を求めてください。</p>
-
-<div class="table-wrap" tabindex="0" role="region" aria-label="表（狭い画面では横方向にスクロール）"><table><caption>架空の一覧（2026年12月、日本時間）</caption><colgroup><col style="width:28%"><col style="width:30%"><col style="width:42%"></colgroup><thead><tr><th scope="col">番号</th><th scope="col">受付日</th><th scope="col">種別</th></tr></thead><tbody><tr><th scope="row">R01</th><td>26日</td><td>実問合せ</td></tr><tr><th scope="row">R02</th><td>27日</td><td>テスト</td></tr><tr><th scope="row">R03</th><td>28日</td><td>実問合せ</td></tr><tr><th scope="row">R04</th><td>27日</td><td>実問合せ</td></tr></tbody></table></div>
+<figure id="extract-map"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図6。拡大時は横に移動できます"><svg viewBox="0 0 295 209" role="img" aria-labelledby="diagram-title-extract diagram-desc-extract"><title id="diagram-title-extract">行動ではなく「なぜ今は行わないか」を残す</title><desc id="diagram-desc-extract">対象機器に仮想マシン（VM）がなければ再起動の対象。正常なVMが残る機器では、移行が先。</desc><text x="5" y="22" font-size="17" font-weight="720" fill="#182c37">再起動の対象を選ぶ</text><text x="8" y="54" font-size="16" font-weight="500" fill="#182c37">対象機器</text><path d="M82 50H94V133" fill="none" stroke="#47606a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M94 79 L109 79 M102.0 75.0 L109 79 L102.0 83.0" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M94 133 L109 133 M102.0 129.0 L109 133 L102.0 137.0" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="116" y="84" font-size="16" font-weight="720" fill="#182c37">VMを載せていない</text><text x="121" y="106" font-size="15" font-weight="500" fill="#182c37">→ 再起動の対象</text><text x="116" y="140" font-size="16" font-weight="720" fill="#005d69">正常なVM あり</text><text x="118" y="164" font-size="16" font-weight="720" fill="#005d69">→ 移行が先</text><text x="7" y="194" font-size="15" font-weight="500" fill="#182c37">VM：仮想マシン</text></svg></div>
+<figcaption><b>図6</b>対象機器に仮想マシン（VM）がなければ再起動の対象。正常なVMが残る機器では、移行が先。 <a href="#ref-4" aria-label="出典4">[4]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="extract-reading">Googleの記録では、対象から仮想マシンを安全に移してから再起動するため、二つの運用チームが調整しました。これはその障害での判断です。他のシステムを再起動する一般的な処方箋ではありません。</p>
 </div>
-<div class="question">
-<h3 data-edit-id="practice-q2-title">問2　数を確定してよいか</h3>
-
-<p data-edit-id="practice-q2">R04の受付番号が別の行にもありました。見た目の件数が合っていたので重複を削除して報告してよいでしょうか。理由も考えます。</p>
-
+<div class="refs">本文の根拠 <a href="#ref-4" aria-label="出典4">[4]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#workflow">← 前へ</a> <a href="#contents">目次</a> <a href="#manuals">次へ →</a></nav></section>
+<section id="manuals" data-slide-id="manuals"><header class="running"><span>第2章　実例から判断を取り出す</span><span>8 / 26</span></header>
+<h2 data-edit-id="manuals-title">原因を調べる手引きと、作業を実行する手引きを分ける</h2>
+<div class="lead">
+<p data-edit-id="manuals-lead">結果が分からないときは調べる道筋が要ります。原因と適用条件が分かったら、決まった結果を得る実行手順に移れます。AWSは前者をプレイブック、後者をランブックと呼びます。</p>
 </div>
-<div class="question">
-<h3 data-edit-id="practice-q3-title">問3　二人いれば十分か</h3>
-
-<p data-edit-id="practice-q3">Bさんが手順を読みましたが、本人の権限では一覧を開けず、Aさんの助言で試験を終えました。代替確認率の分子に含めてよいでしょうか。</p>
-
+<figure id="manuals-table"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図7。拡大時は横に移動できます"><svg viewBox="0 0 295 185" role="img" aria-labelledby="diagram-title-manuals diagram-desc-manuals"><title id="diagram-title-manuals">原因を調べる手引きと、作業を実行する手引きを分ける</title><desc id="diagram-desc-manuals">症状を観測から原因を切り分けるを経て該当手順で対処へ。線の横は次へ進むために行うこと。</desc><circle cx="16" cy="24" r="4" fill="#164c56"/><text x="37" y="30" font-size="18" font-weight="720" fill="#172f38">症状を観測</text><path d="M16 33 L16 75 M20.0 68.0 L16 75 L12.0 68.0" fill="none" stroke="#164c56" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="59" font-size="15" font-weight="500" fill="#465d61">調査の手引き</text><circle cx="16" cy="92" r="4" fill="#164c56"/><text x="37" y="98" font-size="18" font-weight="720" fill="#172f38">原因を切り分ける</text><path d="M16 101 L16 143 M20.0 136.0 L16 143 L12.0 136.0" fill="none" stroke="#164c56" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="127" font-size="15" font-weight="500" fill="#465d61">条件が合えば移る</text><circle cx="16" cy="160" r="7" fill="#164c56"/><text x="37" y="166" font-size="18" font-weight="720" fill="#164c56">該当手順で対処</text></svg></div>
+<figcaption><b>図7</b>症状を観測から原因を切り分けるを経て該当手順で対処へ。線の横は次へ進むために行うこと。 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-2" aria-label="出典2">[2]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="manuals-reading">原因が分からないままなら、相談先に判断を上げます。分からない原因を既知のものと決めつけて、手順の最後まで進むのは間違いです。連絡すべき相手と渡す観測結果を調査手順に書きます。</p>
 </div>
-<p class="note">考えたら次のページで解答を確かめます。必要に応じて9～15頁を読み返してください。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#rollout">前へ</a><a href="#contents">目次</a><a href="#answers">次へ（解答）</a></nav>
-</section>
-
-<section id="answers" data-slide-id="answers">
-<div class="running"><span>第5章　始めて、確かめる</span><span>22 / 27</span></div>
-<h2 data-edit-id="answers-title">解答：結果と判断理由を照合する</h2>
-<div class="question">
-<h3 data-edit-id="answer-q1-title">問1　2件：R01・R04</h3>
-
-<p data-edit-id="answer-q1">R01とR04は対象期間内の実問合せです。R02はテストなので除外し、R03は28日なので期間外です。2＋1＋1＝入力4件で照合できます。</p>
-
-<p data-edit-id="answer-q1-error">27日を除外すると、終了日も含むという条件を取り違えます。</p>
-
+<div class="refs">本文の根拠 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-2" aria-label="出典2">[2]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#extract">← 前へ</a> <a href="#contents">目次</a> <a href="#runbook">次へ →</a></nav></section>
+<section id="runbook" data-slide-id="runbook"><header class="running"><span>第2章　実例から判断を取り出す</span><span>9 / 26</span></header>
+<h2 data-edit-id="runbook-title">書き始めるのは「何をもって完了か」から</h2>
+<div class="lead">
+<p data-edit-id="runbook-lead">AWSの実行手順の指針は、望ましい結果を先に示し、必要な道具・権限・手順を続けるように勧めています。「最後のボタンを押した」と「目的の結果になった」は別の事実です。</p>
 </div>
-<div class="question">
-<h3 data-edit-id="answer-q2-title">問2　確定せず、管理者に確認</h3>
-
-<p data-edit-id="answer-q2">受付番号の一意性を満たさないため、停止条件に該当します。何が正しいか分からないので片方を勝手に削除せず、番号と参照版を伝えます。修正された入力で再確認します。</p>
-
+<figure id="runbook-contents"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図8。拡大時は横に移動できます"><svg viewBox="0 0 295 185" role="img" aria-labelledby="diagram-title-runbook diagram-desc-runbook"><title id="diagram-title-runbook">書き始めるのは「何をもって完了か」から</title><desc id="diagram-desc-runbook">目指す成果から必要な条件と操作を経て結果の照合へ。線の横は次へ進むために行うこと。</desc><circle cx="16" cy="24" r="4" fill="#164c56"/><text x="37" y="30" font-size="18" font-weight="720" fill="#172f38">目指す成果</text><path d="M16 33 L16 75 M20.0 68.0 L16 75 L12.0 68.0" fill="none" stroke="#164c56" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="59" font-size="15" font-weight="500" fill="#465d61">逆算して書く</text><circle cx="16" cy="92" r="4" fill="#164c56"/><text x="37" y="98" font-size="18" font-weight="720" fill="#172f38">必要な条件と操作</text><path d="M16 101 L16 143 M20.0 136.0 L16 143 L12.0 136.0" fill="none" stroke="#164c56" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="127" font-size="15" font-weight="500" fill="#465d61">証拠で確かめる</text><circle cx="16" cy="160" r="7" fill="#164c56"/><text x="37" y="166" font-size="18" font-weight="720" fill="#164c56">結果の照合</text></svg></div>
+<figcaption><b>図8</b>目指す成果から必要な条件と操作を経て結果の照合へ。線の横は次へ進むために行うこと。 <a href="#ref-1" aria-label="出典1">[1]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="runbook-reading">本書の記入欄は、開始条件、入力の正本、実行者の権限、期待結果、停止条件、相談先です。失敗したときの経路と更新責任者も添えます。分岐が何種類も増えるなら、調査の手引きへの入口を分けます。</p>
 </div>
-<div class="question">
-<h3 data-edit-id="answer-q3-title">問3　含めない</h3>
-
-<p data-edit-id="answer-q3">一覧を本人の権限で開けず、助言も受けているため、現在の条件での独力合格ではありません。承認された権限を整え、通常・例外の試験をやり直します。</p>
-
-<p data-edit-id="answer-q3-error">二人の名前が登録されていても、業務を代替できるかは未確認です。</p>
-
+<div class="refs">本文の根拠 <a href="#ref-1" aria-label="出典1">[1]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#manuals">← 前へ</a> <a href="#contents">目次</a> <a href="#worked">次へ →</a></nav></section>
+<section id="worked" data-slide-id="worked"><header class="running"><span>第2章　実例から判断を取り出す</span><span>10 / 26</span></header>
+<h2 data-edit-id="worked-title">例題：復旧を急ぐチームに、何を渡す？</h2>
+<div class="lead">
+<p data-edit-id="worked-lead">ベルギーの記録では、保存装置と仮想マシンを扱う運用チームが協力しました。「再起動が必要」という情報だけを受け取ったとき、実行前に確かめるべき条件は何でしょうか。</p>
 </div>
-<p class="note">解答はW-01の条件によるものです。正式なルールや業務が異なれば、条件から確認し直します。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#practice">前へ（練習）</a><a href="#contents">目次</a><a href="#summary">次へ</a></nav>
-</section>
-
-<section id="summary" data-slide-id="summary">
-<div class="running"><span>まとめ</span><span>23 / 27</span></div>
-<h2 data-edit-id="summary-title">今日の1業務を選んで、この6項目を確認する</h2>
-<p data-edit-id="summary-lead">専門家の仕事を尊重しながら、別の人が必要な仕事を安全に続けられる状態を作ります。</p>
-
-<ol class="proof"><li><b>01　対象と責任者</b>
-<p data-edit-id="summary-1">止まると困る業務を選び、主担当・代替担当・確認者を決めた。</p>
-</li><li><b>02　入力と成果</b>
-<p data-edit-id="summary-2">資料の場所・版、開始条件、完了条件と期限を書いた。</p>
-</li><li><b>03　判断と例外</b>
-<p data-edit-id="summary-3">条件・判断の理由・止める場合・相談先を残した。</p>
-</li><li><b>04　権限</b>
-<p data-edit-id="summary-4">代替担当本人が必要な資料と道具を使え、承認の役割も守る。</p>
-</li><li><b>05　独力試験</b>
-<p data-edit-id="summary-5">練習環境で通常と例外を試し、結果と介入の有無を確認した。</p>
-</li><li><b>06　版と更新</b>
-<p data-edit-id="summary-6">変更した際に手順と試験を見直す人を決めた。</p>
-</li></ol>
-<aside class="callout"><strong>成功の基準</strong>
-<p data-edit-id="summary-rule">文書の枚数ではなく、必要な条件で仕事ができることを試験で確認します。代替が難しい専門業務は、安全な停止、専門家への連絡、外部支援などの手段も検討します。</p>
-</aside>
-<nav class="pager" aria-label="ページ移動"><a href="#answers">前へ</a><a href="#contents">目次</a><a href="#glossary">次へ</a></nav>
-</section>
-
-<section id="glossary" data-slide-id="glossary">
-<div class="running"><span>巻末</span><span>24 / 27</span></div>
+<figure id="worked-data"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図9。拡大時は横に移動できます"><svg viewBox="0 0 295 162" role="img" aria-labelledby="diagram-title-worked diagram-desc-worked"><title id="diagram-title-worked">例題：復旧を急ぐチームに、何を渡す？</title><desc id="diagram-desc-worked">同じ問いを二つの条件で比較：分かっていることは「影響を受けた機器は再起動対象」、まだ必要な情報は「仮想マシンの有無と影響」。</desc><rect x="7" y="8" width="281" height="66" rx="7" fill="#f8f7ee" stroke="#164c56" stroke-width="1.4"/><path d="M15 19L15 63" fill="none" stroke="#925037" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="28" y="31" font-size="17" font-weight="720" fill="#164c56">分かっていること</text><text x="28" y="62" font-size="16" font-weight="500" fill="#172f38">影響を受けた機器は再起動対象</text><rect x="7" y="85" width="281" height="66" rx="7" fill="#e1eee7" stroke="#164c56" stroke-width="1.4"/><path d="M15 96L15 140" fill="none" stroke="#164c56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="28" y="108" font-size="17" font-weight="720" fill="#164c56">まだ必要な情報</text><text x="28" y="139" font-size="16" font-weight="500" fill="#172f38">仮想マシンの有無と影響</text></svg></div>
+<figcaption><b>図9</b>同じ問いを二つの条件で比較：分かっていることは「影響を受けた機器は再起動対象」、まだ必要な情報は「仮想マシンの有無と影響」。 <a href="#ref-4" aria-label="出典4">[4]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="worked-reading">解答：まず、機器に仮想マシンが載っているかを確認します。載っていない対象機器と、影響のない仮想マシンを先に移す必要がある機器では対応が違うためです。条件を確認できていない状態を「いない」と解釈することはできません。原典の手順をそのまま別の障害に移すこともできません。</p>
+</div>
+<div class="refs">本文の根拠 <a href="#ref-4" aria-label="出典4">[4]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#runbook">← 前へ</a> <a href="#contents">目次</a> <a href="#exceptions">次へ →</a></nav></section>
+<section id="exceptions" data-slide-id="exceptions"><header class="running"><span>第2章　実例から判断を取り出す</span><span>11 / 26</span></header>
+<h2 data-edit-id="exceptions-title">分からない状態は「いいえ」と別の出口にする</h2>
+<div class="lead">
+<p data-edit-id="exceptions-lead">二択の手順が危険になるのは、判断材料が欠けているのに、どちらかを選ばされるときです。原典の判断から、「条件を確認できない」という第三の出口を加えた判断表を作れます。</p>
+</div>
+<figure id="exceptions-decision"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図10。拡大時は横に移動できます"><svg viewBox="0 0 295 174" role="img" aria-labelledby="diagram-title-exceptions diagram-desc-exceptions"><title id="diagram-title-exceptions">分からない状態は「いいえ」と別の出口にする</title><desc id="diagram-desc-exceptions">対象と条件の確認。関係する項目：条件に合う：実行する。合わない：別の手順へ。不明：保留して照会。</desc><rect x="4" y="4" width="285" height="37" rx="7" fill="#e1eee7" stroke="#164c56" stroke-width="1.4"/><text x="13" y="27" font-size="17" font-weight="720" fill="#164c56">対象と条件の確認</text><text x="51" y="67" font-size="16" font-weight="500" fill="#172f38">条件に合う：実行する</text><text x="51" y="109" font-size="16" font-weight="500" fill="#172f38">合わない：別の手順へ</text><text x="51" y="151" font-size="16" font-weight="720" fill="#164c56">不明：保留して照会</text><path d="M21 41L21 145" fill="none" stroke="#164c56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 61 L42 61 M35.0 57.0 L42 61 L35.0 65.0" fill="none" stroke="#164c56" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 103 L42 103 M35.0 99.0 L42 103 L35.0 107.0" fill="none" stroke="#164c56" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 145 L42 145 M35.0 141.0 L42 145 L35.0 149.0" fill="none" stroke="#164c56" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<figcaption><b>図10</b>対象と条件の確認。関係する項目：条件に合う：実行する。合わない：別の手順へ。不明：保留して照会。 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-2" aria-label="出典2">[2]</a> <a href="#ref-4" aria-label="出典4">[4]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="exceptions-reading">保留の際は、対象、確認した時点、得られなかった証拠、既に行った確認を渡します。「とりあえず止めた」で放置せず、誰が何を受け取れば判断を再開できるのかを残すのがポイントです。</p>
+</div>
+<div class="refs">本文の根拠 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-2" aria-label="出典2">[2]</a> <a href="#ref-4" aria-label="出典4">[4]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#worked">← 前へ</a> <a href="#contents">目次</a> <a href="#roles">次へ →</a></nav></section>
+<section id="roles" data-slide-id="roles"><header class="running"><span>第3章　別の人がやってみる</span><span>12 / 26</span></header>
+<h2 data-edit-id="roles-title">調整・作業・連絡を同じ一人に詰め込まない</h2>
+<div class="lead">
+<p data-edit-id="roles-lead">Googleの事例では、全体の指揮役、復旧作業の調整役、状況を伝える役の仕事が分かれていました。並行する作業では、技術上の判断だけでなく、誰がどの情報を受け取るかも引継ぎの対象です。</p>
+</div>
+<figure id="roles-table"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図11。拡大時は横に移動できます"><svg viewBox="0 0 295 174" role="img" aria-labelledby="diagram-title-roles diagram-desc-roles"><title id="diagram-title-roles">調整・作業・連絡を同じ一人に詰め込まない</title><desc id="diagram-desc-roles">同じ状況の記録。関係する項目：指揮：優先順を決める。作業：結果を報告する。連絡：対象別に伝える。</desc><rect x="4" y="4" width="285" height="37" rx="7" fill="#e1eee7" stroke="#164c56" stroke-width="1.4"/><text x="13" y="27" font-size="17" font-weight="720" fill="#164c56">同じ状況の記録</text><text x="51" y="67" font-size="16" font-weight="500" fill="#172f38">指揮：優先順を決める</text><text x="51" y="109" font-size="16" font-weight="500" fill="#172f38">作業：結果を報告する</text><text x="51" y="151" font-size="16" font-weight="720" fill="#164c56">連絡：対象別に伝える</text><path d="M21 41L21 145" fill="none" stroke="#164c56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 61 L42 61 M35.0 57.0 L42 61 L35.0 65.0" fill="none" stroke="#164c56" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 103 L42 103 M35.0 99.0 L42 103 L35.0 107.0" fill="none" stroke="#164c56" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 145 L42 145 M35.0 141.0 L42 145 L35.0 149.0" fill="none" stroke="#164c56" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<figcaption><b>図11</b>同じ状況の記録。関係する項目：指揮：優先順を決める。作業：結果を報告する。連絡：対象別に伝える。 <a href="#ref-4" aria-label="出典4">[4]</a> <a href="#ref-6" aria-label="出典6">[6]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="roles-reading">小規模な職場に同じ組織図が必要という意味ではありません。一人が兼ねる場合でも、どの役割で承認したのかを区別します。役職を与えることと、必要なシステム権限を承認することも別です。</p>
+</div>
+<div class="refs">本文の根拠 <a href="#ref-4" aria-label="出典4">[4]</a> <a href="#ref-6" aria-label="出典6">[6]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#exceptions">← 前へ</a> <a href="#contents">目次</a> <a href="#training">次へ →</a></nav></section>
+<section id="training" data-slide-id="training"><header class="running"><span>第3章　別の人がやってみる</span><span>13 / 26</span></header>
+<h2 data-edit-id="training-title">見学の次は、教わる側が操作し理由を話す</h2>
+<div class="lead">
+<p data-edit-id="training-lead">Googleの運用教育では、仕事の観察に、現実に近い練習や議論を組み合わせます。NASAの引継ぎ手引きも、重なる期間が長ければ後任に徐々に仕事を任せる方法を示します。見学中に筋が通って聞こえても、同じ条件を自分で見つけられるとは限りません。</p>
+</div>
+<figure id="training-steps"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図12。拡大時は横に移動できます"><svg viewBox="0 0 295 185" role="img" aria-labelledby="diagram-title-training diagram-desc-training"><title id="diagram-title-training">見学の次は、教わる側が操作し理由を話す</title><desc id="diagram-desc-training">見て理由を聞くから自分で選んで説明を経て助言なしで再試行へ。線の横は次へ進むために行うこと。</desc><circle cx="16" cy="24" r="4" fill="#164c56"/><text x="37" y="30" font-size="18" font-weight="720" fill="#172f38">見て理由を聞く</text><path d="M16 33 L16 75 M20.0 68.0 L16 75 L12.0 68.0" fill="none" stroke="#164c56" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="59" font-size="15" font-weight="500" fill="#465d61">主導役を交代</text><circle cx="16" cy="92" r="4" fill="#164c56"/><text x="37" y="98" font-size="18" font-weight="720" fill="#172f38">自分で選んで説明</text><path d="M16 101 L16 143 M20.0 136.0 L16 143 L12.0 136.0" fill="none" stroke="#164c56" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="127" font-size="15" font-weight="500" fill="#465d61">根拠を照らす</text><circle cx="16" cy="160" r="7" fill="#164c56"/><text x="37" y="166" font-size="18" font-weight="720" fill="#164c56">助言なしで再試行</text></svg></div>
+<figcaption><b>図12</b>見て理由を聞くから自分で選んで説明を経て助言なしで再試行へ。線の横は次へ進むために行うこと。 <a href="#ref-3" aria-label="出典3">[3]</a> <a href="#ref-5" aria-label="出典5">[5]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="training-reading">本書で勧める進め方は、後任が選択を先に言い、経験者が根拠を確かめることです。先回りして答えを言った場合は助言として記録します。緊急時や実務の安全のために止めた介入を、学習者の失敗にはしません。</p>
+</div>
+<div class="refs">本文の根拠 <a href="#ref-3" aria-label="出典3">[3]</a> <a href="#ref-5" aria-label="出典5">[5]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#roles">← 前へ</a> <a href="#contents">目次</a> <a href="#acceptance">次へ →</a></nav></section>
+<section id="acceptance" data-slide-id="acceptance"><header class="running"><span>第3章　別の人がやってみる</span><span>14 / 26</span></header>
+<h2 data-edit-id="acceptance-title">合格条件には「止められた」も入れる</h2>
+<div class="lead">
+<p data-edit-id="acceptance-lead">「操作が最後まで終わる」だけを合格にすると、条件違いの入力にも処理を続ける誤りを見逃します。試す前に、正常時の期待結果と、例外時に誰へ何を伝えるかを決めます。</p>
+</div>
+<figure id="acceptance-tests"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図13。拡大時は横に移動できます"><svg viewBox="0 0 295 162" role="img" aria-labelledby="diagram-title-acceptance diagram-desc-acceptance"><title id="diagram-title-acceptance">合格条件には「止められた」も入れる</title><desc id="diagram-desc-acceptance">同じ問いを二つの条件で比較：正常な入力を試すは「許可範囲で成果を照合」、条件外の入力を試すは「確定せず理由を引き渡す」。</desc><rect x="7" y="8" width="281" height="66" rx="7" fill="#f8f7ee" stroke="#164c56" stroke-width="1.4"/><path d="M15 19L15 63" fill="none" stroke="#925037" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="28" y="31" font-size="17" font-weight="720" fill="#164c56">正常な入力を試す</text><text x="28" y="62" font-size="16" font-weight="500" fill="#172f38">許可範囲で成果を照合</text><rect x="7" y="85" width="281" height="66" rx="7" fill="#e1eee7" stroke="#164c56" stroke-width="1.4"/><path d="M15 96L15 140" fill="none" stroke="#164c56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="28" y="108" font-size="17" font-weight="720" fill="#164c56">条件外の入力を試す</text><text x="28" y="139" font-size="16" font-weight="500" fill="#172f38">確定せず理由を引き渡す</text></svg></div>
+<figcaption><b>図13</b>同じ問いを二つの条件で比較：正常な入力を試すは「許可範囲で成果を照合」、条件外の入力を試すは「確定せず理由を引き渡す」。 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-2" aria-label="出典2">[2]</a> <a href="#ref-3" aria-label="出典3">[3]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="acceptance-reading">自分の権限、合意した品質、必要な期限、助言の有無を別欄にします。正常だけ合格なら「通常業務のみ確認済み」です。正常と例外の両方を知る一人に同行しただけなら、引継ぎの完了とは記録しません。</p>
+</div>
+<div class="refs">本文の根拠 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-2" aria-label="出典2">[2]</a> <a href="#ref-3" aria-label="出典3">[3]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#training">← 前へ</a> <a href="#contents">目次</a> <a href="#measure">次へ →</a></nav></section>
+<section id="measure" data-slide-id="measure"><header class="running"><span>第4章　確かめた範囲を見る</span><span>15 / 26</span></header>
+<h2 data-edit-id="measure-title">分母を変えると、同じ結果でも違って見える</h2>
+<div class="lead">
+<p data-edit-id="measure-lead">練習用の仮定です。対象の仕事は5件、試したのは3件で、独力で完了したのは2件でした。合格率を一つだけ伝えると、未試験の仕事が他人にも任せられるように聞こえます。</p>
+</div>
+<figure id="measure-table"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図14。拡大時は横に移動できます"><svg viewBox="0 0 295 178" role="img" aria-labelledby="diagram-title-measure diagram-desc-measure"><title id="diagram-title-measure">分母を変えると、同じ結果でも違って見える</title><desc id="diagram-desc-measure">同じ合格2件を、試験済み3件と対象全体5件のそれぞれと比べる。</desc><text x="9" y="21" font-size="16" font-weight="720" fill="#182c37">練習用の仮定：対象5件</text><rect x="6" y="38" width="52" height="34" fill="#c9e2d8"/><text x="9" y="61" font-size="15" font-weight="720" fill="#182c37">合格</text><rect x="63" y="38" width="52" height="34" fill="#c9e2d8"/><text x="66" y="61" font-size="15" font-weight="720" fill="#182c37">合格</text><rect x="120" y="38" width="52" height="34" fill="#e3e6df"/><text x="123" y="61" font-size="15" font-weight="500" fill="#182c37">未達</text><rect x="177" y="38" width="52" height="34" fill="#e3e6df"/><text x="180" y="61" font-size="15" font-weight="500" fill="#182c37">未試験</text><rect x="234" y="38" width="52" height="34" fill="#e3e6df"/><text x="237" y="61" font-size="15" font-weight="500" fill="#182c37">未試験</text><path d="M7 79v9h165v-9" fill="none" stroke="#47606a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="114" font-size="16" font-weight="500" fill="#182c37">試した3件のうち 2件</text><path d="M7 127v9h282v-9" fill="none" stroke="#005d69" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="164" font-size="17" font-weight="720" fill="#005d69">対象5件のうち 2件</text></svg></div>
+<figcaption><b>図14</b>同じ合格2件を、試験済み3件と対象全体5件のそれぞれと比べる。 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-3" aria-label="出典3">[3]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="measure-reading">解答：問いたいのが「試験した中の合格割合」なら2／3、「対象全体で代替を確認した割合」なら2／5。どちらも計算は正しく、測るものが違います。残りは、試験済みで未達1件、未試験2件です。この数値は実測ではありません。</p>
+</div>
+<div class="refs">本文の根拠 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-3" aria-label="出典3">[3]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#acceptance">← 前へ</a> <a href="#contents">目次</a> <a href="#maintenance">次へ →</a></nav></section>
+<section id="maintenance" data-slide-id="maintenance"><header class="running"><span>第4章　確かめた範囲を見る</span><span>16 / 26</span></header>
+<h2 data-edit-id="maintenance-title">変更が入った日に、前の合格を見直す</h2>
+<div class="lead">
+<p data-edit-id="maintenance-lead">入力欄の意味、許可される役割、期待結果のどれかが変われば、同じ操作で別の成果が出るかもしれません。手順書の更新は年に一度の清書ではなく、変更を扱う仕事に含めます。</p>
+</div>
+<figure id="maintenance-flow"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図15。拡大時は横に移動できます"><svg viewBox="0 0 295 185" role="img" aria-labelledby="diagram-title-maintenance diagram-desc-maintenance"><title id="diagram-title-maintenance">変更が入った日に、前の合格を見直す</title><desc id="diagram-desc-maintenance">条件が変わるから該当する手順を更新を経て同じ例外を再試験へ。線の横は次へ進むために行うこと。</desc><circle cx="16" cy="24" r="4" fill="#164c56"/><text x="37" y="30" font-size="18" font-weight="720" fill="#172f38">条件が変わる</text><path d="M16 33 L16 75 M20.0 68.0 L16 75 L12.0 68.0" fill="none" stroke="#164c56" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="59" font-size="15" font-weight="500" fill="#465d61">根拠をたどる</text><circle cx="16" cy="92" r="4" fill="#164c56"/><text x="37" y="98" font-size="18" font-weight="720" fill="#172f38">該当する手順を更新</text><path d="M16 101 L16 143 M20.0 136.0 L16 143 L12.0 136.0" fill="none" stroke="#164c56" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="127" font-size="15" font-weight="500" fill="#465d61">前版と区別</text><circle cx="16" cy="160" r="7" fill="#164c56"/><text x="37" y="166" font-size="18" font-weight="720" fill="#164c56">同じ例外を再試験</text></svg></div>
+<figcaption><b>図15</b>条件が変わるから該当する手順を更新を経て同じ例外を再試験へ。線の横は次へ進むために行うこと。 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-3" aria-label="出典3">[3]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="maintenance-reading">本書で使う短い記録は「対象・版・変えた条件・試した結果・未試験の範囲」です。日付だけ更新しても、新しい条件で成果を再現した証拠にはなりません。</p>
+</div>
+<div class="refs">本文の根拠 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-3" aria-label="出典3">[3]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#measure">← 前へ</a> <a href="#contents">目次</a> <a href="#software">次へ →</a></nav></section>
+<section id="software" data-slide-id="software"><header class="running"><span>第4章　確かめた範囲を見る</span><span>17 / 26</span></header>
+<h2 data-edit-id="software-title">システム開発では「なぜその変更か」を引き継ぐ</h2>
+<div class="lead">
+<p data-edit-id="software-lead">コードが残っていれば、どんな処理が書かれたかは読めます。しかし、なぜ別案を採らなかったか、変更してはいけない条件は何かまでは、コードだけで分からないことがあります。</p>
+</div>
+<figure id="software-assets"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図16。拡大時は横に移動できます"><svg viewBox="0 0 295 162" role="img" aria-labelledby="diagram-title-software diagram-desc-software"><title id="diagram-title-software">システム開発では「なぜその変更か」を引き継ぐ</title><desc id="diagram-desc-software">同じ問いを二つの条件で比較：コードが語ることは「選んだ処理と構造」、別に残すことは「選択理由・確認条件」。</desc><rect x="7" y="8" width="281" height="66" rx="7" fill="#f8f7ee" stroke="#164c56" stroke-width="1.4"/><path d="M15 19L15 63" fill="none" stroke="#925037" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="28" y="31" font-size="17" font-weight="720" fill="#164c56">コードが語ること</text><text x="28" y="62" font-size="16" font-weight="500" fill="#172f38">選んだ処理と構造</text><rect x="7" y="85" width="281" height="66" rx="7" fill="#e1eee7" stroke="#164c56" stroke-width="1.4"/><path d="M15 96L15 140" fill="none" stroke="#164c56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="28" y="108" font-size="17" font-weight="720" fill="#164c56">別に残すこと</text><text x="28" y="139" font-size="16" font-weight="500" fill="#172f38">選択理由・確認条件</text></svg></div>
+<figcaption><b>図16</b>同じ問いを二つの条件で比較：コードが語ることは「選んだ処理と構造」、別に残すことは「選択理由・確認条件」。 <a href="#ref-7" aria-label="出典7">[7]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="software-reading">Googleのコードレビュー指針は、コード全体を長く健全に保つことを目的とし、知識を共有する助言も扱います。そこで本書では、変更理由と反例のテストを後任が説明できるかを確かめます。レビューを一度受けたという事実は、運用まで独力でできる証明ではありません。</p>
+</div>
+<div class="refs">本文の根拠 <a href="#ref-7" aria-label="出典7">[7]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#maintenance">← 前へ</a> <a href="#contents">目次</a> <a href="#busfactor">次へ →</a></nav></section>
+<section id="busfactor" data-slide-id="busfactor"><header class="running"><span>第4章　確かめた範囲を見る</span><span>18 / 26</span></header>
+<h2 data-edit-id="busfactor-title">変更履歴から推定した人数は、交代試験の結果ではない</h2>
+<div class="lead">
+<p data-edit-id="busfactor-lead">開発者が何人離れるとプロジェクトの知識維持が危うくなるかを推定する指標がトラックファクターです。Avelinoらは2016年、人気のある公開プロジェクト133件を対象に、ファイルの変更履歴などを使った推定を試しました。</p>
+</div>
+<figure id="busfactor-compare"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図17。拡大時は横に移動できます"><svg viewBox="0 0 295 181" role="img" aria-labelledby="diagram-title-busfactor diagram-desc-busfactor"><title id="diagram-title-busfactor">変更履歴から推定した人数は、交代試験の結果ではない</title><desc id="diagram-desc-busfactor">棒全体は研究対象の133件。65％は、その手法で推定値が2以下だった割合。</desc><text x="9" y="23" font-size="16" font-weight="720" fill="#182c37">対象：公開プロジェクト133件</text><text x="8" y="60" font-size="19" font-weight="720" fill="#005d69">推定値が2以下：65％</text><rect x="9" y="78" width="262" height="22" fill="#d5dcd8"/><rect x="9" y="78" width="170.3" height="22" fill="#28666a"/><path d="M179 74L179 104" fill="none" stroke="#182c37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="8" y="135" font-size="16" font-weight="500" fill="#182c37">履歴から推定した割合</text><text x="8" y="167" font-size="15" font-weight="720" fill="#182c37">実際に業務が止まった割合ではない</text></svg></div>
+<figcaption><b>図17</b>棒全体は研究対象の133件。65％は、その手法で推定値が2以下だった割合。 <a href="#ref-9" aria-label="出典9">[9]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="busfactor-reading">65％はこの対象と手法での割合です。「全企業の65％が二人の退職で停止する」ではありません。相談やレビュー、運用経験には履歴に表れないものがあります。数字は聞き取りの入口にし、実際の代替可能性は別に試します。</p>
+</div>
+<div class="refs">本文の根拠 <a href="#ref-9" aria-label="出典9">[9]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#software">← 前へ</a> <a href="#contents">目次</a> <a href="#automation">次へ →</a></nav></section>
+<section id="automation" data-slide-id="automation"><header class="running"><span>第4章　確かめた範囲を見る</span><span>19 / 26</span></header>
+<h2 data-edit-id="automation-title">判断の根拠がないまま、自動化で速くしない</h2>
+<div class="lead">
+<p data-edit-id="automation-lead">AWSは、反復する短い手順の自動化と、人の判断や承認を要する部分を分けています。定型作業は自動化できても、条件外のときに誰が止めるかまでは自動的に決まりません。</p>
+</div>
+<figure id="automation-rule"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図18。拡大時は横に移動できます"><svg viewBox="0 0 295 132" role="img" aria-labelledby="diagram-title-automation diagram-desc-automation"><title id="diagram-title-automation">判断の根拠がないまま、自動化で速くしない</title><desc id="diagram-desc-automation">条件も期待結果も確認可能か。条件ごとの行き先：可能：反復部分を自動化。不明：人が確認。</desc><rect x="4" y="4" width="285" height="37" rx="7" fill="#e1eee7" stroke="#164c56" stroke-width="1.4"/><text x="13" y="27" font-size="17" font-weight="720" fill="#164c56">条件も期待結果も確認可能か</text><text x="51" y="67" font-size="16" font-weight="500" fill="#172f38">可能：反復部分を自動化</text><text x="51" y="109" font-size="16" font-weight="720" fill="#164c56">不明：人が確認</text><path d="M21 41L21 103" fill="none" stroke="#164c56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 61 L42 61 M35.0 57.0 L42 61 L35.0 65.0" fill="none" stroke="#164c56" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 103 L42 103 M35.0 99.0 L42 103 L35.0 107.0" fill="none" stroke="#164c56" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<figcaption><b>図18</b>条件も期待結果も確認可能か。条件ごとの行き先：可能：反復部分を自動化。不明：人が確認。 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-2" aria-label="出典2">[2]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="automation-reading">AIが手順書の案を整えた場合も同じです。正本、対象、許可範囲、期待結果を実行担当者が確かめます。読みやすく整った文章は、正しい承認を受けたことや処理結果が正しいことの証拠ではありません。</p>
+</div>
+<div class="refs">本文の根拠 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-2" aria-label="出典2">[2]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#busfactor">← 前へ</a> <a href="#contents">目次</a> <a href="#rollout">次へ →</a></nav></section>
+<section id="rollout" data-slide-id="rollout"><header class="running"><span>第5章　小さく導入する</span><span>20 / 26</span></header>
+<h2 data-edit-id="rollout-title">最初に試す一件と、守るべき本番を切り分ける</h2>
+<div class="lead">
+<p data-edit-id="rollout-lead">代替がいない仕事を一つ選び、その成果に近い、安全な入力で練習します。本番権限を広げ、実際の取引を変更してから結果を見る必要はありません。</p>
+</div>
+<figure id="rollout-flow"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図19。拡大時は横に移動できます"><svg viewBox="0 0 295 185" role="img" aria-labelledby="diagram-title-rollout diagram-desc-rollout"><title id="diagram-title-rollout">最初に試す一件と、守るべき本番を切り分ける</title><desc id="diagram-desc-rollout">守る成果を決めるから安全な環境で試すを経て実務の許可を別に決めるへ。線の横は次へ進むために行うこと。</desc><circle cx="16" cy="24" r="4" fill="#164c56"/><text x="37" y="30" font-size="18" font-weight="720" fill="#172f38">守る成果を決める</text><path d="M16 33 L16 75 M20.0 68.0 L16 75 L12.0 68.0" fill="none" stroke="#164c56" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="59" font-size="15" font-weight="500" fill="#465d61">期待結果を用意</text><circle cx="16" cy="92" r="4" fill="#164c56"/><text x="37" y="98" font-size="18" font-weight="720" fill="#172f38">安全な環境で試す</text><path d="M16 101 L16 143 M20.0 136.0 L16 143 L12.0 136.0" fill="none" stroke="#164c56" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="127" font-size="15" font-weight="500" fill="#465d61">結果を照合</text><circle cx="16" cy="160" r="7" fill="#164c56"/><text x="37" y="166" font-size="18" font-weight="720" fill="#164c56">実務の許可を別に決める</text></svg></div>
+<figcaption><b>図19</b>守る成果を決めるから安全な環境で試すを経て実務の許可を別に決めるへ。線の横は次へ進むために行うこと。 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-3" aria-label="出典3">[3]</a> <a href="#ref-8" aria-label="出典8">[8]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="rollout-reading">練習で使った入力と実務の違いを残せば、どこまで確かめたかを説明できます。本番と練習の差が結論を左右するなら、「そこでの実行は未確認」と書いて次の確認を決めます。</p>
+</div>
+<div class="refs">本文の根拠 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-3" aria-label="出典3">[3]</a> <a href="#ref-8" aria-label="出典8">[8]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#automation">← 前へ</a> <a href="#contents">目次</a> <a href="#practice">次へ →</a></nav></section>
+<section id="practice" data-slide-id="practice"><header class="running"><span>第5章　小さく導入する</span><span>21 / 26</span></header>
+<h2 data-edit-id="practice-title">練習：集計の締日と不明な行が重なったら？</h2>
+<div class="lead">
+<p data-edit-id="practice-lead">練習用の仮定です。週次の問い合わせ件数を確定するには、対象期間内の実問い合わせだけを数え、受付番号が全件で重複していないことを確認します。今週は実問い合わせ2行、テスト1行、番号なし1行です。番号のある3行は別々の番号で、全行が対象期間内です。</p>
+</div>
+<figure id="fig-practice"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図20。拡大時は横に移動できます"><svg viewBox="0 0 295 132" role="img" aria-labelledby="diagram-title-practice diagram-desc-practice"><title id="diagram-title-practice">練習：集計の締日と不明な行が重なったら？</title><desc id="diagram-desc-practice">番号なしの行を見つけた。条件ごとの行き先：推測で除外しない。表の管理者へ確認。</desc><rect x="4" y="4" width="285" height="37" rx="7" fill="#e1eee7" stroke="#164c56" stroke-width="1.4"/><text x="13" y="27" font-size="17" font-weight="720" fill="#164c56">番号なしの行を見つけた</text><text x="51" y="67" font-size="16" font-weight="500" fill="#172f38">推測で除外しない</text><text x="51" y="109" font-size="16" font-weight="720" fill="#164c56">表の管理者へ確認</text><path d="M21 41L21 103" fill="none" stroke="#164c56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 61 L42 61 M35.0 57.0 L42 61 L35.0 65.0" fill="none" stroke="#164c56" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 103 L42 103 M35.0 99.0 L42 103 L35.0 107.0" fill="none" stroke="#164c56" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<figcaption><b>図20</b>番号なしの行を見つけた。条件ごとの行き先：推測で除外しない。表の管理者へ確認。 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-2" aria-label="出典2">[2]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="practice-reading">問い：今、確定件数を「2件」として出せますか。条件を一つ変え、管理者が不足行に固有番号を補い、対象期間内の実問い合わせと確認したらどうでしょう。次のページで二つの結論を比べます。</p>
+</div>
+<div class="refs">本文の根拠 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-2" aria-label="出典2">[2]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#rollout">← 前へ</a> <a href="#contents">目次</a> <a href="#answers">次へ →</a></nav></section>
+<section id="answers" data-slide-id="answers"><header class="running"><span>第5章　小さく導入する</span><span>22 / 26</span></header>
+<h2 data-edit-id="answers-title">解答：判断不能と0件を同じ扱いにしない</h2>
+<div class="lead">
+<p data-edit-id="answers-lead">欠落がある版では、件数を確定しません。元の行を消したりテスト扱いにしたりせず、行の位置と版、未確認の理由を管理者に返します。分からない行を0件とみなすと、欠落が集計結果から見えなくなります。</p>
+</div>
+<figure id="fig-answers"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図21。拡大時は横に移動できます"><svg viewBox="0 0 295 162" role="img" aria-labelledby="diagram-title-answers diagram-desc-answers"><title id="diagram-title-answers">解答：判断不能と0件を同じ扱いにしない</title><desc id="diagram-desc-answers">同じ問いを二つの条件で比較：番号がなく、未確認は「確定しない。根拠を照会」、固有番号と種別を確認は「実問い合わせは3件」。</desc><rect x="7" y="8" width="281" height="66" rx="7" fill="#f8f7ee" stroke="#164c56" stroke-width="1.4"/><path d="M15 19L15 63" fill="none" stroke="#925037" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="28" y="31" font-size="17" font-weight="720" fill="#164c56">番号がなく、未確認</text><text x="28" y="62" font-size="16" font-weight="500" fill="#172f38">確定しない。根拠を照会</text><rect x="7" y="85" width="281" height="66" rx="7" fill="#e1eee7" stroke="#164c56" stroke-width="1.4"/><path d="M15 96L15 140" fill="none" stroke="#164c56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="28" y="108" font-size="17" font-weight="720" fill="#164c56">固有番号と種別を確認</text><text x="28" y="139" font-size="16" font-weight="500" fill="#172f38">実問い合わせは3件</text></svg></div>
+<figcaption><b>図21</b>同じ問いを二つの条件で比較：番号がなく、未確認は「確定しない。根拠を照会」、固有番号と種別を確認は「実問い合わせは3件」。 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-2" aria-label="出典2">[2]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="answers-reading">条件変更後の練習では、対象期間内の実問い合わせ2件に確認済みの1件を加えます。テストは除外し、3件の受付番号を成果に添えます。締日が迫ったことは、正本の条件が満たされた証拠にはなりません。</p>
+</div>
+<div class="refs">本文の根拠 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-2" aria-label="出典2">[2]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#practice">← 前へ</a> <a href="#contents">目次</a> <a href="#summary">次へ →</a></nav></section>
+<section id="summary" data-slide-id="summary"><header class="running"><span>第5章　小さく導入する</span><span>23 / 26</span></header>
+<h2 data-edit-id="summary-title">代わりに任せる前の、三つの問い</h2>
+<div class="lead">
+<p data-edit-id="summary-lead">後任は、何を見てこの仕事を始めるのか、どの条件なら止めるのか、結果を誰がどう照合するのかを説明できるでしょうか。言葉で説明できたら、条件を一つ変えて同じ判断ができるか試します。</p>
+</div>
+<figure id="fig-summary"><details class="zoom"><summary>図を拡大・縮小</summary></details><div class="diagram" tabindex="0" aria-label="図22。拡大時は横に移動できます"><svg viewBox="0 0 295 185" role="img" aria-labelledby="diagram-title-summary diagram-desc-summary"><title id="diagram-title-summary">代わりに任せる前の、三つの問い</title><desc id="diagram-desc-summary">根拠を見つけるから進めるかを選ぶを経て成果か保留理由を渡すへ。線の横は次へ進むために行うこと。</desc><circle cx="16" cy="24" r="4" fill="#164c56"/><text x="37" y="30" font-size="18" font-weight="720" fill="#172f38">根拠を見つける</text><path d="M16 33 L16 75 M20.0 68.0 L16 75 L12.0 68.0" fill="none" stroke="#164c56" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="59" font-size="15" font-weight="500" fill="#465d61">自分の権限で確認</text><circle cx="16" cy="92" r="4" fill="#164c56"/><text x="37" y="98" font-size="18" font-weight="720" fill="#172f38">進めるかを選ぶ</text><path d="M16 101 L16 143 M20.0 136.0 L16 143 L12.0 136.0" fill="none" stroke="#164c56" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="127" font-size="15" font-weight="500" fill="#465d61">記録で照合</text><circle cx="16" cy="160" r="7" fill="#164c56"/><text x="37" y="166" font-size="18" font-weight="720" fill="#164c56">成果か保留理由を渡す</text></svg></div>
+<figcaption><b>図22</b>根拠を見つけるから進めるかを選ぶを経て成果か保留理由を渡すへ。線の横は次へ進むために行うこと。 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-2" aria-label="出典2">[2]</a> <a href="#ref-4" aria-label="出典4">[4]</a></figcaption></figure>
+<div class="advice">
+<p data-edit-id="summary-reading">相談が必要な仕事を無理に自動化しない、試していないことを確認済みにしない。この二つを守れば、引継ぎ後に残る課題を次の担当が引き受けられます。</p>
+</div>
+<div class="refs">本文の根拠 <a href="#ref-1" aria-label="出典1">[1]</a> <a href="#ref-2" aria-label="出典2">[2]</a> <a href="#ref-4" aria-label="出典4">[4]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#answers">← 前へ</a> <a href="#contents">目次</a> <a href="#glossary">次へ →</a></nav></section>
+<section id="glossary" data-slide-id="glossary"><header class="running"><span>補足</span><span>24 / 26</span></header>
 <h2 data-edit-id="glossary-title">語句一覧</h2>
-<dl class="glossary">
-<div><dt>属人化</dt><dd>知識・判断・権限が特定の人に集中し、その人がいないと仕事を進めにくい状態（本書での意味）。</dd></div>
-<div><dt>暗黙知</dt><dd>経験などから身につき、言葉だけでは伝えにくい知識。[4]</dd></div>
-<div><dt>ランブック</dt><dd>決まった成果を得るための実行手順書。[3]</dd></div>
-<div><dt>プレイブック</dt><dd>原因が不明な問題を調べる手順や判断の道筋。[3]</dd></div>
-<div><dt>最小権限</dt><dd>業務に必要なアクセスだけを認める考え方。[5]</dd></div>
-<div><dt>職務分離</dt><dd>異なる役割や権限に仕事を分け、権限乱用などのリスクを抑える考え方。[5]</dd></div>
-<div><dt>独力試験</dt><dd>助言なしで、合意した期待結果や適切な停止を確認する試験（本書の呼び方）。</dd></div>
-<div><dt>代替確認率</dt><dd>現行版で代替確認が合格した業務数÷対象重要業務数×100（本書の提案）。</dd></div>
-<div><dt>バス係数</dt><dd>何人が抜けると開発継続が困難になるかの指標。推定方法と範囲に注意。[8]</dd></div>
-</dl>
-<p class="note">語句の定義は本書の利用範囲です。専門分野の正式な規程や規格がある場合は原典を確認してください。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#summary">前へ</a><a href="#contents">目次</a><a href="#sources">次へ</a></nav>
-</section>
-
-<section id="sources" data-slide-id="sources">
-<div class="running"><span>巻末　根拠の確認</span><span>25 / 27</span></div>
-<h2 data-edit-id="sources-title">出典　1／3</h2>
-<div class="sources"><div class="source-entry"><p><b>[1]</b> <a href="https://www.nasa.gov/wp-content/uploads/2025/10/sustaining-knowledge-through-transitions.pdf#page=4">Sustaining Knowledge Through Transitions Guide</a></p><p class="note">NASA APPEL Knowledge Services。公表日：未確認。確認日：2026-12-30。</p><p>Step 1・2（役割の棚卸し、知識の不足、資料・連絡先・支援）。NASAの異動等を対象にした手引きを一般業務へ応用。</p></div>
-<div class="source-entry"><p><b>[2]</b> <a href="https://www.chusho.meti.go.jp/keiei/antei/bousai/download/keizokuryoku/tebiki_tandoku.pdf#page=2">事業継続力強化計画 策定の手引き</a></p><p class="note">中小企業庁。2026-10-22版。確認日：2026-12-30。</p><p>Ⅰ STEP1～5（目的、影響、初動、資源、訓練・見直し）。災害対策の認定制度向け資料。本書は日常業務への応用であり、同制度の要件を全職場の義務とはしない。</p></div>
-<div class="source-entry"><p><b>[3]</b> <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops05-bp01.html">OPS05-BP01 Develop and test runbooks to perform procedures</a></p><p class="note">Amazon Web Services。公表日・更新日：未確認（確認時のlatest）。確認日：2026-12-30。</p><p>Implementation guidance／steps（成果、手順、権限、責任者、検証、エラーと相談経路、自動化）。クラウド運用への推奨事項を一般業務に応用する。</p></div></div>
-<p class="note">図・表・例題は本書で作成し、原典の図や架空の実測値を転載していません。調査済み資料から導いた提案と、架空の作例を区別しています。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#glossary">前へ</a><a href="#contents">目次</a><a href="#sources-2">次へ</a></nav>
-</section>
-
-<section id="sources-2" data-slide-id="sources-2">
-<div class="running"><span>巻末　根拠の確認</span><span>26 / 27</span></div>
-<h2 data-edit-id="sources-2-title">出典　2／3</h2>
-<div class="sources"><div class="source-entry"><p><b>[4]</b> <a href="https://www.nasa.gov/wp-content/uploads/2025/09/knowledge-continuity-supervisors-guide.pdf#page=4">NASA Knowledge Continuity: A Guide for Supervisors</a></p><p class="note">NASA。公表日：未確認。確認日：2026-12-30。</p><p>4頁（引継ぎ計画、業務見学、聞き取り、記録の移管）。同機関の補足資料は暗黙知・形式知と見学・練習も扱う。</p><p class="note"><a href="https://www.nasa.gov/wp-content/uploads/2025/09/knowledge-transfer.pdf#page=1">Knowledge Transfer（NASA、公表日未確認、2026-12-30確認）</a></p></div>
-<div class="source-entry"><p><b>[5]</b> <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf#page=63">Security and Privacy Controls for Information Systems and Organizations</a></p><p class="note">米国NIST SP 800-53 Rev.5。2020-09（2020-12-10訂正更新）。確認日：2026-12-30。</p><p>AC-5（職務分離）、AC-6（最小権限）。2025-08-27にRelease 5.2.0も公表されている。本書は2020年版で確認した管理策の考え方を紹介し、個別組織の法的適用や現行の全管理策の確認を行わない。</p><p class="note"><a href="https://csrc.nist.gov/News/2025/nist-releases-revision-to-sp-800-53-controls">2025年改定公表（NIST）</a></p></div>
-<div class="source-entry"><p><b>[6]</b> <a href="https://www.ipa.go.jp/disc/committee/eid2eo00000036bq-att/software-modernization-committee-20260324-report.pdf#page=105">2025年度 ソフトウェアモダナイゼーション委員会報告書</a></p><p class="note">IPA ソフトウェアモダナイゼーション委員会。2026-03-24。確認日：2026-12-30。</p><p>7.1.7（レガシーシステムの残存、人材高齢化・属人化と保守）。</p></div></div>
-<p class="note">図・表・例題は本書で作成し、原典の図や架空の実測値を転載していません。調査済み資料から導いた提案と、架空の作例を区別しています。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#sources">前へ</a><a href="#contents">目次</a><a href="#sources-3">次へ</a></nav>
-</section>
-
-<section id="sources-3" data-slide-id="sources-3">
-<div class="running"><span>巻末　根拠の確認</span><span>27 / 27</span></div>
-<h2 data-edit-id="sources-3-title">出典　3／3</h2>
-<div class="sources"><div class="source-entry"><p><b>[7]</b> <a href="https://google.github.io/eng-practices/review/">Introduction / The Standard of Code Review</a></p><p class="note">Google Engineering Practices。公表日・更新日：未確認。確認日：2026-12-30。</p><p>What Do Code Reviewers Look For?（設計、複雑さ、テスト、文書）およびMentoring（知識共有）。Googleの指針であり、すべての組織に同じ方針を要求するものではない。</p><p class="note"><a href="https://google.github.io/eng-practices/review/reviewer/standard.html">The Standard of Code Review：Mentoring</a></p></div>
-<div class="source-entry"><p><b>[8]</b> <a href="https://arxiv.org/abs/1604.06766">A Novel Approach for Estimating Truck Factors</a></p><p class="note">Guilherme Avelino, Leonardo Passos, Andre Hora, Marco Tulio Valente。2016-04-22（arXiv公開日）。確認日：2026-12-30。</p><p>Abstract、VII～VIII、X（133件の推定、妥当性の限界）。原文の87/133を65%と丸めた報告値を使用。公開プロジェクトの標本に限定。</p><p class="note"><a href="https://homepages.dcc.ufmg.br/~mtov/pub/2016-icpc.pdf#page=9">著者公開PDF（妥当性の限界）</a></p></div>
-<div class="source-entry"><p><b>[9]</b> <a href="https://docs.cloud.google.com/architecture/framework/operational-excellence/manage-incidents-and-problems">Manage incidents and problems</a></p><p class="note">Google Cloud Architecture Center。更新日：2026-10-28 UTC（公表日未確認）。確認日：2026-12-30。</p><p>Establish clear incident response procedures（役割、連絡、訓練、手順書と定期見直し）。クラウド運用向けの推奨事項。</p></div>
-<div class="source-entry"><p><b>[10]</b> <a href="https://www.gov.uk/government/publications/the-consultancy-playbook/knowledge-and-skills-generation-transfer-and-sharing-guidance-note-html">Knowledge and Skills: Generation, Transfer and Sharing - Guidance Note</a></p><p class="note">英国Government Commercial Function。2026-11-06更新（個別資料公表日未確認）。確認日：2026-12-30。</p><p>5.2～5.5、6.2（契約中の知識移転と評価、役割、成果）。英国政府の調達向け指針であり、一般の職場に同じ法的義務があるわけではない。</p></div></div>
-<p class="note">図・表・例題は本書で作成し、原典の図や架空の実測値を転載していません。調査済み資料から導いた提案と、架空の作例を区別しています。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#sources-2">前へ</a><a href="#contents">目次</a><span>最後のページ</span></nav>
-</section>
+<div class="lead">
+<p data-edit-id="glossary-lead">資料や会議で同じ言葉を見たときに、どの仕事を指すかを確かめるための用語集です。</p>
+</div>
+<dl><div class="indexterm"><dt>属人化・代替担当</dt><dd>一人だけに判断や手続が集中する状態と、その人の不在時に役割を担う人。</dd></div><div class="indexterm"><dt>正本</dt><dd>仕事で正式に参照すると決めた資料やデータ。</dd></div><div class="indexterm"><dt>ランブック／プレイブック</dt><dd>既知の条件で成果を得る実行手順／理由が不明なときに切り分ける調査手順。</dd></div><div class="indexterm"><dt>仮想マシン</dt><dd>物理機器の上で動く、独立した計算環境。</dd></div><div class="indexterm"><dt>SRE</dt><dd>Site Reliability Engineering。システムの信頼性を支える運用・開発の考え方。担当者も指す。</dd></div><div class="indexterm"><dt>職務分離・最小権限</dt><dd>異なる役目を分けることと、担当の役目に必要な範囲だけを許すこと。</dd></div><div class="indexterm"><dt>トラックファクター</dt><dd>何人の主な開発者が離れると知識を維持しにくくなるかという推定指標。</dd></div><div class="indexterm"><dt>独立試験</dt><dd>助言を受けず、合意した条件で判断から結果の照合まで行えるかを確認すること。</dd></div></dl>
+<nav class="pager" aria-label="ページ移動"><a href="#summary">← 前へ</a> <a href="#contents">目次</a> <a href="#sources">次へ →</a></nav></section>
+<section id="sources" data-slide-id="sources"><header class="running"><span>補足</span><span>25 / 26</span></header>
+<h2 data-edit-id="sources-title">出典：手順と実例</h2>
+<div class="lead">
+<p data-edit-id="sources-lead">手引きは方法の推奨で、事故の報告は特定条件での記録です。同じ性質の根拠として扱わないよう、適用範囲を併記します。</p>
+</div>
+<p class="source-scope">本文確認：2026年12月30日（日本時間）。図は本書で作成した模式図です。</p>
+<ol class="bibliography">
+<li id="ref-1"><b>[1] <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops05-bp01.html">Develop and test runbooks to perform procedures</a></b><small>Amazon Web Services。AWS Well-Architected Framework、OPS05-BP01。Implementation guidance：目標、必要な権限、試験、更新、相談先、判断が要る箇所。Web版の公表日未確認。</small></li>
+<li id="ref-2"><b>[2] <a href="https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_use_playbooks.html">Use playbooks to investigate issues</a></b><small>Amazon Web Services。Operational Excellence Pillar、OPS07-BP04。症状からの調査、原因を特定できたときの実行手順、特定できないときの連絡経路。Web版の公表日未確認。</small></li>
+<li id="ref-3"><b>[3] <a href="https://sre.google/sre-book/accelerating-sre-on-call/">Accelerating SREs to On-Call and Beyond</a></b><small>Google・書籍 Site Reliability Engineering。第28章。練習環境での訓練、Documentation as Apprenticeship、当番に入る前後の学習。Web版の公表日未確認。</small></li>
+<li id="ref-4"><b>[4] <a href="https://sre.google/workbook/incident-response/">Incident Response</a></b><small>Google・書籍 The Site Reliability Workbook。第9章、ベルギーでの2015年の障害の Context／Incident／Response。機器の状態別の対応、指揮・作業・情報連絡の役割。Web版の公表日未確認。</small></li>
+<li id="ref-5"><b>[5] <a href="https://www.nasa.gov/wp-content/uploads/2025/09/knowledge-continuity-departee-guide.pdf">NASA Knowledge Continuity: A Guide for the Departee</a></b><small>NASA。公表日未確認。p.1の長期・短期・重複期間なしの比較、p.2のチェックリスト。</small></li>
+</ol>
+<nav class="pager" aria-label="ページ移動"><a href="#glossary">← 前へ</a> <a href="#contents">目次</a> <a href="#sources-2">次へ →</a></nav></section>
+<section id="sources-2" data-slide-id="sources-2"><header class="running"><span>補足</span><span>26 / 26</span></header>
+<h2 data-edit-id="sources-2-title">出典：権限、調査および適用限界</h2>
+<div class="lead">
+<p data-edit-id="sources-2-lead">基準は本来の適用範囲を持ち、公開プロジェクトの研究は全職場を代表しません。練習の件数、判断表、図は原典の実測結果とは別です。</p>
+</div>
+<p class="source-scope">本文確認：2026年12月30日（日本時間）。図は本書で作成した模式図です。</p>
+<ol class="bibliography">
+<li id="ref-6"><b>[6] <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/800-171r3/NIST.SP.800-171r3.html">Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations</a></b><small>米国国立標準技術研究所（NIST）。SP 800-171 Rev. 3、2024年5月。§3.1 の 03.01.04／03.01.05。職務分離・最小権限を参照。対象は米国の非連邦組織等における指定の管理情報。</small></li>
+<li id="ref-7"><b>[7] <a href="https://google.github.io/eng-practices/review/reviewer/standard.html">The Standard of Code Review</a></b><small>Google Engineering Practices。The Standard of Code Review／Mentoring。コード全体の長期的な品質と指導。Web版の公表日未確認。</small></li>
+<li id="ref-8"><b>[8] <a href="https://www.chusho.meti.go.jp/bcp/download/bcppdf/bcpguide_04-2.pdf">中小企業BCP策定運用指針：平常時におけるBCPの策定と運用（中級コース）</a></b><small>中小企業庁。第2版・第4章。§4.1.1、4.4、4.5。中核事業・障害、教育・訓練、維持更新。本書の日常の引継ぎへの応用は提案。PDF分冊の公表日未確認。</small></li>
+<li id="ref-9"><span id="sources-3"></span><b>[9] <a href="https://arxiv.org/abs/1604.06766">A Novel Approach for Estimating Truck Factors</a></b><small>G. Avelino、L. Passos、A. Hora、M. T. Valente。2016年4月22日、arXiv:1604.06766。著者要旨の対象数・推定割合。変更履歴からの推定で、実際の退職試験ではない。</small></li>
+</ol>
+<nav class="pager" aria-label="ページ移動"><a href="#sources">← 前へ</a> <a href="#contents">目次</a> </nav></section>
 </main>
 <script>
-(function(){
+(() => {
   'use strict';
-  const pages=Array.from(document.querySelectorAll('main > section[data-slide-id]'));
-  function current(){
-    let i=0;
-    for(let k=0;k<pages.length;k++){if(pages[k].getBoundingClientRect().top<=24)i=k;else break}
-    if(window.scrollY>0&&window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3)i=pages.length-1;
-    return i;
-  }
-  document.addEventListener('keydown',e=>{
-    if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||
-       (e.target instanceof Element&&e.target.closest('input,textarea,select,[contenteditable],a,button,.table-wrap')))return;
-    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
-    e.preventDefault();
-    const i=Math.max(0,Math.min(pages.length-1,current()+(e.key==='ArrowRight'?1:-1)));
-    pages[i].scrollIntoView({block:'start',behavior:'auto'});
+  const pages = [...document.querySelectorAll('main > section[data-slide-id]')];
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        (event.target instanceof Element && event.target.closest('a, summary, .diagram, button, input, textarea, select, [contenteditable]'))) return;
+    const movement = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!movement) return;
+    let current = 0;
+    for (let i = 1; i < pages.length && pages[i].getBoundingClientRect().top <= 24; i++) current = i;
+    const next = Math.max(0, Math.min(pages.length - 1, Math.max(0, current) + movement));
+    event.preventDefault();
+    pages[next].scrollIntoView({block:'start', behavior:'auto'});
   });
 })();
 </script>
-</body>
-</html>
+</body></html>

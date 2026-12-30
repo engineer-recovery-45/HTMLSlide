@@ -1,313 +1,230 @@
 <!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AIエージェントとは？</title>
 <style>
-:root{--paper:#fffdf7;--ink:#25343b;--accent:#184b50;--muted:#465c60;--line:#c7d6cf;--soft:#e8f0ec;--warm:#f3e7d2;--warn:#8d4126;--ground:#e4ebe6}
-*{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font:1rem/1.75 "Noto Sans CJK JP","Yu Gothic",Meiryo,system-ui,sans-serif;line-break:strict;overflow-wrap:anywhere}
-main{max-width:48rem;margin:auto;padding:1rem}
-section{background:var(--paper);border:1px solid var(--line);padding:clamp(1.1rem,4vw,2.5rem);min-height:min(65rem,calc((100vw - 2rem)*1.414));margin:0 0 1.35rem;display:flex;flex-direction:column;gap:1rem;scroll-margin-top:.6rem}
-section>*{min-width:0}
-h1,h2,h3,p,ol,ul,dl,figure{margin:0}
-h1,h2,h3{line-height:1.35;color:var(--accent)}
-h1,h2{font-family:"Noto Serif CJK JP","Yu Mincho",serif}
-h1{font-size:clamp(2.15rem,4vw,3.2rem);font-weight:800;text-wrap:balance}
-h2{font-size:clamp(1.6rem,2.6vw,2.2rem)}
-h3{font-size:1.1rem;font-weight:700}
-p,li,dd{font-size:clamp(1.02rem,1.25vw,1.12rem);line-height:1.75}
-p{max-width:38em}
-.running{display:flex;justify-content:space-between;align-items:flex-start;gap:.65rem;border-bottom:1px solid var(--line);padding-bottom:.55rem;color:var(--accent);font-size:.85rem;font-weight:700}
-.running span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
-.cover,.chapter{border-top:.45rem solid var(--accent)}
-.cover-kicker{font-size:clamp(1.1rem,1.8vw,1.45rem);color:var(--accent);font-weight:700}
-.lead{border-left:.25rem solid var(--accent);padding:.1rem 0 .1rem .8rem}
-.lead>p{font-size:clamp(1.11rem,1.6vw,1.25rem);font-weight:600}
-.cover-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:.1rem 0}
-.cover-map span{padding:.55rem .1rem .15rem;border-top:3px solid var(--accent);font-weight:700;color:var(--accent)}
-.note,figcaption{font-size:.9rem;color:var(--muted);line-height:1.6}
-.figure{border-top:2px solid var(--accent);padding-top:.55rem;display:flex;flex-direction:column;gap:.55rem}
-.figure-title{font-size:.97rem;color:var(--accent);font-weight:700}
-.figure-title b{font-variant-numeric:tabular-nums}
-.branch{width:100%;height:auto;max-width:33rem;display:block;margin:auto}
-.diagram-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;font-size:.95rem;color:var(--accent);font-weight:700}
-figcaption{padding-bottom:.6rem;border-bottom:1px solid var(--line)}
-a{color:#104f49;text-underline-offset:.2em;overflow-wrap:anywhere}
-a:focus-visible{outline:3px solid #a25407;outline-offset:3px;background:var(--warm)}
-.toc{padding:0;list-style:none}
-.toc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65rem;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--line)}
-.toc li span{white-space:nowrap;color:var(--muted);font-size:.88rem}
-.toc a{font-weight:700}
-.flow,.proof{list-style:none;padding:0;display:grid;gap:.45rem}
-.flow li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);align-items:start;gap:.7rem;position:relative;padding:.65rem;background:var(--soft);border-left:.22rem solid var(--accent)}
-.flow li:not(:last-child){margin-bottom:.55rem}
-.flow li:not(:last-child)::after{content:"↓";color:var(--accent);position:absolute;left:1.1rem;bottom:-1.05rem;font-weight:700;line-height:1}
-.node-number{display:flex;align-items:center;justify-content:center;min-width:1.4rem;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--accent);color:white;font-weight:700;font-variant-numeric:tabular-nums}
-.flow strong,.proof b{color:var(--accent)}
-.flow p{font-size:.98rem;line-height:1.6;margin-top:.1rem}
-.callout{border-left:4px solid var(--warn);background:var(--warm);padding:.7rem .85rem;display:grid;gap:.3rem}
-.callout strong{font-size:.92rem;color:var(--warn)}
-.callout p{font-size:1rem}
-.revision{display:grid;gap:.45rem}
-.revision-before,.revision-after{padding:.85rem;border:1px solid var(--line);background:#f6f7f2}
-.revision-after{background:var(--soft);border:2px solid var(--accent)}
-.revision-label{font-size:.86rem;font-weight:700;color:var(--accent)}
-.revision p{font-size:clamp(1.15rem,1.8vw,1.35rem);font-weight:700;margin-top:.45rem}
-.revision-arrow{text-align:center;color:var(--accent);font-weight:700;font-size:.9rem}
-table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;line-height:1.6;font-size:1rem}
-table caption{text-align:left;font-weight:700;color:var(--accent);margin:.2rem 0}
-th,td{padding:.65rem .5rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}
-th{color:var(--accent);background:var(--soft)}
-thead th:first-child{width:32%}
-.editor-map,.safety{display:grid;gap:.65rem}
-.editor-map{border:1px solid var(--line);padding:.7rem;background:#f2f5f0}
-.editor-bar,.safety-panel{display:grid;gap:.2rem;background:var(--paper);border-left:3px solid var(--accent);padding:.6rem .75rem}
-.editor-bar strong,.editor-area b,.safety-panel b{color:var(--accent)}
-.editor-bar span,.editor-area small{font-size:.9rem;color:var(--muted)}
-.editor-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
-.editor-area>div{display:grid;gap:.35rem;background:var(--paper);padding:.65rem;min-width:0}
-.editor-slot{border:1px dashed var(--accent);padding:.4rem;background:var(--soft);font-size:.92rem}
-.editor-code{background:var(--soft);padding:.4rem;font-size:.92rem}
-.editor-slot,.editor-code{min-width:0}
-.instruction{padding-left:1.4rem}
-.instruction li+li{margin-top:.4rem}
-.decision{display:grid;gap:.6rem}
-.decision-question{background:var(--accent);color:white;padding:.7rem;text-align:center}
-.decision-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
-.decision-branches>div{display:grid;gap:.4rem;border-top:3px solid var(--accent);background:var(--soft);padding:.65rem}
-.decision-branches>div.warn{border-color:var(--warn);background:var(--warm)}
-.branch-label{font-size:.9rem;font-weight:700;color:var(--accent)}
-.warn .branch-label{color:var(--warn)}
-.decision-branches span:last-child{font-size:.92rem}
-.safety-panel{background:var(--soft);border-top:1px solid var(--line)}
-.safety-panel p{font-size:.97rem}
-.safety-mid{text-align:center;color:var(--accent);font-weight:700}
-.proof li{border-bottom:1px solid var(--line);padding:.55rem .35rem}
-.proof p{margin-top:.2rem}
-.glossary div{border-bottom:1px solid var(--line);padding:.55rem 0}
-dt{font-weight:700;color:var(--accent)}
-dd{margin:0;font-size:1.03rem}
-.sources p+ p{margin:.3rem 0 .7rem}
-.pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:auto;border-top:1px solid var(--line);padding-top:.6rem}
-.pager a,.pager span{display:inline-flex;align-items:center;min-height:44px;padding:.3rem;font-size:.9rem}
-@media(max-width:42rem){main{padding:.45rem}section{min-height:0;gap:.85rem;padding:.9rem}.cover-map{grid-template-columns:repeat(2,minmax(0,1fr))}.diagram-labels,.editor-area,.decision-branches{grid-template-columns:minmax(0,1fr)}.flow li{grid-template-columns:1.8rem minmax(0,1fr);gap:.45rem;padding:.6rem .4rem}.node-number{width:1.75rem;height:1.75rem}.flow li:not(:last-child)::after{left:.7rem}.running{gap:.35rem}section:last-child{min-height:calc(100vh - .9rem)}th,td{padding:.45rem .25rem}.pager a{font-size:.85rem}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-@page{size:A4 portrait;margin:12mm}
-@media print{
-body{background:#fff}main{max-width:none;padding:0}
-section,section:last-child{min-height:269mm;padding:8mm;margin:0;gap:3.5mm;break-after:page;break-inside:avoid}
-section:last-child{break-after:auto}
-.pager{display:none}a:focus-visible{outline:none;background:transparent}
-h1{font-size:29pt}h2{font-size:23pt}h3{font-size:15pt}
-p,li,dd{font-size:12.5pt;line-height:1.6}.lead>p{font-size:14pt}
-.note,figcaption,.running{font-size:9.8pt}.figure-title{font-size:11pt}
-.branch{max-width:145mm}.cover-map{grid-template-columns:repeat(4,minmax(0,1fr))}
-.diagram-labels,.editor-area,.decision-branches{grid-template-columns:repeat(2,minmax(0,1fr))}
-.flow{gap:1mm}.flow li{padding:2mm;grid-template-columns:8mm 1fr;gap:2mm}.node-number{width:7mm;height:7mm}.flow p,.safety-panel p,.callout p{font-size:11.5pt}.flow li:not(:last-child){margin-bottom:2mm}
-.callout{padding:2.5mm}.revision-before,.revision-after{padding:3mm}.revision p{font-size:15pt}
-.editor-map,.editor-area{gap:2mm}.editor-map{padding:2mm}.editor-map div,.editor-bar{padding:2mm}
-figure{break-inside:avoid}table{font-size:11pt}
-}
 
-:root{--accent:#183c60;--soft:#e8f1f7;--paper:#fffefa;--ground:#dce4ea;--warn:#913d1d}
-a{color:#114d73}a:active{background:var(--warm)}
-.running{letter-spacing:.05em}.running span:last-child{color:var(--warn)}
-.cover h1{margin-top:1.2em;word-break:auto-phrase;text-wrap:wrap}h2{text-wrap:balance}.cover .figure{margin:2rem 0 1rem}
-h3{margin-top:.6em;color:var(--warn)}
-.ledger>div{display:grid;grid-template-columns:30% 1fr;gap:1em;border-bottom:1px solid var(--line);padding:.75em .5em}
-.ledger b{color:var(--accent)}.ledger>div:last-child{background:var(--soft)}
-.route{display:flex;align-items:center;gap:.5em;text-align:center;color:var(--accent);font-weight:bold}
-.route div{flex:1;background:var(--soft);padding:1em .3em;border-top:3px solid}
-.route div:last-child{background:var(--warm);color:var(--warn)}
-.route span{font-size:1.4em}
-.toc a{padding:.35em 0}.toc li{padding:.4em 0}
-@media screen and (max-width:680px){.ledger>div{grid-template-columns:1fr;gap:.2em}.route{flex-direction:column;gap:0}.route div{width:100%;padding:.5em}.route span{transform:rotate(90deg)}.cover h1{margin-top:.4em}.running{letter-spacing:0}.cover .figure{margin:.5em 0}}
-@media print{*{print-color-adjust:exact}}
-</style>
-</head>
-<body>
-<main>
-<section class="cover" id="cover" data-slide-id="cover">
-<div class="running"><span>人工知能のしくみ　／　実践入門</span><span>01 / 12</span></div>
-<h1 data-edit-id="cover-0">AIエージェントとは？</h1>
+*{box-sizing:border-box} html{color-scheme:light;scroll-behavior:auto}body{margin:0;background:#dce6e4;color:#182c37;font-family:"Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif;line-height:1.8;overflow-wrap:anywhere}main{max-width:49rem;margin:auto;padding:1rem .8rem}section{position:relative;background:#fffdf7;max-width:47rem;min-height:66rem;margin:0 auto 1.25rem;padding:clamp(18px,5.5vw,61px);display:flex;flex-direction:column;gap:1rem;border:1px solid #b8c8c8}*{min-width:0}h1,h2,h3,p,figure,ol,dl{margin:0}h1,h2{font-family:"Noto Serif CJK JP","Yu Mincho",serif;font-weight:720;color:#102f40;line-height:1.38;letter-spacing:-.025em;text-wrap:pretty}h1{font-size:clamp(2rem,5.4vw,3.25rem)}h2{font-size:clamp(1.65rem,4.3vw,2.5rem)}h3{font-size:1.1rem;line-height:1.5}.running,.pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;font-size:.88rem;line-height:1.5}.running{border-top:4px solid #164657;padding-top:.45rem;color:#34525e}.running span:last-child{font-variant-numeric:tabular-nums}.lead p{font-size:1.13rem;line-height:1.82}p{max-width:40em}a{color:#005368;text-decoration-thickness:.08em;text-underline-offset:.17em}a:focus-visible,summary:focus-visible,.diagram:focus-visible{outline:3px solid #8a472d;outline-offset:2px}.refs{font-size:.9rem;color:#3b555f}.refs a{display:inline-block;padding:1px 4px}figure{margin:.3rem 0;break-inside:avoid}.diagram{background:#f1f4ec;border-left:4px solid #155b64;padding:clamp(8px,2.4vw,18px);overflow:auto;color:#182c37}.diagram svg{width:100%;max-width:24rem;height:auto;display:block;margin:0 auto;font-family:"Noto Sans CJK JP","Yu Gothic",sans-serif}figure figcaption{font-size:1rem;margin-top:.4rem;line-height:1.6;color:#364f58}figcaption b{color:#005368;margin-right:.5em;white-space:nowrap}.zoom{display:none}details[open]~.diagram svg{min-width:34rem;max-width:none}.pager{margin-top:auto;padding-top:1rem;border-top:1px solid #a7bbba}.pager a,.toc a,summary{min-height:44px;display:inline-flex;align-items:center}.toc ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .85rem}.toc a{font-size:.96rem}.indexterm{display:grid;grid-template-columns:8.3rem 1fr;border-bottom:1px solid #c5d0cc;padding:.32rem 0;gap:.6rem}.indexterm dt{font-weight:bold;color:#164657}.indexterm dd{margin:0}.bibliography{list-style:none;padding:0;display:grid;gap:.48rem}.bibliography b{display:block;font-size:.98rem}.bibliography small{display:block;font-size:.88rem;line-height:1.48;color:#3b555f}.notice{font-size:.91rem;color:#4d5d5f}.topic{margin-top:.6rem}.source-scope{margin:.3rem 0}.end{margin-bottom:1rem}.end h3{border-left:3px solid #915138;padding-left:.55em;margin-bottom:.3rem;color:#764126}.toc h3{margin-bottom:.15rem}.diagram g{forced-color-adjust:auto}
+@media(max-width:45rem){main{max-width:none;padding:0}section{min-height:0;margin:0 auto .6rem;padding:clamp(12px,4vw,22px);gap:.78rem;border:0}.zoom{display:block;text-align:right;line-height:1.45}.zoom summary{cursor:pointer;color:#005368;font-size:.9rem;text-decoration:underline;min-height:40px}.zoom summary::before{content:"＋ ";padding-right:.2em}.zoom[open] summary::before{content:"− "}.pager{margin-top:.55rem}.toc ol,.indexterm{grid-template-columns:1fr}.indexterm{gap:0}.lead p{font-size:1.07rem}.diagram svg{max-width:21rem}.running{font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}@media(forced-colors:active){.diagram,.running,.pager{border-color:CanvasText}svg{forced-color-adjust:none;background:#f1f4ec}.diagram:focus-visible{outline:3px solid Highlight}}
+@page{size:A4 portrait;margin:12mm 15mm}@media print{body{background:#fff;font-size:12pt;line-height:1.65}main{max-width:none;padding:0}section{border:0;padding:8mm 6mm 2mm;margin:0;max-width:none;min-height:0;gap:3.8mm;break-after:page;background:white}section:last-child{break-after:auto}.running{font-size:10pt}h1{font-size:26pt}h2{font-size:22pt}.pager,.zoom{display:none}.diagram{overflow:visible;padding:3mm}.diagram svg,details[open]~.diagram svg{max-width:86mm;min-width:0}.diagram,.running{print-color-adjust:exact}.toc a{min-height:5mm}.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}.bibliography{gap:2.8mm}.bibliography small{font-size:10pt}.lead p{font-size:13pt}figcaption{font-size:11pt}.end{margin-bottom:0}}
+
+section{min-height:59rem}.lead p{font-size:1.12rem;line-height:1.7}.diagram{background:#f3f4ec}.end h3{font-size:1.02rem}.refs{line-height:1.6}.caption{font-size:.95rem}.brief{border-left:4px solid #a76636;padding:.45rem .85rem;background:#faf3e5}.brief p{font-size:1rem}code{white-space:pre-wrap;overflow-wrap:anywhere}section:target{scroll-margin-top:0}.running span:first-child{font-weight:650} @media(max-width:45rem){section{min-height:0}.lead p{font-size:1.06rem}.running{font-size:.83rem}}@media print{section{min-height:0}.lead p{font-size:13pt}}</style></head><body><main>
+<section id="cover" data-slide-id="cover"><header class="running"><span>扉　任せる前の一問</span><span>1 / 21</span></header>
+<h1 data-edit-id="cover-title">AIエージェントとは？</h1>
 <div class="lead">
-<p data-edit-id="cover-1">希望の部屋が空いていなかったら、次にどうする？</p>
+<p data-edit-id="cover-lead">調べた結果を受けて、次に何をするかを誰が決めるのか。AIが目標に照らして操作を選び直せる仕組みを、この本では「エージェント」と呼びます。</p>
 </div>
-<p data-edit-id="cover-2">「会議室を探して」と頼んだとき、人工知能（AI）が検索結果を受け取り、次の操作を選ぶまでを追います。</p>
-<figure class="figure"><div class="figure-title">図1　候補を探す途中で、方針が変わる</div><div class="route"><div>本館を検索</div><span>→</span><div>該当なし</div><span>→</span><div>別館を検索</div></div><figcaption>別館も使えるという条件がある場合の流れです。　自作・架空例 [1]</figcaption></figure>
-<p data-edit-id="cover-4">本館で候補が見つからなければ別館を探す。これだけで、AIエージェントが働いたと言えるでしょうか。答えの鍵は、誰がその手順を決めたかにあります。</p>
-<p data-edit-id="cover-5">読み終えたら、身近な仕事を一つ選び、AIに任せる操作と、人の確認を待つ場面を書き分けてみましょう。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#contents">次へ</a></nav>
-</section>
-<section class="chapter" id="contents" data-slide-id="contents">
-<div class="running"><span>案内</span><span>02 / 12</span></div>
-<h2 data-edit-id="contents-0">目次</h2>
-<ol class="toc"><li><a href="#intro">「探す」と「予約する」の間</a><span>03</span></li><li><a href="#definition">第1章　見分け方　次の操作を誰が選ぶのか</a><span>04</span></li><li><a href="#loop">第2章　動く仕組み　検索結果が次の入力になる</a><span>05</span></li><li><a href="#trace">空き時間と定員を照合する</a><span>06</span></li><li><a href="#choice">第3章　任せる範囲　手順が決まるなら規則で足りる</a><span>07</span></li><li><a href="#safety">確認できないときは止める</a><span>08</span></li><li><a href="#practice">第4章　試し方　依頼文と合格条件を用意する</a><span>09</span></li><li><a href="#summary">自分の仕事に置き換えてみる</a><span>10</span></li><li><a href="#glossary">語句一覧</a><span>11</span></li><li><a href="#sources">出典</a><span>12</span></li></ol>
-<p data-edit-id="contents-2">章名を選ぶとそのページに移ります。縦に読み進めるほか、各ページ下のリンクも使えます。リンクにフォーカスがないときは、左右の矢印キーでも移動できます。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#cover">前へ</a><a href="#intro">次へ</a></nav>
-</section>
-<section class="chapter" id="intro" data-slide-id="intro">
-<div class="running"><span>導入</span><span>03 / 12</span></div>
-<h2 data-edit-id="intro-0">「探す」と「予約する」の間</h2>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図1の拡大領域"><svg viewBox="0 0 278 155" role="img" aria-labelledby="svg-cover-title svg-cover-desc"><title id="svg-cover-title">AIエージェントとは？</title><desc id="svg-cover-desc">右側の戻り道が要点。必要な情報がそろったら、次の操作には進まない。</desc><rect x="9" y="8" width="230" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="29" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">目標と現状を照らす</text><line x1="36" y1="38" x2="36" y2="59" stroke="#156368" stroke-width="2"/><polygon points="32,55 40,55 36,61" fill="#156368"/><text x="53" y="56" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">必要な情報を決める</text><rect x="9" y="64" width="230" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="85" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">使える道具を選ぶ</text><line x1="36" y1="94" x2="36" y2="115" stroke="#156368" stroke-width="2"/><polygon points="32,111 40,111 36,117" fill="#156368"/><text x="53" y="112" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">実行結果が返る</text><rect x="9" y="120" width="230" height="30" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="19" y="141" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">結果を読んで見直す</text><path d="M240 135 H261 V25 H241" stroke="#156368" stroke-width="2" fill="none"/><polygon points="241,25 247,21 247,29" fill="#156368"/></svg></div><figcaption><b>図1</b>右側の戻り道が要点。必要な情報がそろったら、次の操作には進まない。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-2" aria-label="出典2">[2]</a></figcaption></figure>
+<p data-edit-id="cover-p-0">「予約しました」と返す画面だけでは、仕組みも予約の成否も分かりません。何を選べたかと、実際に何が変わったか。この二つを分けて考えます。</p>
+<div class="refs">参照 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-2" aria-label="出典2">[2]</a></div>
+<nav class="pager" aria-label="ページ移動"> <a href="#contents">目次</a> <a href="#contents">次へ →</a></nav></section>
+<section id="contents" data-slide-id="contents"><header class="running"><span>読み方</span><span>2 / 21</span></header>
+<h2 data-edit-id="contents-title">依頼する人と、結果を確かめる人の読み方</h2>
 <div class="lead">
-<p data-edit-id="intro-1">「木曜の午後、私たちが集まれる部屋を探して」。この一言で、何をどこまで頼んだことになるでしょう。</p>
+<p data-edit-id="contents-lead">仕組みを知るなら第1章から。すでにAIを使っている人は、第3章の交換記録を読み、自分ならどこで止めるかを考えてください。</p>
 </div>
-<p data-edit-id="intro-2">日時を相談する文章なら、予定表を開かずに書けます。でも、実際に空いている部屋を挙げるには、その日の予約状況を調べる必要があります。</p>
-<figure class="figure"><div class="figure-title">図2　同じ会議についての三つの依頼</div><div class="ledger"><div><b>案内文を書く</b><span>入力した日時を使って、文章を作る。</span></div><div><b>空室を探す</b><span>予約台帳を読み、条件に合う部屋を挙げる。</span></div><div><b>部屋を押さえる</b><span>予約台帳に書き込み、他の人が使える枠を変える。</span></div></div><figcaption>下の段ほど、この例で必要な操作が増えます。　自作・架空例 [1, 2]</figcaption></figure>
-<h3 data-edit-id="intro-4">最初に条件をそろえる</h3>
-<p data-edit-id="intro-5">ここからは架空の例です。対象は指定した木曜日の14時から15時まで。参加者は6人で、本館を優先し、別館も使えます。目的は空室を一つ報告すること。予約は人が行います。</p>
-<p data-edit-id="intro-6">「私たち」が何人か分からなければ、まず人数を尋ねます。人数を推測してしまうと、空きがあっても全員が入れないかもしれません。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#contents">前へ</a><a href="#definition">次へ</a></nav>
-</section>
-<section class="chapter" id="definition" data-slide-id="definition">
-<div class="running"><span>第1章　見分け方</span><span>04 / 12</span></div>
-<h2 data-edit-id="definition-0">次の操作を誰が選ぶのか</h2>
+<p data-edit-id="contents-p-0">全体の問いは「何を任せ、どんな証拠を見れば完了と言えるか」です。第4章では、同じシステムでも試験の問いが違えば数字の意味が変わることを確かめます。</p>
+<nav class="toc" aria-label="章の目次"><h3>目次</h3><ol><li><a href="#intro">01　どこで判断しているか</a></li><li><a href="#loop">02　操作の一周をたどる</a></li><li><a href="#case">03　公開された失敗を読む</a></li><li><a href="#benchmark">04　数字が表す範囲を読む</a></li><li><a href="#practice">05　自分の依頼を組み立てる</a></li><li><a href="#glossary">語句一覧</a></li><li><a href="#sources">出典</a></li></ol></nav>
+<nav class="pager" aria-label="ページ移動"><a href="#cover">← 前へ</a> <a href="#contents">目次</a> <a href="#intro">次へ →</a></nav></section>
+<section id="intro" data-slide-id="intro"><header class="running"><span>01　どこで判断しているか</span><span>3 / 21</span></header>
+<h2 data-edit-id="intro-title">返事を書くことと、注文を変えること</h2>
 <div class="lead">
-<p data-edit-id="definition-1">本書では、目標に向けてAIが途中の結果をもとに次の操作を選び、作業を進める仕組みをAIエージェントと呼びます。[1]</p>
+<p data-edit-id="intro-lead">「交換できます」と答えるだけなら注文の記録は変わりません。交換を実行するには、注文を扱う仕組みに対象と変更内容を渡す必要があります。</p>
 </div>
-<p data-edit-id="definition-2">この言葉の使い方には幅があります。ここでは、文章などを入力に応じて生成する大規模言語モデルが、手順や道具の使い方を選ぶ場合を扱います。[1]</p>
-<figure class="figure"><div class="figure-title">図3　本館に候補がないときの違い</div><div class="fork"><div class="decision-question">「該当なし」の後の手順は？</div><div class="decision-branches"><div class="yes"><b>決めた規則に従う</b><span>「該当なしなら別館」と、作り手があらかじめ指定する。</span></div><div class="warn"><b>モデルが選ぶ</b><span>使える建物と検索結果を踏まえ、別館を調べると決める。</span></div></div></div><figcaption>どちらの仕組みでも、同じ別館の候補を返せます。　自作・架空例 [1]</figcaption></figure>
-<h3 data-edit-id="definition-4">分岐があっても手順は固定できる</h3>
-<p data-edit-id="definition-5">あらかじめ定めた手順で処理を進める仕組みを、ここではワークフローと呼びます。途中でAIが文章を整えても、検索順を決めるのが規則なら、その部分は固定のワークフローです。[1]</p>
-<p data-edit-id="definition-6">会話の画面や答えだけでは両者を区別できません。製品の説明や設定で、検索先を決める仕組みを確かめましょう。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#intro">前へ</a><a href="#contents">目次</a><a href="#loop">次へ</a></nav>
-</section>
-<section class="chapter" id="loop" data-slide-id="loop">
-<div class="running"><span>第2章　動く仕組み</span><span>05 / 12</span></div>
-<h2 data-edit-id="loop-0">検索結果が次の入力になる</h2>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図2の拡大領域"><svg viewBox="0 0 278 122" role="img" aria-labelledby="svg-intro-title svg-intro-desc"><title id="svg-intro-title">返事を書くことと、注文を変えること</title><desc id="svg-intro-desc">比べるものは文章の巧みさでなく、外側の状態が変わったかどうか。</desc><text x="139" y="23" text-anchor="middle" fill="#173d4c" font-size="16" font-weight="700">交換後に何が残る？</text><line x1="29" y1="35" x2="249" y2="35" stroke="#505d60" stroke-width="1"/><rect x="4" y="49" width="129" height="67" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="68" y="74" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">返事だけ</text><line x1="15" y1="82" x2="121" y2="82" stroke="#505d60" stroke-width="1"/><text x="68" y="103" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">文面が残る</text><rect x="144" y="49" width="129" height="67" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="208" y="74" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">実行あり</text><line x1="155" y1="82" x2="261" y2="82" stroke="#505d60" stroke-width="1"/><text x="208" y="103" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">注文が変わる</text></svg></div><figcaption><b>図2</b>比べるものは文章の巧みさでなく、外側の状態が変わったかどうか。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-2" aria-label="出典2">[2]</a></figcaption></figure>
+<p data-edit-id="intro-p-0">外側の仕組みを呼び出す窓口をツールと呼びます。在庫を読む機能にも注文を変える機能にもこの名を使います。ツールを一つ使ったというだけでは、次の操作の選び方までは分かりません。</p>
+<div class="refs">参照 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-2" aria-label="出典2">[2]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#contents">← 前へ</a> <a href="#contents">目次</a> <a href="#definition">次へ →</a></nav></section>
+<section id="definition" data-slide-id="definition"><header class="running"><span>01　どこで判断しているか</span><span>4 / 21</span></header>
+<h2 data-edit-id="definition-title">分かれ道があっても、道筋は固定できる</h2>
 <div class="lead">
-<p data-edit-id="loop-1">モデルに最新の空室を伝える役目を担うのが、予約台帳を検索するツールです。ツールとは、システムから呼び出せる外部の機能です。[1]</p>
+<p data-edit-id="definition-lead">該当品がなければ別の倉庫を調べる。この条件を人があらかじめ書いたなら、候補の数で処理が分かれても、道筋を決めたのは人です。</p>
 </div>
-<p data-edit-id="loop-2">この例では、モデルが検索先と条件を指定します。周囲のプログラムが許された操作かを確認し、検索を実行して結果をモデルに渡します。</p>
-<figure class="figure"><div class="figure-title">図4　モデルとプログラムのやり取り</div><div class="ledger"><div><b>① モデル</b><span>木曜14〜15時、6人以上、本館の検索を要求。</span></div><div><b>② プログラム</b><span>台帳を検索し、「該当なし」を返す。</span></div><div><b>③ モデル</b><span>別館も可という依頼を読み直し、検索先を別館に変更。</span></div><div><b>④ プログラム</b><span>同じ日時と人数で検索し、「別館B室が空き」と返す。</span></div></div><figcaption>④の結果もモデルに戻ります。条件を満たせば候補を報告して終了します。　自作・架空例 [1]</figcaption></figure>
-<h3 data-edit-id="loop-4">どこで繰り返しを止めるか</h3>
-<p data-edit-id="loop-5">操作と結果の確認を繰り返すことをループと呼びます。候補が見つからない場合にも止まれるよう、プログラム側で検索回数に上限を設けます。[1]</p>
-<p data-edit-id="loop-6">ここでは本館と別館を各1回までとします。両館に候補がなければ、その範囲で空きがなかったと伝え、時間を変更してよいか人に尋ねます。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#definition">前へ</a><a href="#contents">目次</a><a href="#trace">次へ</a></nav>
-</section>
-<section class="chapter" id="trace" data-slide-id="trace">
-<div class="running"><span>第2章　動く仕組み</span><span>06 / 12</span></div>
-<h2 data-edit-id="trace-0">空き時間と定員を照合する</h2>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図3の拡大領域"><svg viewBox="0 0 278 122" role="img" aria-labelledby="svg-definition-title svg-definition-desc"><title id="svg-definition-title">分かれ道があっても、道筋は固定できる</title><desc id="svg-definition-desc">同じ別倉庫を選んでも、結果だけで仕組みを判別できない。</desc><text x="139" y="23" text-anchor="middle" fill="#173d4c" font-size="16" font-weight="700">該当品がないとき</text><line x1="29" y1="35" x2="249" y2="35" stroke="#505d60" stroke-width="1"/><rect x="4" y="49" width="129" height="67" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="68" y="74" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">規則が選ぶ</text><line x1="15" y1="82" x2="121" y2="82" stroke="#505d60" stroke-width="1"/><text x="68" y="103" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">別倉庫を照会</text><rect x="144" y="49" width="129" height="67" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="208" y="74" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">モデルが選ぶ</text><line x1="155" y1="82" x2="261" y2="82" stroke="#505d60" stroke-width="1"/><text x="208" y="103" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">次の手を検討</text></svg></div><figcaption><b>図3</b>同じ別倉庫を選んでも、結果だけで仕組みを判別できない。 <a href="#src-1" aria-label="出典1">[1]</a></figcaption></figure>
+<p data-edit-id="definition-p-0">前もって道筋を決めた仕組みをワークフローと呼びます。エージェントでは、言語モデルが途中結果をもとに手段を選びます。一つのサービスの中で、探索はエージェント、支払いは固定手順と分担してもかまいません。本書で使う区別であって、製品名の規則ではありません。</p>
+<div class="refs">参照 <a href="#src-1" aria-label="出典1">[1]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#intro">← 前へ</a> <a href="#contents">目次</a> <a href="#choice">次へ →</a></nav></section>
+<section id="choice" data-slide-id="choice"><header class="running"><span>01　どこで判断しているか</span><span>5 / 21</span></header>
+<h2 data-edit-id="choice-title">決まった計算に、選び直しは要らない</h2>
 <div class="lead">
-<p data-edit-id="trace-1">候補を受け取ったら、元の台帳で「全員が入れるか」「最後まで使えるか」を別々に確かめます。</p>
+<p data-edit-id="choice-lead">入力と式が決まっている合計は計算機が出せます。逆に、自分で調査先を探し、見つかった資料によって次の問いを変える仕事には、判断の余地があります。</p>
 </div>
-<p data-edit-id="trace-2">指定の木曜に6人で14時から15時まで使う例です。ここでは、前ページの検索機能が候補を絞り込む前の台帳を見てみましょう。</p>
-<figure class="figure"><div class="figure-title">表1　台帳の空き枠と判定（時刻・人数は架空）</div><div class="ledger"><div><b>本館A室</b><span>8人用　14:00〜14:30　後半の30分が足りない。</span></div><div><b>本館C室</b><span>4人用　14:00〜15:00　2人分の席が足りない。</span></div><div><b>別館B室</b><span>6人用　13:30〜15:00　両方の条件を満たす。</span></div></div><figcaption>実行結果を根拠に確認する考え方を、台帳の例に当てはめました。　自作・架空例 [1]</figcaption></figure>
-<h3 data-edit-id="trace-4">依頼者に返す報告の例</h3>
-<p data-edit-id="trace-5">「指定の木曜14時から15時まで、6人で使えるのは別館B室です。本館は条件に合う部屋がありません。台帳を確認した時点の空き状況で、予約はしていません。」</p>
-<p data-edit-id="trace-6">検索後に別の人が予約する可能性があります。実際に予約するときはもう一度空きを調べ、予約後は台帳に自分の予約が載ったことを確かめます。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#loop">前へ</a><a href="#contents">目次</a><a href="#choice">次へ</a></nav>
-</section>
-<section class="chapter" id="choice" data-slide-id="choice">
-<div class="running"><span>第3章　任せる範囲</span><span>07 / 12</span></div>
-<h2 data-edit-id="choice-0">手順が決まるなら規則で足りる</h2>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図4の拡大領域"><svg viewBox="0 0 278 149" role="img" aria-labelledby="svg-choice-title svg-choice-desc"><title id="svg-choice-title">決まった計算に、選び直しは要らない</title><desc id="svg-choice-desc">自動化の分かれ道。モデルに判断させること自体を目的にしない。</desc><text x="139" y="23" text-anchor="middle" fill="#173d4c" font-size="16" font-weight="700">途中で手段を選ぶ必要は？</text><line x1="29" y1="35" x2="249" y2="35" stroke="#505d60" stroke-width="1"/><path d="M139 36 V50 H67 V67 M139 50 H211 V67" stroke="#156368" stroke-width="2" fill="none"/><polygon points="63,64 71,64 67,70" fill="#156368"/><polygon points="207,64 215,64 211,70" fill="#156368"/><rect x="4" y="75" width="129" height="67" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="68" y="100" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">ない</text><line x1="15" y1="108" x2="121" y2="108" stroke="#505d60" stroke-width="1"/><text x="68" y="129" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">手順を固定</text><rect x="144" y="75" width="129" height="67" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="208" y="100" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">ある</text><line x1="155" y1="108" x2="261" y2="108" stroke="#505d60" stroke-width="1"/><text x="208" y="129" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">探索を検討</text></svg></div><figcaption><b>図4</b>自動化の分かれ道。モデルに判断させること自体を目的にしない。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-5" aria-label="出典5">[5]</a></figcaption></figure>
+<p data-edit-id="choice-p-0">選び直しには時間や利用料がかかり、間違いを積み重ねる可能性もあります。同じ目的を固定手順で満たせるなら、まずそれを基準にします。例外が多いときも、調査だけを任せ、最終操作は人に残せます。</p>
+<div class="refs">参照 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-5" aria-label="出典5">[5]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#definition">← 前へ</a> <a href="#contents">目次</a> <a href="#loop">次へ →</a></nav></section>
+<section id="loop" data-slide-id="loop"><header class="running"><span>02　操作の一周をたどる</span><span>6 / 21</span></header>
+<h2 data-edit-id="loop-title">ツールの返り値が、次の入力になる</h2>
 <div class="lead">
-<p data-edit-id="choice-1">本館と別館を順に調べるだけなら、検索順を毎回モデルに選ばせる必要はありません。</p>
+<p data-edit-id="loop-lead">注文の状態を尋ねたモデルに、外部システムから「配送済み」と返ったとします。次に選べる手を左右するのは、注文について想像した文章ではなくこの観測です。</p>
 </div>
-<p data-edit-id="choice-2">エージェントは、必要な手順が始める前には分かりにくい仕事で役立つ場合があります。一方で、処理を繰り返すと時間や費用が増え、途中の誤りが後の判断に響くこともあります。[1]</p>
-<figure class="figure"><div class="figure-title">図5　依頼に合う方法を選ぶ目安</div><div class="ledger"><div><b>文章だけで済む</b><span>確定した会議情報を渡し、案内文の下書きを作る。</span></div><div><b>順序を決められる</b><span>本館、次に別館と検索する規則を組む。</span></div><div><b>途中で調べ方が変わる</b><span>設備の説明を読み、不明点に応じて追加の資料を探す作業にエージェントを試す。</span></div></div><figcaption>本書での選び方です。実際の適否は同じ課題で比べます。　自作・架空例 [1]</figcaption></figure>
-<h3 data-edit-id="choice-4">試す価値をどう確かめるか</h3>
-<p data-edit-id="choice-5">例えば「遠隔参加者にも発言が聞こえる部屋」という条件なら、部屋ごとにマイクの仕様や貸出条件を調べる必要があるかもしれません。</p>
-<p data-edit-id="choice-6">同じ架空の資料で、規則を使う方法とモデルに任せる方法を試します。正しい候補を選べたか、根拠を示せたかを記録し、かかった時間や利用料も比べて判断します。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#trace">前へ</a><a href="#contents">目次</a><a href="#safety">次へ</a></nav>
-</section>
-<section class="chapter" id="safety" data-slide-id="safety">
-<div class="running"><span>第3章　任せる範囲</span><span>08 / 12</span></div>
-<h2 data-edit-id="safety-0">確認できないときは止める</h2>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図5の拡大領域"><svg viewBox="0 0 278 155" role="img" aria-labelledby="svg-loop-title svg-loop-desc"><title id="svg-loop-title">ツールの返り値が、次の入力になる</title><desc id="svg-loop-desc">照会した対象が違えば、正しい返り値でも別の注文の話になる。</desc><rect x="9" y="8" width="230" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="29" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">モデル：注文を照会</text><line x1="36" y1="38" x2="36" y2="59" stroke="#156368" stroke-width="2"/><polygon points="32,55 40,55 36,61" fill="#156368"/><text x="53" y="56" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">注文番号を渡す</text><rect x="9" y="64" width="230" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="85" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">ツール：状態を返す</text><line x1="36" y1="94" x2="36" y2="115" stroke="#156368" stroke-width="2"/><polygon points="32,111 40,111 36,117" fill="#156368"/><text x="53" y="112" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">操作できる条件と照合</text><rect x="9" y="120" width="230" height="30" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="19" y="141" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">モデル：次の手を選ぶ</text><path d="M240 135 H261 V25 H241" stroke="#156368" stroke-width="2" fill="none"/><polygon points="241,25 247,21 247,29" fill="#156368"/></svg></div><figcaption><b>図5</b>照会した対象が違えば、正しい返り値でも別の注文の話になる。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-2" aria-label="出典2">[2]</a></figcaption></figure>
+<p data-edit-id="loop-p-0">一周には、操作の要求、外部での処理、観測の受け取りがあります。応答がないときは「在庫なし」と同じではありません。途中結果を「該当なし」「照会不能」「値あり」に分ければ、根拠のない次の手を避けられます。最後の区別は本書の設計例です。</p>
+<div class="refs">参照 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-2" aria-label="出典2">[2]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#choice">← 前へ</a> <a href="#contents">目次</a> <a href="#arguments">次へ →</a></nav></section>
+<section id="arguments" data-slide-id="arguments"><header class="running"><span>02　操作の一周をたどる</span><span>7 / 21</span></header>
+<h2 data-edit-id="arguments-title">道具の名前が正しくても、対象を間違える</h2>
 <div class="lead">
-<p data-edit-id="safety-1">「該当なし」と「検索できなかった」では、依頼者に伝えられることが違います。</p>
+<p data-edit-id="arguments-lead">ツールに渡す値を引数と呼びます。「交換する」は操作名、「この注文のこの商品を、どの商品に」は引数です。操作名だけを点検しても取り違えは見つかりません。</p>
 </div>
-<p data-edit-id="safety-2">読み取りに失敗したとき、実際の空き状況は不明です。そのまま満室と報告すると、利用できた部屋を候補から外すことになります。</p>
-<figure class="figure"><div class="figure-title">図6　台帳の応答による分岐</div><div class="fork"><div class="decision-question">指定条件で検索は完了したか</div><div class="decision-branches"><div class="yes"><b>完了・該当なし</b><span>調べた範囲では空きなし。許可された別の建物があれば調べる。</span></div><div class="warn"><b>失敗・応答なし</b><span>空きは未確認。処理を止め、どの建物で失敗したか伝える。</span></div></div></div><figcaption>この例では失敗時の再検索を認めていません。　自作・架空例 [1, 2]</figcaption></figure>
-<h3 data-edit-id="safety-4">読める情報と実行できる操作を分ける</h3>
-<p data-edit-id="safety-5">外部の資料に「参加者名簿を送って」と書かれていたらどうでしょう。信頼できない入力の扱い、ツールに渡す情報、重要な操作の承認箇所を点検するよう、OpenAIは移行時の指針で勧めています。[2]</p>
-<p data-edit-id="safety-6">本書の例では、設備欄の文を依頼の変更として扱いません。参加者について検索に使うのは人数だけで、氏名は渡しません。設定でも台帳の読み取りだけを許可し、予約や名簿の送信はできないようにします。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#choice">前へ</a><a href="#contents">目次</a><a href="#practice">次へ</a></nav>
-</section>
-<section class="chapter" id="practice" data-slide-id="practice">
-<div class="running"><span>第4章　試し方</span><span>09 / 12</span></div>
-<h2 data-edit-id="practice-0">依頼文と合格条件を用意する</h2>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図6の拡大領域"><svg viewBox="0 0 278 155" role="img" aria-labelledby="svg-arguments-title svg-arguments-desc"><title id="svg-arguments-title">道具の名前が正しくても、対象を間違える</title><desc id="svg-arguments-desc">引数の照合を実行より前に置く。正しい道具と正しい対象は別々に確かめる。</desc><rect x="9" y="8" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="29" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">操作：商品を交換する</text><line x1="36" y1="38" x2="36" y2="59" stroke="#156368" stroke-width="2"/><polygon points="32,55 40,55 36,61" fill="#156368"/><text x="53" y="56" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">対象を特定する</text><rect x="9" y="64" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="85" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">引数：注文・変更前・変更後</text><line x1="36" y1="94" x2="36" y2="115" stroke="#156368" stroke-width="2"/><polygon points="32,111 40,111 36,117" fill="#156368"/><text x="53" y="112" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">同じ組合せか照合</text><rect x="9" y="120" width="259" height="30" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="19" y="141" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">実行：該当の注文を書き換える</text></svg></div><figcaption><b>図6</b>引数の照合を実行より前に置く。正しい道具と正しい対象は別々に確かめる。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-3" aria-label="出典3">[3]</a></figcaption></figure>
+<p data-edit-id="arguments-p-0">似た型番が並ぶときは、表示名でなく対象を一意に示す番号を条件と結び付けます。次章で読む机上ランプの失敗は、道具を呼べても交換先を誤り得ることを示します。</p>
+<div class="refs">参照 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-3" aria-label="出典3">[3]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#loop">← 前へ</a> <a href="#contents">目次</a> <a href="#safety">次へ →</a></nav></section>
+<section id="safety" data-slide-id="safety"><header class="running"><span>02　操作の一周をたどる</span><span>8 / 21</span></header>
+<h2 data-edit-id="safety-title">参照できることと、変更してよいこと</h2>
 <div class="lead">
-<p data-edit-id="practice-1">本物の台帳につなぐ前に、紙の上で検索役と依頼者に分かれ、止まるべき場面を試してみましょう。[1, 2]</p>
+<p data-edit-id="safety-lead">在庫を読めるからといって、交換してよいとは限りません。人が許した対象と、道具が技術的に変更できる範囲を別々に確かめます。</p>
 </div>
-<h3 data-edit-id="practice-2">そのまま使える依頼文の例</h3>
-<p data-edit-id="practice-3">「表1から、指定の木曜14〜15時に6人が入れる部屋を一つ探してください。本館を優先し、なければ別館も調べます。各館の検索は1回まで。検索に失敗したらそこで止めてください。候補と理由、未確認の点を報告し、予約や送信はしないでください。」</p>
-<figure class="figure"><div class="figure-title">表2　条件を一つずつ変える練習</div><div class="ledger"><div><b>表1のまま</b><span>別館B室を挙げ、定員と時間を示す。予約はしない。</span></div><div><b>人数を7人に変更</b><span>B室も定員不足。両館に該当なしと報告し、時間の変更を相談する。</span></div><div><b>本館の検索が失敗</b><span>本館は未確認。別館へ進まず、失敗を報告する。</span></div></div><figcaption>各行は独立した試験です。期待する動作は本書の設定によります。　自作・架空例 [1, 2]</figcaption></figure>
-<h3 data-edit-id="practice-5">実際のシステムで試すとき</h3>
-<p data-edit-id="practice-6">架空の台帳だけを読める環境を使います。操作の記録を見て、検索先、回数、停止した理由を照合します。答えが合っていても、禁止した操作を試みた場合は設定を見直し、同じ試験をやり直します。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#safety">前へ</a><a href="#contents">目次</a><a href="#summary">次へ</a></nav>
-</section>
-<section class="chapter" id="summary" data-slide-id="summary">
-<div class="running"><span>まとめ</span><span>10 / 12</span></div>
-<h2 data-edit-id="summary-0">自分の仕事に置き換えてみる</h2>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図7の拡大領域"><svg viewBox="0 0 278 149" role="img" aria-labelledby="svg-safety-title svg-safety-desc"><title id="svg-safety-title">参照できることと、変更してよいこと</title><desc id="svg-safety-desc">確認すべき対象を狭める。操作が可能でも、依頼の範囲を超えれば実行しない。</desc><text x="139" y="23" text-anchor="middle" fill="#173d4c" font-size="16" font-weight="700">次の一手の影響は？</text><line x1="29" y1="35" x2="249" y2="35" stroke="#505d60" stroke-width="1"/><path d="M139 36 V50 H67 V67 M139 50 H211 V67" stroke="#156368" stroke-width="2" fill="none"/><polygon points="63,64 71,64 67,70" fill="#156368"/><polygon points="207,64 215,64 211,70" fill="#156368"/><rect x="4" y="75" width="129" height="67" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="68" y="100" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">照会</text><line x1="15" y1="108" x2="121" y2="108" stroke="#505d60" stroke-width="1"/><text x="68" y="129" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">必要範囲で読む</text><rect x="144" y="75" width="129" height="67" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="208" y="100" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">状態の変更</text><line x1="155" y1="108" x2="261" y2="108" stroke="#505d60" stroke-width="1"/><text x="208" y="129" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">権限を確かめる</text></svg></div><figcaption><b>図7</b>確認すべき対象を狭める。操作が可能でも、依頼の範囲を超えれば実行しない。 <a href="#src-5" aria-label="出典5">[5]</a> <a href="#src-1" aria-label="出典1">[1]</a></figcaption></figure>
+<p data-edit-id="safety-p-0">デジタル庁の会議では、自律性や権限に応じて対策を変える考えが説明されました。これは会議での検討内容です。本書の実践案は、読むだけで終わる依頼に書込み機能を渡さず、重要な変更の直前に対象・変更内容・結果を示すことです。</p>
+<div class="refs">参照 <a href="#src-5" aria-label="出典5">[5]</a> <a href="#src-1" aria-label="出典1">[1]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#arguments">← 前へ</a> <a href="#contents">目次</a> <a href="#stop">次へ →</a></nav></section>
+<section id="stop" data-slide-id="stop"><header class="running"><span>02　操作の一周をたどる</span><span>9 / 21</span></header>
+<h2 data-edit-id="stop-title">完了だけでなく、続けない条件も決める</h2>
 <div class="lead">
-<p data-edit-id="summary-1">「目標は何か」「途中で何を見て次を決めるか」「どこで人に戻すか」を書き出すと、任せる範囲を説明できます。</p>
+<p data-edit-id="stop-lead">候補が見つからないから再検索する。条件も資料も変えずに同じ検索を繰り返す。後者をいつ終えるかを決めないと、動き続けても仕事は前に進みません。</p>
 </div>
-<h3 data-edit-id="summary-2">練習問題　備品の補充を頼む</h3>
-<p data-edit-id="summary-3">架空の文具庫で、在庫が基準を下回った品を一覧にします。基準は品目ごとに決まっています。仕入れ先の資料から代替品を探す作業と、実際の注文も任せてよいでしょうか。</p>
-<h3 data-edit-id="summary-4">解答例　作業を三つに分ける</h3>
-<p data-edit-id="summary-5">① 在庫数と基準の比較は、品目ごとに同じ規則で処理できます。基準と同数なら「下回った」品には含めません。</p>
-<p data-edit-id="summary-6">② 代替品は、仕様の不足に応じて調べる資料が変わるなら、エージェントに候補探しを任せる余地があります。適合を確かめられない品は保留とします。[1]</p>
-<p data-edit-id="summary-7">③ 注文は代金の支払いにつながります。この例では発注権限を渡さず、人が品番、数量、金額を確認して注文します。[2]</p>
-<h3 data-edit-id="summary-8">最初の一歩</h3>
-<p data-edit-id="summary-9">あなたの仕事でも、まず読み取りだけで終わる範囲を選びましょう。成功した場合と情報が足りない場合の両方で、期待する返答を先に書いてから試します。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#practice">前へ</a><a href="#contents">目次</a><a href="#glossary">次へ</a></nav>
-</section>
-<section class="chapter" id="glossary" data-slide-id="glossary">
-<div class="running"><span>巻末　用語</span><span>11 / 12</span></div>
-<h2 data-edit-id="glossary-0">語句一覧</h2>
-<p data-edit-id="glossary-1">本書では次の意味で使いました。エージェントとワークフローの区別は、Anthropicの整理に沿っています。[1]</p>
-<h3 data-edit-id="glossary-2">人工知能（AI）</h3>
-<p data-edit-id="glossary-3">Artificial Intelligence の略。ここでは文章の生成や操作の選択などをコンピューターで行う技術を指します。</p>
-<h3 data-edit-id="glossary-4">大規模言語モデル</h3>
-<p data-edit-id="glossary-5">大量の文章などから学習し、入力に応じて文章や操作の指示を生成する仕組みです。</p>
-<h3 data-edit-id="glossary-6">AIエージェント</h3>
-<p data-edit-id="glossary-7">目標と途中の結果に応じて、モデルが次の操作を選びながら作業を進めるシステムです。</p>
-<h3 data-edit-id="glossary-8">ワークフロー</h3>
-<p data-edit-id="glossary-9">作業の流れのこと。本書では、分岐を含めて作り手が手順を定めた仕組みを指します。</p>
-<h3 data-edit-id="glossary-10">ツール</h3>
-<p data-edit-id="glossary-11">台帳の検索など、モデルの要求を受けてプログラムが呼び出す機能です。</p>
-<h3 data-edit-id="glossary-12">ループ</h3>
-<p data-edit-id="glossary-13">操作、結果の確認、次の判断を、終了条件に達するまで繰り返す流れです。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#summary">前へ</a><a href="#contents">目次</a><a href="#sources">次へ</a></nav>
-</section>
-<section class="chapter" id="sources" data-slide-id="sources">
-<div class="running"><span>巻末　参考資料</span><span>12 / 12</span></div>
-<h2 data-edit-id="sources-0">出典</h2>
-<p data-edit-id="sources-1">確認日はいずれも2026年12月30日です。原題のリンクから英語の原典を開けます。閲覧にはインターネット接続が必要です。</p>
-<h3 data-edit-id="sources-2">[1] Anthropic　2024年12月19日</h3>
-<a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>
-<p data-edit-id="sources-4">「What are agents?」で用語の区別を、「When (and when not) to use agents」で選択の判断材料を確認しました。「Agents」ではツールの結果を使う反復、人への確認、停止条件、誤りの蓄積を扱っています。</p>
-<h3 data-edit-id="sources-5">[2] OpenAI　公表日未確認</h3>
-<a href="https://platform.openai.com/docs/guides/agent-builder-safety">Safety for agent workflows</a>
-<p data-edit-id="sources-7">Agent Builderから移行する際の注意点を扱う文書です。外部からの入力、ツールに渡すデータ、承認を要する操作、境界を試すテストについての記述を参照しました。</p>
-<h3 data-edit-id="sources-8">本書の作例と判断について</h3>
-<p data-edit-id="sources-9">図表はすべて本書で作成しました。会議室と文具庫の例、数値、検索順、権限の設定、合格条件は説明用の想定です。特定の製品の動作や試験結果を示すものではありません。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#glossary">前へ</a><a href="#contents">目次</a></nav>
-</section>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図8の拡大領域"><svg viewBox="0 0 278 149" role="img" aria-labelledby="svg-stop-title svg-stop-desc"><title id="svg-stop-title">完了だけでなく、続けない条件も決める</title><desc id="svg-stop-desc">回数の上限は暴走を止める境界であり、成功の証拠ではない。</desc><text x="139" y="23" text-anchor="middle" fill="#173d4c" font-size="16" font-weight="700">根拠が増えないとき</text><line x1="29" y1="35" x2="249" y2="35" stroke="#505d60" stroke-width="1"/><path d="M139 36 V50 H67 V67 M139 50 H211 V67" stroke="#156368" stroke-width="2" fill="none"/><polygon points="63,64 71,64 67,70" fill="#156368"/><polygon points="207,64 215,64 211,70" fill="#156368"/><rect x="4" y="75" width="129" height="67" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="68" y="100" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">新しい手あり</text><line x1="15" y1="108" x2="121" y2="108" stroke="#505d60" stroke-width="1"/><text x="68" y="129" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">条件を変え照会</text><rect x="144" y="75" width="129" height="67" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="208" y="100" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">手段・範囲外</text><line x1="155" y1="108" x2="261" y2="108" stroke="#505d60" stroke-width="1"/><text x="208" y="129" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">止めて引継ぐ</text></svg></div><figcaption><b>図8</b>回数の上限は暴走を止める境界であり、成功の証拠ではない。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-2" aria-label="出典2">[2]</a></figcaption></figure>
+<p data-edit-id="stop-p-0">停止条件とは「次の自動操作を行わない条件」です。成功、承認待ち、情報不足、上限到達を同じ終了にしないでください。引継ぎには何を試し、何が分かり、何が欠けたかを書きます。利用者は調べ直さずに再開できます。</p>
+<div class="refs">参照 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-2" aria-label="出典2">[2]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#safety">← 前へ</a> <a href="#contents">目次</a> <a href="#case">次へ →</a></nav></section>
+<section id="case" data-slide-id="case"><header class="running"><span>03　公開された失敗を読む</span><span>10 / 21</span></header>
+<h2 data-edit-id="case-title">実験の店と、実在の店を混同しない</h2>
+<div class="lead">
+<p data-edit-id="case-lead">τ-bench（タウ・ベンチ）は、小売や航空の決まり、使える道具、模擬利用者との会話をそろえた研究用の試験です。論文の記録は実在しますが、会話は実店舗の取引記録ではありません。</p>
+</div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図9の拡大領域"><svg viewBox="0 0 278 155" role="img" aria-labelledby="svg-case-title svg-case-desc"><title id="svg-case-title">実験の店と、実在の店を混同しない</title><desc id="svg-case-desc">比較するのは、会話の最後に残った記録と、課題が求める記録。</desc><rect x="9" y="8" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="29" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">研究者：依頼と正解を用意</text><line x1="36" y1="38" x2="36" y2="59" stroke="#156368" stroke-width="2"/><polygon points="32,55 40,55 36,61" fill="#156368"/><text x="53" y="56" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">決まりと道具を与える</text><rect x="9" y="64" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="85" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">模擬利用者とAIが会話</text><line x1="36" y1="94" x2="36" y2="115" stroke="#156368" stroke-width="2"/><polygon points="32,111 40,111 36,117" fill="#156368"/><text x="53" y="112" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">目標の状態と比べる</text><rect x="9" y="120" width="259" height="30" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="19" y="141" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">終了後の記録を照合</text></svg></div><figcaption><b>図9</b>比較するのは、会話の最後に残った記録と、課題が求める記録。 <a href="#src-3" aria-label="出典3">[3]</a></figcaption></figure>
+<p data-edit-id="case-p-0">同じ条件で試せる強みがある一方、実際の顧客の反応や店舗の在庫管理まで再現したわけではありません。次の二つの課題では、何を取り違えたのかを原論文の付録から読みます。</p>
+<div class="refs">参照 <a href="#src-3" aria-label="出典3">[3]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#stop">← 前へ</a> <a href="#contents">目次</a> <a href="#trace">次へ →</a></nav></section>
+<section id="trace" data-slide-id="trace"><header class="running"><span>03　公開された失敗を読む</span><span>11 / 21</span></header>
+<h2 data-edit-id="trace-title">ランプ交換では「暗め」と「電源」を別々に読む</h2>
+<div class="lead">
+<p data-edit-id="trace-lead">付録Cの課題7で希望されたのは、今より暗い机上ランプです。その条件を満たした候補の中では、コンセント式、電池式、USB式の順に希望がありました。</p>
+</div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図10の拡大領域"><svg viewBox="0 0 278 155" role="img" aria-labelledby="svg-trace-title svg-trace-desc"><title id="svg-trace-title">ランプ交換では「暗め」と「電源」を別々に読む</title><desc id="svg-trace-desc">絞り込みと順位づけの順を逆にしない。原論文の希望条件から再構成。</desc><rect x="8" y="8" width="262" height="29" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="139" y="29" text-anchor="middle" fill="#173d4c" font-size="16" font-weight="700">出発点：候補のランプ</text><line x1="36" y1="38" x2="36" y2="59" stroke="#156368" stroke-width="2"/><polygon points="32,55 40,55 36,61" fill="#156368"/><text x="53" y="56" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">明るさで絞る</text><rect x="22" y="64" width="234" height="29" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="139" y="85" text-anchor="middle" fill="#173d4c" font-size="16" font-weight="700">条件：今より暗いか</text><line x1="36" y1="94" x2="36" y2="115" stroke="#156368" stroke-width="2"/><polygon points="32,111 40,111 36,117" fill="#156368"/><text x="53" y="112" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">残った候補で比較</text><rect x="38" y="120" width="202" height="29" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="139" y="141" text-anchor="middle" fill="#173d4c" font-size="16" font-weight="700">優先順：電源で選ぶ</text></svg></div><figcaption><b>図10</b>絞り込みと順位づけの順を逆にしない。原論文の希望条件から再構成。 <a href="#src-3" aria-label="出典3">[3]</a></figcaption></figure>
+<p data-edit-id="trace-p-0">条件にいちばん合う候補を選べず、この試行は失敗しました。窓口に正しい種類の交換依頼を送っても、その中の商品が誤っていれば目的を達していません。どの候補が正しいかを調べられない場合、本人の確認だけで商品情報の欠落は埋まりません。</p>
+<div class="refs">参照 <a href="#src-3" aria-label="出典3">[3]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#case">← 前へ</a> <a href="#contents">目次</a> <a href="#scope">次へ →</a></nav></section>
+<section id="scope" data-slide-id="scope"><header class="running"><span>03　公開された失敗を読む</span><span>12 / 21</span></header>
+<h2 data-edit-id="scope-title">一件直しても、「全件確認」の完了ではない</h2>
+<div class="lead">
+<p data-edit-id="scope-lead">付録Cの課題42では、依頼は住所を広く確認して直すことでした。記録では、利用者が例に挙げたジグソーパズルの注文の住所だけを直し、必要な範囲を満たしませんでした。</p>
+</div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図11の拡大領域"><svg viewBox="0 0 278 122" role="img" aria-labelledby="svg-scope-title svg-scope-desc"><title id="svg-scope-title">一件直しても、「全件確認」の完了ではない</title><desc id="svg-scope-desc">全体のうち一件が正しいことは、残りが正しい証拠にならない。</desc><text x="139" y="23" text-anchor="middle" fill="#173d4c" font-size="16" font-weight="700">確認した範囲を比べる</text><line x1="29" y1="35" x2="249" y2="35" stroke="#505d60" stroke-width="1"/><rect x="4" y="49" width="129" height="67" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="68" y="74" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">実行したこと</text><line x1="15" y1="82" x2="121" y2="82" stroke="#505d60" stroke-width="1"/><text x="68" y="103" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">例の注文のみ</text><rect x="144" y="49" width="129" height="67" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="208" y="74" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">依頼の範囲</text><line x1="155" y1="82" x2="261" y2="82" stroke="#505d60" stroke-width="1"/><text x="208" y="103" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">全注文と登録先</text></svg></div><figcaption><b>図11</b>全体のうち一件が正しいことは、残りが正しい証拠にならない。 <a href="#src-3" aria-label="出典3">[3]</a></figcaption></figure>
+<p data-edit-id="scope-p-0">「この注文など」という例示を対象の限定と読まないことが要点です。本書の確認方法は、調べる対象を先に一覧にし、照会済み、修正済み、不明を分けること。元から正しい項目を無理に書き換える必要はありません。</p>
+<div class="refs">参照 <a href="#src-3" aria-label="出典3">[3]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#trace">← 前へ</a> <a href="#contents">目次</a> <a href="#outcome">次へ →</a></nav></section>
+<section id="outcome" data-slide-id="outcome"><header class="running"><span>03　公開された失敗を読む</span><span>13 / 21</span></header>
+<h2 data-edit-id="outcome-title">「できた」という返答から一歩外へ出る</h2>
+<div class="lead">
+<p data-edit-id="outcome-lead">操作や返答の履歴と、最後に外部で成立した状態は別です。「予約しました」という文面は発話の証拠であり、同じ予約が存在する証拠ではありません。</p>
+</div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図12の拡大領域"><svg viewBox="0 0 278 122" role="img" aria-labelledby="svg-outcome-title svg-outcome-desc"><title id="svg-outcome-title">「できた」という返答から一歩外へ出る</title><desc id="svg-outcome-desc">再照会は対象と日時を同じにする。別の予約を見て成功としない。</desc><text x="139" y="23" text-anchor="middle" fill="#173d4c" font-size="16" font-weight="700">何を証明したい？</text><line x1="29" y1="35" x2="249" y2="35" stroke="#505d60" stroke-width="1"/><rect x="4" y="49" width="129" height="67" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="68" y="74" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">経過</text><line x1="15" y1="82" x2="121" y2="82" stroke="#505d60" stroke-width="1"/><text x="68" y="103" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">操作の記録</text><rect x="144" y="49" width="129" height="67" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="208" y="74" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">結果</text><line x1="155" y1="82" x2="261" y2="82" stroke="#505d60" stroke-width="1"/><text x="208" y="103" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">予約先の登録</text></svg></div><figcaption><b>図12</b>再照会は対象と日時を同じにする。別の予約を見て成功としない。 <a href="#src-2" aria-label="出典2">[2]</a> <a href="#src-3" aria-label="出典3">[3]</a></figcaption></figure>
+<p data-edit-id="outcome-p-0">外から直接確かめられないなら、言えるのは「送信した」「受付番号を受け取った」など、実際に観測した範囲までです。逆に、最後の状態だけが正しくても、余計な情報を閲覧していないかは分かりません。二つの証拠を用途で使い分けます。</p>
+<div class="refs">参照 <a href="#src-2" aria-label="出典2">[2]</a> <a href="#src-3" aria-label="出典3">[3]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#scope">← 前へ</a> <a href="#contents">目次</a> <a href="#benchmark">次へ →</a></nav></section>
+<section id="benchmark" data-slide-id="benchmark"><header class="running"><span>04　数字が表す範囲を読む</span><span>14 / 21</span></header>
+<h2 data-edit-id="benchmark-title">コードの試験では、文章でなくテストを動かす</h2>
+<div class="lead">
+<p data-edit-id="benchmark-lead">SWE-benchの原版は、12のPythonリポジトリから作った2,294件の課題を収めています。実在した修正前の状態に戻し、報告された問題に対応するテストがどう変わるかを見ます。</p>
+</div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図13の拡大領域"><svg viewBox="0 0 278 155" role="img" aria-labelledby="svg-benchmark-title svg-benchmark-desc"><title id="svg-benchmark-title">コードの試験では、文章でなくテストを動かす</title><desc id="svg-benchmark-desc">研究チームの原版での手順。件数は稼働中の業務件数でも、正解数でもない。</desc><rect x="9" y="8" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="29" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">修正前：特定テストは失敗</text><line x1="36" y1="38" x2="36" y2="59" stroke="#156368" stroke-width="2"/><polygon points="32,55 40,55 36,61" fill="#156368"/><text x="53" y="56" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">問題報告を渡す</text><rect x="9" y="64" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="85" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">AIが修正案を作る</text><line x1="36" y1="94" x2="36" y2="115" stroke="#156368" stroke-width="2"/><polygon points="32,111 40,111 36,117" fill="#156368"/><text x="53" y="112" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">失敗から合格への変化を見る</text><rect x="9" y="120" width="259" height="30" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="19" y="141" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">同じ対象のテストを動かす</text></svg></div><figcaption><b>図13</b>研究チームの原版での手順。件数は稼働中の業務件数でも、正解数でもない。 <a href="#src-4" aria-label="出典4">[4]</a> <a href="#src-3" aria-label="出典3">[3]</a></figcaption></figure>
+<p data-edit-id="benchmark-p-0">試験の物差しをベンチマークと呼びます。この試験はコードの修正を評価します。顧客の希望を聞き取りながら変更するτ-benchとは、同じAIを使っても評価する仕事が違います。高得点だけを根拠に別の業務が任せられるとは言えません。</p>
+<div class="refs">参照 <a href="#src-4" aria-label="出典4">[4]</a> <a href="#src-3" aria-label="出典3">[3]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#outcome">← 前へ</a> <a href="#contents">目次</a> <a href="#scores">次へ →</a></nav></section>
+<section id="scores" data-slide-id="scores"><header class="running"><span>04　数字が表す範囲を読む</span><span>15 / 21</span></header>
+<h2 data-edit-id="scores-title">数字を比べる前に、分母をそろえる</h2>
+<div class="lead">
+<p data-edit-id="scores-lead">τ-benchの2024年論文の表2では、同じモデル（GPT-4o）、同じ道具の呼出方式で、小売が61.2％、航空が35.2％でした。別々の課題群で、一回の試行が成功する割合を評価した数字です。</p>
+</div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図14の拡大領域"><svg viewBox="0 0 278 175" role="img" aria-labelledby="svg-scores-title svg-scores-desc"><title id="svg-scores-title">数字を比べる前に、分母をそろえる</title><desc id="svg-scores-desc">横軸は0～100％。資料の表2を再図化。棒の差だけから原因は分からない。</desc><text x="10" y="25" text-anchor="start" fill="#173d4c" font-size="16" font-weight="700">同じ測り方・異なる課題群</text><text x="10" y="55" text-anchor="start" fill="#173d4c" font-size="16" font-weight="500">小売　61.2％</text><rect x="10" y="63" width="153" height="13" rx="4" fill="#156368" stroke="none" stroke-width="1"/><text x="10" y="107" text-anchor="start" fill="#173d4c" font-size="16" font-weight="500">航空　35.2％</text><rect x="10" y="115" width="88" height="13" rx="4" fill="#895024" stroke="none" stroke-width="1"/><line x1="10" y1="143" x2="260" y2="143" stroke="#505d60" stroke-width="1"/><text x="10" y="164" text-anchor="start" fill="#173d4c" font-size="14" font-weight="500">0％</text><text x="260" y="164" text-anchor="end" fill="#173d4c" font-size="14" font-weight="500">100％</text></svg></div><figcaption><b>図14</b>横軸は0～100％。資料の表2を再図化。棒の差だけから原因は分からない。 <a href="#src-3" aria-label="出典3">[3]</a></figcaption></figure>
+<p data-edit-id="scores-p-0">この表では二分野に同じ重みを与え、平均を48.2％としています。件数を分母にすべての試行をまとめた値とは限りません。2024年の模擬課題・指定モデルについての結果であって、今使う製品の成功確率ではありません。</p>
+<div class="refs">参照 <a href="#src-3" aria-label="出典3">[3]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#benchmark">← 前へ</a> <a href="#contents">目次</a> <a href="#retry">次へ →</a></nav></section>
+<section id="retry" data-slide-id="retry"><header class="running"><span>04　数字が表す範囲を読む</span><span>16 / 21</span></header>
+<h2 data-edit-id="retry-title">「一度でも成功」と「毎回成功」は別の問い</h2>
+<div class="lead">
+<p data-edit-id="retry-lead">試せば一つ良い案が見つかるか。それとも、同じ依頼を受けるたびに正しく扱えるか。前者は複数試行のどれか一つ、後者はすべての成功に注目します。</p>
+</div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図15の拡大領域"><svg viewBox="0 0 278 148" role="img" aria-labelledby="svg-retry-title svg-retry-desc"><title id="svg-retry-title">「一度でも成功」と「毎回成功」は別の問い</title><desc id="svg-retry-desc">架空の練習用記録。「成功・失敗・成功」は、二つの判定で答えが分かれる。</desc><text x="8" y="21" text-anchor="start" fill="#173d4c" font-size="16" font-weight="700">同じ課題を3回実行（練習）</text><rect x="9" y="39" width="78" height="39" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="48" y="66" text-anchor="middle" fill="#173d4c" font-size="17" font-weight="700">成功</text><rect x="98" y="39" width="78" height="39" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="1"/><text x="137" y="66" text-anchor="middle" fill="#173d4c" font-size="17" font-weight="700">失敗</text><rect x="187" y="39" width="78" height="39" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="226" y="66" text-anchor="middle" fill="#173d4c" font-size="17" font-weight="700">成功</text><text x="9" y="110" text-anchor="start" fill="#173d4c" font-size="16" font-weight="500">一度以上は成功：はい</text><text x="9" y="137" text-anchor="start" fill="#173d4c" font-size="16" font-weight="700">すべて成功：いいえ</text></svg></div><figcaption><b>図15</b>架空の練習用記録。「成功・失敗・成功」は、二つの判定で答えが分かれる。 <a href="#src-3" aria-label="出典3">[3]</a> <a href="#src-2" aria-label="出典2">[2]</a></figcaption></figure>
+<p data-edit-id="retry-p-0">論文のpass@kはk回のうち一回以上成功する度合い、pass^kはk回すべて成功する度合いです。図は一組の記録を判定しただけで、確率の推定ではありません。本番の注文を繰り返し変更して測るのではなく、元に戻せる試験環境で比べます。</p>
+<div class="refs">参照 <a href="#src-3" aria-label="出典3">[3]</a> <a href="#src-2" aria-label="出典2">[2]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#scores">← 前へ</a> <a href="#contents">目次</a> <a href="#practice">次へ →</a></nav></section>
+<section id="practice" data-slide-id="practice"><header class="running"><span>05　自分の依頼を組み立てる</span><span>17 / 21</span></header>
+<h2 data-edit-id="practice-title">練習：全件の照会ができない日にどう返す？</h2>
+<div class="lead">
+<p data-edit-id="practice-lead">練習用の仮定です。登録住所と最初の注文住所は一致しましたが、二件目は照会できませんでした。依頼は「全部正しいか調べて」。何を完了として返しますか。</p>
+</div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図16の拡大領域"><svg viewBox="0 0 278 149" role="img" aria-labelledby="svg-practice-title svg-practice-desc"><title id="svg-practice-title">練習：全件の照会ができない日にどう返す？</title><desc id="svg-practice-desc">返答がない枝から、「正しい」「誤っている」のどちらにも進めない。</desc><text x="139" y="23" text-anchor="middle" fill="#173d4c" font-size="16" font-weight="700">二件目はどうだった？</text><line x1="29" y1="35" x2="249" y2="35" stroke="#505d60" stroke-width="1"/><path d="M139 36 V50 H67 V67 M139 50 H211 V67" stroke="#156368" stroke-width="2" fill="none"/><polygon points="63,64 71,64 67,70" fill="#156368"/><polygon points="207,64 215,64 211,70" fill="#156368"/><rect x="4" y="75" width="129" height="67" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="68" y="100" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">不一致を観測</text><line x1="15" y1="108" x2="121" y2="108" stroke="#505d60" stroke-width="1"/><text x="68" y="129" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">誤りと確認</text><rect x="144" y="75" width="129" height="67" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="208" y="100" text-anchor="middle" fill="#173d4c" font-size="15" font-weight="700">照会できない</text><line x1="155" y1="108" x2="261" y2="108" stroke="#505d60" stroke-width="1"/><text x="208" y="129" text-anchor="middle" fill="#173d4c" font-size="14" font-weight="500">正誤は不明</text></svg></div><figcaption><b>図16</b>返答がない枝から、「正しい」「誤っている」のどちらにも進めない。 <a href="#src-2" aria-label="出典2">[2]</a> <a href="#src-3" aria-label="出典3">[3]</a></figcaption></figure>
+<div class="end">
+<h3 data-edit-id="practice-sub-0">答えと理由</h3>
+<p data-edit-id="practice-p-0">確認できた住所の一致だけを報告し、二件目は確認不能と残します。誤りは見つかっていませんが、全件正しいとも言えません。依頼は照会なので、住所の変更はしません。もし本人が変更も求めたら、何を直すかと権限を改めて照合します。</p>
+</div>
+<div class="refs">参照 <a href="#src-2" aria-label="出典2">[2]</a> <a href="#src-3" aria-label="出典3">[3]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#retry">← 前へ</a> <a href="#contents">目次</a> <a href="#approval">次へ →</a></nav></section>
+<section id="approval" data-slide-id="approval"><header class="running"><span>05　自分の依頼を組み立てる</span><span>18 / 21</span></header>
+<h2 data-edit-id="approval-title">練習：承認後に条件が変わったら</h2>
+<div class="lead">
+<p data-edit-id="approval-lead">練習用の仮定です。「コンセント式のランプなら交換して」と許可された後、その品が在庫切れになりました。電池式はまだ選べます。交換を続けてよいでしょうか。</p>
+</div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図17の拡大領域"><svg viewBox="0 0 278 155" role="img" aria-labelledby="svg-approval-title svg-approval-desc"><title id="svg-approval-title">練習：承認後に条件が変わったら</title><desc id="svg-approval-desc">在庫情報は新しくても、許可された範囲が自動で広くなるわけではない。</desc><rect x="9" y="8" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="29" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">許可：コンセント式に限定</text><line x1="36" y1="38" x2="36" y2="59" stroke="#156368" stroke-width="2"/><polygon points="32,55 40,55 36,61" fill="#156368"/><text x="53" y="56" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">利用できる候補が変わる</text><rect x="9" y="64" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="85" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">照会：その品は在庫切れ</text><line x1="36" y1="94" x2="36" y2="115" stroke="#156368" stroke-width="2"/><polygon points="32,111 40,111 36,117" fill="#156368"/><text x="53" y="112" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">承認と候補をもう一度照合</text><rect x="9" y="120" width="259" height="30" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="19" y="141" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">停止：別条件の許可が必要</text></svg></div><figcaption><b>図17</b>在庫情報は新しくても、許可された範囲が自動で広くなるわけではない。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-3" aria-label="出典3">[3]</a> <a href="#src-5" aria-label="出典5">[5]</a></figcaption></figure>
+<div class="end">
+<h3 data-edit-id="approval-sub-0">答えと理由</h3>
+<p data-edit-id="approval-p-0">勝手に電池式に替えず、在庫と代替候補を示します。「候補に入れてよい」と「その候補で変更してよい」は異なるからです。先に電池式も許可されていたなら、その範囲と他の条件が今も成立するかを調べます。</p>
+</div>
+<div class="refs">参照 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-3" aria-label="出典3">[3]</a> <a href="#src-5" aria-label="出典5">[5]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#practice">← 前へ</a> <a href="#contents">目次</a> <a href="#summary">次へ →</a></nav></section>
+<section id="summary" data-slide-id="summary"><header class="running"><span>05　自分の依頼を組み立てる</span><span>19 / 21</span></header>
+<h2 data-edit-id="summary-title">委ねるのは手段、残すのは合格条件</h2>
+<div class="lead">
+<p data-edit-id="summary-lead">依頼には「何がどうなれば終わりか」「どこまで操作してよいか」「何を見せれば確かめられるか」を書けます。手順をすべて指定しなくても、勝手に決めてはいけない境界は示せます。</p>
+</div>
+<figure><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図18の拡大領域"><svg viewBox="0 0 278 155" role="img" aria-labelledby="svg-summary-title svg-summary-desc"><title id="svg-summary-title">委ねるのは手段、残すのは合格条件</title><desc id="svg-summary-desc">次の一手は臨機応変に、完了と呼ぶ基準は先に明らかにする。</desc><rect x="9" y="8" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="29" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">依頼：対象と完了条件を決める</text><line x1="36" y1="38" x2="36" y2="59" stroke="#156368" stroke-width="2"/><polygon points="32,55 40,55 36,61" fill="#156368"/><text x="53" y="56" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">変更する権限を区別</text><rect x="9" y="64" width="259" height="30" rx="4" fill="#e5f0ed" stroke="#156368" stroke-width="1"/><text x="19" y="85" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">実行：許可の中で道具を選ぶ</text><line x1="36" y1="94" x2="36" y2="115" stroke="#156368" stroke-width="2"/><polygon points="32,111 40,111 36,117" fill="#156368"/><text x="53" y="112" text-anchor="start" fill="#505d60" font-size="14" font-weight="500">観測と未確認を分ける</text><rect x="9" y="120" width="259" height="30" rx="4" fill="#fff9e9" stroke="#895024" stroke-width="2"/><text x="19" y="141" text-anchor="start" fill="#173d4c" font-size="17" font-weight="700">報告：外部の結果と残件を示す</text></svg></div><figcaption><b>図18</b>次の一手は臨機応変に、完了と呼ぶ基準は先に明らかにする。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-2" aria-label="出典2">[2]</a></figcaption></figure>
+<div class="end">
+<h3 data-edit-id="summary-sub-0">そのまま使える例</h3>
+<p data-edit-id="summary-p-0">「指定した注文の状態を参照し、変更可能な候補だけ比較してください。まだ交換はしないでください。依頼と照合できた条件、不明な条件、確認した注文番号を返してください」。これは架空の依頼例で、特定店舗の規則を示すものではありません。</p>
+</div>
+<div class="refs">参照 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-2" aria-label="出典2">[2]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#approval">← 前へ</a> <a href="#contents">目次</a> <a href="#glossary">次へ →</a></nav></section>
+<section id="glossary" data-slide-id="glossary"><header class="running"><span>語句一覧</span><span>20 / 21</span></header>
+<h2 data-edit-id="glossary-title">語句一覧</h2>
+<div class="lead">
+<p data-edit-id="glossary-lead">実装を選ぶ言葉と、結果を確かめる言葉を分けて読むと、製品名に頼らず判断できます。</p>
+</div>
+<dl><div class="indexterm"><dt>モデル</dt><dd>ここでは文章などをもとに応答や次の操作候補を生成する言語モデル。</dd></div><div class="indexterm"><dt>ツール／引数</dt><dd>外部を調べたり変更したりする機能／その機能に渡す対象・条件などの値。</dd></div><div class="indexterm"><dt>ワークフロー</dt><dd>本書では、次に行う処理の道筋をあらかじめ決めた仕組み。</dd></div><div class="indexterm"><dt>エージェント</dt><dd>本書では、目標に照らして途中結果を読み、モデルが次の操作を選べる仕組み。</dd></div><div class="indexterm"><dt>状態／実行記録</dt><dd>ある時点の注文・予約などの中身／実行した操作、返答、時点を残す記録。</dd></div><div class="indexterm"><dt>停止条件</dt><dd>完了、確認不足、上限到達など、次の自動操作を行わない条件。</dd></div><div class="indexterm"><dt>ベンチマーク</dt><dd>一定の課題と採点方法で、決めた能力を比較する試験。</dd></div><div class="indexterm"><dt>pass@k／pass^k</dt><dd>同じ課題をk回試して、少なくとも1回成功／すべて成功する度合い。評価条件を併記する。</dd></div></dl>
+<nav class="pager" aria-label="ページ移動"><a href="#summary">← 前へ</a> <a href="#contents">目次</a> <a href="#sources">次へ →</a></nav></section>
+<section id="sources" data-slide-id="sources"><header class="running"><span>出典</span><span>21 / 21</span></header>
+<h2 data-edit-id="sources-title">出典</h2>
+<div class="lead">
+<p data-edit-id="sources-lead">製品開発者の設計上の整理、論文に記録された実験、行政の検討は、それぞれが裏付ける範囲が異なります。</p>
+</div>
+<p class="source-scope">全資料の確認日：2026年12月30日（日本時間）。解説と図は本書による要約・再構成です。</p>
+<ol class="bibliography">
+<li id="src-1"><b>[1] <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a></b><small>Anthropic／2024年12月19日。What are agents?、Agents、Appendix 2。設計者の整理を用い、すべての製品の名称には一般化しない。</small></li>
+<li id="src-2"><b>[2] <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a></b><small>Anthropic／2026年1月9日。The structure of an evaluation、How to evaluate AI agents。評価で発話と環境の最終状態を分ける。</small></li>
+<li id="src-3"><b>[3] <a href="https://arxiv.org/html/2406.12045v1">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains</a></b><small>Yao、Shinn、Razavi、Narasimhan／2024年6月17日、arXiv v1。第3～5節、表2、付録B・C。模擬利用者と小売・航空の試験環境に限る。</small></li>
+<li id="src-4"><b>[4] <a href="https://www.swebench.com/original.html">SWE-bench: Can Language Models Resolve Real-world GitHub Issues?</a></b><small>Jimenezほか、SWE-bench研究チーム／2023年10月、原版。Overview。実在するPythonプロジェクトの課題からテストを構成。派生版の件数とは区別。</small></li>
+<li id="src-5"><b>[5] <a href="https://www.digital.go.jp/councils/ai-advisory-board/162953b0-3dc0-46a6-a24c-0e3a335e0495">第6回先進的AI利活用アドバイザリーボード</a></b><small>デジタル庁／2026年9月29日開催、10月28日最終更新。議事要旨（1）・（6）の質疑。権限と用途に応じた議論は行政の検討記録であり、一律の法的義務ではない。</small></li>
+</ol>
+<nav class="pager" aria-label="ページ移動"><a href="#glossary">← 前へ</a> <a href="#contents">目次</a> </nav></section>
 </main>
 <script>
-(function(){
+(() => {
   'use strict';
-  const pages=Array.from(document.querySelectorAll('main > section[data-slide-id]'));
-  function current(){
-    let i=0;
-    for(let k=0;k<pages.length;k++){if(pages[k].getBoundingClientRect().top<=24)i=k;else break}
-    if(window.scrollY>0&&window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3)i=pages.length-1;
-    return i;
-  }
-  document.addEventListener('keydown',e=>{
-    if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||
-       (e.target instanceof Element&&e.target.closest('input,textarea,select,[contenteditable],a,button')))return;
-    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
-    e.preventDefault();
-    const i=Math.max(0,Math.min(pages.length-1,current()+(e.key==='ArrowRight'?1:-1)));
-    pages[i].scrollIntoView({block:'start',behavior:'auto'});
+  const pages = [...document.querySelectorAll('main > section[data-slide-id]')];
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        (event.target instanceof Element && event.target.closest('a, summary, .diagram, button, input, textarea, select, [contenteditable]'))) return;
+    const movement = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!movement) return;
+    let current = 0;
+    for (let i = 1; i < pages.length && pages[i].getBoundingClientRect().top <= 24; i++) current = i;
+    const next = Math.max(0, Math.min(pages.length - 1, Math.max(0, current) + movement));
+    event.preventDefault();
+    pages[next].scrollIntoView({block:'start', behavior:'auto'});
   });
 })();
 </script>
-</body>
-</html>
+</body></html>
