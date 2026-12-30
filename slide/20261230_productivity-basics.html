@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>生産性向上の基礎</title>
+<style>
+:root{--ink:#182928;--muted:#445b58;--accent:#07544d;--line:#acbfba;--wash:#eff6f3;--paper:#fff;--ground:#e6eeeb;--warn:#744314;--warn-bg:#fff6e7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--ground);font:1.0625rem/1.75 "Noto Sans CJK JP","Yu Gothic",Meiryo,system-ui,sans-serif;line-break:strict;overflow-wrap:anywhere}
+main{max-width:46rem;margin:auto;padding:1.15rem .9rem}
+section{background:var(--paper);padding:clamp(1.25rem,5.25vw,3rem);border:1px solid var(--line);margin:0 0 1.2rem;min-height:min(62rem,calc((100vw - 1.8rem)*1.414));display:flex;flex-direction:column;gap:1rem;scroll-margin-block-start:.55rem}
+section>*{min-width:0}
+h1,h2,h3,p,ol,dl,dd,figure{margin:0}
+h1,h2,h3{line-height:1.3}
+h1{font-size:clamp(1.9rem,4.2vw,3.15rem);letter-spacing:-.025em}
+h2{font-size:clamp(1.6rem,3.2vw,2.38rem);letter-spacing:-.02em}
+h3{font-size:1.12rem}
+p{max-width:34em}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.running{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .7rem;color:var(--muted);font-size:.88rem;font-weight:700}
+.running span:last-child,time{font-variant-numeric:tabular-nums}
+.answer{border-left:.24rem solid var(--accent);padding-inline-start:.75rem;font-weight:700;font-size:1.12rem;color:var(--accent)}
+.cue{color:var(--accent);font-weight:750}
+.caution{color:var(--warn);border-inline-start:.22rem solid currentColor;background:var(--warn-bg);padding:.65rem .75rem}
+figure{display:grid;gap:.42rem}
+figcaption,.fine{color:var(--muted);font-size:.91rem;line-height:1.55}
+.diagram{padding:.8rem;background:var(--wash);border:1px solid var(--line)}
+.routes{display:grid;gap:.62rem}
+.route{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.18rem .65rem}
+.route b{font-size:1.025rem}
+.route span{font-size:1rem;font-weight:700}
+.route svg{display:block;width:100%;height:16px;flex:0 0 100%;overflow:visible}
+.along{list-style:none;padding:0;display:grid;gap:.3rem}
+.along li{display:grid;grid-template-columns:1.1ch minmax(0,1fr);gap:.5rem;align-items:baseline;padding:.24rem 0}
+.along li+li{border-top:1px solid var(--line)}
+.num{color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
+.compare{display:grid;gap:.65rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.compare>div{display:grid;gap:.22rem;border-inline-start:2px solid var(--accent);padding-inline-start:.55rem}
+.compare strong,.record strong{color:var(--accent)}
+.record{display:grid;gap:.52rem;grid-template-columns:1fr 1fr}
+.record>div{display:grid;gap:.2rem}
+.record>div+div{border-inline-start:1px solid var(--line);padding-inline-start:.65rem}
+.record time{font-size:1.18rem;font-weight:800}
+.toc{border-top:1px solid var(--line);padding-top:.62rem}
+.toc ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem;list-style:none;padding:0}
+.toc a,.pager a{display:inline-flex;align-items:center;min-height:44px}
+.toc h2{font-size:1.08rem;letter-spacing:0}
+.pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.38rem .75rem;border-top:1px solid var(--line);margin-top:.45rem;font-size:.93rem}
+.pager a{padding-block:.15rem}
+.source-list{padding-left:1.8em}
+.source-list li+li,.terms div+div{margin-top:.36rem}
+.source-list small{display:block;color:var(--muted);font-size:.86rem}
+.terms dt{font-weight:750}
+.terms dt,.terms dd{display:inline}
+.terms dd::before{content:"　"}
+.supplement{border-block:1px solid var(--line);padding:.15rem .2rem}
+summary{min-block-size:44px;padding-block:.45rem;cursor:pointer;font-weight:700;color:var(--accent)}
+details p{margin-block:.3rem .7rem}
+@media(max-width:42rem){
+  main{padding:0}
+  section{border-inline:0;min-height:0;margin:0 0 .55rem;gap:.85rem;padding:clamp(12px,5vw,20px)}
+  .answer{padding-inline-start:clamp(8px,2.6vw,12px)}
+  .diagram,.caution{padding:clamp(10px,3.2vw,16px)}
+  section:last-child{min-height:100vh}
+}
+@media(max-width:25rem){.compare,.toc ol{grid-template-columns:1fr}.record{grid-template-columns:1fr}.record>div+div{border-inline-start:0;padding-inline-start:0;border-block-start:1px solid var(--line);padding-block-start:.35rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media(forced-colors:active){a:focus-visible,summary:focus-visible{outline-color:Highlight}.answer,.caution,.compare>div{border-inline-start-color:CanvasText}}
+@page{size:A4 portrait;margin:13mm}
+@media print{
+ body{background:white}main{max-width:none;padding:0}
+ section,section:last-child{min-height:267mm;margin:0;padding:10mm;border:0;gap:4mm;break-after:page}
+ section:last-child{break-after:auto}
+ .pager,.supplement{display:none}
+ figure,.terms div,.source-list li{break-inside:avoid}
+ h1{font-size:30pt}h2{font-size:23pt}h3{font-size:15pt}
+ body{font-size:12pt;line-height:1.6}
+ .toc a{min-height:7mm}.toc ol,.compare,.record{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.index-bars{display:grid;gap:.7rem}.baseline{font-size:.92em}.bar-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.15em .5em}.bar-row i{height:.5em;border-top:.5em solid #265f69;background:#265f69;display:block;flex-shrink:0}.bar-row .bar-output{flex-basis:96%}.bar-row .bar-hours{flex-basis:82.7%}.verdict{margin-top:.6em;padding:.45em .55em;background:#e4f1ed;border-inline-start:3px solid #195a56}.flow li::marker{color:#144e5b;font-weight:700}
+:root{--ink:#182d36;--muted:#415863;--accent:#075669;--line:#bac9c8;--wash:#edf5f4;--ground:#e6eceb}section{border-top:4px solid #285868}.running{letter-spacing:.04em}h1,h2{font-family:"Noto Serif CJK JP","Yu Mincho",serif}h1{font-size:clamp(1.7rem,4.0vw,2.7rem)}h2{font-size:clamp(1.55rem,3.5vw,2.15rem)}.lesson{border-block:1px solid var(--line);padding:.75rem 0;gap:.6rem}.lesson figcaption{font-weight:700;color:var(--ink)}.frac{padding:.3rem .65rem;text-align:center;background:var(--wash);display:grid}.frac strong{padding:.28rem .12rem;border-bottom:2px solid var(--accent)}.frac span{padding:.32rem .12rem}.pairs div,.terms div{display:grid;grid-template-columns:minmax(6em,.85fr) minmax(0,1.45fr);gap:.5rem;padding:.44rem 0;border-bottom:1px solid var(--line)}dt{font-weight:700}.pairs dd{font-variant-numeric:tabular-nums}.flow{padding-left:1.55rem}.flow li{padding:.36rem 0 .48rem .28rem;border-bottom:1px solid var(--line)}.flow strong,.flow span{display:block}.terms dd::before{content:none}.refs{font-size:.92rem;color:var(--muted)}.refs a{padding:.35rem .16rem}.toc ol{column-gap:1rem}.toc a{line-height:1.45}.pager{margin-top:auto}.source-list{display:grid;gap:.4rem}.source-list a{font-weight:700}.source-list small{font-size:.92rem}#cover .pager{margin-top:.15rem}.label{font-weight:700;color:var(--accent)}@media(max-width:38rem){.toc ol,.pairs div,.terms div{grid-template-columns:1fr}.pairs div,.terms div{gap:.08rem}.toc a{padding:.25rem 0}.pager{margin-top:.5rem}}@media print{section{border-top:2pt solid #285868}section, section:last-child{min-height:0;gap:3.5mm;padding:6mm 7mm}.pairs div,.terms div{grid-template-columns:minmax(6em,.85fr) minmax(0,1.45fr)}.toc ol{grid-template-columns:1fr 1fr}.toc a{min-height:0;padding:.19em 0}.lesson{padding:2mm 0}}
+</style>
+</head>
+<body>
+<main>
+<section id="cover" data-slide-id="cover">
+<div class="running"><span>導入</span><span>01 / 10</span></div>
+<h1 data-edit-id="cover-title">生産性向上の基礎</h1>
+<h3 data-edit-id="cover-question">仕事を速くすれば、生産性は上がる？</h3>
+<div class="answer">
+<p data-edit-id="cover-answer">一人が速くなっただけでは分かりません。使える形で終えた仕事を、全員が費やした時間で割って比べます。</p>
+</div>
+<figure class="lesson"><figcaption>図1　職場で「1時間当たり」を測るとき</figcaption>
+<div class="frac"><strong>受け手が使える完成件数</strong><span>作業・確認・やり直しの合計時間</span></div>
+</figure>
+<p data-edit-id="cover-condition">比較の条件は、仕事の種類と完成の基準をそろえること。あとで不備が見つかる仕事なら、同じ期間だけ追跡します。</p>
+<div class="refs">根拠：<a href="#s1">［1］</a> <a href="#s2">［2］</a></div>
+<nav class="toc" id="contents" aria-label="目次"><h2>目次</h2><ol><li><a href="#measure">02　何を一件と数えるか</a></li><li><a href="#industry">03　生産量が減っても、生産性は上がる？</a></li><li><a href="#toyota">04　なぜ、トヨタは機械を止めるのか</a></li><li><a href="#test">05　試す前に、戻す条件を決める</a></li><li><a href="#exercise">06　練習：受付が速くなったら採用する？</a></li><li><a href="#boundary">07　同じ一件でも、中身は同じか</a></li><li><a href="#worksheet">08　次の仕事で試す、六つの記入欄</a></li><li><a href="#glossary">09　語句一覧</a></li><li><a href="#sources">10　出典と確かめられる範囲</a></li></ol></nav>
+<nav class="pager" aria-label="ページ移動"><a href="#contents">目次</a><a href="#measure">次の頁 →</a></nav>
+</section>
+<section id="measure" data-slide-id="measure">
+<div class="running"><span>第1章　測る</span><span>02 / 10</span></div>
+<h2 data-edit-id="measure-title">何を一件と数えるか</h2>
+<div class="answer">
+<p data-edit-id="measure-key">「忙しかった時間」と「役に立つ形で終わった仕事」を分けます。完成したものが同じなら、より少ない時間で済むほど、時間当たりの生産性は高くなります。</p>
+</div>
+<p data-edit-id="measure-def">生産性とは、投入した資源に対して、どれだけ成果を得たかを表す比率です。人の働いた時間を使って測るのが、時間当たりの労働生産性です。［1・2］</p>
+<figure class="lesson"><figcaption>測り方　問い合わせ対応なら、何を残すか（教材での提案）</figcaption>
+<dl class="pairs"><div><dt>成果を決める</dt><dd>返信の回数ではなく、解決を確認できた案件を、重複を除いて数える。</dd></div><div><dt>時間の範囲を決める</dt><dd>窓口の担当者だけでなく、調査や再対応をした人の時間も足す。</dd></div><div><dt>違う時計を混ぜない</dt><dd>二人が同時に1時間働けば、経過は1時間でも投入は2人時。「人時」は人数分を足した時間。</dd></div></dl>
+</figure>
+<h3 data-edit-id="measure-cut">未解決を「なかったこと」にしない</h3>
+<p data-edit-id="measure-backlog">同じ種類の依頼を同じ長さの期間で比べ、期首と期末に残った未解決件数も記録します。簡単な案件だけ先に終えれば、件数だけは良く見えるからです。</p>
+<div class="refs">根拠：<a href="#s1">［1］</a> <a href="#s2">［2］</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#cover">← 前の頁</a><a href="#contents">目次</a><a href="#industry">次の頁 →</a></nav>
+</section>
+<section id="industry" data-slide-id="industry">
+<div class="running"><span>第2章　読み解く</span><span>03 / 10</span></div>
+<h2 data-edit-id="industry-title">生産量が減っても、生産性は上がる？</h2>
+<div class="answer">
+<p data-edit-id="industry-key">上がることがあります。生産量が減っても、それ以上の割合で労働時間が減れば、1時間当たりの生産量は増えます。</p>
+</div>
+<p data-edit-id="industry-scope">米国労働統計局が公表した2025年の産業別統計を見てみましょう。次の三つの数値は、いずれも米国の同じ産業の前年比です。</p>
+<figure class="lesson"><figcaption>図2　米国の繊維・織物仕上げ業（2025年）［3］</figcaption>
+<div class="index-bars"><div class="baseline">前年を100とした長さ</div><div class="bar-row"><strong>生産量</strong><span>96.0（4.0%減）</span><i class="bar-output"></i></div><div class="bar-row"><strong>働いた時間</strong><span>82.7（17.3%減）</span><i class="bar-hours"></i></div></div><div class="verdict">96.0 ÷ 82.7 → <strong>1時間当たり16.1%増</strong></div>
+</figure>
+<h3 data-edit-id="industry-read">なぜ逆向きになるのか</h3>
+<p data-edit-id="industry-math">前年の生産量も総労働時間も、それぞれ100と置きます。2025年は生産量が96.0、時間が82.7です。96.0 ÷ 82.7 ≈ 1.161。できた量は少なくても、時間当たりでは前年の約1.16倍です。</p>
+<p data-edit-id="industry-bound">この表からは産業全体で何が変わったかは読めますが、作業者が速くなったのか、設備や仕事の構成が変わったのかは特定できません。個人の努力の順位にも使えません。</p>
+<div class="refs">根拠：<a href="#s2">［2］</a> <a href="#s3">［3］</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#measure">← 前の頁</a><a href="#contents">目次</a><a href="#toyota">次の頁 →</a></nav>
+</section>
+<section id="toyota" data-slide-id="toyota">
+<div class="running"><span>第3章　仕事を変える</span><span>04 / 10</span></div>
+<h2 data-edit-id="toyota-title">なぜ、トヨタは機械を止めるのか</h2>
+<div class="answer">
+<p data-edit-id="toyota-key">不良品を速く作っても、使える品は増えません。異常が起きた場所で止めると、その後に同じ不良を作り続けずに済みます。</p>
+</div>
+<p data-edit-id="toyota-story">トヨタの社史にある機械加工の例です。部品を一つ加工するたびに刃物の破損を調べ、折れていたら機械を自動停止します。異常を検知して止まるこの仕組みを、トヨタは「自働化」と呼びます。［4］</p>
+<figure class="lesson"><figcaption>図3　刃物が折れたとき。社史［4］に基づく模式図</figcaption>
+<ol class="flow"><li><strong>検知</strong><span>ひとつ加工するたび、刃物を点検する。</span></li><li><strong>停止</strong><span>破損していたら、次の部品に加工を続けない。</span></li><li><strong>対処</strong><span>異常の発生箇所を確かめ、原因を取り除く。</span></li></ol>
+</figure>
+<h3 data-edit-id="toyota-transfer">事務の仕事なら、どこで止めるか</h3>
+<p data-edit-id="toyota-example">たとえば申請書の差し戻しが多ければ、受け付ける時点で必要な情報を確かめる方法を試せます。ただし全件に重い点検を増やせば、その手間が節約分を上回るかもしれません。</p>
+<p data-edit-id="toyota-limit">社史から確かめられるのは仕組みです。この工程で何時間節約できたかは資料からは分かりません。事務への応用は本教材の提案です。</p>
+<div class="refs">根拠：<a href="#s4">［4］</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#industry">← 前の頁</a><a href="#contents">目次</a><a href="#test">次の頁 →</a></nav>
+</section>
+<section id="test" data-slide-id="test">
+<div class="running"><span>第3章　仕事を変える</span><span>05 / 10</span></div>
+<h2 data-edit-id="test-title">試す前に、戻す条件を決める</h2>
+<div class="answer">
+<p data-edit-id="test-key">「改善を採用するか」は、処理件数だけで決めません。成果が良くなったか、変更が実行されたか、別の人にしわ寄せがないかを一緒に見ます。</p>
+</div>
+<p data-edit-id="test-origin">医療の改善に取り組む米国の団体Institute for Healthcare Improvement（IHI）は、変化を確かめる指標を、結果・過程・ほかの場所への影響に分けています。次は、申請受付へ置き換えた測定案です。［5］</p>
+<figure class="lesson"><figcaption>図4　「受付時に記入漏れを確認する」試行の記録</figcaption>
+<dl class="pairs"><div><dt>結果を見る</dt><dd>正しく完了した件数を、受付から再確認までに全員が使った人時で割る。</dd></div><div><dt>過程を見る</dt><dd>確認が必要だった申請のうち、実際に受付で点検できた割合を記録する。</dd></div><div><dt>しわ寄せを見る</dt><dd>申請者の待ち時間と、後工程のやり直し時間を分けて追う。</dd></div></dl>
+</figure>
+<h3 data-edit-id="test-plan">小さく試して、数字が動いた理由を調べる</h3>
+<p data-edit-id="test-decision">試す前に、対象とする申請の種類、完了の条件、比較期間、許容できる待ち時間を決めます。その後、同じ種類の日々の記録に変更日を印し、繁忙日や担当人数の違いも残します。</p>
+<p data-edit-id="test-stop">完了件数が増えても、待ち時間が許容範囲を越えたら拡大を保留します。二つの期間で比率が変わっただけでは、新しい点検が原因だとは言えません。</p>
+<div class="refs">根拠：<a href="#s5">［5］</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#toyota">← 前の頁</a><a href="#contents">目次</a><a href="#exercise">次の頁 →</a></nav>
+</section>
+<section id="exercise" data-slide-id="exercise">
+<div class="running"><span>第4章　自分で判断する</span><span>06 / 10</span></div>
+<h2 data-edit-id="exercise-title">練習：受付が速くなったら採用する？</h2>
+<div class="answer">
+<p data-edit-id="exercise-key">問い：新しい記入用紙を使うと、受付だけでなく仕事全体の時間当たりの成果が増えたと言えるでしょうか。</p>
+</div>
+<p data-edit-id="exercise-assume">計算練習の架空例です。比較期間、案件の難しさ、完成の基準は同じとし、完了後の差し戻しも同じ日数だけ追跡しました。受付が記入しても、確認が済まなければ未完了です。</p>
+<figure class="lesson"><figcaption>比較　旧用紙 → 新用紙（同じ長さの期間）</figcaption>
+<dl class="pairs"><div><dt>記入した件数</dt><dd>旧 48件　→　新 54件</dd></div><div><dt>うち未完了</dt><dd>旧 0件　→　新 6件</dd></div><div><dt>受付の作業時間</dt><dd>旧 12人時　→　新 10人時</dd></div><div><dt>別担当の追加確認</dt><dd>旧 0人時　→　新 2人時</dd></div></dl>
+</figure>
+<h3 data-edit-id="exercise-answer">答え：この期間では、どちらも4件／人時</h3>
+<p data-edit-id="exercise-why">旧用紙は48 ÷ 12 ＝ 4。新用紙は使える48件を全員の12人時で割るので、（54 − 6）÷（10 ＋ 2）＝ 4です。54 ÷ 10 ＝ 5.4は受付の記入ペースで、全体の完了ペースではありません。</p>
+<p data-edit-id="exercise-change">では、同じ12人時で全54件が確認を通ったら？　54 ÷ 12 ＝ 4.5件／人時になり、旧用紙より12.5%高くなります。採用の前には、待ち時間や次の期間の未処理も確かめます。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#test">← 前の頁</a><a href="#contents">目次</a><a href="#boundary">次の頁 →</a></nav>
+</section>
+<section id="boundary" data-slide-id="boundary">
+<div class="running"><span>第5章　適用の限界</span><span>07 / 10</span></div>
+<h2 data-edit-id="boundary-title">同じ一件でも、中身は同じか</h2>
+<div class="answer">
+<p data-edit-id="boundary-key">比率が正しく計算できても、比べる相手が違えば判断を誤ります。差を個人の能力に結び付ける前に、仕事・設備・価格の条件を調べます。</p>
+</div>
+<h3 data-edit-id="boundary-mix">簡単な仕事の割合が増えたとき</h3>
+<p data-edit-id="boundary-mix-text">問い合わせのうち、定型の質問が増えれば、一件ずつの対応時間が変わらなくても全体の件数／人時は上がり得ます。定型と要調査に分けて同じ種類同士を比べ、両者の件数の割合も残します。これは比率の性質から導ける注意点です。</p>
+<h3 data-edit-id="boundary-price">値上げしたとき</h3>
+<p data-edit-id="boundary-price-text">同じ数を同じ時間で作っても、値上げすれば売上／時間は増えます。数量で測る物的生産性と、お金で表した付加価値を使う測定は別です。付加価値は、自社が生み出した価値で、売上そのものではありません。［1］</p>
+<h3 data-edit-id="boundary-machine">新しい設備や外注を使ったとき</h3>
+<p data-edit-id="boundary-machine-text">労働時間当たりの成果が増えた事実と、設備費・委託費まで含めて得をしたかは別です。経済協力開発機構（OECD）も、国全体の時間当たりの生産には技術や資本などが影響し、個人の努力だけを表さないと説明しています。［2］</p>
+<p data-edit-id="boundary-rule">比較条件がそろわなければ「向上した」と断定せず、分けて集計するか、足りない記録を次の期間に取ります。</p>
+<div class="refs">根拠：<a href="#s1">［1］</a> <a href="#s2">［2］</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#exercise">← 前の頁</a><a href="#contents">目次</a><a href="#worksheet">次の頁 →</a></nav>
+</section>
+<section id="worksheet" data-slide-id="worksheet">
+<div class="running"><span>実践メモ</span><span>08 / 10</span></div>
+<h2 data-edit-id="worksheet-title">次の仕事で試す、六つの記入欄</h2>
+<div class="answer">
+<p data-edit-id="worksheet-key">実際に試すときは、変えたい作業を一つ選びます。下の欄を埋めると、何が変われば採用できるのかを、同僚にも説明できます。</p>
+</div>
+<figure class="lesson"><figcaption>試行メモ　変更前に決め、終了後に判断する</figcaption>
+<dl class="pairs"><div><dt>① 受け手と完成</dt><dd>誰が何を使えるようになれば、1件の完成か。</dd></div><div><dt>② 対象と期間</dt><dd>どの種類の仕事を、いつからいつまで測るか。やり直しはいつまで追うか。</dd></div><div><dt>③ 現状</dt><dd>完成件数、関係者全員の人時、未完了件数はいくつか。</dd></div><div><dt>④ 一つだけ変える</dt><dd>どこで何が起きているか。それを変えると、どの手間が減るはずか。</dd></div><div><dt>⑤ 守る条件</dt><dd>正しさ、相手の待ち時間、別担当の負担のどれを確認するか。どの変化なら中止するか。</dd></div><div><dt>⑥ 比較して判断</dt><dd>同じ数え方で測り直し、続ける・修正する・元に戻すのどれかを理由と一緒に残す。</dd></div></dl>
+</figure>
+<p data-edit-id="worksheet-end">このメモは測定原則［1・2］と改善指標［5］を職場で使うための提案です。数値が取れない欄は空白と理由を残し、「ゼロ」とは区別してください。</p>
+<div class="refs">根拠：<a href="#s1">［1］</a> <a href="#s2">［2］</a> <a href="#s5">［5］</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#boundary">← 前の頁</a><a href="#contents">目次</a><a href="#glossary">次の頁 →</a></nav>
+</section>
+<section id="glossary" data-slide-id="glossary">
+<div class="running"><span>補足</span><span>09 / 10</span></div>
+<h2 data-edit-id="glossary-title">語句一覧</h2>
+<p data-edit-id="terms-intro">式に入れる言葉と、比較の条件を決める言葉を分けて読むと、似た指標を取り違えずに済みます。</p>
+<dl class="terms"><div><dt>生産性</dt><dd>成果を、それを得るために投入した資源で割った比率。［1］</dd></div><div><dt>時間当たりの労働生産性</dt><dd>労働に使った合計時間を投入とした生産性。［1・2］</dd></div><div><dt>人時</dt><dd>人が実際に働いた時間の合計。二人が同時に1時間ずつ働けば2人時。</dd></div><div><dt>物的生産性</dt><dd>生産量などを数量で表し、投入で割る指標。［1］</dd></div><div><dt>付加価値</dt><dd>外部から買ったものやサービスの価値とは区別した、自ら新しく生み出した価値。［1］</dd></div><div><dt>自働化</dt><dd>設備や人が異常に気付いた段階で止め、不良を作り続けないトヨタの考え方。［4］</dd></div><div><dt>結果・過程・しわ寄せの指標</dt><dd>改善の結果、意図した手順の実施、別の場所での悪化をそれぞれ確かめる物差し。［5］</dd></div></dl>
+<div class="refs">根拠：<a href="#s1">［1］</a> <a href="#s2">［2］</a> <a href="#s4">［4］</a> <a href="#s5">［5］</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#worksheet">← 前の頁</a><a href="#contents">目次</a><a href="#sources">次の頁 →</a></nav>
+</section>
+<section id="sources" data-slide-id="sources">
+<div class="running"><span>補足</span><span>10 / 10</span></div>
+<h2 data-edit-id="sources-title">出典と確かめられる範囲</h2>
+<p data-edit-id="sources-check">本文の［番号］に対応します。全資料の確認日：2026年12月30日（日本時間）。図は公開資料を基にした教材独自の図解です。</p>
+<ol class="source-list"><li id="s1"><a href="https://www.jpc-net.jp/movement/productivity.html">生産性とは</a><small>公益財団法人 日本生産性本部。公表日：未確認。 「生産性の種類」「生産性の測定方法」。産出と投入、物的・付加価値による測定。</small></li><li id="s2"><a href="https://www.oecd.org/en/data/indicators/gdp-per-hour-worked.html">GDP per hour worked</a><small>経済協力開発機構（OECD）。公表日：未確認。 Definition。国全体の時間当たり国内総生産（GDP）は、個人の努力だけを示さない。職場の完成件数とは別の尺度。</small></li><li id="s3"><a href="https://www.bls.gov/news.release/archives/prin_06242026.htm">Productivity and Costs by Industry: Manufacturing and Mining Industries – 2025</a><small>米国労働統計局（BLS）。2026年6月24日公表、USDL-26-1020。 表1、産業コード3133。2024年から2025年の米国の変化。企業単位の原因や利益は示さない。</small></li><li id="s4"><a href="https://www.toyota.co.jp/jpn/company/history/75years/data/automotive_business/production/system/explanation03.html">トヨタ生産方式 詳細解説：自働化</a><small>トヨタ自動車『トヨタ自動車75年史』。ページの公表日：未確認。 「さまざまな自働化の事例」。刃具の折損を確認して停止する仕組み。効果量の根拠には用いていない。</small></li><li id="s5"><a href="https://www.ihi.org/library/model-for-improvement/establishing-measures">Model for Improvement: Establishing Measures</a><small>Institute for Healthcare Improvement（IHI）。ページの公表日：未確認。 Three Types of Measures と Plot Data Over Time。医療改善における測定の考え方であり、事務への転用は本教材の提案。</small></li></ol>
+<nav class="pager" aria-label="ページ移動"><a href="#glossary">← 前の頁</a><a href="#contents">目次</a></nav>
+</section>
+</main>
+<script>
+(() => {
+  'use strict';
+  const pages = [...document.querySelectorAll('main > section[data-slide-id]')];
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        (event.target instanceof Element && event.target.closest('a, summary, button, input, textarea, select, [contenteditable]'))) return;
+    const movement = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!movement) return;
+    let current = 0;
+    for (let i = 1; i < pages.length && pages[i].getBoundingClientRect().top <= 24; i++) current = i;
+    const next = Math.max(0, Math.min(pages.length - 1, Math.max(0, current) + movement));
+    event.preventDefault();
+    pages[next].scrollIntoView({block:'start', behavior:'auto'});
+  });
+})();
+</script>
+</body>
+</html>
+
