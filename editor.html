@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src about:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>HTMLSlide 編集室</title>
+<style>
+:root{color-scheme:light;--ink:#18262b;--muted:#465b61;--line:#bdcbcd;--paper:#f6f5ef;--accent:#176357;--white:#fff}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+header,main{width:min(94rem,100%);margin:auto;padding:0 clamp(.8rem,2.5vw,2rem)}
+header{padding-top:1.3rem;border-bottom:1px solid var(--line)} h1{font-size:clamp(1.6rem,4vw,2.65rem);letter-spacing:-.038em;margin:0} h2{font-size:1.15rem;margin:.1rem 0 .55rem}
+p{margin:.45rem 0}.note{color:var(--muted);font-size:.9rem}.bar{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin:.65rem 0}
+button,input,select,textarea{font:inherit;color:inherit} button,.file{min-height:2.6rem;padding:.42rem .75rem;border:1px solid var(--line);border-radius:.38rem;background:var(--white);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:white}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #b35413;outline-offset:2px}
+input:not([type=file]),select{min-height:2.6rem;border:1px solid var(--line);border-radius:.35rem;padding:.35rem;max-width:100%}
+input[type=file]{max-width:100%} textarea{display:block;width:100%;height:29rem;min-height:15rem;resize:vertical;border:1px solid var(--line);border-radius:.45rem;background:var(--white);padding:.8rem;font: .88rem/1.55 ui-monospace,monospace;tab-size:2}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem;margin:1rem 0}.panel{border:1px solid var(--line);background:#fff;border-radius:.65rem;padding:1rem;min-width:0}
+iframe{background:white;display:block;border:1px solid var(--line);border-radius:.4rem;width:100%;height:29rem}.results{margin:1rem 0}#status{min-height:1.55rem}#diff{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:22rem;overflow:auto;background:#f5f6f7;padding:.55rem;border-radius:.35rem}
+.add{background:#e0f4e8;color:#164a32}.del{background:#fce7e6;color:#752822}#diff span{display:block}summary{font-weight:700;cursor:pointer}#snippet{height:8rem;min-height:5rem}
+label{overflow-wrap:anywhere}#name{width:17rem}kbd{font-family:inherit;padding:.07em .25em;border:1px solid var(--line);border-radius:.22em}
+@media(max-width:55rem){.layout{grid-template-columns:minmax(0,1fr)}iframe,textarea{height:22rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>HTMLSlide 編集室</h1>
+  <p>スライドを開く。画面で直す。差分を確かめて別名で保存する。</p>
+  <div class="bar">
+    <label for="open">編集するHTML</label><input id="open" type="file" accept=".html,.htm,text/html">
+    <button id="example" type="button">見本を開く</button>
+  </div>
+  <div class="bar">
+    <label for="name">保存名</label><input id="name" type="text" value="slides-edited.html" maxlength="120">
+    <button id="save" type="button" class="primary">HTMLを保存</button>
+  </div>
+  <p id="status" role="status" aria-live="polite">見本を表示しています。点線で囲んだ見出しや本文を直接編集できます。</p>
+</header>
+<main>
+  <div class="layout">
+    <section class="panel" aria-labelledby="canvas-label">
+      <h2 id="canvas-label">見たまま編集</h2>
+      <p class="note">点線内の文字を直接修正できます。修正は右のHTMLに反映します。欄を選ぶと太字・強調を適用できます。</p>
+      <div class="bar"><label for="slide">表示</label><select id="slide"><option value="">すべてのスライド</option></select>
+        <button id="preview" type="button">表示を更新</button></div>
+      <div class="bar"><label for="format">選択した欄の文字</label><select id="format" disabled><option value="">標準</option><option value="strong">太字</option><option value="em">強調</option></select><button id="apply-format" type="button" disabled>書式を反映</button></div>
+      <iframe id="canvas" title="スライドの隔離編集画面" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
+      <p class="note">元のスクリプト・外部素材・遷移はここでは動かしません。対応外のHTMLは右の欄で編集できます。</p>
+    </section>
+    <section class="panel" aria-labelledby="source-label">
+      <h2 id="source-label"><label for="source">HTMLソース</label></h2>
+      <p class="note">埋め込み先は本文の要素間にカーソルを置いて指定。文字を変えた後は「表示を更新」で確認できます。</p>
+      <div class="bar"><span id="changed" role="status">未変更</span></div>
+      <textarea id="source" spellcheck="false" wrap="off"></textarea>
+    </section>
+  </div>
+  <section class="panel results">
+    <details>
+      <summary>別のHTMLを埋め込む</summary>
+      <p class="note"><kbd>iframe</kbd>に静的な断片を入れます。スクリプト・外部素材・フォームは引き継ぎません。挿入後は差分で位置をご確認ください。</p>
+      <label for="snippet">埋め込みたいHTML</label>
+      <textarea id="snippet" spellcheck="false" placeholder="&lt;p&gt;補足資料&lt;/p&gt;"></textarea>
+      <div class="bar"><label for="embed-title">埋め込みのタイトル</label><input id="embed-title" value="補足資料" maxlength="100"><button id="embed" type="button">選択範囲に挿入</button></div>
+    </details>
+  </section>
+  <section class="panel results" aria-labelledby="diff-label">
+    <h2 id="diff-label">差分比較</h2>
+    <div class="bar">
+      <label for="reference">別の比較元（任意）</label><input id="reference" type="file" accept=".html,.htm,text/html">
+      <button id="reset-ref" type="button">読込時の版に戻す</button><button id="compare" type="button">差分を表示</button>
+    </div>
+    <p id="diff-status" class="note" role="status">比較元の初期値は編集するHTMLの読込時点です。保存しても比較元は変わりません。</p>
+    <ul id="slides-diff"></ul><pre id="diff" aria-label="行単位の差分"></pre>
+  </section>
+</main>
+<script>
+(() => {
+'use strict';
+
+const $ = id => document.getElementById(id);
+const source = $('source');
+const frame = $('canvas');
+const MAX = 1024 * 1024;
+const EMBED_MAX = 256 * 1024;
+const OUTPUT_LIMIT = 2400;
+const HTML = 'http://www.w3.org/1999/xhtml';
+const SVG = 'http://www.w3.org/2000/svg';
+const childCsp = "default-src 'none'; img-src data:; style-src 'unsafe-inline'; frame-src about:; base-uri 'none'; form-action 'none'";
+const deck = [
+'<!doctype html>',
+'<html lang="ja">',
+'<head>',
+'<meta charset="utf-8">',
+'<meta name="viewport" content="width=device-width, initial-scale=1">',
+'<title>要点が伝わる2枚</title>',
+'<style>',
+'body{margin:0;background:#eaf0ed;color:#152c2b;font:1rem/1.6 system-ui,sans-serif}',
+'main{max-width:66rem;margin:auto;padding:1rem}',
+'section{background:#fff;min-height:18rem;padding:clamp(1.1rem,5vw,4rem);border-top:5px solid #176357;margin:0 0 1rem}',
+'h1,h2{font-size:clamp(1.7rem,5vw,3.8rem);line-height:1.15;margin:.6rem 0 1rem}',
+'p{font-size:clamp(1.02rem,2.7vw,1.45rem)}',
+'</style>',
+'</head>',
+'<body>',
+'<main>',
+'<section data-slide-id="opening">',
+'<p>01 / 準備</p>',
+'<h1 data-edit-id="opening-title">結論から話す</h1>',
+'<p data-edit-id="opening-body">最初の1枚で、相手に何を決めてほしいかを伝えます。</p>',
+'</section>',
+'<section data-slide-id="evidence">',
+'<p>02 / 根拠</p>',
+'<h2 data-edit-id="evidence-title">根拠をひとつ示す</h2>',
+'<p data-edit-id="evidence-body">数字を載せるなら、比較対象・期間・出典をそろえます。</p>',
+'</section>',
+'</main>',
+'</body>',
+'</html>',
+''
+].join('\n');
+
+let original = deck;
+let initialValue = deck;
+let reference = null;
+let expected = '';
+let activeId = '';
+let sourceRevision = 0;
+let openRequest = 0, referenceRequest = 0;
+const knownMain = new Set('html head body article aside main section header footer nav div span p h1 h2 h3 h4 h5 h6 ul ol li dl dt dd blockquote figure figcaption table caption thead tbody tfoot tr th td colgroup col pre code kbd samp var img hr br strong em b i u s mark small sub sup abbr time details summary a ruby rt rp'.split(' '));
+const knownSvg = new Set('svg g path rect circle ellipse line polyline polygon text tspan title desc defs linearGradient radialGradient stop'.split(' '));
+const attrs = new Set('id class lang dir style title role aria-label aria-labelledby aria-describedby aria-hidden data-slide-id data-edit-id colspan rowspan scope open width height alt datetime start reversed value'.split(' '));
+const svgAttrs = new Set('viewBox width height x y dx dy x1 x2 y1 y2 cx cy r rx ry points d fill opacity fill-opacity stroke stroke-width stroke-opacity stroke-linecap stroke-linejoin transform text-anchor dominant-baseline font-size font-weight font-family offset stop-color stop-opacity gradientUnits gradientTransform preserveAspectRatio'.split(' '));
+const idPattern = /^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/;
+const esc = value => value.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const normalize = value => value.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+const byteSize = value => new TextEncoder().encode(value).length;
+const status = t => { $('status').textContent = t; };
+const current = () => source.value;
+const within = s => s.length <= MAX && byteSize(s) <= MAX;
+function output() {
+  if (current() === initialValue) return original;
+  let s = current();
+  if (/\r\n/.test(original) && !/\r|\n/.test(original.replace(/\r\n/g,''))) s = s.replace(/\n/g,'\r\n');
+  return (original.startsWith('\uFEFF') ? '\uFEFF' : '') + s;
+}
+function parse(value) {
+  // template の中では外部リソースを読み込まない。生の要素は編集画面へ移さない。
+  const t = document.createElement('template');
+  t.innerHTML = value;
+  return t.content;
+}
+function documentFor(body, editing=false) {
+  const guides = editing ? '<style>[contenteditable]{outline:1px dashed #176357;outline-offset:3px;cursor:text}[contenteditable]:focus{outline:2px solid #b35413}</style>' : '';
+  return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="' + esc(childCsp) + '">' + guides + '</head><body>' + body + '</body></html>';
+}
+function staticHtml(fragment, nested=false, allowEdits=false) {
+  const safe = document.createElement('div');
+  let count = 0;
+  function copy(from,to,depth) {
+    if (++count > 25000 || depth > 100) throw new Error('HTMLの要素数または入れ子が多すぎます。');
+    if (from.nodeType===Node.TEXT_NODE) {to.append(document.createTextNode(from.data));return;}
+    if (from.nodeType!==Node.ELEMENT_NODE) return;
+    const tag=from.localName;
+    const svg=from.namespaceURI===SVG;
+    if (!svg && from.namespaceURI!==HTML) return;
+    if (!svg && tag==='style') {
+      const style=document.createElement('style');
+      // style はブラウザーで raw text。閉じタグ相当を再生成させない。
+      style.textContent=from.textContent.replaceAll('<','\\3c ');
+      to.append(style);
+      return;
+    }
+    if (!svg && tag==='iframe' && !nested && from.hasAttribute('srcdoc')) {
+      const input=from.getAttribute('srcdoc');
+      if (byteSize(input)>EMBED_MAX) return;
+      const child=document.createElement('iframe');
+      child.setAttribute('sandbox','');
+      child.setAttribute('referrerpolicy','no-referrer');
+      child.setAttribute('title',from.getAttribute('title')||'埋め込み資料');
+      child.style.cssText='width:100%; min-height:14rem; border:1px solid #bdcbcd';
+      child.setAttribute('srcdoc',documentFor(staticHtml(parse(input),true)));
+      to.append(child);
+      return;
+    }
+    if (!(svg ? knownSvg : knownMain).has(tag)) return;
+    const node = svg ? document.createElementNS(SVG,tag) : document.createElement(tag);
+    for (const attr of from.attributes) {
+      if (attr.namespaceURI!==null) continue;
+      if (attr.name==='data-edit-id' && !allowEdits) continue;
+      if (attrs.has(attr.name) || (svg && svgAttrs.has(attr.name))) node.setAttribute(attr.name,attr.value);
+    }
+    if (!svg && tag==='img') {
+      const img=from.getAttribute('src')||'';
+      if (/^data:image\/(?:png|jpeg|gif|webp|avif);base64,[a-z0-9+/=]+$/i.test(img)) node.setAttribute('src',img);
+    }
+    // リンクは見た目に必要なマークアップだけを残し、遷移・ping等は引き継がない。
+    for (const k of from.childNodes) copy(k,node,depth+1);
+    to.append(node);
+  }
+  for (const child of fragment.childNodes) copy(child,safe,0);
+  return safe.innerHTML;
+}
+function getSlides(fragment) {
+  const result = new Map();
+  for (const node of fragment.querySelectorAll('section[data-slide-id]')) {
+    const id=node.dataset.slideId;
+    if (!idPattern.test(id) || result.has(id) || node.parentElement?.closest('section[data-slide-id]')) return null;
+    result.set(id,node);
+  }
+  return result;
+}
+function editableMatches(s, fragment) {
+  const slots=new Map();
+  const visible=new Map();
+  for (const node of fragment.querySelectorAll('[data-edit-id]')) {
+    const id=node.dataset.editId;
+    visible.set(id, visible.has(id) ? null : node);
+  }
+  // 1行1要素の明示マーカーのみ部分更新を許可。実際のパース結果・一意性とも照合。
+  const re=/(^|\n)([ \t]*<(h[1-6]|p|li) data-edit-id="([a-zA-Z][a-zA-Z0-9_-]{0,63})">)((?:<(strong|em)>[^<\r\n]*<\/\6>|[^<\r\n]*))(<\/\3>)[ \t]*(?=\n|$)/g;
+  for (const m of s.matchAll(re)) {
+    const id=m[4], node=visible.get(id);
+    const dom=parse(m[2]+m[5]+m[7]).querySelector('[data-edit-id]');
+    if (!node || !node.closest('section[data-slide-id]') || node.localName!==m[3] || node.innerHTML!==dom?.innerHTML) continue;
+    if (slots.has(id)) slots.set(id,null);
+    else slots.set(id,{start:m.index+m[1].length+m[2].length,len:m[5].length,format:m[6]||'',text:node.textContent});
+  }
+  return slots;
+}
+function clearFormat(){
+  activeId='';
+  $('format').disabled=true;
+  $('apply-format').disabled=true;
+}
+function replaceSlot(id,value,format){
+  const s=current();
+  if(expected!==s){status('先に「表示を更新」してください。');return false;}
+  const slot=editableMatches(s,parse(s)).get(id);
+  if(!slot){status('対応するソースを確定できないため変更しませんでした。');return false;}
+  const prefix=s.slice(0,slot.start),suffix=s.slice(slot.start+slot.len);
+  // マーカーがJS内の文字列などではなく実際の対象要素を指すことを再パースで証明。
+  let marker='__HTMLSLIDE_EDIT_LOCATION__';
+  while(s.includes(marker))marker+='_';
+  const probe=parse(prefix+marker+suffix).querySelectorAll('[data-edit-id="'+id+'"]');
+  if(probe.length!==1||probe[0].textContent!==marker){status('HTML内の編集位置が曖昧なため変更しませんでした。');return false;}
+  const escaped=esc(value);
+  const patched=prefix+(format?'<' + format + '>'+escaped+'</'+format+'>':escaped)+suffix;
+  if(!within(patched)){status('文字を減らしてください。1 MiBを超える変更は反映していません。');return false;}
+  source.value=patched;
+  expected=patched;
+  updateState();
+  return true;
+}
+function updateState(){
+  const changed = current()!==initialValue;
+  $('changed').textContent=changed?'変更あり（元のファイルは変更しません）':'読込時と同じ';
+  $('save').disabled=!within(current());
+  if ($('diff').textContent) $('diff-status').textContent='編集中のため差分表示は前回のものです。「差分を表示」で更新します。';
+}
+function draw(){
+  clearFormat();
+  const s=current();
+  if (!within(s)) {status('1 MiBを超えるHTMLは扱えません。');return;}
+  try {
+    const base=parse(s), slides=getSlides(base), old=$('slide').value;
+    $('slide').replaceChildren(new Option('すべてのスライド',''));
+    if (slides) for(const [id,node] of slides) {
+      const title=node.querySelector('h1,h2,h3')?.textContent.trim().slice(0,52);
+      $('slide').add(new Option(title ? id+' · '+title : id,id));
+    }
+    if (slides?.has(old)) $('slide').value=old;
+    const selected=$('slide').value;
+    const allowed=editableMatches(s,base);
+    if (selected) for(const [id,node] of slides) if(id!==selected) node.remove();
+    const body=staticHtml(base,false,true);
+    const revision=sourceRevision;
+    const loadToken=++frameGeneration;
+    // 干渉を避けるため、信頼できる親だけが iframe 内の編集箇所にアクセスする。
+    const html=documentFor(body,true);
+    frame.onload=() => {
+      if(loadToken!==frameGeneration || revision!==sourceRevision) return;
+      const dom=frame.contentDocument;
+      if (!dom) {status('ブラウザーが見たまま編集を許可しません。ソース欄は利用できます。');return;}
+      for(const node of dom.querySelectorAll('[data-edit-id]')) {
+        const id=node.dataset.editId;
+        if (!allowed.get(id)) continue;
+        node.contentEditable='plaintext-only';
+        node.setAttribute('aria-label','スライド内の編集欄 '+id);
+        node.setAttribute('spellcheck','false');
+        node.addEventListener('focus',()=>{
+          if(expected!==current())return;
+          activeId=id;
+          $('format').value=allowed.get(id).format;
+          $('format').disabled=false;
+          $('apply-format').disabled=false;
+        });
+        node.addEventListener('keydown', event=>{if(event.key==='Enter' && !event.isComposing){event.preventDefault();}});
+        node.addEventListener('dragover',e=>e.preventDefault());
+        node.addEventListener('drop',e=>e.preventDefault());
+        node.addEventListener('paste',e=>{
+          e.preventDefault();
+          const text=(e.clipboardData?.getData('text/plain')||'').replace(/[\r\n]+/g,' ');
+          const sel=dom.getSelection();
+          if (!sel?.rangeCount || !node.contains(sel.anchorNode)||!node.contains(sel.focusNode)) return;
+          const range=sel.getRangeAt(0);
+          range.deleteContents();
+          const added=dom.createTextNode(text);
+          range.insertNode(added);range.setStartAfter(added);range.collapse(true);
+          sel.removeAllRanges();sel.addRange(range);
+          commit();
+        });
+        // IMEの確定前にDOMを正規化しない。ソースには現在の文字だけを反映する。
+        node.addEventListener('input',commit);
+        function commit() {
+          if(loadToken!==frameGeneration || expected!==current()) {
+            status('ソースが先に変更されました。「表示を更新」してから画面で編集してください。');
+            node.contentEditable='false';
+            return;
+          }
+          const normalized=node.textContent.replace(/[\r\n]+/g,' ');
+          if(!replaceSlot(id,normalized,allowed.get(id).format))return;
+          status('画面での変更をHTMLに反映しました。');
+        }
+      }
+    };
+    expected=s;
+    frame.srcdoc=html;
+    return [...allowed.values()].filter(Boolean).length;
+  } catch (error){status(error.message);return null;}
+}
+let frameGeneration=0;
+function setDocument(value,name) {
+  ++sourceRevision;
+  original=value;
+  initialValue=normalize(value);
+  source.value=initialValue;
+  $('name').value=name.replace(/\.(?:html?|HTML?)$/i,'')+'-edited.html';
+  $('diff').textContent='';
+  $('slides-diff').replaceChildren();
+  $('diff-status').textContent='比較元：'+(reference?.name||'読込時の版');
+  updateState();
+  const n=draw();
+  if(n!==null) status('HTMLを開きました。画面から編集できる箇所：'+n+'。');
+}
+async function readFile(file) {
+  if(file.size>MAX) throw new Error('1 MiB以下のUTF-8 HTMLを選んでください。');
+  return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());
+}
+$('open').addEventListener('change',async e=>{
+  const file=e.target.files[0];
+  e.target.value='';
+  if(!file) return;
+  const token=++openRequest;
+  try{
+    const data=await readFile(file);
+    if(token!==openRequest) return;
+    if(current()!==initialValue&&!confirm('保存していない変更を置き換えますか？')) return;
+    setDocument(data,file.name);
+  }catch(error){if(token===openRequest) status('開けませんでした。UTF-8、1 MiB以下のHTMLを選んでください。');}
+});
+$('example').onclick=()=>{if(current()===initialValue||confirm('保存していない変更を置き換えますか？')){++openRequest;setDocument(deck,'slides.html');}};
+source.addEventListener('input',()=>{clearFormat();updateState();status('ソースを変更しました。「表示を更新」で画面に反映できます。');});
+$('slide').onchange=()=>draw();
+$('preview').onclick=()=>{const n=draw();if(n!==null)status('表示を更新しました。画面から編集できる箇所：'+n+'。');};
+$('apply-format').onclick=()=>{
+  const slot=activeId&&editableMatches(current(),parse(current())).get(activeId);
+  const style=$('format').value;
+  if(slot&&['','strong','em'].includes(style)&&replaceSlot(activeId,slot.text,style)){
+    draw();
+    status('選択した欄の文字書式を変更しました。');
+  }
+};
+$('save').onclick=()=>{
+  const data=output();
+  if(!within(data)){status('1 MiBを超えるHTMLは保存できません。');return;}
+  const name=($('name').value.trim().replace(/[\\/:*?"<>|\x00-\x1F]/g,'_')||'slides-edited').replace(/\.+$/,'')||'slides-edited';
+  const url=URL.createObjectURL(new Blob([data],{type:'text/html;charset=utf-8'}));
+  const a=document.createElement('a');
+  a.href=url;a.download=/\.html?$/i.test(name)?name:name+'.html';
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  status('ダウンロードを開始しました。元ファイルは変更していません。公開・実行する前にソースを確認してください。');
+};
+$('embed').onclick=()=>{
+  const v=$('snippet').value;
+  if(!v.trim()||byteSize(v)>EMBED_MAX){status('256 KiB以下のHTMLを入力してください。');return;}
+  try{
+    const body=staticHtml(parse(v),true);
+    if(!body.trim()){status('埋め込める静的な内容が見つかりません。');return;}
+    const title=$('embed-title').value.trim()||'補足資料';
+    let anchor='htmlslide-embed-1';
+    let serial=1;
+    while(current().includes(anchor))anchor='htmlslide-embed-'+(++serial);
+    const doc=documentFor(body);
+    const mark='<iframe id="'+anchor+'" sandbox="" referrerpolicy="no-referrer" title="'+esc(title)+'" style="width:100%;min-height:14rem;border:0" srcdoc="'+esc(doc)+'"></iframe>';
+    const next=current().slice(0,source.selectionStart)+mark+current().slice(source.selectionEnd);
+    if(!within(next)){status('埋め込み後に1 MiBを超えます。');return;}
+    if(parse(next).querySelector('iframe#'+anchor)?.getAttribute('srcdoc')!==doc){
+      status('HTML要素の間にカーソルを置いてから埋め込んでください。');
+      return;
+    }
+    source.setRangeText(mark,source.selectionStart,source.selectionEnd,'end');
+    updateState();
+    const n=draw();source.focus();
+    if(n!==null) status('静的なHTMLを選択範囲に埋め込みました。');
+  }catch(error){status(error.message);}
+};
+$('reference').onchange=async e=>{
+  const f=e.target.files[0];
+  e.target.value='';
+  if(!f) return;
+  const token=++referenceRequest;
+  try{const s=await readFile(f);if(token!==referenceRequest)return;reference={name:f.name,source:s};compare();}
+  catch{if(token===referenceRequest)status('比較元を開けませんでした。UTF-8、1 MiB以下のHTMLを選んでください。');}
+};
+$('reset-ref').onclick=()=>{++referenceRequest;reference=null;compare();};
+$('compare').onclick=compare;
+
+function compare(){
+  const leftRaw=reference?.source??original,rightRaw=output();
+  if(!within(rightRaw)){status('比較するHTMLが1 MiBを超えています。');return;}
+  const left=normalize(leftRaw),right=normalize(rightRaw);
+  const label='比較元：'+(reference?.name||'読込時の版');
+  $('diff').replaceChildren();
+  $('slides-diff').replaceChildren();
+  const aa=getSlides(parse(left)), bb=getSlides(parse(right));
+  if(aa&&bb&&(aa.size||bb.size)){
+    const oldCommon=[...aa.keys()].filter(id=>bb.has(id));
+    const newCommon=[...bb.keys()].filter(id=>aa.has(id));
+    let added=0,removed=0,modified=0,shown=0;
+    for(const id of new Set([...aa.keys(),...bb.keys()])){
+      let kind;
+      if(!aa.has(id)){kind='追加';added++;}
+      else if(!bb.has(id)){kind='削除';removed++;}
+      else if(aa.get(id).outerHTML!==bb.get(id).outerHTML){kind='更新';modified++;}
+      if(kind&&++shown<=60){
+        const li=document.createElement('li');
+        li.textContent=kind+'：'+id;
+        $('slides-diff').append(li);
+      }
+    }
+    const li=document.createElement('li');
+    li.textContent='スライド構造：追加 '+added+'／削除 '+removed+'／更新 '+modified+'／共通IDの順序 '+(oldCommon.join(',')===newCommon.join(',')?'同じ':'変更あり')+(shown>60?'（一覧は先頭60件）':'')+'。CSSや外観そのものは判定しません。';
+    $('slides-diff').prepend(li);
+  }else{
+    const li=document.createElement('li');li.textContent='スライド別比較は一意の data-slide-id がある section が対象です。';$('slides-diff').append(li);
+  }
+  if(left===right){
+    $('diff-status').textContent=label+(leftRaw===rightRaw?'。差分なし。':'。改行コードまたはBOMのみ異なります。');
+    return;
+  }
+  const a=left.split('\n'),b=right.split('\n');
+  let start=0,end=0;
+  while(start<a.length&&start<b.length&&a[start]===b[start])start++;
+  while(end<a.length-start&&end<b.length-start&&a[a.length-1-end]===b[b.length-1-end])end++;
+  const n=a.length-start-end,m=b.length-start-end;
+  const capped=(n+1)*(m+1)>1000000 || n+m>10000;
+  const lines=document.createDocumentFragment();
+  let deleted=0,inserted=0,rows=0;
+  function row(sign,text){
+    if(++rows>OUTPUT_LIMIT)return;
+    const node=document.createElement('span');
+    node.className=sign==='+'?'add':sign==='-'?'del':'';
+    node.textContent=sign+' '+(text.length>4000?text.slice(0,4000)+' …（行末省略）':text);
+    lines.append(node);
+  }
+  row('@','変更範囲の開始：'+(start+1)+'行目');
+  if(capped){
+    // 入力が大きい場合は誤った最小差分を示さず、変更範囲の比較に切り替える。
+    for(let i=0;i<n;i++)row('-',a[start+i]);
+    for(let j=0;j<m;j++)row('+',b[start+j]);
+    deleted=n;inserted=m;
+  }else{
+    const stride=m+1,d=new Uint32Array((n+1)*stride);
+    for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--){
+      const k=i*stride+j;
+      d[k]=a[start+i]===b[start+j]?d[k+stride+1]+1:Math.max(d[k+stride],d[k+1]);
+    }
+    let i=0,j=0;
+    while(i<n||j<m){
+      if(i<n&&j<m&&a[start+i]===b[start+j]){row(' ',a[start+i]);i++;j++;}
+      else if(i<n&&(j===m||d[(i+1)*stride+j]>=d[i*stride+j+1])){row('-',a[start+i++]);deleted++;}
+      else{row('+',b[start+j++]);inserted++;}
+    }
+  }
+  $('diff').append(lines);
+  $('diff-status').textContent=label+'。'+(capped?'規模上限のため最小差分ではなく変更範囲を表示。':'')+'削除 '+deleted+'行、追加 '+inserted+'行。共通の前後行を省略。'+(rows>OUTPUT_LIMIT?' 表示は先頭'+OUTPUT_LIMIT+'行まで。':'');
+}
+setDocument(deck,'slides.html');
+})();
+</script>
+</body>
+</html>
