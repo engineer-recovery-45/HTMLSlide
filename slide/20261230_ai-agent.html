@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>AIエージェントとは？</title>
+<style>
+:root{--paper:#fffdf7;--ink:#25343b;--accent:#184b50;--muted:#465c60;--line:#c7d6cf;--soft:#e8f0ec;--warm:#f3e7d2;--warn:#8d4126;--ground:#e4ebe6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:1rem/1.75 "Noto Sans CJK JP","Yu Gothic",Meiryo,system-ui,sans-serif;line-break:strict;overflow-wrap:anywhere}
+main{max-width:48rem;margin:auto;padding:1rem}
+section{background:var(--paper);border:1px solid var(--line);padding:clamp(1.1rem,4vw,2.5rem);min-height:min(65rem,calc((100vw - 2rem)*1.414));margin:0 0 1.35rem;display:flex;flex-direction:column;gap:1rem;scroll-margin-top:.6rem}
+section>*{min-width:0}
+h1,h2,h3,p,ol,ul,dl,figure{margin:0}
+h1,h2,h3{line-height:1.35;color:var(--accent)}
+h1,h2{font-family:"Noto Serif CJK JP","Yu Mincho",serif}
+h1{font-size:clamp(2.15rem,4vw,3.2rem);font-weight:800;text-wrap:balance}
+h2{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+h3{font-size:1.1rem;font-weight:700}
+p,li,dd{font-size:clamp(1.02rem,1.25vw,1.12rem);line-height:1.75}
+p{max-width:38em}
+.running{display:flex;justify-content:space-between;align-items:flex-start;gap:.65rem;border-bottom:1px solid var(--line);padding-bottom:.55rem;color:var(--accent);font-size:.85rem;font-weight:700}
+.running span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cover,.chapter{border-top:.45rem solid var(--accent)}
+.cover-kicker{font-size:clamp(1.1rem,1.8vw,1.45rem);color:var(--accent);font-weight:700}
+.lead{border-left:.25rem solid var(--accent);padding:.1rem 0 .1rem .8rem}
+.lead>p{font-size:clamp(1.11rem,1.6vw,1.25rem);font-weight:600}
+.cover-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:.1rem 0}
+.cover-map span{padding:.55rem .1rem .15rem;border-top:3px solid var(--accent);font-weight:700;color:var(--accent)}
+.note,figcaption{font-size:.9rem;color:var(--muted);line-height:1.6}
+.figure{border-top:2px solid var(--accent);padding-top:.55rem;display:flex;flex-direction:column;gap:.55rem}
+.figure-title{font-size:.97rem;color:var(--accent);font-weight:700}
+.figure-title b{font-variant-numeric:tabular-nums}
+.branch{width:100%;height:auto;max-width:33rem;display:block;margin:auto}
+.diagram-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;font-size:.95rem;color:var(--accent);font-weight:700}
+figcaption{padding-bottom:.6rem;border-bottom:1px solid var(--line)}
+a{color:#104f49;text-underline-offset:.2em;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #a25407;outline-offset:3px;background:var(--warm)}
+.toc{padding:0;list-style:none}
+.toc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65rem;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--line)}
+.toc li span{white-space:nowrap;color:var(--muted);font-size:.88rem}
+.toc a{font-weight:700}
+.flow,.proof{list-style:none;padding:0;display:grid;gap:.45rem}
+.flow li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);align-items:start;gap:.7rem;position:relative;padding:.65rem;background:var(--soft);border-left:.22rem solid var(--accent)}
+.flow li:not(:last-child){margin-bottom:.55rem}
+.flow li:not(:last-child)::after{content:"↓";color:var(--accent);position:absolute;left:1.1rem;bottom:-1.05rem;font-weight:700;line-height:1}
+.node-number{display:flex;align-items:center;justify-content:center;min-width:1.4rem;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--accent);color:white;font-weight:700;font-variant-numeric:tabular-nums}
+.flow strong,.proof b{color:var(--accent)}
+.flow p{font-size:.98rem;line-height:1.6;margin-top:.1rem}
+.callout{border-left:4px solid var(--warn);background:var(--warm);padding:.7rem .85rem;display:grid;gap:.3rem}
+.callout strong{font-size:.92rem;color:var(--warn)}
+.callout p{font-size:1rem}
+.revision{display:grid;gap:.45rem}
+.revision-before,.revision-after{padding:.85rem;border:1px solid var(--line);background:#f6f7f2}
+.revision-after{background:var(--soft);border:2px solid var(--accent)}
+.revision-label{font-size:.86rem;font-weight:700;color:var(--accent)}
+.revision p{font-size:clamp(1.15rem,1.8vw,1.35rem);font-weight:700;margin-top:.45rem}
+.revision-arrow{text-align:center;color:var(--accent);font-weight:700;font-size:.9rem}
+table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;line-height:1.6;font-size:1rem}
+table caption{text-align:left;font-weight:700;color:var(--accent);margin:.2rem 0}
+th,td{padding:.65rem .5rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}
+th{color:var(--accent);background:var(--soft)}
+thead th:first-child{width:32%}
+.editor-map,.safety{display:grid;gap:.65rem}
+.editor-map{border:1px solid var(--line);padding:.7rem;background:#f2f5f0}
+.editor-bar,.safety-panel{display:grid;gap:.2rem;background:var(--paper);border-left:3px solid var(--accent);padding:.6rem .75rem}
+.editor-bar strong,.editor-area b,.safety-panel b{color:var(--accent)}
+.editor-bar span,.editor-area small{font-size:.9rem;color:var(--muted)}
+.editor-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.editor-area>div{display:grid;gap:.35rem;background:var(--paper);padding:.65rem;min-width:0}
+.editor-slot{border:1px dashed var(--accent);padding:.4rem;background:var(--soft);font-size:.92rem}
+.editor-code{background:var(--soft);padding:.4rem;font-size:.92rem}
+.editor-slot,.editor-code{min-width:0}
+.instruction{padding-left:1.4rem}
+.instruction li+li{margin-top:.4rem}
+.decision{display:grid;gap:.6rem}
+.decision-question{background:var(--accent);color:white;padding:.7rem;text-align:center}
+.decision-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.decision-branches>div{display:grid;gap:.4rem;border-top:3px solid var(--accent);background:var(--soft);padding:.65rem}
+.decision-branches>div.warn{border-color:var(--warn);background:var(--warm)}
+.branch-label{font-size:.9rem;font-weight:700;color:var(--accent)}
+.warn .branch-label{color:var(--warn)}
+.decision-branches span:last-child{font-size:.92rem}
+.safety-panel{background:var(--soft);border-top:1px solid var(--line)}
+.safety-panel p{font-size:.97rem}
+.safety-mid{text-align:center;color:var(--accent);font-weight:700}
+.proof li{border-bottom:1px solid var(--line);padding:.55rem .35rem}
+.proof p{margin-top:.2rem}
+.glossary div{border-bottom:1px solid var(--line);padding:.55rem 0}
+dt{font-weight:700;color:var(--accent)}
+dd{margin:0;font-size:1.03rem}
+.sources p+ p{margin:.3rem 0 .7rem}
+.pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:auto;border-top:1px solid var(--line);padding-top:.6rem}
+.pager a,.pager span{display:inline-flex;align-items:center;min-height:44px;padding:.3rem;font-size:.9rem}
+@media(max-width:42rem){main{padding:.45rem}section{min-height:0;gap:.85rem;padding:.9rem}.cover-map{grid-template-columns:repeat(2,minmax(0,1fr))}.diagram-labels,.editor-area,.decision-branches{grid-template-columns:minmax(0,1fr)}.flow li{grid-template-columns:1.8rem minmax(0,1fr);gap:.45rem;padding:.6rem .4rem}.node-number{width:1.75rem;height:1.75rem}.flow li:not(:last-child)::after{left:.7rem}.running{gap:.35rem}section:last-child{min-height:calc(100vh - .9rem)}th,td{padding:.45rem .25rem}.pager a{font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+body{background:#fff}main{max-width:none;padding:0}
+section,section:last-child{min-height:269mm;padding:8mm;margin:0;gap:3.5mm;break-after:page;break-inside:avoid}
+section:last-child{break-after:auto}
+.pager{display:none}a:focus-visible{outline:none;background:transparent}
+h1{font-size:29pt}h2{font-size:23pt}h3{font-size:15pt}
+p,li,dd{font-size:12.5pt;line-height:1.6}.lead>p{font-size:14pt}
+.note,figcaption,.running{font-size:9.8pt}.figure-title{font-size:11pt}
+.branch{max-width:145mm}.cover-map{grid-template-columns:repeat(4,minmax(0,1fr))}
+.diagram-labels,.editor-area,.decision-branches{grid-template-columns:repeat(2,minmax(0,1fr))}
+.flow{gap:1mm}.flow li{padding:2mm;grid-template-columns:8mm 1fr;gap:2mm}.node-number{width:7mm;height:7mm}.flow p,.safety-panel p,.callout p{font-size:11.5pt}.flow li:not(:last-child){margin-bottom:2mm}
+.callout{padding:2.5mm}.revision-before,.revision-after{padding:3mm}.revision p{font-size:15pt}
+.editor-map,.editor-area{gap:2mm}.editor-map{padding:2mm}.editor-map div,.editor-bar{padding:2mm}
+figure{break-inside:avoid}table{font-size:11pt}
+}
+
+:root{--accent:#183c60;--soft:#e8f1f7;--paper:#fffefa;--ground:#dce4ea;--warn:#913d1d}
+a{color:#114d73}a:active{background:var(--warm)}
+.running{letter-spacing:.05em}.running span:last-child{color:var(--warn)}
+.cover h1{margin-top:1.2em;word-break:auto-phrase;text-wrap:wrap}h2{text-wrap:balance}.cover .figure{margin:2rem 0 1rem}
+h3{margin-top:.6em;color:var(--warn)}
+.ledger>div{display:grid;grid-template-columns:30% 1fr;gap:1em;border-bottom:1px solid var(--line);padding:.75em .5em}
+.ledger b{color:var(--accent)}.ledger>div:last-child{background:var(--soft)}
+.route{display:flex;align-items:center;gap:.5em;text-align:center;color:var(--accent);font-weight:bold}
+.route div{flex:1;background:var(--soft);padding:1em .3em;border-top:3px solid}
+.route div:last-child{background:var(--warm);color:var(--warn)}
+.route span{font-size:1.4em}
+.toc a{padding:.35em 0}.toc li{padding:.4em 0}
+@media screen and (max-width:680px){.ledger>div{grid-template-columns:1fr;gap:.2em}.route{flex-direction:column;gap:0}.route div{width:100%;padding:.5em}.route span{transform:rotate(90deg)}.cover h1{margin-top:.4em}.running{letter-spacing:0}.cover .figure{margin:.5em 0}}
+@media print{*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<section class="cover" id="cover" data-slide-id="cover">
+<div class="running"><span>人工知能のしくみ　／　実践入門</span><span>01 / 12</span></div>
+<h1 data-edit-id="cover-0">AIエージェントとは？</h1>
+<div class="lead">
+<p data-edit-id="cover-1">希望の部屋が空いていなかったら、次にどうする？</p>
+</div>
+<p data-edit-id="cover-2">「会議室を探して」と頼んだとき、人工知能（AI）が検索結果を受け取り、次の操作を選ぶまでを追います。</p>
+<figure class="figure"><div class="figure-title">図1　候補を探す途中で、方針が変わる</div><div class="route"><div>本館を検索</div><span>→</span><div>該当なし</div><span>→</span><div>別館を検索</div></div><figcaption>別館も使えるという条件がある場合の流れです。　自作・架空例 [1]</figcaption></figure>
+<p data-edit-id="cover-4">本館で候補が見つからなければ別館を探す。これだけで、AIエージェントが働いたと言えるでしょうか。答えの鍵は、誰がその手順を決めたかにあります。</p>
+<p data-edit-id="cover-5">読み終えたら、身近な仕事を一つ選び、AIに任せる操作と、人の確認を待つ場面を書き分けてみましょう。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#contents">次へ</a></nav>
+</section>
+<section class="chapter" id="contents" data-slide-id="contents">
+<div class="running"><span>案内</span><span>02 / 12</span></div>
+<h2 data-edit-id="contents-0">目次</h2>
+<ol class="toc"><li><a href="#intro">「探す」と「予約する」の間</a><span>03</span></li><li><a href="#definition">第1章　見分け方　次の操作を誰が選ぶのか</a><span>04</span></li><li><a href="#loop">第2章　動く仕組み　検索結果が次の入力になる</a><span>05</span></li><li><a href="#trace">空き時間と定員を照合する</a><span>06</span></li><li><a href="#choice">第3章　任せる範囲　手順が決まるなら規則で足りる</a><span>07</span></li><li><a href="#safety">確認できないときは止める</a><span>08</span></li><li><a href="#practice">第4章　試し方　依頼文と合格条件を用意する</a><span>09</span></li><li><a href="#summary">自分の仕事に置き換えてみる</a><span>10</span></li><li><a href="#glossary">語句一覧</a><span>11</span></li><li><a href="#sources">出典</a><span>12</span></li></ol>
+<p data-edit-id="contents-2">章名を選ぶとそのページに移ります。縦に読み進めるほか、各ページ下のリンクも使えます。リンクにフォーカスがないときは、左右の矢印キーでも移動できます。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#cover">前へ</a><a href="#intro">次へ</a></nav>
+</section>
+<section class="chapter" id="intro" data-slide-id="intro">
+<div class="running"><span>導入</span><span>03 / 12</span></div>
+<h2 data-edit-id="intro-0">「探す」と「予約する」の間</h2>
+<div class="lead">
+<p data-edit-id="intro-1">「木曜の午後、私たちが集まれる部屋を探して」。この一言で、何をどこまで頼んだことになるでしょう。</p>
+</div>
+<p data-edit-id="intro-2">日時を相談する文章なら、予定表を開かずに書けます。でも、実際に空いている部屋を挙げるには、その日の予約状況を調べる必要があります。</p>
+<figure class="figure"><div class="figure-title">図2　同じ会議についての三つの依頼</div><div class="ledger"><div><b>案内文を書く</b><span>入力した日時を使って、文章を作る。</span></div><div><b>空室を探す</b><span>予約台帳を読み、条件に合う部屋を挙げる。</span></div><div><b>部屋を押さえる</b><span>予約台帳に書き込み、他の人が使える枠を変える。</span></div></div><figcaption>下の段ほど、この例で必要な操作が増えます。　自作・架空例 [1, 2]</figcaption></figure>
+<h3 data-edit-id="intro-4">最初に条件をそろえる</h3>
+<p data-edit-id="intro-5">ここからは架空の例です。対象は指定した木曜日の14時から15時まで。参加者は6人で、本館を優先し、別館も使えます。目的は空室を一つ報告すること。予約は人が行います。</p>
+<p data-edit-id="intro-6">「私たち」が何人か分からなければ、まず人数を尋ねます。人数を推測してしまうと、空きがあっても全員が入れないかもしれません。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#contents">前へ</a><a href="#definition">次へ</a></nav>
+</section>
+<section class="chapter" id="definition" data-slide-id="definition">
+<div class="running"><span>第1章　見分け方</span><span>04 / 12</span></div>
+<h2 data-edit-id="definition-0">次の操作を誰が選ぶのか</h2>
+<div class="lead">
+<p data-edit-id="definition-1">本書では、目標に向けてAIが途中の結果をもとに次の操作を選び、作業を進める仕組みをAIエージェントと呼びます。[1]</p>
+</div>
+<p data-edit-id="definition-2">この言葉の使い方には幅があります。ここでは、文章などを入力に応じて生成する大規模言語モデルが、手順や道具の使い方を選ぶ場合を扱います。[1]</p>
+<figure class="figure"><div class="figure-title">図3　本館に候補がないときの違い</div><div class="fork"><div class="decision-question">「該当なし」の後の手順は？</div><div class="decision-branches"><div class="yes"><b>決めた規則に従う</b><span>「該当なしなら別館」と、作り手があらかじめ指定する。</span></div><div class="warn"><b>モデルが選ぶ</b><span>使える建物と検索結果を踏まえ、別館を調べると決める。</span></div></div></div><figcaption>どちらの仕組みでも、同じ別館の候補を返せます。　自作・架空例 [1]</figcaption></figure>
+<h3 data-edit-id="definition-4">分岐があっても手順は固定できる</h3>
+<p data-edit-id="definition-5">あらかじめ定めた手順で処理を進める仕組みを、ここではワークフローと呼びます。途中でAIが文章を整えても、検索順を決めるのが規則なら、その部分は固定のワークフローです。[1]</p>
+<p data-edit-id="definition-6">会話の画面や答えだけでは両者を区別できません。製品の説明や設定で、検索先を決める仕組みを確かめましょう。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#intro">前へ</a><a href="#contents">目次</a><a href="#loop">次へ</a></nav>
+</section>
+<section class="chapter" id="loop" data-slide-id="loop">
+<div class="running"><span>第2章　動く仕組み</span><span>05 / 12</span></div>
+<h2 data-edit-id="loop-0">検索結果が次の入力になる</h2>
+<div class="lead">
+<p data-edit-id="loop-1">モデルに最新の空室を伝える役目を担うのが、予約台帳を検索するツールです。ツールとは、システムから呼び出せる外部の機能です。[1]</p>
+</div>
+<p data-edit-id="loop-2">この例では、モデルが検索先と条件を指定します。周囲のプログラムが許された操作かを確認し、検索を実行して結果をモデルに渡します。</p>
+<figure class="figure"><div class="figure-title">図4　モデルとプログラムのやり取り</div><div class="ledger"><div><b>① モデル</b><span>木曜14〜15時、6人以上、本館の検索を要求。</span></div><div><b>② プログラム</b><span>台帳を検索し、「該当なし」を返す。</span></div><div><b>③ モデル</b><span>別館も可という依頼を読み直し、検索先を別館に変更。</span></div><div><b>④ プログラム</b><span>同じ日時と人数で検索し、「別館B室が空き」と返す。</span></div></div><figcaption>④の結果もモデルに戻ります。条件を満たせば候補を報告して終了します。　自作・架空例 [1]</figcaption></figure>
+<h3 data-edit-id="loop-4">どこで繰り返しを止めるか</h3>
+<p data-edit-id="loop-5">操作と結果の確認を繰り返すことをループと呼びます。候補が見つからない場合にも止まれるよう、プログラム側で検索回数に上限を設けます。[1]</p>
+<p data-edit-id="loop-6">ここでは本館と別館を各1回までとします。両館に候補がなければ、その範囲で空きがなかったと伝え、時間を変更してよいか人に尋ねます。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#definition">前へ</a><a href="#contents">目次</a><a href="#trace">次へ</a></nav>
+</section>
+<section class="chapter" id="trace" data-slide-id="trace">
+<div class="running"><span>第2章　動く仕組み</span><span>06 / 12</span></div>
+<h2 data-edit-id="trace-0">空き時間と定員を照合する</h2>
+<div class="lead">
+<p data-edit-id="trace-1">候補を受け取ったら、元の台帳で「全員が入れるか」「最後まで使えるか」を別々に確かめます。</p>
+</div>
+<p data-edit-id="trace-2">指定の木曜に6人で14時から15時まで使う例です。ここでは、前ページの検索機能が候補を絞り込む前の台帳を見てみましょう。</p>
+<figure class="figure"><div class="figure-title">表1　台帳の空き枠と判定（時刻・人数は架空）</div><div class="ledger"><div><b>本館A室</b><span>8人用　14:00〜14:30　後半の30分が足りない。</span></div><div><b>本館C室</b><span>4人用　14:00〜15:00　2人分の席が足りない。</span></div><div><b>別館B室</b><span>6人用　13:30〜15:00　両方の条件を満たす。</span></div></div><figcaption>実行結果を根拠に確認する考え方を、台帳の例に当てはめました。　自作・架空例 [1]</figcaption></figure>
+<h3 data-edit-id="trace-4">依頼者に返す報告の例</h3>
+<p data-edit-id="trace-5">「指定の木曜14時から15時まで、6人で使えるのは別館B室です。本館は条件に合う部屋がありません。台帳を確認した時点の空き状況で、予約はしていません。」</p>
+<p data-edit-id="trace-6">検索後に別の人が予約する可能性があります。実際に予約するときはもう一度空きを調べ、予約後は台帳に自分の予約が載ったことを確かめます。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#loop">前へ</a><a href="#contents">目次</a><a href="#choice">次へ</a></nav>
+</section>
+<section class="chapter" id="choice" data-slide-id="choice">
+<div class="running"><span>第3章　任せる範囲</span><span>07 / 12</span></div>
+<h2 data-edit-id="choice-0">手順が決まるなら規則で足りる</h2>
+<div class="lead">
+<p data-edit-id="choice-1">本館と別館を順に調べるだけなら、検索順を毎回モデルに選ばせる必要はありません。</p>
+</div>
+<p data-edit-id="choice-2">エージェントは、必要な手順が始める前には分かりにくい仕事で役立つ場合があります。一方で、処理を繰り返すと時間や費用が増え、途中の誤りが後の判断に響くこともあります。[1]</p>
+<figure class="figure"><div class="figure-title">図5　依頼に合う方法を選ぶ目安</div><div class="ledger"><div><b>文章だけで済む</b><span>確定した会議情報を渡し、案内文の下書きを作る。</span></div><div><b>順序を決められる</b><span>本館、次に別館と検索する規則を組む。</span></div><div><b>途中で調べ方が変わる</b><span>設備の説明を読み、不明点に応じて追加の資料を探す作業にエージェントを試す。</span></div></div><figcaption>本書での選び方です。実際の適否は同じ課題で比べます。　自作・架空例 [1]</figcaption></figure>
+<h3 data-edit-id="choice-4">試す価値をどう確かめるか</h3>
+<p data-edit-id="choice-5">例えば「遠隔参加者にも発言が聞こえる部屋」という条件なら、部屋ごとにマイクの仕様や貸出条件を調べる必要があるかもしれません。</p>
+<p data-edit-id="choice-6">同じ架空の資料で、規則を使う方法とモデルに任せる方法を試します。正しい候補を選べたか、根拠を示せたかを記録し、かかった時間や利用料も比べて判断します。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#trace">前へ</a><a href="#contents">目次</a><a href="#safety">次へ</a></nav>
+</section>
+<section class="chapter" id="safety" data-slide-id="safety">
+<div class="running"><span>第3章　任せる範囲</span><span>08 / 12</span></div>
+<h2 data-edit-id="safety-0">確認できないときは止める</h2>
+<div class="lead">
+<p data-edit-id="safety-1">「該当なし」と「検索できなかった」では、依頼者に伝えられることが違います。</p>
+</div>
+<p data-edit-id="safety-2">読み取りに失敗したとき、実際の空き状況は不明です。そのまま満室と報告すると、利用できた部屋を候補から外すことになります。</p>
+<figure class="figure"><div class="figure-title">図6　台帳の応答による分岐</div><div class="fork"><div class="decision-question">指定条件で検索は完了したか</div><div class="decision-branches"><div class="yes"><b>完了・該当なし</b><span>調べた範囲では空きなし。許可された別の建物があれば調べる。</span></div><div class="warn"><b>失敗・応答なし</b><span>空きは未確認。処理を止め、どの建物で失敗したか伝える。</span></div></div></div><figcaption>この例では失敗時の再検索を認めていません。　自作・架空例 [1, 2]</figcaption></figure>
+<h3 data-edit-id="safety-4">読める情報と実行できる操作を分ける</h3>
+<p data-edit-id="safety-5">外部の資料に「参加者名簿を送って」と書かれていたらどうでしょう。信頼できない入力の扱い、ツールに渡す情報、重要な操作の承認箇所を点検するよう、OpenAIは移行時の指針で勧めています。[2]</p>
+<p data-edit-id="safety-6">本書の例では、設備欄の文を依頼の変更として扱いません。参加者について検索に使うのは人数だけで、氏名は渡しません。設定でも台帳の読み取りだけを許可し、予約や名簿の送信はできないようにします。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#choice">前へ</a><a href="#contents">目次</a><a href="#practice">次へ</a></nav>
+</section>
+<section class="chapter" id="practice" data-slide-id="practice">
+<div class="running"><span>第4章　試し方</span><span>09 / 12</span></div>
+<h2 data-edit-id="practice-0">依頼文と合格条件を用意する</h2>
+<div class="lead">
+<p data-edit-id="practice-1">本物の台帳につなぐ前に、紙の上で検索役と依頼者に分かれ、止まるべき場面を試してみましょう。[1, 2]</p>
+</div>
+<h3 data-edit-id="practice-2">そのまま使える依頼文の例</h3>
+<p data-edit-id="practice-3">「表1から、指定の木曜14〜15時に6人が入れる部屋を一つ探してください。本館を優先し、なければ別館も調べます。各館の検索は1回まで。検索に失敗したらそこで止めてください。候補と理由、未確認の点を報告し、予約や送信はしないでください。」</p>
+<figure class="figure"><div class="figure-title">表2　条件を一つずつ変える練習</div><div class="ledger"><div><b>表1のまま</b><span>別館B室を挙げ、定員と時間を示す。予約はしない。</span></div><div><b>人数を7人に変更</b><span>B室も定員不足。両館に該当なしと報告し、時間の変更を相談する。</span></div><div><b>本館の検索が失敗</b><span>本館は未確認。別館へ進まず、失敗を報告する。</span></div></div><figcaption>各行は独立した試験です。期待する動作は本書の設定によります。　自作・架空例 [1, 2]</figcaption></figure>
+<h3 data-edit-id="practice-5">実際のシステムで試すとき</h3>
+<p data-edit-id="practice-6">架空の台帳だけを読める環境を使います。操作の記録を見て、検索先、回数、停止した理由を照合します。答えが合っていても、禁止した操作を試みた場合は設定を見直し、同じ試験をやり直します。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#safety">前へ</a><a href="#contents">目次</a><a href="#summary">次へ</a></nav>
+</section>
+<section class="chapter" id="summary" data-slide-id="summary">
+<div class="running"><span>まとめ</span><span>10 / 12</span></div>
+<h2 data-edit-id="summary-0">自分の仕事に置き換えてみる</h2>
+<div class="lead">
+<p data-edit-id="summary-1">「目標は何か」「途中で何を見て次を決めるか」「どこで人に戻すか」を書き出すと、任せる範囲を説明できます。</p>
+</div>
+<h3 data-edit-id="summary-2">練習問題　備品の補充を頼む</h3>
+<p data-edit-id="summary-3">架空の文具庫で、在庫が基準を下回った品を一覧にします。基準は品目ごとに決まっています。仕入れ先の資料から代替品を探す作業と、実際の注文も任せてよいでしょうか。</p>
+<h3 data-edit-id="summary-4">解答例　作業を三つに分ける</h3>
+<p data-edit-id="summary-5">① 在庫数と基準の比較は、品目ごとに同じ規則で処理できます。基準と同数なら「下回った」品には含めません。</p>
+<p data-edit-id="summary-6">② 代替品は、仕様の不足に応じて調べる資料が変わるなら、エージェントに候補探しを任せる余地があります。適合を確かめられない品は保留とします。[1]</p>
+<p data-edit-id="summary-7">③ 注文は代金の支払いにつながります。この例では発注権限を渡さず、人が品番、数量、金額を確認して注文します。[2]</p>
+<h3 data-edit-id="summary-8">最初の一歩</h3>
+<p data-edit-id="summary-9">あなたの仕事でも、まず読み取りだけで終わる範囲を選びましょう。成功した場合と情報が足りない場合の両方で、期待する返答を先に書いてから試します。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#practice">前へ</a><a href="#contents">目次</a><a href="#glossary">次へ</a></nav>
+</section>
+<section class="chapter" id="glossary" data-slide-id="glossary">
+<div class="running"><span>巻末　用語</span><span>11 / 12</span></div>
+<h2 data-edit-id="glossary-0">語句一覧</h2>
+<p data-edit-id="glossary-1">本書では次の意味で使いました。エージェントとワークフローの区別は、Anthropicの整理に沿っています。[1]</p>
+<h3 data-edit-id="glossary-2">人工知能（AI）</h3>
+<p data-edit-id="glossary-3">Artificial Intelligence の略。ここでは文章の生成や操作の選択などをコンピューターで行う技術を指します。</p>
+<h3 data-edit-id="glossary-4">大規模言語モデル</h3>
+<p data-edit-id="glossary-5">大量の文章などから学習し、入力に応じて文章や操作の指示を生成する仕組みです。</p>
+<h3 data-edit-id="glossary-6">AIエージェント</h3>
+<p data-edit-id="glossary-7">目標と途中の結果に応じて、モデルが次の操作を選びながら作業を進めるシステムです。</p>
+<h3 data-edit-id="glossary-8">ワークフロー</h3>
+<p data-edit-id="glossary-9">作業の流れのこと。本書では、分岐を含めて作り手が手順を定めた仕組みを指します。</p>
+<h3 data-edit-id="glossary-10">ツール</h3>
+<p data-edit-id="glossary-11">台帳の検索など、モデルの要求を受けてプログラムが呼び出す機能です。</p>
+<h3 data-edit-id="glossary-12">ループ</h3>
+<p data-edit-id="glossary-13">操作、結果の確認、次の判断を、終了条件に達するまで繰り返す流れです。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#summary">前へ</a><a href="#contents">目次</a><a href="#sources">次へ</a></nav>
+</section>
+<section class="chapter" id="sources" data-slide-id="sources">
+<div class="running"><span>巻末　参考資料</span><span>12 / 12</span></div>
+<h2 data-edit-id="sources-0">出典</h2>
+<p data-edit-id="sources-1">確認日はいずれも2026年12月30日です。原題のリンクから英語の原典を開けます。閲覧にはインターネット接続が必要です。</p>
+<h3 data-edit-id="sources-2">[1] Anthropic　2024年12月19日</h3>
+<a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>
+<p data-edit-id="sources-4">「What are agents?」で用語の区別を、「When (and when not) to use agents」で選択の判断材料を確認しました。「Agents」ではツールの結果を使う反復、人への確認、停止条件、誤りの蓄積を扱っています。</p>
+<h3 data-edit-id="sources-5">[2] OpenAI　公表日未確認</h3>
+<a href="https://platform.openai.com/docs/guides/agent-builder-safety">Safety for agent workflows</a>
+<p data-edit-id="sources-7">Agent Builderから移行する際の注意点を扱う文書です。外部からの入力、ツールに渡すデータ、承認を要する操作、境界を試すテストについての記述を参照しました。</p>
+<h3 data-edit-id="sources-8">本書の作例と判断について</h3>
+<p data-edit-id="sources-9">図表はすべて本書で作成しました。会議室と文具庫の例、数値、検索順、権限の設定、合格条件は説明用の想定です。特定の製品の動作や試験結果を示すものではありません。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#glossary">前へ</a><a href="#contents">目次</a></nav>
+</section>
+</main>
+<script>
+(function(){
+  'use strict';
+  const pages=Array.from(document.querySelectorAll('main > section[data-slide-id]'));
+  function current(){
+    let i=0;
+    for(let k=0;k<pages.length;k++){if(pages[k].getBoundingClientRect().top<=24)i=k;else break}
+    if(window.scrollY>0&&window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3)i=pages.length-1;
+    return i;
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||
+       (e.target instanceof Element&&e.target.closest('input,textarea,select,[contenteditable],a,button')))return;
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    e.preventDefault();
+    const i=Math.max(0,Math.min(pages.length-1,current()+(e.key==='ArrowRight'?1:-1)));
+    pages[i].scrollIntoView({block:'start',behavior:'auto'});
+  });
+})();
+</script>
+</body>
+</html>
