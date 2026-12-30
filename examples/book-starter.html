@@ -13,12 +13,12 @@ main{max-width:48rem;margin:auto;padding:1rem}
 section{background:var(--paper);border:1px solid var(--line);padding:clamp(1.1rem,4vw,2.5rem);min-height:min(65rem,calc((100vw - 2rem)*1.414));margin:0 0 1.35rem;display:flex;flex-direction:column;gap:1rem;scroll-margin-top:.6rem}
 section>*{min-width:0}
 h1,h2,h3,p,ol,ul,dl,figure{margin:0}
-h1,h2,h3{line-height:1.35;color:var(--accent)}
+h1,h2,h3{line-height:1.4;color:var(--accent);text-wrap:balance}
 h1,h2{font-family:"Noto Serif CJK JP","Yu Mincho",serif}
 h1{font-size:clamp(2.15rem,4vw,3.2rem);font-weight:800;text-wrap:balance}
 h2{font-size:clamp(1.6rem,2.6vw,2.2rem)}
 h3{font-size:1.1rem;font-weight:700}
-p,li,dd{font-size:clamp(1.02rem,1.25vw,1.12rem);line-height:1.75}
+p,li,dd{font-size:clamp(1.06rem,1.25vw,1.14rem);line-height:1.8}
 p{max-width:38em}
 .running{display:flex;justify-content:space-between;align-items:flex-start;gap:.65rem;border-bottom:1px solid var(--line);padding-bottom:.55rem;color:var(--accent);font-size:.85rem;font-weight:700}
 .running span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -91,6 +91,7 @@ thead th:first-child{width:32%}
 dt{font-weight:700;color:var(--accent)}
 dd{margin:0;font-size:1.03rem}
 .sources p+ p{margin:.3rem 0 .7rem}
+.question{border-top:2px solid var(--line);padding-top:.65rem;display:grid;gap:.5rem}.question h3{font-size:1.13rem}.question p{margin:0}.question+.question{margin-top:.25rem}
 .pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:auto;border-top:1px solid var(--line);padding-top:.6rem}
 .pager a,.pager span{display:inline-flex;align-items:center;min-height:44px;padding:.3rem;font-size:.9rem}
 @media(max-width:42rem){main{padding:.45rem}section{min-height:0;gap:.85rem;padding:.9rem}.cover-map{grid-template-columns:repeat(2,minmax(0,1fr))}.diagram-labels,.editor-area,.decision-branches{grid-template-columns:minmax(0,1fr)}.flow li{grid-template-columns:1.8rem minmax(0,1fr);gap:.45rem;padding:.6rem .4rem}.node-number{width:1.75rem;height:1.75rem}.flow li:not(:last-child)::after{left:.7rem}.running{gap:.35rem}section:last-child{min-height:calc(100vh - .9rem)}th,td{padding:.45rem .25rem}.pager a{font-size:.85rem}}
@@ -116,14 +117,14 @@ figure{break-inside:avoid}table{font-size:11pt}
 <body>
 <main>
 <section class="cover" id="cover" data-slide-id="cover">
-<div class="running"><span>HTMLSlide 実用書・縦長見本</span><span>1 / 12</span></div>
+<div class="running"><span>HTMLSlide 操作と判断の教材</span><span>1 / 14</span></div>
 
 <h1 data-edit-id="cover-title">HTMLの編集と別名保存</h1>
 
-<div class="cover-kicker">元の版を守って、変更の理由を残す。</div>
+<div class="cover-kicker">時刻の変更から、元ファイルを残す方法を学ぶ。</div>
 <div class="lead">
 
-<p data-edit-id="cover-lead">HTML（Web文書の構造を表す形式）を手直しし、元の内容を残しながら、新しい版を検証する方法を学びます。[1][2]</p>
+<p data-edit-id="cover-lead">集合案内の時刻を変えたいとします。HTML（Web文書の構造を表す形式）を編集し、元の案内を残したまま新しい案内を確かめる方法を学びます。[1][2]</p>
 
 </div>
 <figure id="cover-diagram" class="figure">
@@ -141,23 +142,25 @@ figure{break-inside:avoid}table{font-size:11pt}
 </svg><div class="diagram-labels"><span>A　元のファイル（保管）</span><span>B　編集したファイル（別名）</span></div>
 <figcaption>自作概念図。矢印は元ファイルに上書きせず、新しいファイルを作る方向を示します。[1]</figcaption>
 </figure>
-<div class="cover-map"><span>読む</span><span>比べる</span><span>保存する</span><span>確かめる</span></div><p class="note">12ページの操作ガイド兼書籍型見本。HTMLSlideの使用説明 [1] をもとに、図と作例を独自に制作しました。集合時刻は架空です。</p>
+<div class="cover-map"><span>読む</span><span>比べる</span><span>保存する</span><span>確かめる</span></div><p class="note">HTMLSlideの使用説明 [1] をもとに、図と作例を独自に制作しました。集合案内と時刻は架空です。例題の後に条件を変えた練習と解答を用意しています。</p>
 
 <nav class="pager" aria-label="ページ移動"><span>最初のページ</span><a href="#contents">目次へ</a></nav>
 </section>
 <section id="contents" data-slide-id="contents">
-<div class="running"><span>読み進め方</span><span>2 / 12</span></div>
+<div class="running"><span>読み進め方</span><span>2 / 14</span></div>
 
 <h2 data-edit-id="contents-title">目次</h2>
 
 <ol class="toc">
 <li><a href="#chapter-one">第1章　元の版と編集した版</a><span>3頁</span></li>
 <li><a href="#chapter-two">第2章　変更を確かめて保存</a><span>6頁</span></li>
-<li><a href="#summary">まとめ　保存後に見るところ</a><span>10頁</span></li>
-<li><a href="#glossary">語句一覧</a><span>11頁</span></li>
-<li><a href="#sources">出典</a><span>12頁</span></li>
+<li><a href="#practice">練習　自分で変更を判断する</a><span>10頁</span></li>
+<li><a href="#answers">解答　なぜそう判断するか</a><span>11頁</span></li>
+<li><a href="#summary">まとめ　保存後に見るところ</a><span>12頁</span></li>
+<li><a href="#glossary">語句一覧</a><span>13頁</span></li>
+<li><a href="#sources">出典</a><span>14頁</span></li>
 </ol>
-<p data-edit-id="contents-lead">目次の章名を選ぶと該当ページに移動します。紙の本と同じように、上から下へスクロールし、必要な図と本文を一緒に読めます。</p>
+<p data-edit-id="contents-lead">初めから順番に読むと、編集前後の違い、操作の順、保存してよいかの判断を学べます。慣れている場合は必要な章へ移動してください。練習は答えを見る前に考えてみましょう。</p>
 
 <aside class="callout"><strong>動かし方</strong>
 
@@ -168,7 +171,7 @@ figure{break-inside:avoid}table{font-size:11pt}
 <nav class="pager" aria-label="ページ移動"><a href="#cover">前へ</a><a href="#chapter-one">次へ</a></nav>
 </section>
 <section class="chapter" id="chapter-one" data-slide-id="chapter-one">
-<div class="running"><span>第1章　元の版と編集した版</span><span>3 / 12</span></div>
+<div class="running"><span>第1章　元の版と編集した版</span><span>3 / 14</span></div>
 
 <h2 data-edit-id="chapter-one-title">第1章　元の版と編集した版</h2>
 
@@ -198,13 +201,13 @@ figure{break-inside:avoid}table{font-size:11pt}
 <nav class="pager" aria-label="ページ移動"><a href="#contents">前へ</a><a href="#contents">目次</a><a href="#worked-example">次へ</a></nav>
 </section>
 <section id="worked-example" data-slide-id="worked-example">
-<div class="running"><span>第1章　元の版と編集した版</span><span>4 / 12</span></div>
+<div class="running"><span>第1章　元の版と編集した版</span><span>4 / 14</span></div>
 
 <h2 data-edit-id="worked-example-title">文章を直した箇所を比べる</h2>
 
 <div class="lead">
 
-<p data-edit-id="worked-body">集合時刻が変わったとき、文章全体を作り直さず、時刻だけを直したいとします。元の版と変更後の版を並べて、何を変えたかを確かめます。</p>
+<p data-edit-id="worked-body">例題：集合時刻を午後2時から午後3時に変更するという依頼が来ました。日付と場所は変えません。元の版には手を加えず、別の版を作るとき、何を確かめればよいでしょうか。</p>
 
 </div>
 <figure id="worked-diagram" class="figure">
@@ -221,24 +224,24 @@ figure{break-inside:avoid}table{font-size:11pt}
 <figcaption>架空の編集例。対象は同じ集合案内です。別の予定や実際の集合時刻を示すものではありません。</figcaption>
 </figure>
 
-<p data-edit-id="worked-explanation">日付や場所を変える依頼がなければ、別の箇所はそのままにします。依頼された変更と実際の変更が一致することが判断基準です。</p>
+<p data-edit-id="worked-explanation">まず依頼で変える箇所を決めます。図3では時刻だけです。次に変更後の文を元の文と比べると、午後2時が午後3時になりました。日付や場所が変わっていないかも確認します。</p>
 
-<aside class="callout"><strong>小さな練習</strong>
+<aside class="callout"><strong>判断の根拠</strong>
 
-<p data-edit-id="worked-practice">このページの変更後の文を編集室で修正したら、この前後関係が保たれているか、差分で確認してみましょう。</p>
+<p data-edit-id="worked-practice">変える箇所は時刻だけです。差分の中にほかの変更があれば、依頼に沿っているかを確認してから保存します。</p>
 
 </aside>
 
 <nav class="pager" aria-label="ページ移動"><a href="#chapter-one">前へ</a><a href="#contents">目次</a><a href="#diff-meaning">次へ</a></nav>
 </section>
 <section id="diff-meaning" data-slide-id="diff-meaning">
-<div class="running"><span>第1章　元の版と編集した版</span><span>5 / 12</span></div>
+<div class="running"><span>第1章　元の版と編集した版</span><span>5 / 14</span></div>
 
 <h2 data-edit-id="diff-meaning-title">行の差分と見た目の違いを分ける</h2>
 
 <div class="lead">
 
-<p data-edit-id="diff-meaning-lead">差分とは変更前後の違いです。HTMLSlideは行の増減と、スライドを識別する名前（スライドID）単位の追加・削除・変更などを表示します。見た目のピクセル比較ではありません。[1]</p>
+<p data-edit-id="diff-meaning-lead">元の案内と新しい案内にどんな違いがあるかを調べます。変更前後の違いを差分と呼びます。HTMLSlideは行の増減と、どのページが変わったかを示します。ページを識別する一意な名前がスライドIDです。[1]</p>
 
 </div>
 <figure id="diff-diagram" class="figure">
@@ -247,12 +250,12 @@ figure{break-inside:avoid}table{font-size:11pt}
 <figcaption>編集室の差分表示仕様 [1] と、通常表示を別のブラウザーで確かめる提案を対応させた自作表。</figcaption>
 </figure>
 
-<p data-edit-id="diff-example">例えば同じ文章でも、改行やタグが変わると行の差分が出ることがあります。逆に文字が想定どおりでも図が画面からはみ出す可能性があります。差分だけを見て完成としません。</p>
+<p data-edit-id="diff-example">同じ文章でも改行やタグ（HTMLの要素を示す記号）を変えれば行の差分が出る場合があります。文字が正しくても図が画面からはみ出すことがあります。HTMLSlideは画素（ピクセル）を比べる機能ではないため、見た目は通常表示でも確かめます。[1]</p>
 
 <nav class="pager" aria-label="ページ移動"><a href="#worked-example">前へ</a><a href="#contents">目次</a><a href="#chapter-two">次へ</a></nav>
 </section>
 <section class="chapter" id="chapter-two" data-slide-id="chapter-two">
-<div class="running"><span>第2章　変更を確かめて保存</span><span>6 / 12</span></div>
+<div class="running"><span>第2章　変更を確かめて保存</span><span>6 / 14</span></div>
 
 <h2 data-edit-id="chapter-two-title">第2章　変更を確かめて保存</h2>
 
@@ -281,13 +284,13 @@ figure{break-inside:avoid}table{font-size:11pt}
 <nav class="pager" aria-label="ページ移動"><a href="#diff-meaning">前へ</a><a href="#contents">目次</a><a href="#procedure">次へ</a></nav>
 </section>
 <section id="procedure" data-slide-id="procedure">
-<div class="running"><span>第2章　変更を確かめて保存</span><span>7 / 12</span></div>
+<div class="running"><span>第2章　変更を確かめて保存</span><span>7 / 14</span></div>
 
 <h2 data-edit-id="procedure-title">編集室で実行する操作を確かめる</h2>
 
 <div class="lead">
 
-<p data-edit-id="procedure-lead">editor.htmlをブラウザーで開き、指定した編集欄を画面から修正します。以下は操作の場所と役割を整理した概念図です。[1]</p>
+<p data-edit-id="procedure-lead">editor.htmlをブラウザーで開き、編集できる欄を画面から修正します。HTMLを構成する文字やタグは、HTMLソースと呼びます。図6で操作の場所を確かめます。[1]</p>
 
 </div>
 <figure id="editor-map" class="figure">
@@ -303,12 +306,12 @@ figure{break-inside:avoid}table{font-size:11pt}
 
 <li data-edit-id="procedure-save">「HTMLを保存」で変更後のHTMLをダウンロードします。</li>
 
-</ol><p class="note">対応する編集欄は1行のh1〜h6・p・li。高度なHTMLはソースで編集します。[1]</p>
+</ol><p class="note">点線で示した見出し・段落・箇条書きの一部を画面で編集できます。対応外の構造や配置はHTMLソースで編集します。[1]</p>
 
 <nav class="pager" aria-label="ページ移動"><a href="#chapter-two">前へ</a><a href="#contents">目次</a><a href="#decision">次へ</a></nav>
 </section>
 <section id="decision" data-slide-id="decision">
-<div class="running"><span>第2章　変更を確かめて保存</span><span>8 / 12</span></div>
+<div class="running"><span>第2章　変更を確かめて保存</span><span>8 / 14</span></div>
 
 <h2 data-edit-id="decision-title">保存前に、違いが説明できるか判断する</h2>
 
@@ -334,18 +337,18 @@ figure{break-inside:avoid}table{font-size:11pt}
 <nav class="pager" aria-label="ページ移動"><a href="#procedure">前へ</a><a href="#contents">目次</a><a href="#verify">次へ</a></nav>
 </section>
 <section id="verify" data-slide-id="verify">
-<div class="running"><span>第2章　変更を確かめて保存</span><span>9 / 12</span></div>
+<div class="running"><span>第2章　変更を確かめて保存</span><span>9 / 14</span></div>
 
 <h2 data-edit-id="verify-title">編集室の表示と保存した文書を区別する</h2>
 
 <div class="lead">
 
-<p data-edit-id="verify-lead">HTMLSlideの編集室は隔離した静的表示です。読み込んだスクリプトや外部リンクを実行しませんが、別名で保存されたソースには元のスクリプトなどが残る場合があります。[1]</p>
+<p data-edit-id="verify-lead">編集室では取り込んだHTMLをそのまま実行せず、許可した部分だけを表示します。これを隔離表示と呼びます。HTMLに書かれた処理命令（スクリプト）は動かしませんが、保存したファイルには元の命令が残る場合があります。[1]</p>
 
 </div>
 <figure id="security-diagram" class="figure">
 <p class="figure-title"><b>図8</b>　安全なプレビューと通常閲覧は同じ実行環境ではない</p>
-<div class="safety"><div class="safety-panel"><b>編集室のプレビュー</b><p>許可した要素とインラインCSS、一部のSVGから静的表示を作る。ネットワーク素材とスクリプトは動かさない。</p></div><div class="safety-mid">保存　↓</div><div class="safety-panel"><b>ダウンロードしたHTML</b><p>元のソースが残る。通常のブラウザーではHTML側の動作が行われる場合がある。</p></div></div>
+<div class="safety"><div class="safety-panel"><b>編集室のプレビュー</b><p>許可した構造や見た目を指定する規則、対応する図だけで表示を作る。外部の素材は取得せず、処理命令も動かさない。</p></div><div class="safety-mid">保存　↓</div><div class="safety-panel"><b>ダウンロードしたHTML</b><p>元のソースが残る。通常のブラウザーではHTML側の動作が行われる場合がある。</p></div></div>
 <figcaption>編集室の隔離と保存は別という設計 [1] の自作概念図。隔離表示を元データの無害化とはみなしません。</figcaption>
 </figure>
 <aside class="callout"><strong>安全の境界</strong>
@@ -354,10 +357,60 @@ figure{break-inside:avoid}table{font-size:11pt}
 
 </aside>
 
-<nav class="pager" aria-label="ページ移動"><a href="#decision">前へ</a><a href="#contents">目次</a><a href="#summary">次へ</a></nav>
+<nav class="pager" aria-label="ページ移動"><a href="#decision">前へ</a><a href="#contents">目次</a><a href="#practice">次へ</a></nav>
 </section>
+<section id="practice" data-slide-id="practice">
+<div class="running"><span>練習　2つの場面</span><span>10 / 14</span></div>
+
+<h2 data-edit-id="practice-title">自分で変更を判断する</h2>
+
+<p data-edit-id="practice-lead">次は例題と少し条件が違う集合案内です。どんな行動を取るか、理由と一緒に考えてください。どちらも架空の場面です。</p>
+
+<div class="question">
+<h3 data-edit-id="practice-q1-title">問1　時刻以外も変わった</h3>
+
+<p data-edit-id="practice-q1">午後3時から午後4時に変える依頼を受け、差分を見たところ、場所も駅前から公園に変わっていました。場所を変える依頼はありません。保存して完成としてよいでしょうか。</p>
+
+</div>
+<div class="question">
+<h3 data-edit-id="practice-q2-title">問2　知らない人のHTMLを開く</h3>
+
+<p data-edit-id="practice-q2">出所の分からないHTMLを編集室で見たら、静かに表示されました。別名で保存したファイルを、すぐ通常のブラウザーで開いてよいでしょうか。</p>
+
+</div>
+<p data-edit-id="practice-hint">答えを思い出せない場合は、4頁の例題、8頁の判断、9頁の安全の境界を読み返してください。</p>
+
+<p class="note">考えた後に次のページへ。答えだけでなく、なぜそう判断したかを確かめます。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#verify">前へ</a><a href="#contents">目次</a><a href="#answers">次へ（解答）</a></nav>
+</section>
+
+<section id="answers" data-slide-id="answers">
+<div class="running"><span>解答　判断の理由</span><span>11 / 14</span></div>
+
+<h2 data-edit-id="answers-title">なぜそう判断するか</h2>
+
+<div class="question">
+<h3 data-edit-id="answer-q1-title">問1　完成とせず、場所を確認する</h3>
+
+<p data-edit-id="answer-q1">依頼は時刻だけです。場所が変わったので、依頼と差分が一致しません。元の版と比較して原因を調べ、必要な時刻だけに修正したら、再び差分を見ます。</p>
+
+<p data-edit-id="answer-q1-mistake">時刻が合っていればよいと考えると、元の案内の場所を誤って失う危険があります。場所の変更も別の依頼で許可された場合は、その内容に照らして判断します。</p>
+
+</div>
+<div class="question">
+<h3 data-edit-id="answer-q2-title">問2　すぐには開かない</h3>
+
+<p data-edit-id="answer-q2">編集室の隔離表示ではスクリプトが動かない設計ですが、保存したHTMLには元の命令が残る場合があります。静かに表示されたことは、通常のブラウザーで安全に開ける根拠ではありません。[1]</p>
+
+<p data-edit-id="answer-q2-mistake">保存が完了したという通知を安全性の確認と混同しないでください。通常表示の確認には出所と内容を確かめた教材を使います。</p>
+
+</div>
+<p class="note">理由を説明できなければ、前の練習や該当する本文に戻ってもう一度考えます。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#practice">前へ（練習）</a><a href="#contents">目次</a><a href="#summary">次へ</a></nav>
+</section>
+
 <section id="summary" data-slide-id="summary">
-<div class="running"><span>まとめ</span><span>10 / 12</span></div>
+<div class="running"><span>まとめ</span><span>12 / 14</span></div>
 
 <h2 data-edit-id="summary-title">まとめ　保存後に見るところ</h2>
 
@@ -386,16 +439,17 @@ figure{break-inside:avoid}table{font-size:11pt}
 
 <p data-edit-id="summary-next">新しいHTMLは、元の版と間違えない名前で保存します。読み手や使用環境が変わる場合は、実際のブラウザーで改めて確認します。</p>
 
-<nav class="pager" aria-label="ページ移動"><a href="#verify">前へ</a><a href="#contents">目次</a><a href="#glossary">次へ</a></nav>
+<nav class="pager" aria-label="ページ移動"><a href="#answers">前へ</a><a href="#contents">目次</a><a href="#glossary">次へ</a></nav>
 </section>
 <section id="glossary" data-slide-id="glossary">
-<div class="running"><span>巻末</span><span>11 / 12</span></div>
+<div class="running"><span>巻末</span><span>13 / 14</span></div>
 
 <h2 data-edit-id="glossary-title">語句一覧</h2>
 
 <dl class="glossary">
 <div><dt>HTML</dt><dd>Web文書に内容の意味と構造を与える形式。[2]</dd></div>
-<div><dt>CSS</dt><dd>HTMLの色、大きさ、配置などを指定する規則。[2]</dd></div>
+<div><dt>HTMLソース</dt><dd>HTMLを構成する文字やタグなど、文書の元になる内容。</dd></div>
+<div><dt>スクリプト</dt><dd>ブラウザーなどが実行する処理命令。保存したHTMLにも残ることがある。[1]</dd></div>
 <div><dt>ブラウザー</dt><dd>Web文書を読み込んで表示するアプリ。</dd></div>
 <div><dt>編集室</dt><dd>このリポジトリのeditor.htmlで動くローカル編集ツール。</dd></div>
 <div><dt>差分</dt><dd>変更前後のファイルの違い。</dd></div>
@@ -407,12 +461,12 @@ figure{break-inside:avoid}table{font-size:11pt}
 <nav class="pager" aria-label="ページ移動"><a href="#summary">前へ</a><a href="#contents">目次</a><a href="#sources">次へ</a></nav>
 </section>
 <section id="sources" data-slide-id="sources">
-<div class="running"><span>巻末</span><span>12 / 12</span></div>
+<div class="running"><span>巻末</span><span>14 / 14</span></div>
 
 <h2 data-edit-id="sources-title">出典</h2>
 
 <div class="sources">
-<p><b>[1]</b> <a href="https://github.com/engineer-recovery-45/HTMLSlide/blob/d0d6d9f21beaa7abe3148e40eb2430a70b039b85/README.md">HTMLSlide README「使い方」</a></p>
+<p><b>[1]</b> <a href="https://github.com/engineer-recovery-45/HTMLSlide/blob/53d19d836cf8d7a36c1bba0a4b368322e0ca93ed/README.md">HTMLSlide README「使い方」</a></p>
 <p class="note">発行主体：engineer-recovery-45。公表日：未確認。対象版の記録日・確認日：2026-12-30。差分、保存、入力・隔離表示の仕様。</p>
 
 <p><b>[2]</b> <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/The_web_standards_model">The web standards model</a></p>
@@ -421,8 +475,11 @@ figure{break-inside:avoid}table{font-size:11pt}
 <p><b>[3]</b> <a href="https://www.w3.org/WAI/tutorials/images/complex/">Complex Images</a></p>
 <p class="note">発行主体：W3C WAI。更新日：2026-04-08。確認日：2026-12-30。図の識別名と内容を十分に伝えるテキストの設計。</p>
 
+<p><b>[4]</b> <a href="https://ies.ed.gov/ncee/wwc/PracticeGuide/1">Organizing Instruction and Study to Improve Student Learning</a></p>
+<p class="note">発行主体：米国教育省 IES/WWC。公表日：2007-09。確認日：2026-12-30。勧告2・3・7（例題・練習、図と文、理由を問う学習）。</p>
+
 </div>
-<p data-edit-id="sources-context">本見本の図は外部画像の転載ではなく自作の概念図、模式図、比較表です。[3] の図と説明の考え方を参考にしました。学習効果や実機での使用感は測定していません。</p>
+<p data-edit-id="sources-context">図は独自に描きました。[3] の図と説明、[4] の例題と練習を参考に構成しました。学習効果や実機での使用感は測定していません。</p>
 
 <nav class="pager" aria-label="ページ移動"><a href="#glossary">前へ</a><a href="#contents">目次</a><span>最後のページ</span></nav>
 </section>

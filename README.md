@@ -16,7 +16,13 @@
 
 ## Codexで作る
 
-リポジトリ内から `$html-slide-authoring` を指定。推敲だけなら `$japanese-slide-copy` を指定します。[キーワード生成プロンプト](prompts/keyword-to-html-slides.md) をコピーすれば、キーワードだけでも構成から作成できます。生成するHTMLは [slide/](slide/) に作成日のJSTで `YYYYMMDD_<短いスラッグ>.html` の形で新規保存します（同名があれば短い枝番を付ける）。縦長書籍型を既定に、PC中央の1列、モバイルの可変高さと縦読み、A4縦印刷に対応させます。表紙、リンク付き目次、章立て、段階的な本文、意味のあるSVG/HTML図解と図注、まとめ、語句一覧、原典を追える出典を含めます。固定16:9や1画面への縮小・切り捨てはしません。章とページの量は内容に合わせ、[書籍型見本](examples/book-starter.html) と [設計・受入確認](.agents/skills/html-slide-authoring/references/book-design.md) を利用します。予備知識がなくても読める段階的な説明にし、対象者を示す「初学者」「中学生」の語句はスライド内に記載しません。数字や文字のアニメーション、操作フィードバックやガラス効果を使う場合は [デザイン手引き](.agents/skills/html-slide-authoring/references/motion-design.md) と [単一HTMLの見本](examples/motion-starter.html) に沿って必要な技法だけを選びます。[調査と設計の根拠](docs/research.md) に採用・不採用の理由があります。
+リポジトリ内から `$html-slide-authoring` を指定します。日本語の推敲は `$japanese-slide-copy` を指定してください。[キーワード生成プロンプト](prompts/keyword-to-html-slides.md) はキーワードだけで利用でき、参考URLも指定できます。
+
+**調査と内容。** [調査と理解の手順](.agents/skills/html-slide-authoring/references/research-learning.md) に沿って、日英等の公開Webから定義、仕組み、実例、反例、条件、現行の情報を調査します。確認した原典と説明を対応させ、必要な前提から理解を積み上げられる文章にします。表紙、リンク付き目次、章立て、本文、図解・図注、途中の判断まで分かる例題、別条件の練習と解答、まとめ、語句一覧、原典を追える出典を含めます。スライド上には対象者を示す「初学者」「中学生」の語句を記載しません。
+
+**画面と保存。** 縦長書籍型を既定にし、PCは中央の1列、モバイルは可変高さ、印刷はA4縦に対応させます。固定16:9や、1画面に収めるための縮小・切り捨てはしません。[書籍型見本](examples/book-starter.html) と [設計・受入確認](.agents/skills/html-slide-authoring/references/book-design.md) を利用します。生成したHTMLは [slide/](slide/) に作成日のJSTで `YYYYMMDD_<短いスラッグ>.html` として新規保存します。同名があれば短い枝番を付けます。
+
+必要に応じて数字や文字のアニメーション、操作フィードバック等を使います。[デザイン手引き](.agents/skills/html-slide-authoring/references/motion-design.md) と [単一HTMLの見本](examples/motion-starter.html) から、理解と操作を助ける技法だけを選びます。[調査と設計の根拠](docs/research.md) に採用・不採用の理由があります。
 
 新規作成用の生成プロンプトは、検証合格した新規HTMLと、実在する全教材の相対リンク・日付・題名・枚数を載せたルートの `index.html` を同一mainコミットにする既定値です。最新mainに対し非強制更新、読み戻しを行います。個別に禁止・範囲指定された場合は従います。公開設定変更・手動GitHub Actions起動・課金はしません。既存教材は依頼がない限り改訂しません。
 
@@ -36,4 +42,4 @@ python3 tests/book_starter_browser.py
 python3 tests/motion_starter_browser.py
 ```
 
-ブラウザーを実際に開いて編集、埋め込み、差分、保存、再読込、隔離と表示幅を確認します。縦長書籍型見本は図解の通常/静的編集室での表示、1280/390/320px・文字200%の収まり、目次、全ページ移動、JavaScriptなしでの閲覧、編集室での保存、A4縦実PDFの向き・ページ数も確認します。pypdfは試験だけに利用し、HTML自体は依存しません。スキルの読み込みや生成品質、実スマートフォン・Safari・Firefox・読み上げ支援は別の検証です。
+ブラウザーを実際に開いて編集、埋め込み、差分、保存、再読込、隔離と表示幅を確認します。縦長書籍型見本は図解の通常/静的編集室での表示、1280/390/320px・文字200%の収まり、目次、全ページ移動、JavaScriptなしでの閲覧、編集室での保存、A4縦実PDFの向き・ページ数も確認します。pypdfは試験だけに利用し、HTML自体は依存しません。書籍見本では例題から別条件の練習・解答への移動と静的/印刷表示も検査します。調査・根拠と認知負荷を減らす観点の確認は生成教材ごとに行います。実際の読者の理解度、認知負荷、スキルの読み込みや生成品質、実スマートフォン・Safari・Firefox・読み上げ支援は別の検証です。

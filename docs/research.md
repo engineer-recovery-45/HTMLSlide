@@ -62,3 +62,30 @@
 | W3C WAI [Understanding Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)・[Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) | 小画面の1列/局所スクロール、内容と機能を失わない文字拡大を確認。縦長を固定比率・固定高さの縮小で実装しない。 |
 
 書籍型見本の図は外部図版を転用しない独自の模式図、対比、縦フロー、判断図、作例。原典にない測定結果は作らない。実ブラウザーで本文・図・編集室・A4縦PDFを検証し、実機、読み上げ、理解度は別の確認とする。
+
+## 教材の深掘り調査・認知負荷・日本語（2026-12-30 JST）
+
+最新の研究・実践案を検索するとともに、古くても適用上重要な資料を確認した。「認知負荷が低い」は人の理解度と別に測るべき内容なので、情報設計の改善目標として扱う。学習科学の知見を、自習用の単一HTMLに適用する設計上の提案であり、学習成果や読者ごとの認知負荷を測定した結論ではない。
+
+| 原典・著者/発行元で確認した範囲（確認日：2026-12-30） | 採用・限界 |
+|---|---|
+| Australian Education Research Organisation（豪州AERO） [At a glance: Explicit instruction](https://www.edresearch.edu.au/guides-resources/practice-guides/glance-explicit-instruction)（2026-07-03公表、2026-11-18更新、Explicit instruction / In practice）・[Teach explicitly](https://www.edresearch.edu.au/guides-resources/practice-guides/teach-explicitly) | 目標を決め、知識を段階的に示し、例・非該当例・説明・独力での練習を用意する。教師が児童生徒の理解を見て支援する方法なので、静的HTMLだけで同等の効果が出るとは言わない。 |
+| NSW Department of Education, CESE（豪州） [Cognitive load theory in practice](https://education.nsw.gov.au/about-us/education-data-and-research/cese/publications/practical-guides-for-educators/cognitive-load-theory-in-practice)（2018-11）、[原文PDF Strategy 2](https://education.nsw.gov.au/content/dam/main-education/about-us/educational-data/cese/2017-cognitive-load-theory-practice-guide.pdf#page=14)、[Cognitive load theory: Research that teachers really need to understand](https://education.nsw.gov.au/about-us/education-data-and-research/cese/publications/literature-reviews/cognitive-load-theory.html)（2017、Webページ2026-07-30更新）・[レビュー本文](https://education.nsw.gov.au/content/dam/main-education/about-us/educational-data/cese/2017-cognitive-load-theory.pdf#page=5) | 初めに解き方まで示す例題、知識に応じて支援を減らす（経験の差による効果の逆転）、不要な情報を省き関連情報を近くに置く。レビューは検査結果を認知負荷の間接指標とする研究や現実場面への一般化の限界も扱う。文字数や枚数だけで判定せず、全読者への一律適用や数値的改善の断定はしない。 |
+| 米国教育省 IES/WWC [Organizing Instruction and Study to Improve Student Learning](https://ies.ed.gov/ncee/wwc/PracticeGuide/1)（2007-09、勧告2・3・4・5b・7）、[原文PDF Recommendation 3](https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/20072004.pdf#page=24) | 明示した解答例と問題練習、図と近くの説明、抽象と具体の関係、思い出す問い、理由を問う問題を採用。ガイドの証拠評価には差がある（2～4はModerate、5b・7はStrongと掲載）。これらは同じ設計のHTML自習書の効果測定ではない。 |
+| Cambridge University Press, Mayer, [Cognitive Theory of Multimedia Learning](https://doi.org/10.1017/9781108894333.008)（2021、著者公開要約）、[Principles for Managing Essential Processing](https://doi.org/10.1017/CBO9781139547369.016)（2014、公開要約）、[The Signaling (or Cueing) Principle in Multimedia Learning](https://doi.org/10.1017/9781108894333.022)（2021、公開要約） | 情報処理容量・理解に必要な選択、要素名を先に示すこと、読者が自分の速度で進む単位、重要箇所への注意の誘導を参考にする。本文未取得の章は公開要約の範囲に限る。音声・動的提示の研究を単一の静的文書に直接一般化しない。 |
+| 文化庁・文化審議会 [公用文作成の考え方](https://www.bunka.go.jp/koho_hodo_oshirase/hodohappyo/93650001.html)（2022-01-07）、[本文 III-3](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/kokugo/kokugo_76/pdf/92877201_03.pdf#page=38) | 見出しを追えば話の流れが分かる構造、主述、係り受け、一文一論点を参考にする。長文を読み直す50～60字の目安を上限・規格とはしない。 |
+| nanaism [yomiyasu SKILL.md](https://github.com/nanaism/yomiyasu/blob/main/skills/yomiyasu/SKILL.md)（MIT、確認時のmain） | 意味と条件を保ち、主体・対象・修飾・比喩・名詞の詰め込みを直し、修正前後の主張や確度を比較する考え方を参考にした。原文・語彙判定器を転用せず、教材に必要な理解の順、段落や理由のつながりを独自に追加。 |
+| W3C WAI [Complex Images](https://www.w3.org/WAI/tutorials/images/complex/)（2026-04-08更新）、[Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow)、[Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) | 図と本文の対応、文字での同等情報、狭い画面でも読み直しや探す操作を増やさない配置を保つ。学習研究上の冗長性の考慮をアクセシビリティ用の代替説明の削除に流用しない。 |
+
+Kalyugaほかの2003年の専門性逆転の論文の出版社ページは取得できなかった。NSW教育省のレビューで直接確認した説明の範囲を採用し、未読論文の実験条件や数値は引用しない。
+
+### 既存教材への適用観察（学習者の実測ではない）
+
+[属人化を解決する方法（確認版53d19d8）](https://github.com/engineer-recovery-45/HTMLSlide/blob/53d19d836cf8d7a36c1bba0a4b368322e0ca93ed/slide/20261230_knowledge-continuity.html) の全23ページを、読者が次々と理解する観点で通読した。既存資料を訂正・改訂したものではない。
+
+- 3頁・4頁：出荷予定が止まる身近な例は明確。一方、次の重要度説明でBCPの正式名称・略語・定義・公的指針が長い一文に入る。仕事が止まると困る例→優先順位の理由→計画の正式語と意味→根拠、の順に分ける設計で改善できる可能性がある。
+- 6頁・7頁：権限に関する条件や判断を抽出する方法は具体的。見出しに抽象的な「依存」「切り分け」が並び、どんな不足が仕事を止めるかは本文で分かる。見出し自体を行動や疑問の形にすると、本文を読む前に話題を予測しやすくなる。正式語は本文で定義して残す。
+- 9頁の出荷一覧の5件→3件の作例や、13頁の通常／例外の試験例には条件・期待結果があり、良い土台になる。これらから条件を一つ変えた問い（例えば注文IDの重複時に何をするか）を作り、解答と理由を別ページで確認できるようにすると、説明から独力で判断する練習につなげられる。15頁の失敗例は誤りの説明に使えるが、問い→独力で考える→後から解説を確認、という構成を明確にしていない。
+- 章内でNASA等の根拠を提示するのは検証上有用。複数機関の説明を身近な出荷例と結び付け、専門機関の名前を覚えることが目的にならないよう、例→何が言えるか→近くの出典番号の順を選ぶ。
+
+この観察から、[調査・理解設計](../.agents/skills/html-slide-authoring/references/research-learning.md) を新設し、日本語・書籍型スキルと生成プロンプトに接続した。[書籍型見本](../examples/book-starter.html) では、集合案内の一貫した例、完成例の考え方、別の条件の練習、理由のある解答、戻るリンクを用意する。既存の公開教材と索引には変更を加えない。
