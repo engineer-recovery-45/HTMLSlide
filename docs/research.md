@@ -14,3 +14,22 @@
 | [WHATWG iframe](https://html.spec.whatwg.org/multipage/iframe-embed-object.html#attr-iframe-sandbox)／[W3C CSP 3](https://www.w3.org/TR/CSP3/) | srcdoc、sandbox、コンテンツの許可範囲 | 表示用コピーを許可要素から作り、sandboxと先頭CSPで実行・通信を抑止する二層構成。元データを安全化したとみなさない。 |
 
 選定の軸は「配布時にインストール不要」「見たまま直せる」「上書きしない」「根拠と表現の強さを守る」の4つ。フレームワークを導入した場合の互換性や別形式への変換は比較試験していない。
+
+## 書籍型への刷新（2026-12-30 JST）
+
+電子書籍の構造、説明の設計、画面の読みやすさ、日本語の推敲を別の観点として調べ、HTMLSlideのローカル・単一ファイル・編集互換の条件に合わせて再設計した。以下は実際に原典を開いて選んだもの。ライセンスも確認した日本語スキルは外部コードや指示全文、語彙表、作例を転載せず、考え方を参考に独自の文章と見本にした。
+
+| 調査した一次資料（確認日：2026-12-30） | 参考にした点 | HTMLSlideでの採用・判断 |
+|---|---|---|
+| W3C [EPUB 3.3 §7 EPUB navigation document](https://www.w3.org/TR/epub-33/#sec-nav) | 目次で文書内の構造を示し、本文の読み順に組み込める。 | 表紙・目次・章・本文・巻末を一体化。EPUBパッケージは導入せず、内部HTMLリンク・順序・章名・ページ番号を検証する。 |
+| W3C WAI [Headings](https://www.w3.org/WAI/tutorials/page-structure/headings/)（2017-05-04更新）／[Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow)／[Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | 見出しの階層、幅320 CSS px相当のリフロー、文字色と背景の対比の基準。 | 論理順の見出し、スマホで1列、文字拡大、コントラスト測定、フォーカスとナビを確認。情報を理解するため二次元表示が必要な図表は局所スクロールと説明で対応。検査だけでWCAG全部に適合すると断定しない。 |
+| W3C [Requirements for Japanese Text Layout](https://www.w3.org/TR/jlreq/)（ワーキンググループノート） | 日本語の禁則、和欧文の組版。 | 固定行長を押し付けず、読める幅・行間・自然な折り返しを確認。和文組版の全規則を実装したとはしない。 |
+| 米国教育省IES/WWC [Organizing Instruction and Study to Improve Student Learning](https://ies.ed.gov/ncee/wwc/PracticeGuide/1)（2007年9月、勧告3・4）／[勧告3の実施方法](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf#page=25) | 図と説明を組み合わせ、抽象概念と具体例を結び付ける（ガイド内の証拠区分：中程度）。 | 仕組みの説明、図の近くに言葉、対応する具体例・例外。教育研究の対象範囲を超えて閲覧者全員の理解向上を保証しない。 |
+| MDN [印刷（CSS）](https://developer.mozilla.org/ja/docs/Web/CSS/Guides/Media_queries/Printing) | 画面用と印刷用スタイルの分離、ページサイズ・余白。 | 印刷ナビを隠し、実PDFを確認。実プリンターや他エンジンの動作は別途確認。 |
+| nanaism [yomiyasu SKILL](https://github.com/nanaism/yomiyasu/blob/c39bffbcac7461f8d93c4f7c0c379d691ad947bc/skills/yomiyasu/SKILL.md)／[スライド用途の規則](https://github.com/nanaism/yomiyasu/blob/c39bffbcac7461f8d93c4f7c0c379d691ad947bc/skills/yomiyasu/references/doc-types/slides.md)（MIT） | 事実・主張の強さ・文の働きを保ち、主述を明確にする。章や目次、正当な見出しの体言止めまで機械的に直さない。 | 意味保持を最優先。章名と具体的なページ要点を分け、読み手の判断に必要な文だけを修正する。 |
+| coji [natural-japanese SKILL](https://github.com/coji/natural-japanese/blob/840bd400cbcb64c8b64d492a144da54fc05776c5/skills/natural-japanese/SKILL.md)／[スライド構成](https://github.com/coji/natural-japanese/blob/840bd400cbcb64c8b64d492a144da54fc05776c5/skills/natural-japanese/references/doctypes/slide.md)（MIT） | 情報を増やさず論旨を保つ。読む相手と目的・濃淡を決め、見出しと要点だけを通読する。 | 章構成を先に決めてページ要点を通読し、文の関係を残す。発表向けに根拠を箇条書きだけにする規則や固定の章数は、自習用書籍型へは強制しない。 |
+| viasnake [ja-writing-humanizer SKILL](https://github.com/viasnake/ja-writing-humanizer/blob/d9a84050a1f74d5359871acf283cddb2f47c67f2/skills/ja-writing-humanizer/SKILL.md)（MIT）、hikimay [japanese-tech-writing SKILL](https://github.com/hikimay/japanese-tech-writing/blob/9f57b2c2902a140741961976cb359815d5c059c0/SKILL.md)（MIT、第三者語彙表の通知あり） | 過剰な宣伝調・反復を抑え、文書の目的と事実・論理を守る。 | 主張・限定・比較の確認を先に行い、自然な表現へ局所修正。AI生成判定用の点数や第三者の語彙表は持ち込まない。 |
+| matsutouya [humanizer-ja SKILL](https://github.com/matsutouya/humanizer-ja/blob/b4edf87d98ab81f8a2f5068e9641a50ea4a141d6/SKILL.md)（MIT）、文化庁 [公用文作成の考え方](https://www.bunka.go.jp/koho_hodo_oshirase/hodohappyo/93650001.html)（2022-01-07） | 文種に応じた表現、過剰敬語や主体の確認。 | 不要な敬語や中身のない文を減らす。架空の一人称、経験、ランダムな語尾変化は客観的説明に不適合なので不採用。 |
+| OpenAI Developers [Testing Agent Skills Systematically with Evals](https://developers.openai.com/blog/eval-skills)（2026-01-22） | スキルの成功条件を決め、実行と成果物を対象とした検査で回帰を見つける。 | [書籍型見本](../examples/book-starter.html) と [ブラウザー検証](../tests/book_starter_browser.py)、作成スキルの受入確認を追加する。モデルでの生成品質評価は別の課題。 |
+
+以上は選定根拠であり、世界中にある全資料を網羅した主張や、どの題材・読者でも「最高」となる効果の測定結果ではない。生成時には対象分野の原典を改めて確認する。
