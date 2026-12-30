@@ -4,152 +4,427 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
-<title>編集したHTMLを別名で保存する｜書籍型見本</title>
+<title>HTMLの編集と別名保存｜縦長書籍型見本</title>
 <style>
-:root{--paper:#fffdf6;--ink:#22322e;--accent:#175a51;--muted:#53605c;--line:#ced6cd;--soft:#ecf2ea;--chapter:#efe5ce}
+:root{--paper:#fffdf7;--ink:#25343b;--accent:#184b50;--muted:#465c60;--line:#c7d6cf;--soft:#e8f0ec;--warm:#f3e7d2;--warn:#8d4126;--ground:#e4ebe6}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:#e5e9e1;font:1rem/1.7 "Noto Sans CJK JP","Yu Gothic",Meiryo,system-ui,sans-serif;line-break:strict}
-main{max-width:66rem;padding:1.25rem;margin:auto}
-section{background:var(--paper);border:1px solid var(--line);padding:clamp(1.1rem,4.5vw,3rem);min-height:26rem;margin-bottom:1.4rem;display:flex;flex-direction:column;gap:1rem;scroll-margin-top:.6rem}
-section:last-child{min-height:calc(100vh - 2rem)}
-p,h1,h2,h3,ol,ul,dl,figure{margin:0}
-h1,h2,h3{line-height:1.25}
-h1{font-size:clamp(2.15rem,5vw,3.6rem)}h2{font-size:clamp(1.6rem,3.5vw,2.55rem)}h3{font-size:clamp(1.35rem,2.6vw,1.95rem)}
-p,li,dd{font-size:clamp(1.01rem,1.7vw,1.22rem);line-height:1.72;overflow-wrap:anywhere}
-ol,ul{padding-left:1.35rem}li+li{margin-top:.55rem}
-a{color:#104f49;text-underline-offset:.2em;overflow-wrap:anywhere}a:focus-visible{outline:3px solid #a25407;outline-offset:4px}
-.running{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:.6rem;color:var(--accent);font-weight:700;font-size:.82rem}
+body{margin:0;background:var(--ground);color:var(--ink);font:1rem/1.75 "Noto Sans CJK JP","Yu Gothic",Meiryo,system-ui,sans-serif;line-break:strict;overflow-wrap:anywhere}
+main{max-width:48rem;margin:auto;padding:1rem}
+section{background:var(--paper);border:1px solid var(--line);padding:clamp(1.1rem,4vw,2.5rem);min-height:min(65rem,calc((100vw - 2rem)*1.414));margin:0 0 1.35rem;display:flex;flex-direction:column;gap:1rem;scroll-margin-top:.6rem}
+section>*{min-width:0}
+h1,h2,h3,p,ol,ul,dl,figure{margin:0}
+h1,h2,h3{line-height:1.35;color:var(--accent)}
+h1,h2{font-family:"Noto Serif CJK JP","Yu Mincho",serif}
+h1{font-size:clamp(2.15rem,4vw,3.2rem);font-weight:800;text-wrap:balance}
+h2{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+h3{font-size:1.1rem;font-weight:700}
+p,li,dd{font-size:clamp(1.02rem,1.25vw,1.12rem);line-height:1.75}
+p{max-width:38em}
+.running{display:flex;justify-content:space-between;align-items:flex-start;gap:.65rem;border-bottom:1px solid var(--line);padding-bottom:.55rem;color:var(--accent);font-size:.85rem;font-weight:700}
 .running span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
-.cover{border-top:6px solid var(--accent)}
-.cover h1{margin:.85rem 0;max-width:22ch}
-.chapter{background:var(--chapter);border-top:6px solid var(--accent)}
-.lead>p{font-size:clamp(1.13rem,2.3vw,1.5rem);font-weight:650;max-width:45rem}
-.reading{max-width:47rem}
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem}
-.split>div{padding:1rem;border-top:4px solid var(--accent);background:var(--soft);min-width:0}
-.split h3{font-size:1.12rem;color:var(--accent);margin:0 0 .65rem}
-.figlabel,.note{font-size:.87rem;color:var(--muted)}
-.figlabel{margin-top:.55rem}
-.toc{padding-left:1.4rem}
-.toc li{border-bottom:1px solid var(--line);padding:.5rem 0}
-.toc li a{font-weight:700}
-.glossary div{border-bottom:1px solid var(--line);padding:.6rem 0}
-dt{font-weight:700;color:var(--accent)}dd{margin:0}
-.pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.55rem;margin-top:auto;border-top:1px solid var(--line);padding-top:.65rem}
-.pager a{display:inline-block;padding:.45rem .3rem;min-height:44px;font-size:.9rem}
-@media(max-width:42rem){main{padding:.65rem}section{min-height:0;gap:.75rem}.split{grid-template-columns:minmax(0,1fr)}.pager a{font-size:.85rem}}
+.cover,.chapter{border-top:.45rem solid var(--accent)}
+.cover-kicker{font-size:clamp(1.1rem,1.8vw,1.45rem);color:var(--accent);font-weight:700}
+.lead{border-left:.25rem solid var(--accent);padding:.1rem 0 .1rem .8rem}
+.lead>p{font-size:clamp(1.11rem,1.6vw,1.25rem);font-weight:600}
+.cover-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:.1rem 0}
+.cover-map span{padding:.55rem .1rem .15rem;border-top:3px solid var(--accent);font-weight:700;color:var(--accent)}
+.note,figcaption{font-size:.9rem;color:var(--muted);line-height:1.6}
+.figure{border-top:2px solid var(--accent);padding-top:.55rem;display:flex;flex-direction:column;gap:.55rem}
+.figure-title{font-size:.97rem;color:var(--accent);font-weight:700}
+.figure-title b{font-variant-numeric:tabular-nums}
+.branch{width:100%;height:auto;max-width:33rem;display:block;margin:auto}
+.diagram-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;font-size:.95rem;color:var(--accent);font-weight:700}
+figcaption{padding-bottom:.6rem;border-bottom:1px solid var(--line)}
+a{color:#104f49;text-underline-offset:.2em;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #a25407;outline-offset:3px;background:var(--warm)}
+.toc{padding:0;list-style:none}
+.toc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65rem;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--line)}
+.toc li span{white-space:nowrap;color:var(--muted);font-size:.88rem}
+.toc a{font-weight:700}
+.flow,.proof{list-style:none;padding:0;display:grid;gap:.45rem}
+.flow li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);align-items:start;gap:.7rem;position:relative;padding:.65rem;background:var(--soft);border-left:.22rem solid var(--accent)}
+.flow li:not(:last-child){margin-bottom:.55rem}
+.flow li:not(:last-child)::after{content:"↓";color:var(--accent);position:absolute;left:1.1rem;bottom:-1.05rem;font-weight:700;line-height:1}
+.node-number{display:flex;align-items:center;justify-content:center;min-width:1.4rem;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--accent);color:white;font-weight:700;font-variant-numeric:tabular-nums}
+.flow strong,.proof b{color:var(--accent)}
+.flow p{font-size:.98rem;line-height:1.6;margin-top:.1rem}
+.callout{border-left:4px solid var(--warn);background:var(--warm);padding:.7rem .85rem;display:grid;gap:.3rem}
+.callout strong{font-size:.92rem;color:var(--warn)}
+.callout p{font-size:1rem}
+.revision{display:grid;gap:.45rem}
+.revision-before,.revision-after{padding:.85rem;border:1px solid var(--line);background:#f6f7f2}
+.revision-after{background:var(--soft);border:2px solid var(--accent)}
+.revision-label{font-size:.86rem;font-weight:700;color:var(--accent)}
+.revision p{font-size:clamp(1.15rem,1.8vw,1.35rem);font-weight:700;margin-top:.45rem}
+.revision-arrow{text-align:center;color:var(--accent);font-weight:700;font-size:.9rem}
+table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;line-height:1.6;font-size:1rem}
+table caption{text-align:left;font-weight:700;color:var(--accent);margin:.2rem 0}
+th,td{padding:.65rem .5rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}
+th{color:var(--accent);background:var(--soft)}
+thead th:first-child{width:32%}
+.editor-map,.safety{display:grid;gap:.65rem}
+.editor-map{border:1px solid var(--line);padding:.7rem;background:#f2f5f0}
+.editor-bar,.safety-panel{display:grid;gap:.2rem;background:var(--paper);border-left:3px solid var(--accent);padding:.6rem .75rem}
+.editor-bar strong,.editor-area b,.safety-panel b{color:var(--accent)}
+.editor-bar span,.editor-area small{font-size:.9rem;color:var(--muted)}
+.editor-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.editor-area>div{display:grid;gap:.35rem;background:var(--paper);padding:.65rem;min-width:0}
+.editor-slot{border:1px dashed var(--accent);padding:.4rem;background:var(--soft);font-size:.92rem}
+.editor-code{background:var(--soft);padding:.4rem;font-size:.92rem}
+.editor-slot,.editor-code{min-width:0}
+.instruction{padding-left:1.4rem}
+.instruction li+li{margin-top:.4rem}
+.decision{display:grid;gap:.6rem}
+.decision-question{background:var(--accent);color:white;padding:.7rem;text-align:center}
+.decision-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.decision-branches>div{display:grid;gap:.4rem;border-top:3px solid var(--accent);background:var(--soft);padding:.65rem}
+.decision-branches>div.warn{border-color:var(--warn);background:var(--warm)}
+.branch-label{font-size:.9rem;font-weight:700;color:var(--accent)}
+.warn .branch-label{color:var(--warn)}
+.decision-branches span:last-child{font-size:.92rem}
+.safety-panel{background:var(--soft);border-top:1px solid var(--line)}
+.safety-panel p{font-size:.97rem}
+.safety-mid{text-align:center;color:var(--accent);font-weight:700}
+.proof li{border-bottom:1px solid var(--line);padding:.55rem .35rem}
+.proof p{margin-top:.2rem}
+.glossary div{border-bottom:1px solid var(--line);padding:.55rem 0}
+dt{font-weight:700;color:var(--accent)}
+dd{margin:0;font-size:1.03rem}
+.sources p+ p{margin:.3rem 0 .7rem}
+.pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:auto;border-top:1px solid var(--line);padding-top:.6rem}
+.pager a,.pager span{display:inline-flex;align-items:center;min-height:44px;padding:.3rem;font-size:.9rem}
+@media(max-width:42rem){main{padding:.45rem}section{min-height:0;gap:.85rem;padding:.9rem}.cover-map{grid-template-columns:repeat(2,minmax(0,1fr))}.diagram-labels,.editor-area,.decision-branches{grid-template-columns:minmax(0,1fr)}.flow li{grid-template-columns:1.8rem minmax(0,1fr);gap:.45rem;padding:.6rem .4rem}.node-number{width:1.75rem;height:1.75rem}.flow li:not(:last-child)::after{left:.7rem}.running{gap:.35rem}section:last-child{min-height:calc(100vh - .9rem)}th,td{padding:.45rem .25rem}.pager a{font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-@page{size:A4 landscape;margin:10mm}
-@media print{body{background:#fff}main{max-width:none;padding:0}section{min-height:175mm;padding:8mm;break-after:page;break-inside:avoid;margin:0;gap:4mm}section:last-child{break-after:auto;min-height:175mm}.pager{display:none}.split{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:30pt}h2{font-size:24pt}h3{font-size:18pt}p,li,dd{font-size:12pt}.lead>p{font-size:15pt}.note,.running,.figlabel{font-size:9pt}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+body{background:#fff}main{max-width:none;padding:0}
+section,section:last-child{min-height:269mm;padding:8mm;margin:0;gap:3.5mm;break-after:page;break-inside:avoid}
+section:last-child{break-after:auto}
+.pager{display:none}a:focus-visible{outline:none;background:transparent}
+h1{font-size:29pt}h2{font-size:23pt}h3{font-size:15pt}
+p,li,dd{font-size:12.5pt;line-height:1.6}.lead>p{font-size:14pt}
+.note,figcaption,.running{font-size:9.8pt}.figure-title{font-size:11pt}
+.branch{max-width:145mm}.cover-map{grid-template-columns:repeat(4,minmax(0,1fr))}
+.diagram-labels,.editor-area,.decision-branches{grid-template-columns:repeat(2,minmax(0,1fr))}
+.flow{gap:1mm}.flow li{padding:2mm;grid-template-columns:8mm 1fr;gap:2mm}.node-number{width:7mm;height:7mm}.flow p,.safety-panel p,.callout p{font-size:11.5pt}.flow li:not(:last-child){margin-bottom:2mm}
+.callout{padding:2.5mm}.revision-before,.revision-after{padding:3mm}.revision p{font-size:15pt}
+.editor-map,.editor-area{gap:2mm}.editor-map{padding:2mm}.editor-map div,.editor-bar{padding:2mm}
+figure{break-inside:avoid}table{font-size:11pt}
+}
 </style>
 </head>
 <body>
 <main>
 <section class="cover" id="cover" data-slide-id="cover">
-<div class="running"><span>HTMLSlideの操作ガイド・書籍型見本</span><span>1 / 9</span></div>
-<h1 data-edit-id="cover-title">編集したHTMLを別名で保存する</h1>
+<div class="running"><span>HTMLSlide 実用書・縦長見本</span><span>1 / 12</span></div>
+
+<h1 data-edit-id="cover-title">HTMLの編集と別名保存</h1>
+
+<div class="cover-kicker">元の版を守って、変更の理由を残す。</div>
 <div class="lead">
-<p data-edit-id="cover-lead">HTML（Web文書の構造を表す形式）を直し、元ファイルを残したまま変更を確かめる方法。[2]</p>
+
+<p data-edit-id="cover-lead">HTML（Web文書の構造を表す形式）を手直しし、元の内容を残しながら、新しい版を検証する方法を学びます。[1][2]</p>
+
 </div>
-<p class="note">この資料はリポジトリの使用説明 [1] をもとにした見本です。</p>
+<figure id="cover-diagram" class="figure">
+<p class="figure-title"><b>図1</b>　元の版と新しい版は別のファイル</p>
+<svg class="branch" viewBox="0 0 320 188" width="320" height="188" role="img" aria-labelledby="cover-svg-title cover-svg-desc">
+<title id="cover-svg-title">元のHTMLから新しいHTMLへ</title><desc id="cover-svg-desc">番号Aの元ファイルを残し、編集した内容を番号Bの新ファイルに保存する。</desc>
+<rect x="9" y="10" width="302" height="168" rx="8" fill="#e7efeb"/>
+<g stroke="#21464b" stroke-width="2.4" stroke-linejoin="round">
+<path d="M35 31H82L103 52V132H35Z" fill="#fffdf7"/><path d="M82 31V52H103" fill="none"/><path d="M48 65H88M48 76H88M48 87H76" stroke="#789b95" stroke-linecap="round"/>
+<path d="M217 31H264L285 52V132H217Z" fill="#fffdf7"/><path d="M264 31V52H285" fill="none"/><path d="M230 65H270M230 76H270M230 87H261" stroke="#789b95" stroke-linecap="round"/><path d="M231 102H271" stroke="#a04b28" stroke-width="4" stroke-linecap="round"/>
+<path d="M124 81H195" fill="none" stroke-width="3"/><polygon points="195,81 184,74 184,88" fill="#21464b" stroke="none"/>
+</g>
+<circle cx="69" cy="153" r="13" fill="#21464b"/><text x="69" y="154" font-family="system-ui,sans-serif" font-weight="700" font-size="14" fill="#fff" text-anchor="middle" dominant-baseline="central">A</text>
+<circle cx="251" cy="153" r="13" fill="#21464b"/><text x="251" y="154" font-family="system-ui,sans-serif" font-weight="700" font-size="14" fill="#fff" text-anchor="middle" dominant-baseline="central">B</text>
+</svg><div class="diagram-labels"><span>A　元のファイル（保管）</span><span>B　編集したファイル（別名）</span></div>
+<figcaption>自作概念図。矢印は元ファイルに上書きせず、新しいファイルを作る方向を示します。[1]</figcaption>
+</figure>
+<div class="cover-map"><span>読む</span><span>比べる</span><span>保存する</span><span>確かめる</span></div><p class="note">12ページの操作ガイド兼書籍型見本。HTMLSlideの使用説明 [1] をもとに、図と作例を独自に制作しました。集合時刻は架空です。</p>
+
 <nav class="pager" aria-label="ページ移動"><span>最初のページ</span><a href="#contents">目次へ</a></nav>
 </section>
 <section id="contents" data-slide-id="contents">
-<div class="running"><span>目次</span><span>2 / 9</span></div>
+<div class="running"><span>読み進め方</span><span>2 / 12</span></div>
+
 <h2 data-edit-id="contents-title">目次</h2>
+
 <ol class="toc">
-<li><a href="#chapter-one">第1章　元の版と編集した版</a> — 3ページ</li>
-<li><a href="#chapter-two">第2章　変更を確かめて保存</a> — 5ページ</li>
-<li><a href="#summary">まとめ　保存後に見るところ</a> — 7ページ</li>
-<li><a href="#glossary">語句一覧</a> — 8ページ</li>
-<li><a href="#sources">出典</a> — 9ページ</li>
+<li><a href="#chapter-one">第1章　元の版と編集した版</a><span>3頁</span></li>
+<li><a href="#chapter-two">第2章　変更を確かめて保存</a><span>6頁</span></li>
+<li><a href="#summary">まとめ　保存後に見るところ</a><span>10頁</span></li>
+<li><a href="#glossary">語句一覧</a><span>11頁</span></li>
+<li><a href="#sources">出典</a><span>12頁</span></li>
 </ol>
+<p data-edit-id="contents-lead">目次の章名を選ぶと該当ページに移動します。紙の本と同じように、上から下へスクロールし、必要な図と本文を一緒に読めます。</p>
+
+<aside class="callout"><strong>動かし方</strong>
+
+<p data-edit-id="contents-operation">前後リンクや左右の矢印キーでもページを移動できます。スマートフォンでは紙面の高さを固定せずに読み進めます。</p>
+
+</aside>
+
 <nav class="pager" aria-label="ページ移動"><a href="#cover">前へ</a><a href="#chapter-one">次へ</a></nav>
 </section>
 <section class="chapter" id="chapter-one" data-slide-id="chapter-one">
-<div class="running"><span>第1章　元の版と編集した版</span><span>3 / 9</span></div>
+<div class="running"><span>第1章　元の版と編集した版</span><span>3 / 12</span></div>
+
 <h2 data-edit-id="chapter-one-title">第1章　元の版と編集した版</h2>
+
 <div class="lead">
-<p data-edit-id="chapter-one-lead">編集したファイルを別名で保存すれば、変更前の内容を見直せます。</p>
+
+<p data-edit-id="chapter-one-lead">HTMLファイルを編集しても、元ファイルと編集中の内容、新しいファイルは同じものではありません。3つの状態を区別します。</p>
+
 </div>
-<p data-edit-id="chapter-one-body">HTMLSlideの編集室は、編集結果を元ファイルに上書きせずにダウンロードします。[1]</p>
-<nav class="pager" aria-label="ページ移動"><a href="#contents">前へ・目次</a><a href="#worked-example">次へ</a></nav>
+<figure id="state-diagram" class="figure">
+<p class="figure-title"><b>図2</b>　編集前・編集中・保存後を区別する</p>
+<ol class="flow">
+<li><span class="node-number">1</span><div><strong>元ファイル</strong><p>HTMLを開く。元の版を残しておく。</p></div></li>
+<li><span class="node-number">2</span><div><strong>編集中の内容</strong><p>表示したページやソースを修正する。まだ保存済みとは限らない。</p></div></li>
+<li><span class="node-number">3</span><div><strong>別名の保存ファイル</strong><p>変更後のHTMLをダウンロードし、元の版と別に保管する。</p></div></li>
+</ol>
+<figcaption>自作工程図。編集室ではダウンロードによる保存を行い、元ファイルを上書きしません。[1]</figcaption>
+</figure>
+
+<p data-edit-id="chapter-one-body">元ファイルの内容が残っているため、変更点や間違いを後で比較できます。ただし別の操作で元ファイルを上書きした場合まで保護する仕組みではありません。</p>
+
+<aside class="callout"><strong>ここで覚えること</strong>
+
+<p data-edit-id="chapter-one-rule">編集が終わったことと、正しいファイルが保存されたことは別です。保存物を開き直して確かめます。</p>
+
+</aside>
+
+<nav class="pager" aria-label="ページ移動"><a href="#contents">前へ</a><a href="#contents">目次</a><a href="#worked-example">次へ</a></nav>
 </section>
 <section id="worked-example" data-slide-id="worked-example">
-<div class="running"><span>第1章　元の版と編集した版</span><span>4 / 9</span></div>
-<h3 data-edit-id="worked-title">文章を直した箇所を比べる</h3>
-<div class="reading">
-<p data-edit-id="worked-body">元の版と変更後の版を並べると、何が変わったか確認できます。下は説明用の架空の作例です。</p>
+<div class="running"><span>第1章　元の版と編集した版</span><span>4 / 12</span></div>
+
+<h2 data-edit-id="worked-example-title">文章を直した箇所を比べる</h2>
+
+<div class="lead">
+
+<p data-edit-id="worked-body">集合時刻が変わったとき、文章全体を作り直さず、時刻だけを直したいとします。元の版と変更後の版を並べて、何を変えたかを確かめます。</p>
+
 </div>
-<figure>
-<div class="split">
-<div><h3>元の版</h3>
+<figure id="worked-diagram" class="figure">
+<p class="figure-title"><b>図3</b>　変更前と変更後の同じ位置を比較する</p>
+<div class="revision"><div class="revision-before"><div class="revision-label">変更前　A</div>
+
 <p data-edit-id="worked-before">集合は午後2時です。</p>
-</div>
-<div><h3>変更後の版</h3>
+
+</div><div class="revision-arrow">↓ 変更する箇所は時刻</div><div class="revision-after"><div class="revision-label">変更後　B</div>
+
 <p data-edit-id="worked-after">集合は午後3時です。</p>
-</div>
-</div>
-<figcaption class="figlabel">変わったのは集合時刻。これは架空の例であり、実際の予定ではありません。</figcaption>
+
+</div></div>
+<figcaption>架空の編集例。対象は同じ集合案内です。別の予定や実際の集合時刻を示すものではありません。</figcaption>
 </figure>
-<nav class="pager" aria-label="ページ移動"><a href="#chapter-one">前へ</a><a href="#contents">目次</a><a href="#chapter-two">次へ</a></nav>
+
+<p data-edit-id="worked-explanation">日付や場所を変える依頼がなければ、別の箇所はそのままにします。依頼された変更と実際の変更が一致することが判断基準です。</p>
+
+<aside class="callout"><strong>小さな練習</strong>
+
+<p data-edit-id="worked-practice">このページの変更後の文を編集室で修正したら、この前後関係が保たれているか、差分で確認してみましょう。</p>
+
+</aside>
+
+<nav class="pager" aria-label="ページ移動"><a href="#chapter-one">前へ</a><a href="#contents">目次</a><a href="#diff-meaning">次へ</a></nav>
+</section>
+<section id="diff-meaning" data-slide-id="diff-meaning">
+<div class="running"><span>第1章　元の版と編集した版</span><span>5 / 12</span></div>
+
+<h2 data-edit-id="diff-meaning-title">行の差分と見た目の違いを分ける</h2>
+
+<div class="lead">
+
+<p data-edit-id="diff-meaning-lead">差分とは変更前後の違いです。HTMLSlideは行の増減と、スライドを識別する名前（スライドID）単位の追加・削除・変更などを表示します。見た目のピクセル比較ではありません。[1]</p>
+
+</div>
+<figure id="diff-diagram" class="figure">
+<p class="figure-title"><b>図4</b>　差分と通常表示を組み合わせる</p>
+<div class="table-wrap"><table><caption>確認する対象によって分かる内容が違う</caption><thead><tr><th scope="col">観点</th><th scope="col">見るところ</th></tr></thead><tbody><tr><th scope="row">行差分</th><td>HTMLのどの行が減り、どの行が加わったか。</td></tr><tr><th scope="row">スライドID</th><td>どのページが追加・削除・更新されたか。</td></tr><tr><th scope="row">通常閲覧</th><td>文字や図が意図した位置に出て、リンクが動くか。</td></tr></tbody></table></div>
+<figcaption>編集室の差分表示仕様 [1] と、通常表示を別のブラウザーで確かめる提案を対応させた自作表。</figcaption>
+</figure>
+
+<p data-edit-id="diff-example">例えば同じ文章でも、改行やタグが変わると行の差分が出ることがあります。逆に文字が想定どおりでも図が画面からはみ出す可能性があります。差分だけを見て完成としません。</p>
+
+<nav class="pager" aria-label="ページ移動"><a href="#worked-example">前へ</a><a href="#contents">目次</a><a href="#chapter-two">次へ</a></nav>
 </section>
 <section class="chapter" id="chapter-two" data-slide-id="chapter-two">
-<div class="running"><span>第2章　変更を確かめて保存</span><span>5 / 9</span></div>
+<div class="running"><span>第2章　変更を確かめて保存</span><span>6 / 12</span></div>
+
 <h2 data-edit-id="chapter-two-title">第2章　変更を確かめて保存</h2>
+
 <div class="lead">
-<p data-edit-id="chapter-two-lead">差分（変更前後の違い）を確かめ、編集結果を別のファイルとして保存します。</p>
+
+<p data-edit-id="chapter-two-lead">編集する対象を開き、変更し、差分を調べ、別名で保存します。最後に新しいファイルを開き直すところまでが、本書の手順です。</p>
+
 </div>
-<p data-edit-id="chapter-two-body">編集室は行の増減と、各ページの識別名（スライドID）単位の追加・削除・変更などを表示します。画像のピクセル比較ではありません。[1]</p>
-<nav class="pager" aria-label="ページ移動"><a href="#worked-example">前へ</a><a href="#contents">目次</a><a href="#procedure">次へ</a></nav>
+<figure id="journey-diagram" class="figure">
+<p class="figure-title"><b>図5</b>　確認しながら保存へ進む</p>
+<ol class="flow">
+<li><span class="node-number">1</span><div><strong>開く</strong><p>編集するHTMLを読み込む。正しい元の版を選ぶ。</p></div></li>
+<li><span class="node-number">2</span><div><strong>編集する</strong><p>点線の本文や見出しを修正する。構造の変更はソースで行う。</p></div></li>
+<li><span class="node-number">3</span><div><strong>差分を見る</strong><p>予定と違う変更があれば直す。</p></div></li>
+<li><span class="node-number">4</span><div><strong>別名で保存</strong><p>元のファイルを保管したままダウンロード。</p></div></li>
+<li><span class="node-number">5</span><div><strong>再読込で確認</strong><p>新しいファイルを開き、変更と残す内容を見る。</p></div></li>
+</ol>
+<figcaption>自作手順図。編集室の操作 [1] を順番に並べています。</figcaption>
+</figure>
+<aside class="callout"><strong>変更を見つけたとき</strong>
+
+<p data-edit-id="chapter-two-body">意図していない箇所が変わっていたら保存前に原因を確認します。必要な場合は元の版からやり直せます。</p>
+
+</aside>
+
+<nav class="pager" aria-label="ページ移動"><a href="#diff-meaning">前へ</a><a href="#contents">目次</a><a href="#procedure">次へ</a></nav>
 </section>
 <section id="procedure" data-slide-id="procedure">
-<div class="running"><span>第2章　変更を確かめて保存</span><span>6 / 9</span></div>
-<h3 data-edit-id="procedure-title">編集室で「差分を表示」「HTMLを保存」を使う</h3>
-<ol>
+<div class="running"><span>第2章　変更を確かめて保存</span><span>7 / 12</span></div>
+
+<h2 data-edit-id="procedure-title">編集室で実行する操作を確かめる</h2>
+
+<div class="lead">
+
+<p data-edit-id="procedure-lead">editor.htmlをブラウザーで開き、指定した編集欄を画面から修正します。以下は操作の場所と役割を整理した概念図です。[1]</p>
+
+</div>
+<figure id="editor-map" class="figure">
+<p class="figure-title"><b>図6</b>　編集室の操作を役割で分ける</p>
+<div class="editor-map"><div class="editor-bar"><strong>① 編集するHTML</strong><span>元の版を選ぶ</span></div><div class="editor-area"><div><b>② 表示（点線の欄）</b><span class="editor-slot">編集する文</span><small>本文・見出しを直接編集</small></div><div><b>HTMLソース</b><span class="editor-code">構造・レイアウト</span><small>対応しない編集はソースを調整</small></div></div><div class="editor-bar"><strong>③ 差分を表示</strong><span>変更した行とページ</span></div><div class="editor-bar"><strong>④ HTMLを保存</strong><span>別名のファイル</span></div></div>
+<figcaption>画面の実寸や配置の再現ではなく、操作名と役割を示す自作模式図。[1]</figcaption>
+</figure>
+<ol class="instruction">
+
 <li data-edit-id="procedure-open">editor.htmlをブラウザーで開き、編集するHTMLを読み込みます。</li>
+
 <li data-edit-id="procedure-edit">点線の見出しや本文を書き換え、「差分を表示」で変更箇所を確かめます。</li>
-<li data-edit-id="procedure-save">「HTMLを保存」で変更後のファイルをダウンロードします。</li>
-</ol>
-<p class="note">これらの操作はHTMLSlide README [1] に基づきます。任意のHTMLを完全に再現する編集室ではないため、表示と保存を区別してください。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#chapter-two">前へ</a><a href="#contents">目次</a><a href="#summary">次へ</a></nav>
+
+<li data-edit-id="procedure-save">「HTMLを保存」で変更後のHTMLをダウンロードします。</li>
+
+</ol><p class="note">対応する編集欄は1行のh1〜h6・p・li。高度なHTMLはソースで編集します。[1]</p>
+
+<nav class="pager" aria-label="ページ移動"><a href="#chapter-two">前へ</a><a href="#contents">目次</a><a href="#decision">次へ</a></nav>
+</section>
+<section id="decision" data-slide-id="decision">
+<div class="running"><span>第2章　変更を確かめて保存</span><span>8 / 12</span></div>
+
+<h2 data-edit-id="decision-title">保存前に、違いが説明できるか判断する</h2>
+
+<div class="lead">
+
+<p data-edit-id="decision-lead">行の差分があることは、それだけで失敗を意味しません。依頼された変更かどうか、ほかのページに影響しないかを確認します。</p>
+
+</div>
+<figure id="decision-diagram" class="figure">
+<p class="figure-title"><b>図7</b>　変更結果を保存してよいかの判断</p>
+<div class="decision"><div class="decision-question"><b>変更点を説明できるか？</b></div><div class="decision-branches"><div><span class="branch-label">はい</span><b>必要な変更だけか確認</b><span>→ 保存し、再読込</span></div><div class="warn"><span class="branch-label">いいえ・不明</span><b>差分と元の版を再確認</b><span>→ 修正して、もう一度判定</span></div></div></div>
+<figcaption>本書の判断手順の提案。確認できない変更があれば、正しく修正されるまで完成扱いしません。</figcaption>
+</figure>
+
+<p data-edit-id="decision-explain">内容の変更だけでなく、見出しID・内部リンク・出典・図の対応も確認します。保存できたという通知と、変更の正しさは同じではありません。</p>
+
+<aside class="callout"><strong>例外</strong>
+
+<p data-edit-id="decision-exception">意図せず複数ページが変わった場合は、予定した変更範囲と差分を照合します。元の版があるので比較や修正をやり直せます。</p>
+
+</aside>
+
+<nav class="pager" aria-label="ページ移動"><a href="#procedure">前へ</a><a href="#contents">目次</a><a href="#verify">次へ</a></nav>
+</section>
+<section id="verify" data-slide-id="verify">
+<div class="running"><span>第2章　変更を確かめて保存</span><span>9 / 12</span></div>
+
+<h2 data-edit-id="verify-title">編集室の表示と保存した文書を区別する</h2>
+
+<div class="lead">
+
+<p data-edit-id="verify-lead">HTMLSlideの編集室は隔離した静的表示です。読み込んだスクリプトや外部リンクを実行しませんが、別名で保存されたソースには元のスクリプトなどが残る場合があります。[1]</p>
+
+</div>
+<figure id="security-diagram" class="figure">
+<p class="figure-title"><b>図8</b>　安全なプレビューと通常閲覧は同じ実行環境ではない</p>
+<div class="safety"><div class="safety-panel"><b>編集室のプレビュー</b><p>許可した要素とインラインCSS、一部のSVGから静的表示を作る。ネットワーク素材とスクリプトは動かさない。</p></div><div class="safety-mid">保存　↓</div><div class="safety-panel"><b>ダウンロードしたHTML</b><p>元のソースが残る。通常のブラウザーではHTML側の動作が行われる場合がある。</p></div></div>
+<figcaption>編集室の隔離と保存は別という設計 [1] の自作概念図。隔離表示を元データの無害化とはみなしません。</figcaption>
+</figure>
+<aside class="callout"><strong>安全の境界</strong>
+
+<p data-edit-id="verify-warning">出所不明の保存物は通常のブラウザーで開かないでください。動作確認は信頼できる入力を使い、画面表示と保存内容の両方を確認します。</p>
+
+</aside>
+
+<nav class="pager" aria-label="ページ移動"><a href="#decision">前へ</a><a href="#contents">目次</a><a href="#summary">次へ</a></nav>
 </section>
 <section id="summary" data-slide-id="summary">
-<div class="running"><span>まとめ</span><span>7 / 9</span></div>
+<div class="running"><span>まとめ</span><span>10 / 12</span></div>
+
 <h2 data-edit-id="summary-title">まとめ　保存後に見るところ</h2>
+
 <div class="lead">
-<p data-edit-id="summary-body">別名で残したファイルを開き直せば、指定した変更が保存されたかを確かめられます。</p>
+
+<p data-edit-id="summary-body">別名で残したファイルを開き直せば、指定した変更が保存されたかを確かめられます。本書の手順を、実際に使う小さなチェックリストにまとめます。</p>
+
 </div>
-<ul>
-<li data-edit-id="summary-original">元ファイルが変更されていない。</li>
-<li data-edit-id="summary-changed">修正箇所が新しいファイルに残っている。</li>
-<li data-edit-id="summary-other">それ以外の説明・出典が意図せず変わっていない。</li>
-</ul>
-<p class="note">上記は本見本の確認手順の提案です。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#procedure">前へ</a><a href="#contents">目次</a><a href="#glossary">次へ</a></nav>
+<figure id="summary-diagram" class="figure">
+<p class="figure-title"><b>図9</b>　元の版・変更・出力を3点で確認</p>
+<ol class="proof"><li><b>01　元の版</b>
+
+<p data-edit-id="summary-original">元ファイルが変更されていない。</p>
+
+</li><li><b>02　変更</b>
+
+<p data-edit-id="summary-changed">修正箇所が新しいファイルに残っている。</p>
+
+</li><li><b>03　残す情報</b>
+
+<p data-edit-id="summary-other">それ以外の説明・出典が意図せず変わっていない。</p>
+
+</li></ol>
+<figcaption>本見本が提案する確認項目。通常の表示、狭い画面、印刷を併せて確かめます。</figcaption>
+</figure>
+
+<p data-edit-id="summary-next">新しいHTMLは、元の版と間違えない名前で保存します。読み手や使用環境が変わる場合は、実際のブラウザーで改めて確認します。</p>
+
+<nav class="pager" aria-label="ページ移動"><a href="#verify">前へ</a><a href="#contents">目次</a><a href="#glossary">次へ</a></nav>
 </section>
 <section id="glossary" data-slide-id="glossary">
-<div class="running"><span>語句一覧</span><span>8 / 9</span></div>
+<div class="running"><span>巻末</span><span>11 / 12</span></div>
+
 <h2 data-edit-id="glossary-title">語句一覧</h2>
+
 <dl class="glossary">
-<div><dt>HTML</dt><dd>Web文書の内容と構造を記述する形式。[2]</dd></div>
+<div><dt>HTML</dt><dd>Web文書に内容の意味と構造を与える形式。[2]</dd></div>
+<div><dt>CSS</dt><dd>HTMLの色、大きさ、配置などを指定する規則。[2]</dd></div>
 <div><dt>ブラウザー</dt><dd>Web文書を読み込んで表示するアプリ。</dd></div>
 <div><dt>編集室</dt><dd>このリポジトリのeditor.htmlで動くローカル編集ツール。</dd></div>
 <div><dt>差分</dt><dd>変更前後のファイルの違い。</dd></div>
-<div><dt>スライドID</dt><dd>各スライドを識別するための名前。</dd></div>
-<div><dt>ピクセル比較</dt><dd>画像を構成する画素を比較する方法。</dd></div>
-</dl>
+<div><dt>スライドID</dt><dd>各ページを識別するための一意な名前。</dd></div>
+<div><dt>ピクセル比較</dt><dd>画像を構成する画素を比べる方法。</dd></div>
+<div><dt>隔離表示</dt><dd>元のHTMLをそのまま実行せず、許可した部分で静的に見せる仕組み。</dd></div>
+</dl><p class="note">この見本で使う語の意味です。編集室固有の仕様はREADME [1] を参照してください。</p>
+
 <nav class="pager" aria-label="ページ移動"><a href="#summary">前へ</a><a href="#contents">目次</a><a href="#sources">次へ</a></nav>
 </section>
 <section id="sources" data-slide-id="sources">
-<div class="running"><span>出典</span><span>9 / 9</span></div>
+<div class="running"><span>巻末</span><span>12 / 12</span></div>
+
 <h2 data-edit-id="sources-title">出典</h2>
-<p><strong>[1]</strong> <a href="https://github.com/engineer-recovery-45/HTMLSlide/blob/dd6a8ab6df4cafd9fa4a5f7f68d3bf515de102af/README.md">HTMLSlide README「使い方」</a></p>
-<p class="note">発行主体：engineer-recovery-45。公表日：未確認。対象版の記録日・確認日：2026-12-30。参照した操作：差分を表示、HTMLを保存、入力・隔離表示の仕様。</p>
-<p><strong>[2]</strong> <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/The_web_standards_model">The web standards model</a></p>
-<p class="note">発行主体：MDN Web Docs。公表日：未確認。確認日：2026-12-30。「HTML, CSS, and JavaScript」節のHTMLの説明。</p>
-<p class="note">この資料は書籍型HTMLの見本です。操作例の集合時刻は架空です。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#glossary">前へ</a><a href="#contents">目次へ</a><span>最後のページ</span></nav>
+
+<div class="sources">
+<p><b>[1]</b> <a href="https://github.com/engineer-recovery-45/HTMLSlide/blob/d0d6d9f21beaa7abe3148e40eb2430a70b039b85/README.md">HTMLSlide README「使い方」</a></p>
+<p class="note">発行主体：engineer-recovery-45。公表日：未確認。対象版の記録日・確認日：2026-12-30。差分、保存、入力・隔離表示の仕様。</p>
+
+<p><b>[2]</b> <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/The_web_standards_model">The web standards model</a></p>
+<p class="note">発行主体：MDN Web Docs。公表日：未確認。確認日：2026-12-30。「HTML, CSS, and JavaScript」節。</p>
+
+<p><b>[3]</b> <a href="https://www.w3.org/WAI/tutorials/images/complex/">Complex Images</a></p>
+<p class="note">発行主体：W3C WAI。更新日：2026-04-08。確認日：2026-12-30。図の識別名と内容を十分に伝えるテキストの設計。</p>
+
+</div>
+<p data-edit-id="sources-context">本見本の図は外部画像の転載ではなく自作の概念図、模式図、比較表です。[3] の図と説明の考え方を参考にしました。学習効果や実機での使用感は測定していません。</p>
+
+<nav class="pager" aria-label="ページ移動"><a href="#glossary">前へ</a><a href="#contents">目次</a><span>最後のページ</span></nav>
 </section>
 </main>
 <script>

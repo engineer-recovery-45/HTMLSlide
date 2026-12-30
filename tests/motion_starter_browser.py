@@ -1,5 +1,7 @@
 """7技法の見本をfile://と編集室の実ブラウザー入口で確認する。"""
 import os
+import io
+from pypdf import PdfReader
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -154,9 +156,18 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
         page.keyboard.press("ArrowLeft")
         check(f"左キーで{i+1}ページ目", abs(slides.nth(i).bounding_box()["y"])<=24)
     page.locator("#roll").click()
+    check("PCで6ページが縦長",page.locator("main>section").evaluate_all("(xs)=>xs.every(x=>x.getBoundingClientRect().height/x.getBoundingClientRect().width>=1.38)"))
+    if os.getenv("VERIFY_CAPTURE_DIR"):
+        capture=Path(os.environ["VERIFY_CAPTURE_DIR"]);capture.mkdir(parents=True,exist_ok=True)
+        for i in range(6):page.locator("main>section").nth(i).screenshot(path=str(capture/f"motion-1280-{i+1:02}.png"),animations="disabled")
     page.emulate_media(media="print")
     check("印刷時は操作と装飾非表示・確定値可視", page.locator("#number-controls").is_hidden() and page.locator("#roll-preview").is_hidden() and value(page, "metric-after").is_visible())
-    check("印刷PDF生成", page.pdf(prefer_css_page_size=True,print_background=True).startswith(b"%PDF"))
+    pdf=page.pdf(prefer_css_page_size=True,print_background=True)
+    check("印刷PDF生成",pdf.startswith(b"%PDF"))
+    reader=PdfReader(io.BytesIO(pdf))
+    check("A4縦6ページ",len(reader.pages)==6 and all(abs(float(pg.mediabox.width)-595.28)<3 and abs(float(pg.mediabox.height)-841.89)<3 for pg in reader.pages))
+    if os.getenv("VERIFY_CAPTURE_DIR"):
+        capture=Path(os.environ["VERIFY_CAPTURE_DIR"]);capture.mkdir(parents=True,exist_ok=True);(capture/"motion-print.pdf").write_bytes(pdf)
     page.emulate_media(media="screen")
     touch = browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,reduced_motion="reduce")
     tp=touch.new_page()

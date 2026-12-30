@@ -49,3 +49,16 @@
 | MDN [Intl.Segmenter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter) | 日本語等の文字列を見た目の文字単位で扱い、非対応時は分割しない。元の編集可能見出しを保持。 |
 
 上記から書籍型スライド内で必要な箇所にだけ効果を加える [デザイン手引き](../.agents/skills/html-slide-authoring/references/motion-design.md)、自作の [単一HTML実装見本](../examples/motion-starter.html)、[ブラウザー試験](../tests/motion_starter_browser.py) を作成した。外部コード・素材をコピーせず、各機能の確認は実装見本の試験に限定する。
+
+## 縦長書籍ページと図解の刷新（2026-12-30 JST）
+
+印刷物の外観を固定倍率で模倣するのではなく、通常画面と印刷の両方で読みやすい縦長の版面を設計した。実用書に対する品質目標であり、読者の理解や市販書籍との優劣を実測していない。
+
+| 実際に開いた一次資料（確認日：2026-12-30） | 採用・判断 |
+|---|---|
+| W3C [Requirements for Japanese Text Layout](https://www.w3.org/TR/jlreq/)（Working Group Note, 2020-08-11、§2.2、§4.1、§4.3） | 版面と見出し、図と説明の近接、注記やページ番号の配置を参考にする。紙の固定組版をWebへ強制せず、横書きの文章を上から下へ読む縦長ページとする。 |
+| W3C [CSS Paged Media Module Level 3, Page Size](https://www.w3.org/TR/css-page-3/#page-size)（Working Draft, 2023-09-14） | A4の210×297mmと `@page` の向き指定に基づきA4縦を既定にする。CSS実装の保証ではないため、実PDFのページ寸法、数、本文と図の収まりを検証。 |
+| W3C WAI [Complex Images](https://www.w3.org/WAI/tutorials/images/complex/)（2026-04-08更新） | 図の短い識別名と十分な文字の説明、通常の本文や表でも意味を伝える。情報量を表す図を自作し、図だけに必要事項を閉じ込めない。 |
+| W3C WAI [Understanding Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)・[Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) | 小画面の1列/局所スクロール、内容と機能を失わない文字拡大を確認。縦長を固定比率・固定高さの縮小で実装しない。 |
+
+書籍型見本の図は外部図版を転用しない独自の模式図、対比、縦フロー、判断図、作例。原典にない測定結果は作らない。実ブラウザーで本文・図・編集室・A4縦PDFを検証し、実機、読み上げ、理解度は別の確認とする。

@@ -16,22 +16,24 @@
 
 ## Codexで作る
 
-リポジトリ内から `$html-slide-authoring` を指定。推敲だけなら `$japanese-slide-copy` を指定します。[キーワード生成プロンプト](prompts/keyword-to-html-slides.md) をコピーすれば、キーワードだけでも構成から作成できます。生成するHTMLは [slide/](slide/) に作成日のJSTで `YYYYMMDD_<短いスラッグ>.html` の形で新規保存します（同名があれば短い枝番を付ける）。書籍型を既定に、表紙、リンク付き目次、章立て、本文、まとめ、語句一覧と原典を追える出典を含めます。章とページの量は内容に合わせ、[書籍型見本](examples/book-starter.html) と [設計・受入確認](.agents/skills/html-slide-authoring/references/book-design.md) を利用します。予備知識がなくても読める段階的な説明にし、対象者を示す「初学者」「中学生」の語句はスライド内に記載しません。数字や文字のアニメーション、操作フィードバックやガラス効果を使う場合は [デザイン手引き](.agents/skills/html-slide-authoring/references/motion-design.md) と [単一HTMLの見本](examples/motion-starter.html) に沿って必要な技法だけを選びます。[調査と設計の根拠](docs/research.md) に採用・不採用の理由があります。
+リポジトリ内から `$html-slide-authoring` を指定。推敲だけなら `$japanese-slide-copy` を指定します。[キーワード生成プロンプト](prompts/keyword-to-html-slides.md) をコピーすれば、キーワードだけでも構成から作成できます。生成するHTMLは [slide/](slide/) に作成日のJSTで `YYYYMMDD_<短いスラッグ>.html` の形で新規保存します（同名があれば短い枝番を付ける）。縦長書籍型を既定に、PC中央の1列、モバイルの可変高さと縦読み、A4縦印刷に対応させます。表紙、リンク付き目次、章立て、段階的な本文、意味のあるSVG/HTML図解と図注、まとめ、語句一覧、原典を追える出典を含めます。固定16:9や1画面への縮小・切り捨てはしません。章とページの量は内容に合わせ、[書籍型見本](examples/book-starter.html) と [設計・受入確認](.agents/skills/html-slide-authoring/references/book-design.md) を利用します。予備知識がなくても読める段階的な説明にし、対象者を示す「初学者」「中学生」の語句はスライド内に記載しません。数字や文字のアニメーション、操作フィードバックやガラス効果を使う場合は [デザイン手引き](.agents/skills/html-slide-authoring/references/motion-design.md) と [単一HTMLの見本](examples/motion-starter.html) に沿って必要な技法だけを選びます。[調査と設計の根拠](docs/research.md) に採用・不採用の理由があります。
+
+新規作成用の生成プロンプトは、検証合格した新規HTMLと、実在する全教材の相対リンク・日付・題名・枚数を載せたルートの `index.html` を同一mainコミットにする既定値です。最新mainに対し非強制更新、読み戻しを行います。個別に禁止・範囲指定された場合は従います。公開設定変更・手動GitHub Actions起動・課金はしません。既存教材は依頼がない限り改訂しません。
 
 ## GitHub Pagesで公開する場合
 
-[公開手順書](docs/github-pages.md) に設定方法、`slide/` のみ配信する方法、公開・費用の注意点があります。このリポジトリのコミットだけではPagesの有効化・公開を行いません。
+[公開手順書](docs/github-pages.md) に設定方法、`slide/` のみ配信する方法、公開・費用の注意点があります。Pagesが未設定ならコミットだけでは有効化されません。既にPagesの自動反映が設定されている場合、mainのコミット後に既存の公開処理が発生し得ます。生成プロンプトでは自動反映の状態・URLを確認可能な範囲で確認し、設定変更・手動実行は行いません。
 
 ## 開発時の確認
 
 編集室の実行はインストール不要。試験に限り、PythonとPlaywrightおよびChromiumを使います。ブラウザーをPlaywrightの既定以外から使う場合は `CHROMIUM_BIN` 環境変数に実行ファイルのパスを設定します。
 
 ```sh
-python3 -m pip install playwright
+python3 -m pip install playwright pypdf
 python3 -m playwright install chromium
 python3 tests/editor_browser.py
 python3 tests/book_starter_browser.py
 python3 tests/motion_starter_browser.py
 ```
 
-ブラウザーを実際に開いて編集、埋め込み、差分、保存、再読込、隔離と表示幅を確認します。書籍型見本は目次、全ページ移動、JavaScriptなしでの閲覧、編集室での保存、印刷用レイアウトも確認します。スキルの読み込みや生成品質、実スマートフォン・Safari・Firefox・読み上げ支援は別の検証です。
+ブラウザーを実際に開いて編集、埋め込み、差分、保存、再読込、隔離と表示幅を確認します。縦長書籍型見本は図解の通常/静的編集室での表示、1280/390/320px・文字200%の収まり、目次、全ページ移動、JavaScriptなしでの閲覧、編集室での保存、A4縦実PDFの向き・ページ数も確認します。pypdfは試験だけに利用し、HTML自体は依存しません。スキルの読み込みや生成品質、実スマートフォン・Safari・Firefox・読み上げ支援は別の検証です。
