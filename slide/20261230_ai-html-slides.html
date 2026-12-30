@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>HTMLスライドをAIに作ってもらう</title>
+<style>
+:root{--ink:#162b38;--muted:#495e68;--paper:#fcfbf6;--accent:#0d625e;--warm:#f1cc72;--line:#d2ded8;--soft:#e9f2ee;--dark:#173844}
+*{box-sizing:border-box}
+html{scroll-padding-top:5.1rem}
+body{margin:0;background:#e6ebe7;color:var(--ink);font:1rem/1.65 "Noto Sans CJK JP","Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,system-ui,sans-serif;text-size-adjust:100%}
+nav{position:sticky;top:0;z-index:9;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.65rem max(1rem,calc((100% - 70rem)/2));flex-wrap:wrap}
+nav .buttons{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+nav button{font:inherit;font-weight:700;color:#fff;border:1px solid #8aadb3;background:transparent;border-radius:.35rem;padding:.25rem .7rem;min-height:44px;cursor:pointer}
+nav button:disabled{opacity:.55;cursor:default}
+nav .count{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:6.5ch;text-align:center}
+:focus-visible{outline:3px solid #b5720b;outline-offset:4px}
+main{max-width:72rem;margin:auto;padding:1.25rem}
+section{position:relative;background:var(--paper);border:1px solid #cfdbd5;border-top:5px solid var(--accent);padding:clamp(1.15rem,4.2vw,3.25rem);min-height:36rem;margin:0 0 1.4rem;display:flex;flex-direction:column;gap:1.05rem;scroll-margin-top:.25rem}
+section>*{min-width:0}
+p,h1,h2,h3,ul,ol,dl,figure{margin:0}
+h1,h2{font-weight:800;line-height:1.24;letter-spacing:.015em}
+h1{font-size:clamp(2.05rem,5.1vw,3.6rem);max-width:23ch}
+h2{font-size:clamp(1.6rem,3.2vw,2.6rem)}
+h3{font-size:clamp(1.13rem,1.65vw,1.35rem);line-height:1.45}
+p,li,dd{font-size:clamp(1.03rem,1.55vw,1.22rem);line-height:1.7}
+ul,ol{padding-left:1.3rem}
+li+li{margin-top:.5rem}
+.kicker{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.8rem;color:var(--accent);letter-spacing:.09em;font-weight:800;border-bottom:1px solid var(--line);padding-bottom:.75rem}
+.kicker span:last-child{letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.lead{max-width:65ch}.lead>p{font-size:clamp(1.14rem,2vw,1.5rem);font-weight:650}
+.note{font-size:.87rem;color:var(--muted);line-height:1.55}
+.foot{margin-top:auto;padding-top:.85rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted);line-height:1.55}
+.sref{color:var(--accent);font-weight:800;white-space:nowrap}
+a{color:#075c65;text-decoration-thickness:.09em;text-underline-offset:.17em;overflow-wrap:anywhere}
+.cover{background:var(--dark);color:#f9fbf7;border:0;border-top:5px solid var(--warm);min-height:36rem;justify-content:center}
+.cover .kicker,.cover .foot{color:#c6ded7;border-color:#547278}
+.cover .lead{color:#e2f1e9}
+.cover h1{margin:.6rem 0;line-height:1.18}
+.cover .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:2rem;align-items:center}
+.cover .hero-flow{list-style:none;display:grid;gap:.6rem;padding:0}
+.hero-flow li{padding:.85rem 1rem;border:1px solid #69918d;border-radius:.5rem;background:#234b52;font-weight:700;font-size:1.12rem}
+.hero-flow li+li{margin:0}
+.hero-flow li span{display:inline-block;color:#173844;background:var(--warm);width:1.65rem;height:1.65rem;border-radius:50%;text-align:center;line-height:1.65rem;vertical-align:middle;margin-right:.6rem;font-size:.9rem}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem;align-items:start}
+.rule{border-left:4px solid var(--accent);padding:.8rem 1rem;background:var(--soft)}
+.rule strong{color:var(--accent)}
+.layers{display:grid;gap:.65rem}
+.layer{display:grid;grid-template-columns:minmax(6rem, .6fr) minmax(0,1.4fr);gap:.9rem;align-items:center;border-left:5px solid var(--accent);padding:.8rem 1rem;background:var(--soft)}
+.layer:nth-child(2){border-color:#a57314;background:#f7efd9}
+.layer:nth-child(3){border-color:#49687e;background:#e8edf2}
+.layer h3{font-size:1.25rem}
+.layer p{font-size:1rem}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;padding:0;list-style:none}
+.flow li{border-top:4px solid var(--accent);background:var(--soft);padding:1rem;margin:0;font-size:1rem;min-width:0}
+.flow li strong{display:block;color:var(--accent);font-size:1.15rem;margin-bottom:.3rem}
+.flow li span{display:block;font-size:.95rem;color:var(--muted)}
+.compare{border-top:4px solid #8f7758;background:#f3ede3;padding:1.1rem}
+.compare.good{border-color:var(--accent);background:var(--soft)}
+.compare h3{margin:0 0 .65rem}
+.compare p+p{margin-top:.65rem}
+.prompt{background:#edf2ec;border:1px solid #c7d9cc;border-left:5px solid var(--accent);padding:1rem 1.2rem;overflow-wrap:anywhere}
+.prompt p{font-size:clamp(1.02rem,1.5vw,1.15rem)}
+.prompt p+p{margin-top:.5rem}
+.prompt b{color:#0c605b}
+.filetree{background:#e8f0ec;border-left:4px solid var(--accent);padding:1rem 1.15rem;overflow-wrap:anywhere}
+.filetree p{font:1rem/1.75 "DejaVu Sans Mono","Noto Sans Mono CJK JP",monospace}
+.filetree p+p{margin-top:.38rem}
+.step-list{list-style:none;padding:0;display:grid;gap:.7rem}
+.step-list li{display:flex;gap:.9rem;align-items:flex-start;margin:0;border-bottom:1px solid var(--line);padding-bottom:.65rem}
+.step-list li:last-child{border-bottom:0;padding-bottom:0}
+.step-list li .num{flex:0 0 2rem;background:var(--accent);color:white;border-radius:.3rem;text-align:center;font-weight:800;font-size:1rem;line-height:2rem}
+.step-list li div{min-width:0}
+.step-list li p{font-size:1rem;color:var(--muted)}
+.glossary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.5rem;row-gap:.6rem}
+.glossary div{border-bottom:1px solid var(--line);padding-bottom:.65rem}
+.glossary dt{font-weight:800;color:var(--accent);font-size:1.08rem}
+.glossary dd{margin:0;font-size:1rem;line-height:1.55}
+.source-list{list-style:none;padding:0;display:grid;gap:.8rem}
+.source-list li{margin:0;padding:0 0 .7rem;border-bottom:1px solid var(--line);font-size:.96rem;line-height:1.55}
+.source-list li:last-child{border-bottom:0}
+.source-list a{font-weight:700}
+.source-list small{display:block;color:var(--muted);font-size:.82rem;margin:.2rem 0}
+.source-list p{font-size:.94rem}
+@media(max-width:48rem){
+  nav{padding:.45rem .6rem;gap:.4rem}
+  nav .nav-title{font-size:.84rem}
+  nav button{font-size:.85rem;padding:.3rem .55rem}
+  html{scroll-padding-top:7rem}
+  main{padding:.65rem}
+  section{min-height:0;margin-bottom:.85rem;gap:.8rem}
+  .cover{min-height:0}
+  .cover .hero,.split,.glossary{grid-template-columns:minmax(0,1fr);gap:.8rem}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .layer{grid-template-columns:minmax(0,1fr);gap:.25rem}
+  .kicker{font-size:.74rem}
+}
+@media(max-width:25rem){.flow{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@page{size:A4 landscape;margin:8mm}
+@media print{
+  html,body{background:white!important}
+  body{font-size:11pt;line-height:1.45}
+  nav{display:none!important}
+  main{max-width:none;margin:0;padding:0}
+  section{margin:0;padding:8mm;border:1px solid #b9c8bf;border-top:3px solid var(--accent);min-height:182mm;break-inside:avoid;break-after:page;gap:3.8mm}
+  section:last-child{break-after:auto}
+  .cover{min-height:182mm;background:white;color:var(--ink);border:1px solid #b9c8bf;border-top:3px solid var(--accent)}
+  .cover .kicker,.cover .foot{color:var(--muted);border-color:var(--line)}
+  .cover .lead{color:var(--ink)}
+  .hero-flow li{background:var(--soft);color:var(--ink);border-color:#a8bcb2}
+  h1{font-size:32pt} h2{font-size:23pt} h3{font-size:14pt}
+  p,li,dd{font-size:12pt;line-height:1.48}
+  .lead>p{font-size:15pt}
+  .note,.foot,.kicker{font-size:9pt}
+  .split,.glossary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cover .hero{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+  .flow{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .layer{grid-template-columns:minmax(6rem,.6fr) minmax(0,1.4fr)}
+  .source-list li{font-size:10pt}
+  .source-list p{font-size:10pt}
+  .source-list small{font-size:9pt}
+  a{color:#075c65}
+}
+</style>
+</head>
+<body>
+<nav aria-label="スライド操作">
+<span class="nav-title">HTMLスライドをAIに作ってもらう</span>
+<div class="buttons">
+<button type="button" id="prev" aria-label="前のスライド" disabled>前へ</button>
+<span class="count" id="count" aria-live="polite">1 / 11</span>
+<button type="button" id="next" aria-label="次のスライド">次へ</button>
+<button type="button" id="print">印刷</button>
+</div>
+</nav>
+<main>
+<section class="cover" data-slide-id="opening">
+<div class="kicker"><span>実践ガイド</span><span>01 / 11</span></div>
+<div class="hero">
+<div>
+
+<h1 data-edit-id="opening-title">HTMLスライドをAIに作ってもらう</h1>
+
+<div class="lead">
+<p data-edit-id="opening-lead">AI（人工知能）にキーワードを渡して、調査・構成・作成・検証まで進めるための手順。</p>
+</div>
+
+
+<p data-edit-id="opening-body">完成したファイルはブラウザーで開き、内容を確かめてから使います。</p>
+
+</div>
+<ol class="hero-flow">
+<li><span>1</span>伝えたいテーマを決める</li>
+<li><span>2</span>指示と資料を渡す</li>
+<li><span>3</span>HTMLを開いて確認する</li>
+</ol>
+</div>
+<p class="foot">矢印キーの ← / → または前後ボタンで移動できます。縦スクロールで続けて読むこともできます。</p>
+</section>
+
+<section data-slide-id="mechanism">
+<div class="kicker"><span>01　仕組み</span><span>02 / 11</span></div>
+
+<h2 data-edit-id="mechanism-title">HTMLスライドは、ブラウザーで開く説明資料</h2>
+
+<div class="lead">
+<p data-edit-id="mechanism-lead">紙の発表資料を作るように、文章・見た目・ページ操作を組み合わせます。</p>
+</div>
+
+<div class="layers">
+<div class="layer"><h3>HTML：内容</h3>
+<p data-edit-id="mechanism-html">見出し、本文、表などの構造を決める言語。</p>
+</div>
+<div class="layer"><h3>CSS：見た目</h3>
+<p data-edit-id="mechanism-css">文字の大きさ、配色、配置を指定する仕組み。</p>
+</div>
+<div class="layer"><h3>JavaScript：動作</h3>
+<p data-edit-id="mechanism-js">ボタンを押して次へ進む、といった操作を実現する言語。</p>
+</div>
+</div>
+<div class="rule">
+<p data-edit-id="mechanism-rule">自己完結型HTMLとして、必要な内容とスタイルを1ファイルにまとめれば、この資料のように外部素材の取得なしで開けます。</p>
+</div>
+
+<p class="foot"><span class="sref">[1]</span> HTML・CSS・JavaScript の役割は技術資料で確認済み。1ファイル化は本資料で採用した設計です。</p>
+</section>
+
+<section data-slide-id="workflow">
+<div class="kicker"><span>02　作る順番</span><span>03 / 11</span></div>
+
+<h2 data-edit-id="workflow-title">完成までを4つの工程に分けて頼む</h2>
+
+<div class="lead">
+<p data-edit-id="workflow-lead">プロンプトとは、AIに渡す依頼文です。何を調べ、何を作り、何を確認するか書きます。[2]</p>
+</div>
+
+<ol class="flow">
+<li><strong>1　調査</strong><span>一次資料（発行元の原文）から事実と出典を拾う。</span></li>
+<li><strong>2　構成</strong><span>読み手の疑問を並べ、1枚に一つの要点を置く。</span></li>
+<li><strong>3　HTML化</strong><span>文章、図表、移動操作を1ファイルにまとめる。</span></li>
+<li><strong>4　検証</strong><span>出典、画面、印刷、編集して保存できるかを試す。</span></li>
+</ol>
+<div class="rule">
+<p data-edit-id="workflow-rule">AIが文章やコードを出した時点を完成とせず、ファイルを開いて使えることまでを完了条件にします。</p>
+</div>
+
+<p class="foot"><span class="sref">[2]</span> 具体的な指示と結果を見ながらの改善はOpenAIの案内に基づく。4工程は本資料の提案。</p>
+</section>
+
+<section data-slide-id="compare-prompts">
+<div class="kicker"><span>03　指示の違い</span><span>04 / 11</span></div>
+
+<h2 data-edit-id="compare-title">「作って」だけでなく、完成の条件を伝える</h2>
+
+
+<p data-edit-id="compare-lead">同じテーマでも、読み手と判断基準を書けば、何を直せばよいか確かめやすくなります。</p>
+
+<div class="split">
+<div class="compare">
+<h3>条件が少ない依頼</h3>
+
+<p data-edit-id="compare-short">「防災のHTMLスライドを作って」</p>
+
+<p class="note">対象者、目的、必要な根拠、ファイル形式が決まっていません。</p>
+</div>
+<div class="compare good">
+<h3>条件が具体的な依頼</h3>
+
+<p data-edit-id="compare-good">「家族で避難先を決めるための資料。公的資料から調べ、避難前の行動を順に図解し、出典と語句一覧を付ける。HTML1ファイルで保存する」</p>
+
+<p class="note">誰が何を判断する資料かが明確です。</p>
+</div>
+</div>
+<div class="rule">
+<p data-edit-id="compare-rule">指定するのは、テーマ・読み手・目的・根拠・出力形式・確認手順の6項目。</p>
+</div>
+
+<p class="foot"><span class="sref">[2]</span> 具体的で必要な背景を含めた指示が推奨されている。上の依頼文は架空の作例で、生成結果の比較実験ではありません。</p>
+</section>
+
+<section data-slide-id="ready-prompt">
+<div class="kicker"><span>04　そのまま使える依頼文</span><span>05 / 11</span></div>
+
+<h2 data-edit-id="prompt-title">キーワードを書き換えて、作成を依頼する</h2>
+
+<div class="prompt" aria-label="コピーして使うプロンプト">
+
+<p data-edit-id="prompt-line1">キーワード：［ここを書き換える］</p>
+
+
+<p data-edit-id="prompt-line2">読み手：このテーマに詳しくない人。目的：仕組みを理解し、次の行動を選べること。</p>
+
+
+<p data-edit-id="prompt-line3">公式資料を確認し、身近な例から順に説明してください。事実と推論、未確認を分け、主要な主張には出典番号を付けてください。</p>
+
+
+<p data-edit-id="prompt-line4">1枚1要点。必要に応じ図・表を使い、語句一覧と出典を含めてください。</p>
+
+
+<p data-edit-id="prompt-line5">日本語の自己完結型HTML1ファイルを作り、スマートフォン幅、キーボード移動、印刷を確認してください。</p>
+
+
+<p data-edit-id="prompt-line6">できなかった確認は明記。保存したファイルを渡してください。公開やコミットは別の依頼があるまで行わないでください。</p>
+
+</div>
+<p class="note">作例：この文章は依頼文のひな型。目的や条件に合わせて変更できます。作成・検証用の機能があるAIで実行してください。</p>
+<p class="foot"><span class="sref">[7]</span> リポジトリのキーワード生成プロンプトを、単独で使える形に整理。次のページにCodexで使う場合の指定を示します。</p>
+</section>
+
+<section data-slide-id="codex-skills">
+<div class="kicker"><span>05　Codexで繰り返し使う</span><span>06 / 11</span></div>
+
+<h2 data-edit-id="codex-title">2つのスキルで同じ作り方を再利用する</h2>
+
+
+<p data-edit-id="codex-lead">Codexはコード作成を支援するAIです。[8] スキルは、繰り返し使う手順や資料をまとめたものです。[5]</p>
+
+<div class="split">
+<div>
+<h3>作成時に指定するスキル</h3>
+<ul>
+
+<li data-edit-id="codex-authoring">html-slide-authoring：構成、HTML、出典、表示検証を扱う。</li>
+
+
+<li data-edit-id="codex-copy">japanese-slide-copy：事実を保ちながら自然で具体的な日本語に整える。</li>
+
+</ul>
+</div>
+<div class="filetree">
+<p>HTMLSlide/</p><p>├ prompts/</p><p>│　keyword-to-html-slides.md</p><p>├ slide/</p><p>│　YYYYMMDD_theme.html</p><p>└ editor.html</p>
+</div>
+</div>
+<div class="rule">
+<p data-edit-id="codex-rule">GitHub上の保管場所（リポジトリ）HTMLSlideを開き、2つのスキルを指定。保存先はslide/、日付は作成日の日本時間。既存ファイルは上書きしません。</p>
+</div>
+
+<p class="foot"><span class="sref">[5]</span> スキルの仕組み。<span class="sref">[8]</span> Codexの製品案内。<span class="sref">[6][7]</span> このリポジトリ固有の使い方と保存規則。右のファイル名は例。</p>
+</section>
+
+<section data-slide-id="verify-facts">
+<div class="kicker"><span>06　内容を確かめる</span><span>07 / 11</span></div>
+
+<h2 data-edit-id="facts-title">もっともらしい説明でも、根拠を開いて確かめる</h2>
+
+<div class="lead">
+<p data-edit-id="facts-lead">ChatGPTは誤った事実や、実在しない引用・出典を生成することがあります。[3]</p>
+</div>
+
+<ol class="step-list">
+<li><span class="num">1</span><div><h3>原典に書かれているか</h3>
+<p data-edit-id="facts-one">出典リンクを開き、数字、条件、日付、主張が本当に支えられているかを読む。</p>
+</div></li>
+<li><span class="num">2</span><div><h3>事実と推論を区別したか</h3>
+<p data-edit-id="facts-two">原典から直接確認した内容と、それを基に導いた判断を分ける。</p>
+</div></li>
+<li><span class="num">3</span><div><h3>不明な点を隠していないか</h3>
+<p data-edit-id="facts-three">確認できないものには「未確認」と書く。架空の例は作例と示す。</p>
+</div></li>
+</ol>
+<div class="rule">
+<p data-edit-id="facts-rule">出典が存在するだけでは不十分です。各主張と出典が対応しているか確認します。</p>
+</div>
+
+<p class="foot"><span class="sref">[3]</span> AIの誤りと、信頼できる情報源での検証をOpenAIが案内している。3つのチェックは本資料の提案。</p>
+</section>
+
+<section data-slide-id="verify-display">
+<div class="kicker"><span>07　使えるファイルか試す</span><span>08 / 11</span></div>
+
+<h2 data-edit-id="display-title">見た目と編集・保存の両方を確認する</h2>
+
+<div class="split">
+<div>
+<h3>ブラウザーで直接開く</h3>
+<ul>
+
+<li data-edit-id="display-wide">パソコンと狭い画面で文字が切れないか。</li>
+
+
+<li data-edit-id="display-keys">前後ボタンとキーボードで移動できるか。</li>
+
+
+<li data-edit-id="display-print">印刷時、内容や出典が欠けていないか。</li>
+
+</ul>
+</div>
+<div>
+<h3>HTMLSlideの編集室で試す</h3>
+<ul>
+
+<li data-edit-id="display-open">editor.htmlを開き、出力したファイルを読み込む。</li>
+
+
+<li data-edit-id="display-diff">本文を1か所変更し、差分（変更前後の違い）を表示する。</li>
+
+
+<li data-edit-id="display-save">別名で保存し、読み直して変更が残っているか確かめる。</li>
+
+</ul>
+</div>
+</div>
+<div class="rule">
+<p data-edit-id="display-rule">編集室は安全のため、取り込んだスクリプトを実行しません。ページ移動などの動作は、出所を確認した元HTMLを通常のブラウザーで開いて別に検証します。</p>
+</div>
+
+<p class="foot"><span class="sref">[4]</span> 読みやすい文字・配色・簡潔な表現の考え方。<span class="sref">[6]</span> 編集室の操作と隔離表示の仕様。表示確認は実際の環境ごとに必要です。</p>
+</section>
+
+<section data-slide-id="glossary">
+<div class="kicker"><span>補足　用語を確認する</span><span>09 / 11</span></div>
+
+<h2 data-edit-id="glossary-title">語句一覧</h2>
+
+<dl class="glossary">
+<div><dt>HTML</dt><dd>見出しや段落など、Web文書の構造を表す言語。</dd></div>
+<div><dt>CSS</dt><dd>文字、色、余白、配置などの見た目を指定する仕組み。</dd></div>
+<div><dt>JavaScript</dt><dd>Web文書に操作や動きを加えられるプログラミング言語。</dd></div>
+<div><dt>ブラウザー</dt><dd>HTML文書を読み込んで表示するアプリ。</dd></div>
+<div><dt>プロンプト</dt><dd>AIに何をしてほしいか伝える指示。</dd></div>
+<div><dt>Codex</dt><dd>OpenAIのコード作成・変更などを支援するAI。</dd></div>
+<div><dt>スキル</dt><dd>繰り返し使う作業手順と必要な資料のまとまり。</dd></div>
+<div><dt>リポジトリ</dt><dd>ファイルとその変更履歴を保存する場所。</dd></div>
+<div><dt>自己完結型HTML</dt><dd>表示に必要な内容とスタイルを1ファイルに含むHTML。</dd></div>
+<div><dt>出典・一次資料</dt><dd>根拠となる資料。一次資料は元の発表や公式資料。</dd></div>
+<div><dt>差分</dt><dd>変更前のファイルと変更後のファイルの違い。</dd></div>
+<div><dt>コミット</dt><dd>ファイルの変更を履歴に記録する操作。</dd></div>
+<div><dt>AI</dt><dd>人工知能。文章やコードの生成などを行う技術。</dd></div>
+</dl>
+<p class="foot"><span class="sref">[1][2][5][6][7][8]</span> 本文で使った語を資料の範囲で整理した説明。</p>
+</section>
+
+<section data-slide-id="sources-general">
+<div class="kicker"><span>根拠資料　1 / 2</span><span>10 / 11</span></div>
+
+<h2 data-edit-id="sources-general-title">出典：Webの仕組み・AIへの依頼・検証</h2>
+
+<p class="note">原文確認日：2026年12月30日（日本時間）。下記リンクは参照用であり、表示時に外部素材を読み込みません。</p>
+<ol class="source-list">
+<li><span class="sref">[1]</span> <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/The_web_standards_model">The web standards model</a><small>MDN Web Docs ／ 公表日：未確認 ／ 確認日：2026-12-30</small><p>「HTML, CSS, and JavaScript」：3つの技術の役割。</p></li>
+<li><span class="sref">[2]</span> <a href="https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt">Prompt engineering best practices for ChatGPT</a><small>OpenAI Help Center ／ 公表日：未確認 ／ 確認日：2026-12-30</small><p>「General best practices」：明確な指示と結果に応じた改善。</p></li>
+<li><span class="sref">[3]</span> <a href="https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth">Does ChatGPT tell the truth?</a><small>OpenAI Help Center ／ 公表日：未確認 ／ 確認日：2026-12-30</small><p>誤った事実・架空の出典が出る可能性と、重要情報の確認。</p></li>
+<li><span class="sref">[4]</span> <a href="https://www.w3.org/WAI/teach-advocate/accessible-presentations/">Making Events Accessible - Checklist for meetings, conferences, training, and presentations that are remote/virtual, in-person, or hybrid</a><small>W3C Web Accessibility Initiative（WAI）／ 公表日：未確認 ／ 確認日：2026-12-30</small><p>「Preparing Slides and Projected Material」：文字量、読みやすさ、色、動き、用語の説明。</p></li>
+</ol>
+<p class="foot">本文は原文を要約しています。実際の生成品質や作業時間の改善効果を測定した資料ではありません。</p>
+</section>
+
+<section data-slide-id="sources-project">
+<div class="kicker"><span>根拠資料　2 / 2</span><span>11 / 11</span></div>
+
+<h2 data-edit-id="sources-project-title">出典：CodexとHTMLSlideの使い方</h2>
+
+<ol class="source-list">
+<li><span class="sref">[5]</span> <a href="https://developers.openai.com/plugins/build/skills">Build skills</a><small>OpenAI Developers ／ 公表日：未確認 ／ 確認日：2026-12-30</small><p>スキルは繰り返し可能な作業手順、出力要件、例などを提供する。</p></li>
+<li><span class="sref">[6]</span> <a href="https://github.com/engineer-recovery-45/HTMLSlide/blob/1c1662ce194fb3adb91fa415c8655a4b660fb00c/README.md">HTMLSlide README</a><small>engineer-recovery-45 ／ 公表日：未確認 ／ 対象版の記録日・確認日：2026-12-30</small><p>「使い方」「Codexで作る」：編集室、2つのスキル、保存規則、隔離表示の仕様。</p></li>
+<li><span class="sref">[7]</span> <a href="https://github.com/engineer-recovery-45/HTMLSlide/blob/1c1662ce194fb3adb91fa415c8655a4b660fb00c/prompts/keyword-to-html-slides.md">キーワードからHTMLスライドを作るプロンプト</a><small>engineer-recovery-45 ／ 公表日：未確認 ／ 対象版の記録日・確認日：2026-12-30</small><p>利用するスキル、根拠・語句一覧・表示検証、ファイル名と保存先。</p></li>
+<li><span class="sref">[8]</span> <a href="https://openai.com/codex/">Build anything with Codex</a><small>OpenAI ／ 公表日：未確認 ／ 確認日：2026-12-30</small><p>コード作成や確認を支援する製品の案内。</p></li>
+</ol>
+<div class="rule">
+<p data-edit-id="end-rule">この資料の次の一手：興味のあるキーワードを一つ選び、5枚目の依頼文でHTMLを作り、7・8枚目の手順で確認してみてください。</p>
+</div>
+
+<p class="foot">仮定：予備知識を置かず、まず1つのテーマを調べて資料を作る読者を想定。例と手順の整理は本資料の提案です。自動公開は行いません。</p>
+</section>
+</main>
+<script>
+(function(){
+  'use strict';
+  const slides=Array.from(document.querySelectorAll('main > section[data-slide-id]'));
+  const prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count');
+  let active=0, scheduled=false;
+  function controls(i){
+    active=Math.max(0,Math.min(slides.length-1,i));
+    count.textContent=(active+1)+' / '+slides.length;
+    prev.disabled=active===0;
+    next.disabled=active===slides.length-1;
+  }
+  function locate(){
+    scheduled=false;
+    const top=document.querySelector('nav').getBoundingClientRect().height+24;
+    let i=0;
+    for(let k=0;k<slides.length;k++){
+      if(slides[k].getBoundingClientRect().top<=top+32)i=k;
+      else break;
+    }
+    if(window.scrollY>0 && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3)i=slides.length-1;
+    controls(i);
+  }
+  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(locate)}}
+  function move(delta){
+    const i=Math.max(0,Math.min(slides.length-1,active+delta));
+    if(i===active)return;
+    controls(i);
+    const top=slides[i].getBoundingClientRect().top+window.scrollY;
+    const offset=document.querySelector('nav').getBoundingClientRect().height+8;
+    window.scrollTo({top:Math.max(0,top-offset),behavior:'auto'});
+  }
+  prev.addEventListener('click',()=>move(-1));
+  next.addEventListener('click',()=>move(1));
+  document.getElementById('print').addEventListener('click',()=>window.print());
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  window.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented||e.target.closest('input,textarea,select,[contenteditable],a'))return;
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
+  });
+  locate();
+})();
+</script>
+</body>
+</html>

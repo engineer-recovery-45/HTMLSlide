@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="HTMLSlideで作成した日本語のHTMLスライド一覧。">
+<title>HTMLSlide｜スライド一覧</title>
+<style>
+:root{color-scheme:light;--ink:#162b38;--muted:#495e68;--accent:#0d625e;--line:#c9d8d0;--paper:#fcfbf6}
+*{box-sizing:border-box}
+body{margin:0;background:#e6ebe7;color:var(--ink);font:1rem/1.65 "Noto Sans CJK JP","Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,system-ui,sans-serif}
+header{background:#173844;color:white;padding:2rem max(1rem,calc((100% - 56rem)/2));border-top:5px solid #f1cc72}
+header h1{font-size:clamp(2rem,5vw,3rem);line-height:1.2;margin:.25rem 0 .55rem}
+header p{max-width:42rem;margin:0;color:#d8eae2}
+main{max-width:58rem;margin:0 auto;padding:1.6rem 1rem 3rem}
+h2{font-size:1.35rem;margin:0 0 .9rem}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+li{border-top:4px solid var(--accent);background:var(--paper);padding:1.25rem;border-radius:.3rem}
+a{color:#075c65;text-decoration-thickness:.1em;text-underline-offset:.2em;overflow-wrap:anywhere}
+a.slide{display:block;font-size:1.25rem;font-weight:800;min-height:44px}
+a:focus-visible{outline:3px solid #b5720b;outline-offset:4px}
+.meta{font-size:.88rem;font-weight:700;color:var(--muted);margin:0 0 .25rem}
+li p{margin:.4rem 0 0}
+footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media(max-width:30rem){header{padding:1.4rem 1rem}main{padding:1rem .7rem 2rem}li{padding:1rem}}
+</style>
+</head>
+<body>
+<header>
+<p>HTMLSlide</p>
+<h1>スライド一覧</h1>
+<p>テーマを選ぶと、日本語のHTMLスライドを開きます。ファイルは単独で閲覧・印刷できます。</p>
+</header>
+<main>
+<h2>2026年12月</h2>
+<ol aria-label="公開スライド">
+<li>
+<p class="meta"><time datetime="2026-12-30">2026年12月30日</time>　全11枚</p>
+<a class="slide" href="./slide/20261230_ai-html-slides.html">HTMLスライドをAIに作ってもらう</a>
+<p>キーワードから依頼文を作り、調査・生成・表示検証を進める実践ガイド。</p>
+</li>
+</ol>
+<footer>新しいスライドを追加した場合は、この一覧にも相対リンクを追加してください。</footer>
+</main>
+</body>
+</html>
