@@ -13,8 +13,63 @@ import unicodedata
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from PIL import Image
 from playwright.sync_api import expect, sync_playwright
 from pypdf import PdfReader
+
+
+# 表示された色を標本化する。ピクセル内の文字と背景の差であり、色以外の手掛かりや
+# 図形の輪郭コントラスト・支援技術の体験を自動的に保証するものではない。
+def luminance(rgb):
+    srgb = [v / 255 for v in rgb]
+    linear = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in srgb]
+    return sum(v * w for v, w in zip(linear, (0.2126, 0.7152, 0.0722)))
+
+
+def pixel_contrast(a, b):
+    l1, l2 = sorted((luminance(a), luminance(b)))
+    return (l2 + 0.05) / (l1 + 0.05)
+
+
+def svg_label_contrast(page):
+    result = {"lowest_ratio": None, "low": [], "unmeasured": [], "labels_measured": 0}
+    for svg in page.locator("main figure svg").all():
+        svg.scroll_into_view_if_needed()
+        labels = svg.evaluate("""s=>{const r=s.getBoundingClientRect();
+          return [...s.querySelectorAll('text')].map(t=>{const a=t.getBoundingClientRect(), style=getComputedStyle(t);
+            return {page:s.closest('section').id,label:t.textContent.trim(),fill:style.fill,
+              rect:[a.left-r.left,a.top-r.top,a.right-r.left,a.bottom-r.top]};});}""")
+        normal = Image.open(io.BytesIO(svg.screenshot(animations="disabled"))).convert("RGB")
+        hidden = page.add_style_tag(content="main figure svg text{visibility:hidden!important}")
+        try:
+            background = Image.open(io.BytesIO(svg.screenshot(animations="disabled"))).convert("RGB")
+        finally:
+            hidden.evaluate("e=>e.remove()")
+        for row in labels:
+            info = {"page": row["page"], "label": row["label"]}
+            color = re.fullmatch(r"rgb\((\d+), (\d+), (\d+)\)", row["fill"])
+            if not color or normal.size != background.size:
+                result["unmeasured"].append(info)
+                continue
+            foreground = tuple(map(int, color.groups()))
+            left, top, right, bottom = row["rect"]
+            values = []
+            # アンチエイリアス済みの縁ではなく、文字色と一致する画素の背後を比較する。
+            for y in range(max(0, int(top)-1), min(normal.height, int(bottom)+2)):
+                for x in range(max(0, int(left)-1), min(normal.width, int(right)+2)):
+                    ink, ground = normal.getpixel((x,y)), background.getpixel((x,y))
+                    if max(abs(a-b) for a,b in zip(ink,foreground)) <= 14 and max(abs(a-b) for a,b in zip(ink,ground)) > 14:
+                        values.append(pixel_contrast(foreground,ground))
+            if not values:
+                result["unmeasured"].append(info)
+                continue
+            ratio = min(values)
+            result["labels_measured"] += 1
+            prior = result["lowest_ratio"]
+            result["lowest_ratio"] = ratio if prior is None else min(prior, ratio)
+            if ratio < 4.5:
+                result["low"].append(dict(info, ratio=round(ratio,2)))
+    return result
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = Path(os.getenv("VERIFY_BOOK", str(ROOT / "examples/book-starter.html"))).resolve()
@@ -201,6 +256,9 @@ with TemporaryDirectory() as work, sync_playwright() as p:
     if CAPTURE:
         (CAPTURE/"metrics-layout.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     check("4画面条件でSVGラベルは図内",not any(report[k]["svg_text_outside"] for k in ("1280","390","320","320-200pct")))
+    if SAMPLE:
+        check("見本：4画面条件でSVGラベル同士の矩形衝突なし",not any(report[k]["svg_text_bbox_overlaps"] for k in ("1280","390","320","320-200pct")))
+        check("見本：4画面条件でSVGラベルの実表示12px以上",not any(report[k]["svg_labels_below_12px"] for k in ("1280","390","320","320-200pct")))
     if OLD:
         page.goto(OLD.as_uri())
         report["old"]=metrics(page)
@@ -231,10 +289,27 @@ with TemporaryDirectory() as work, sync_playwright() as p:
         zoom.press("Space")
         check("図の拡大をSpaceで閉じる",not zoom.evaluate("(e)=>e.parentElement.open"))
     page.set_viewport_size({"width":1280,"height":900})
+    page.goto(BOOK.as_uri())
+    if SAMPLE:
+        check("見本：SVG代替名と説明の参照が同じ図の識別子を指す",page.locator("main figure svg").evaluate_all("(xs)=>xs.every(s=>{const ids=(s.getAttribute('aria-labelledby')||'').split(/\\s+/).filter(Boolean), title=s.querySelector('title'), desc=s.querySelector('desc');return ids.includes(title.id)&&ids.includes(desc.id)&&title.id&&desc.id&&title.textContent.trim()&&desc.textContent.trim()&&ids.every(id=>s.contains(document.getElementById(id)));})"))
+        report["svg_label_color_normal"]=svg_label_contrast(page)
+        print("SVG実文字色の観測・通常",json.dumps(report["svg_label_color_normal"],ensure_ascii=False),flush=True)
+        page.goto(BOOK.as_uri())
     page.emulate_media(forced_colors="active",reduced_motion="reduce")
     check("強制色・低モーションでも見出し",sheets.nth(0).locator("h1").is_visible() and
           page.evaluate("matchMedia('(prefers-reduced-motion:reduce)').matches"))
+    if SAMPLE:
+        report["svg_label_color_forced"]=svg_label_contrast(page)
+        print("SVG実文字色の観測・強制色",json.dumps(report["svg_label_color_forced"],ensure_ascii=False),flush=True)
+        for key in ("svg_label_color_normal","svg_label_color_forced"):
+            c=report[key]
+            check("見本："+key+" 実文字色4.5:1検査",c["labels_measured"]>0 and not c["low"] and not c["unmeasured"])
+    page.goto(BOOK.as_uri())
     page.emulate_media(forced_colors="none",reduced_motion="no-preference",media="print")
+    if SAMPLE:
+        # 印刷のページ余白に画面専用の灰色面が残る退行を防ぐ。実PDFの余白も目視確認する。
+        outer_bg = page.evaluate("( )=>[document.documentElement,document.body,document.querySelector('main')].map(e=>getComputedStyle(e).backgroundColor)")
+        check("見本：印刷の外側・余白は白または透明",all(c in ("rgb(255, 255, 255)","rgba(0, 0, 0, 0)") for c in outer_bg))
     pdf=page.pdf(prefer_css_page_size=True,print_background=True)
     if CAPTURE:
         (CAPTURE/"new-print.pdf").write_bytes(pdf)
