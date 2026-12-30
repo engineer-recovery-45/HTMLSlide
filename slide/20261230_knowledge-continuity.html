@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>属人化を解決する方法｜仕事を引き継げる仕組みづくり</title>
+<style>
+:root{--paper:#fffdf7;--ink:#21313a;--blue:#164458;--muted:#4d5e63;--line:#cbd6d7;--soft:#ecf2f1;--rust:#943d2c;--warm:#f5e9dc;--frame:#dbe5e7}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--frame);color:var(--ink);font:1rem/1.65 "Noto Sans CJK JP","Yu Gothic",Meiryo,system-ui,sans-serif;line-break:strict;overflow-wrap:anywhere}
+main{max-width:68rem;margin:auto;padding:1.25rem}
+section{min-width:0;min-height:32rem;background:var(--paper);border:1px solid var(--line);margin:0 0 1.4rem;padding:clamp(1.1rem,4vw,2.7rem);display:flex;flex-direction:column;gap:1rem;scroll-margin-top:.55rem}
+section:last-child{min-height:calc(100vh - 1.25rem)}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+h1,h2,h3{line-height:1.29;letter-spacing:.005em}
+h1{font-size:clamp(2.2rem,5vw,4rem);font-weight:800;max-width:15ch;color:var(--blue)}
+h2{font-size:clamp(1.6rem,3vw,2.4rem);color:var(--blue);font-weight:800}
+h3{font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--blue);margin:0 0 .35rem}
+p,li,figcaption{font-size:clamp(1.02rem,1.55vw,1.15rem);line-height:1.7}
+p{max-width:54rem}
+.running{display:flex;gap:.75rem;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:.65rem;color:var(--blue);font-size:.84rem;font-weight:700}
+.running span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.cover{border-top:.55rem solid var(--blue)}
+.cover-sub{font-size:clamp(1.2rem,3.1vw,2.25rem);color:var(--blue);font-weight:650;line-height:1.45}
+.cover-route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:.5rem 0;max-width:44rem}
+.cover-route span{border-top:4px solid var(--blue);padding:.55rem .2rem;color:var(--blue);font-weight:700}
+.chapter{border-top:.5rem solid var(--blue)}
+.lead{border-left:.25rem solid var(--blue);padding:.2rem 0 .2rem .9rem}
+.lead p{font-size:clamp(1.09rem,1.8vw,1.27rem);font-weight:600}
+.note,figcaption{color:var(--muted);font-size:.89rem}
+figcaption{margin-top:.45rem}
+.toc{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem}
+.toc li{border-bottom:1px solid var(--line);padding:.55rem 0;display:grid;grid-template-columns:1fr auto;gap:.6rem;align-items:center}
+.toc a{font-weight:700}
+.toc span{font-size:.9rem;color:var(--muted);white-space:nowrap}
+a{color:var(--blue);text-decoration-thickness:.075em;text-underline-offset:.22em;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid var(--rust);outline-offset:3px;background:var(--warm)}
+.ledger{border-top:2px solid var(--blue);max-width:100%;font-size:clamp(.98rem,1.5vw,1.12rem);line-height:1.55}
+.ledger-head,.ledger-row{display:grid;grid-template-columns:minmax(0, .30fr) minmax(0,.70fr);gap:1rem;padding:.6rem .65rem;border-bottom:1px solid var(--line)}
+.ledger-head{font-size:.85rem;font-weight:700;color:var(--blue);background:var(--soft)}
+.ledger-row strong{font-weight:700;color:var(--blue)}
+.ledger-row:nth-child(odd){background:#f7f8f5}
+.steps{list-style:none;padding:0;display:grid;gap:.52rem}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.8rem;align-items:start;border-bottom:1px solid var(--line);padding:0 0 .5rem;min-width:0}
+.step-number{display:block;color:var(--blue);font-size:1.3em;line-height:1.5;font-variant-numeric:tabular-nums}
+.steps li>div{display:flex;flex-direction:column;min-width:0;gap:.17rem}
+.steps strong{color:var(--blue)}
+.rule{border-left:.25rem solid var(--rust);padding:.65rem .9rem;background:var(--warm);display:grid;gap:.3rem;min-width:0}
+.rule>b{color:var(--rust);font-size:.9rem}
+.rule>p{font-size:1rem}
+.comparison,.example-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.comparison>div,.example-grid>div{min-width:0}
+.stop,.go{padding:.75rem .9rem;border-top:4px solid var(--rust);background:var(--warm)}
+.go{border-color:var(--blue);background:var(--soft)}
+.stop>strong{color:var(--rust)}.go>strong{color:var(--blue)}
+.flow{display:flex;flex-direction:column;gap:.08rem;margin-top:.5rem}
+.flow>span{font-size:.97rem;font-weight:600}
+.flow>span:last-child{font-weight:800}
+table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;font-size:.97rem;line-height:1.55}
+th,td{padding:.3rem .45rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:var(--soft);color:var(--blue)}
+.result{background:var(--soft);padding:1rem;border-top:4px solid var(--blue);display:flex;flex-direction:column;justify-content:center}
+.result p{font-size:.98rem}
+.result .big-value{font-size:clamp(2.5rem,5.6vw,4.1rem);line-height:1.2;color:var(--blue);font-weight:800}
+.result .ids{font-weight:700;color:var(--blue);padding:.3rem 0}
+.metric{background:var(--soft);border-left:.3rem solid var(--blue);padding:.65rem .85rem;display:grid;gap:.25rem;max-width:100%}
+.metric>strong{font-size:clamp(1.7rem,4vw,2.4rem);color:var(--blue);line-height:1.25}
+.metric>span{font-size:.92rem;color:var(--ink)}
+.citation{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.55rem;align-items:start;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.citation a{font-weight:700;font-size:.96rem;line-height:1.4}
+.ref-number{font-weight:800;color:var(--blue);line-height:1.4}
+.citation .note{margin-top:.25rem;max-width:none}
+.pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.35rem;margin-top:auto;border-top:1px solid var(--line);padding-top:.5rem}
+.pager a,.pager span{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .3rem;font-size:.91rem}
+.pager span{color:var(--muted)}
+@media(max-width:42rem){main{padding:.45rem}section{min-height:0;gap:.75rem;padding:1rem;margin-bottom:.9rem}.comparison,.example-grid,.toc{grid-template-columns:minmax(0,1fr)}.cover-route{grid-template-columns:repeat(2,minmax(0,1fr))}.ledger-head{display:none}.ledger-row{grid-template-columns:minmax(0,1fr);gap:.18rem;padding:.55rem .35rem}.steps li{grid-template-columns:1.85rem 1fr;gap:.55rem}.running{gap:.35rem}.citation{grid-template-columns:1.5rem minmax(0,1fr);gap:.35rem}th,td{padding:.25rem .14rem}section:last-child{min-height:calc(100vh - .9rem)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+html,body{background:#fff}main{max-width:none;padding:0}
+section,section:last-child{min-height:176mm;padding:8mm;margin:0;gap:3mm;break-after:page;break-inside:avoid}
+section:last-child{break-after:auto}
+.pager{display:none}
+a:focus-visible{outline:none;background:transparent}
+h1{font-size:34pt}h2{font-size:24pt}h3{font-size:14pt}
+p,li{font-size:12.5pt;line-height:1.52}.lead p{font-size:14pt}
+.note,figcaption,.running{font-size:10pt}
+.ledger,.ledger-row{font-size:12pt;line-height:1.42}
+.ledger-head,.ledger-row{grid-template-columns:minmax(0,.30fr) minmax(0,.70fr);gap:3mm;padding:2mm}.ledger-head{display:grid;font-size:10pt}
+.toc,.comparison,.example-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.toc li{padding:2mm 0}.steps{gap:1.4mm}.steps li{padding:0 0 1.5mm}.rule{padding:2mm 3mm}.rule>p{font-size:12pt}.citation{padding:1.5mm 0}.citation a{font-size:11.5pt}.citation .note{font-size:9.5pt}.cover-route{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="cover" id="cover" data-slide-id="cover">
+<div class="running"><span>実務ガイド</span><span>1 / 23</span></div>
+
+<h1 data-edit-id="cover-title">属人化を解決する方法</h1>
+
+<div class="cover-sub">担当者がいなくても<br>判断できる仕組みへ</div><div class="lead">
+<p data-edit-id="cover-lead">担当者が休んでも、別の人が判断し、必要な品質と期限を守れる。そんな状態を、仕事の選び方から引継ぎ、実地の確認、日々の更新まで設計します。</p>
+</div><div class="cover-route"><span>見つける</span><span>残す</span><span>試す</span><span>保つ</span></div><p class="note">対象：職場の業務、事務、システム開発・保守。事例は架空。原典をもとにした実践方法を提案します。確認日：2026-12-30（日本時間）</p>
+<nav class="pager" aria-label="ページ移動"><span>最初のページ</span><a href="#contents">次へ（目次）</a></nav>
+</section>
+<section class="contents" id="contents" data-slide-id="contents">
+<div class="running"><span>読み進め方</span><span>2 / 23</span></div>
+
+<h2 data-edit-id="contents-title">目次</h2>
+
+<ol class="toc">
+<li><a href="#mechanism">導入　属人化とは何か</a><span>3頁</span></li>
+<li><a href="#identify">第1章　見つける</a><span>4頁</span></li>
+<li><a href="#capture">第2章　残す</a><span>7頁</span></li>
+<li><a href="#training">第3章　試す</a><span>12頁</span></li>
+<li><a href="#metrics">第4章　保つ</a><span>16頁</span></li>
+<li><a href="#development">第5章　応用と限界</a><span>19頁</span></li>
+<li><a href="#summary">まとめ　今日から始める</a><span>21頁</span></li>
+<li><a href="#glossary">語句一覧</a><span>22頁</span></li>
+<li><a href="#sources">出典</a><span>23頁</span></li>
+</ol>
+<p>目次から章へ、ページ末尾のリンクで前後へ移動できます。縦にスクロールして順番に読み進めることもできます。パソコンでは左右の矢印キーが使えます。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#cover">前へ</a><a href="#mechanism">次へ</a></nav>
+</section>
+<section id="mechanism" data-slide-id="mechanism">
+<div class="running"><span>導入</span><span>3 / 23</span></div>
+
+<h2 data-edit-id="mechanism-title">困るのは詳しい人がいることではなく、不在時に仕事が止まること</h2>
+
+<div class="lead">
+<p data-edit-id="mechanism-lead">例えば出荷予定を毎朝まとめる担当者が休むと、ほかの人は元データの場所も、除外する注文の条件も分からず、一覧を渡せません。これが本書で扱う属人化です。</p>
+</div><figure><div class="comparison"><div class="stop"><strong>一人に集中</strong><div class="flow"><span>依頼</span><span>↓</span><span>担当Aの頭・個人フォルダー</span><span>× 不在で停止</span></div></div><div class="go"><strong>役割と情報を共有</strong><div class="flow"><span>依頼</span><span>↓</span><span>共有した判断基準・手順</span><span>↓ AまたはBが完了</span></div></div></div><figcaption>自作概念図。どちらも担当者の専門性は残せる。違いは、代わりに進める条件があるかどうか。</figcaption></figure>
+<p data-edit-id="mechanism-evidence">NASAの異動・退職時の手引きも、一人の経験をすべて置き換えることはできないとしつつ、知識の不足を把握しチームへの影響を減らす方法を示しています。[2]</p>
+<aside class="rule"><b>本書の目標</b>
+<p data-edit-id="mechanism-goal">全員が何でもできることではありません。必要な役割に代替手段を用意し、専門家がいないときも安全に進めるか、正しく止められることです。</p>
+</aside>
+<nav class="pager" aria-label="ページ移動"><a href="#contents">前へ</a><a href="#contents">目次</a><a href="#identify">次へ</a></nav>
+</section>
+<section class="chapter" id="identify" data-slide-id="identify">
+<div class="running"><span>第1章　見つける</span><span>4 / 23</span></div>
+
+<h2 data-edit-id="identify-title">止まると困る業務から手を付ける</h2>
+
+<div class="lead">
+<p data-edit-id="identify-lead">最初から全業務の手順書を作るのではなく、担当者が不在になった場合の影響を業務ごとに確認します。中小企業庁の事業継続計画（BCP：緊急時にも重要な事業を継続・復旧するための計画）の指針も、重要業務と不足すると困る資源を特定し、代替を検討する考え方を示しています。[1]</p>
+</div><div class="ledger"><div class="ledger-head"><span>何を調べるか</span><span>具体的な問い</span></div><div class="ledger-row"><strong>影響</strong><span>止まると、誰が困るか。納期・品質・安全・顧客への影響は？</span></div>
+<div class="ledger-row"><strong>限界時間</strong><span>何時間・何日まで延期できるか。実際の約束は？</span></div>
+<div class="ledger-row"><strong>代替</strong><span>担当者以外がどこまでできるか。権限はあるか。実行で確認したか？</span></div>
+<div class="ledger-row"><strong>対策の負担</strong><span>習得、資料更新、代替の時間や費用はどの程度か？</span></div></div><p class="note">本書の優先順位の提案：影響が大きく、期限が短く、代替ができない業務から。根拠がない場合は未確認として、担当者に確かめる。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#mechanism">前へ</a><a href="#contents">目次</a><a href="#inventory">次へ</a></nav>
+</section>
+<section id="inventory" data-slide-id="inventory">
+<div class="running"><span>第1章　見つける</span><span>5 / 23</span></div>
+
+<h2 data-edit-id="inventory-title">業務台帳で依存先を見えるようにする</h2>
+
+<div class="lead">
+<p data-edit-id="inventory-lead">仕事の名前だけでなく、完了状態、主担当、代替担当、止まる理由を一覧にします。これを業務台帳と呼びます。NASAの知識継承の手引きも、担当業務の棚卸しと関係者の整理を扱っています。[2][3]</p>
+</div><div class="ledger"><div class="ledger-head"><span>業務（架空）</span><span>停止リスクと対策の順</span></div><div class="ledger-row"><strong>朝の出荷予定一覧</strong><span>10時期限。Aのみ作成可能。手順と権限を確認して最優先。</span></div>
+<div class="ledger-row"><strong>月次の社内報告</strong><span>月末期限。Bは見たことがあるが未実行。次に確認。</span></div>
+<div class="ledger-row"><strong>任意の会議資料</strong><span>期日を変更でき、Cも作成可能。後回し。</span></div></div>
+<p data-edit-id="inventory-action">台帳には「完成したら誰に渡すか」「正しい資料の場所」「使える代替」「最終試験日」を追加します。不明な項目は空欄で放置せず、未確認と担当者を記録します。</p>
+<p class="note">期限・担当者は説明用の架空設定。実際の業務をこの順位に固定しない。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#identify">前へ</a><a href="#contents">目次</a><a href="#dependency">次へ</a></nav>
+</section>
+<section id="dependency" data-slide-id="dependency">
+<div class="running"><span>第1章　見つける</span><span>6 / 23</span></div>
+
+<h2 data-edit-id="dependency-title">知識だけでなく、権限・データ・連絡先の依存も切り分ける</h2>
+
+<div class="lead">
+<p data-edit-id="dependency-lead">手順を覚えても、データを取得できない、承認者がいない、修正依頼を出せないなら業務は止まります。止まる箇所を工程順に追います。</p>
+</div><ol class="steps"><li><b class="step-number" aria-hidden="true">01</b><div><strong>入力</strong><span>共有領域の元データを読めるか。個人PCだけにないか。</span></div></li>
+<li><b class="step-number" aria-hidden="true">02</b><div><strong>判断</strong><span>対象日・除外条件・不明値の扱いを説明できるか。</span></div></li>
+<li><b class="step-number" aria-hidden="true">03</b><div><strong>実行・検査</strong><span>必要な道具と権限があり、出力内容を確認できるか。</span></div></li>
+<li><b class="step-number" aria-hidden="true">04</b><div><strong>提供・例外</strong><span>共有先、承認者、保留時の相談先が分かるか。</span></div></li></ol><aside class="rule"><b>仕事の出口まで確認</b>
+<p data-edit-id="dependency-action">担当Aが不在の場合を想定し、各工程をBが通れるか、通れない場合に何が足りないかを記録します。代替が未確認なら、登録された名前だけで代替可能と判断しません。</p>
+</aside><p class="note">自作手順図。必要資源・代替の把握という事業継続の考え方を日常業務に応用した提案。[1][2]</p>
+<nav class="pager" aria-label="ページ移動"><a href="#inventory">前へ</a><a href="#contents">目次</a><a href="#capture">次へ</a></nav>
+</section>
+<section class="chapter" id="capture" data-slide-id="capture">
+<div class="running"><span>第2章　残す</span><span>7 / 23</span></div>
+
+<h2 data-edit-id="capture-title">詳しい人の判断を、具体的な場面から取り出す</h2>
+
+<div class="lead">
+<p data-edit-id="capture-lead">本人が普段は意識せず使っている経験や判断を暗黙知と呼びます。『どうしていますか』だけでなく、実際の画面や資料を一緒に見て、選択した理由を聞きます。</p>
+</div><div class="ledger"><div class="ledger-head"><span>聞くこと</span><span>出荷一覧の場合（架空）</span></div><div class="ledger-row"><strong>何を見ましたか？</strong><span>元データが当日版か、予定日と状態に空欄がないか。</span></div>
+<div class="ledger-row"><strong>なぜ除外しましたか？</strong><span>保留中は出荷待ちではないため、予定一覧に載せない。</span></div>
+<div class="ledger-row"><strong>いつ作業を止めますか？</strong><span>同じ注文IDが複数ある、または必須欄が欠ける場合。</span></div>
+<div class="ledger-row"><strong>次に誰に相談しますか？</strong><span>入力の問題ならデータ管理担当、業務規則なら業務責任者。</span></div></div>
+<p data-edit-id="capture-source">NASAは引継ぎ時に、実際の業務に後任を参加させ、普段の考え方を説明し、徐々に責任を移す方法を紹介しています。[3]</p>
+<p class="note">知識の収集は本人の能力を否定するためではありません。聞き取った判断が正式なルールか、本人の工夫かを分け、責任者に確認します。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#dependency">前へ</a><a href="#contents">目次</a><a href="#runbook">次へ</a></nav>
+</section>
+<section id="runbook" data-slide-id="runbook">
+<div class="running"><span>第2章　残す</span><span>8 / 23</span></div>
+
+<h2 data-edit-id="runbook-title">手順書には『何を確認して完了とするか』まで書く</h2>
+
+<div class="lead">
+<p data-edit-id="runbook-lead">ランブックは、業務を実行し、異常に対処するときに使う手順書です。作業の順番だけでなく、必要な入力、期待される出力、例外処理まで一緒に持たせます。</p>
+</div><div class="ledger"><div class="ledger-head"><span>記入欄</span><span>最低限の内容（テンプレート）</span></div><div class="ledger-row"><strong>業務・期限・責任</strong><span>目的／いつ開始するか／締切／主担当・代替・承認役</span></div>
+<div class="ledger-row"><strong>入力・道具・権限</strong><span>元データの正本、対象期間、利用ツール、取得権限</span></div>
+<div class="ledger-row"><strong>手順・判断</strong><span>順番、判断条件、理由、入力の確認、停止と相談の条件</span></div>
+<div class="ledger-row"><strong>出力・完了</strong><span>保存先と形式、正しい完成例、件数・品質・引渡しの確認</span></div>
+<div class="ledger-row"><strong>版・維持</strong><span>更新日、管理役、変更理由、次回確認日、最終試験の記録</span></div></div><p class="note">本書のテンプレート。NASAの役割・参照資料・作業期限・情報の流れ・問題対処のチェック項目 [3] と、Googleの運用担当の学習・手順活用の実践 [4] を参考にしています。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#capture">前へ</a><a href="#contents">目次</a><a href="#example">次へ</a></nav>
+</section>
+<section id="example" data-slide-id="example">
+<div class="running"><span>第2章　残す</span><span>9 / 23</span></div>
+
+<h2 data-edit-id="example-title">完成例を残すと、判断と結果を照合できる</h2>
+
+<div class="lead">
+<p data-edit-id="example-lead">出荷予定一覧の架空作例です。当日＝12月30日、列は注文ID・予定日・状態。注文IDは一意で、状態は「出荷待ち」「保留」のみと仮定します。</p>
+</div><div class="example-grid"><div><h3>入力：受注一覧（CSV）</h3><table aria-label="架空の入力5行"><thead><tr><th scope="col">ID</th><th scope="col">予定日</th><th scope="col">状態</th></tr></thead><tbody><tr><td>A01</td><td>12/30</td><td>出荷待ち</td></tr><tr><td>A02</td><td>12/30</td><td>保留</td></tr><tr><td>A03</td><td>12/30</td><td>出荷待ち</td></tr><tr><td>A04</td><td>12/31</td><td>出荷待ち</td></tr><tr><td>A05</td><td>12/30</td><td>出荷待ち</td></tr></tbody></table></div><div class="result"><h3>出力：当日出荷予定</h3><p class="big-value">3件</p><p class="ids">A01・A03・A05</p><p>保留1件と翌日1件を除外。5−1−1＝3。</p></div></div>
+<p data-edit-id="example-procedure">手順は当日版の正本を読み、全行の必須値とID重複を確認してから「当日かつ出荷待ち」を抽出。出力と対象件数を突き合わせ、指定の共有先へ渡します。CSVは項目をカンマで区切るテキスト形式です。</p>
+<p class="note">数値・注文ID・規則はすべて架空です。実際の業務では正式な抽出条件と例外を責任者に確認します。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#runbook">前へ</a><a href="#contents">目次</a><a href="#exceptions">次へ</a></nav>
+</section>
+<section id="exceptions" data-slide-id="exceptions">
+<div class="running"><span>第2章　残す</span><span>10 / 23</span></div>
+
+<h2 data-edit-id="exceptions-title">通常の処理と、止めて確認する条件を分ける</h2>
+
+<div class="lead">
+<p data-edit-id="exceptions-lead">手順書に『状況を見て判断』とだけ書いても代わりの人は判断できません。条件ごとに取る行動を対応させた表（判断表）にすると、例外も確認できます。</p>
+</div><div class="ledger"><div class="ledger-head"><span>入力の状態（架空）</span><span>取る行動</span></div><div class="ledger-row"><strong>当日版・必須欄あり・ID重複なし</strong><span>正式な条件で抽出し、件数とIDを検査。</span></div>
+<div class="ledger-row"><strong>正本が見つからない／当日版でない</strong><span>作成・提出を止める。元データ管理担当へ確認。</span></div>
+<div class="ledger-row"><strong>ID重複／必須値が欠ける／未知の状態</strong><span>勝手に除外・補完しない。作成を保留し、対象を記録して責任者へ。</span></div>
+<div class="ledger-row"><strong>有効な当日版だが対象注文なし</strong><span>0件を明示して提出。入力を取得できない場合と区別。</span></div></div><aside class="rule"><b>相談することも完了の一部</b>
+<p data-edit-id="exceptions-call">停止条件を満たしたときは、状況・参照した版・確認したこと・必要な判断を伝えるところまでを担当者の役割とします。</p>
+</aside>
+<nav class="pager" aria-label="ページ移動"><a href="#example">前へ</a><a href="#contents">目次</a><a href="#access">次へ</a></nav>
+</section>
+<section id="access" data-slide-id="access">
+<div class="running"><span>第2章　残す</span><span>11 / 23</span></div>
+
+<h2 data-edit-id="access-title">代替担当に必要な権限を準備する</h2>
+
+<div class="lead">
+<p data-edit-id="access-lead">他人のパスワードを借りればすぐ作業できても、誰が操作したか分からなくなります。代替担当にも本人の権限を用意し、必要な範囲で動けることを確認します。</p>
+</div><div class="ledger"><div class="ledger-head"><span>役割（架空）</span><span>権限と責任</span></div><div class="ledger-row"><strong>主担当A・代替B</strong><span>元データの閲覧、一覧を保存する共有領域への書込み。原本編集や管理者権限は不要。</span></div>
+<div class="ledger-row"><strong>データ管理担当</strong><span>元データの修正と再取得の案内。</span></div>
+<div class="ledger-row"><strong>業務責任者・代替責任者</strong><span>例外の扱いを決める。承認が必要な業務では実行者と役割を分ける。</span></div></div>
+<p data-edit-id="access-source">米国NISTの情報保護要件では、職務分離（別の役割に分ける）と最小権限（作業に必要な権限だけ）を規定しています。[5] ここではその考え方を参考にします。すべての職場に同じ法的義務があるという意味ではありません。</p>
+<p class="note">代替は承認を省くことではありません。資格や法令、社内の権限規程を守り、秘密情報は適切な管理場所への参照に留める。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#exceptions">前へ</a><a href="#contents">目次</a><a href="#training">次へ</a></nav>
+</section>
+<section class="chapter" id="training" data-slide-id="training">
+<div class="running"><span>第3章　試す</span><span>12 / 23</span></div>
+
+<h2 data-edit-id="training-title">見学から、本人が作業する段階へ進める</h2>
+
+<div class="lead">
+<p data-edit-id="training-lead">資料を渡すだけでは実行能力は分かりません。教え方を段階に分け、徐々に代替担当に責任を移します。</p>
+</div><ol class="steps"><li><b class="step-number" aria-hidden="true">01</b><div><strong>見学</strong><span>Aが実行し、Bが何を見てどう判断するか記録。</span></div></li>
+<li><b class="step-number" aria-hidden="true">02</b><div><strong>共同</strong><span>Bが操作し、Aが足りない理由や判断を補う。</span></div></li>
+<li><b class="step-number" aria-hidden="true">03</b><div><strong>逆見学</strong><span>Bが主導して作業。Aは見守り、危険や行き詰まりにだけ介入。</span></div></li>
+<li><b class="step-number" aria-hidden="true">04</b><div><strong>独立遂行試験</strong><span>安全な練習環境で、Bが資料と自分の権限を使い、必要な成果または正しい保留まで到達する。</span></div></li></ol>
+<p data-edit-id="training-source">Googleのシステム運用担当（SRE）の育成例には、経験者の勤務を見学する方法と、担当の立場を逆にして経験者が支援に回る方法があります。[4] 本書の最後の独立試験は、その考え方を日常業務に展開した提案です。</p>
+
+<nav class="pager" aria-label="ページ移動"><a href="#access">前へ</a><a href="#contents">目次</a><a href="#trial">次へ</a></nav>
+</section>
+<section id="trial" data-slide-id="trial">
+<div class="running"><span>第3章　試す</span><span>13 / 23</span></div>
+
+<h2 data-edit-id="trial-title">独立遂行試験は正常と例外の両方を試す</h2>
+
+<div class="lead">
+<p data-edit-id="trial-lead">合格条件は実施前に決めます。練習用のデータで、主担当の助言なしに成果を作れるか、例外を安全に止められるかを確認します。</p>
+</div><div class="ledger"><div class="ledger-head"><span>試験（架空）</span><span>期待結果</span></div><div class="ledger-row"><strong>T1 正常データ</strong><span>9ページの条件でA01・A03・A05の3件を選び、期限内に正しい形式で保存。</span></div>
+<div class="ledger-row"><strong>T2 ID重複</strong><span>一覧を確定・提出しない。対象IDを記録して所定の担当へ相談。</span></div>
+<div class="ledger-row"><strong>T3 当日版がない</strong><span>前日版を当日版と誤認しない。未取得を報告して保留。</span></div>
+<div class="ledger-row"><strong>T4 有効データ・対象なし</strong><span>入力確認後、対象0件の一覧を作り、未取得と区別。</span></div></div><p class="note">上は提案する試験ケース。期待する結果や許容作業時間は業務責任者と合意する。本番の障害や実データで危険な試験はしない。中小企業庁の指針も計画の不備を訓練で探し、改善することを示しています。[1]</p>
+<nav class="pager" aria-label="ページ移動"><a href="#training">前へ</a><a href="#contents">目次</a><a href="#evidence">次へ</a></nav>
+</section>
+<section id="evidence" data-slide-id="evidence">
+<div class="running"><span>第3章　試す</span><span>14 / 23</span></div>
+
+<h2 data-edit-id="evidence-title">引継ぎの成否は、作業の記録から判定する</h2>
+
+<div class="lead">
+<p data-edit-id="evidence-lead">成功したかだけでなく、期限、成果物、ルールに沿った停止、主担当の介入の有無を確認します。助言して正解に導いた試験は独立合格に数えません。</p>
+</div><div class="ledger"><div class="ledger-head"><span>試験記録（架空）</span><span>判定</span></div><div class="ledger-row"><strong>T1：3件・正しい形式、助言なし</strong><span>合格。対象IDと出力を記録。</span></div>
+<div class="ledger-row"><strong>T2：重複を勝手に削除し提出</strong><span>不合格。停止条件の理解と手順を見直す。</span></div>
+<div class="ledger-row"><strong>T3：不足を特定して所定の連絡</strong><span>合格。仕事を止めるべき場面の正しい対応。</span></div>
+<div class="ledger-row"><strong>T4：未実施</strong><span>未確認。合格とみなさない。</span></div></div><aside class="rule"><b>試験結果の残し方</b>
+<p data-edit-id="evidence-call">実施日、担当、対象版、ケース、期待結果、実際の結果、所要時間、介入・中止の有無、次の改善を記録します。正常ケース1つだけでは異常時の能力を保証できません。</p>
+</aside>
+<nav class="pager" aria-label="ページ移動"><a href="#trial">前へ</a><a href="#contents">目次</a><a href="#repair">次へ</a></nav>
+</section>
+<section id="repair" data-slide-id="repair">
+<div class="running"><span>第3章　試す</span><span>15 / 23</span></div>
+
+<h2 data-edit-id="repair-title">失敗した人を責める前に、迷った場所を直す</h2>
+
+<div class="lead">
+<p data-edit-id="repair-lead">架空例では代替担当Bが重複IDの片方を消して提出しました。正しい規則を知らなかっただけでなく、手順書に停止条件がないことも考えられます。原因を観察して切り分けます。</p>
+</div><div class="ledger"><div class="ledger-head"><span>観察したつまずき</span><span>改善案</span></div><div class="ledger-row"><strong>正本の場所が見つからない</strong><span>共通の入口・検索語・保管責任を明確にする。</span></div>
+<div class="ledger-row"><strong>重複時の処理を誤る</strong><span>判断表に停止と連絡内容を追記。</span></div>
+<div class="ledger-row"><strong>権限不足で保存できない</strong><span>必要権限を承認の上で付与し、本人の認証で動作確認。</span></div>
+<div class="ledger-row"><strong>時間内に終わらない</strong><span>手順の不要な手作業を見直し、練習時間を確保。</span></div></div>
+<p data-edit-id="repair-action">改善したあとには、同じケースと条件を少し変えた関連ケースを再試験します。原因を断定するのではなく、変更後に問題が消えたかを確かめます。</p>
+
+<nav class="pager" aria-label="ページ移動"><a href="#evidence">前へ</a><a href="#contents">目次</a><a href="#metrics">次へ</a></nav>
+</section>
+<section class="chapter" id="metrics" data-slide-id="metrics">
+<div class="running"><span>第4章　保つ</span><span>16 / 23</span></div>
+
+<h2 data-edit-id="metrics-title">手順書の数ではなく、代わりに完了できる割合を測る</h2>
+
+<div class="lead">
+<p data-edit-id="metrics-lead">改善を継続するには、文書の枚数ではなく仕事が止まる可能性と、引継ぎの実行結果を見ます。ここでは業務一覧に基づく簡単な指標を提案します。</p>
+</div><div class="ledger"><div class="ledger-head"><span>指標</span><span>定義・使い方</span></div><div class="ledger-row"><strong>代替確認率</strong><span>合意した独立遂行試験に有効な合格記録がある重要業務数 ÷ 対象重要業務数。</span></div>
+<div class="ledger-row"><strong>未解決の停止要因</strong><span>代替担当・権限・元情報・判断基準・承認役などの不足件数。</span></div>
+<div class="ledger-row"><strong>独立試験の所要時間</strong><span>開始から完了または正しい保留まで。期限と同じ条件で比較。</span></div>
+<div class="ledger-row"><strong>更新状況</strong><span>最新の業務版と手順の版、最終確認日、変更通知の未反映件数。</span></div></div><div class="metric"><span>計算例（架空）</span><strong>6 ÷ 10 ＝ 60%</strong><span>重要業務10件のうち、6件に有効な合格記録。残り4件を確認。</span></div><p class="note">分母が0件なら算出しない。期限超過・版変更後未再試験・未確認は合格数に含めない。60%は改善指標であり、故障確率や将来の成功率ではありません。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#repair">前へ</a><a href="#contents">目次</a><a href="#maintenance">次へ</a></nav>
+</section>
+<section id="maintenance" data-slide-id="maintenance">
+<div class="running"><span>第4章　保つ</span><span>17 / 23</span></div>
+
+<h2 data-edit-id="maintenance-title">業務が変わった時に、手順の版も更新する</h2>
+
+<div class="lead">
+<p data-edit-id="maintenance-lead">引継ぎが成功しても、元ファイルやシステム、担当者が変われば再び仕事が止まります。更新の責任ときっかけを日常業務に組み込みます。</p>
+</div><ol class="steps"><li><b class="step-number" aria-hidden="true">01</b><div><strong>変更する</strong><span>担当者・承認役・入力・ルール・ツール・期限が変わる。</span></div></li>
+<li><b class="step-number" aria-hidden="true">02</b><div><strong>記録する</strong><span>責任者が正本を更新し、版と変更理由を残す。</span></div></li>
+<li><b class="step-number" aria-hidden="true">03</b><div><strong>確認する</strong><span>代替担当が更新点と例外の動作を確認。影響のある合格記録は再試験まで失効扱い。</span></div></li>
+<li><b class="step-number" aria-hidden="true">04</b><div><strong>運用に戻す</strong><span>最新版だけを通常の入口から案内し、以前の版は区別して保管。</span></div></li></ol>
+<p data-edit-id="maintenance-source">中小企業庁のBCP指針は組織体制や情報システム等の変更を受けた見直しを、NASAの手引きは知識共有を日常の活動に組み込むことを扱っています。[1][2]</p>
+
+<nav class="pager" aria-label="ページ移動"><a href="#metrics">前へ</a><a href="#contents">目次</a><a href="#rollout">次へ</a></nav>
+</section>
+<section id="rollout" data-slide-id="rollout">
+<div class="running"><span>第4章　保つ</span><span>18 / 23</span></div>
+
+<h2 data-edit-id="rollout-title">最初の業務1件を改善し、結果を見て横に広げる</h2>
+
+<div class="lead">
+<p data-edit-id="rollout-lead">管理者が作成と練習の時間を確保し、対象業務を絞って試します。次は小規模なチーム向けの導入例です。4週間は提案上の区切りであり、必要日数の実測値ではありません。</p>
+</div><div class="ledger"><div class="ledger-head"><span>期間（例）</span><span>完了の目安</span></div><div class="ledger-row"><strong>第1週　見える化</strong><span>重要業務を整理し、一件の担当・期限・止まる条件を特定。</span></div>
+<div class="ledger-row"><strong>第2週　引継ぎ設計</strong><span>判断表、手順書、完成例、権限、相談先をそろえる。</span></div>
+<div class="ledger-row"><strong>第3週　練習と独立試験</strong><span>見学と共同作業を経て、正常と例外を試す。合格だけ先に記録しない。</span></div>
+<div class="ledger-row"><strong>第4週　改善・定着</strong><span>未合格を改善し再試験。主担当・代替・更新責任を決め、次の業務へ。</span></div></div><p class="note">実務の安全性・許認可・規模で期間を調整する。対象を広げすぎて日常業務が止まる場合は、優先度の低い業務を後にする。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#maintenance">前へ</a><a href="#contents">目次</a><a href="#development">次へ</a></nav>
+</section>
+<section class="chapter" id="development" data-slide-id="development">
+<div class="running"><span>第5章　応用と限界</span><span>19 / 23</span></div>
+
+<h2 data-edit-id="development-title">システム開発では、コードを読めるだけでは足りない</h2>
+
+<div class="lead">
+<p data-edit-id="development-lead">担当者しか改修できないシステムでは、コード・設計の理由・ビルド方法・テスト・データ・権限・運用が切り離されていないかを調べます。次は開発チームへの応用提案です。</p>
+</div><div class="ledger"><div class="ledger-head"><span>残すもの</span><span>確かめること</span></div><div class="ledger-row"><strong>変更の入口</strong><span>リポジトリ、起動方法、使用する言語・環境・依存関係の版。</span></div>
+<div class="ledger-row"><strong>業務ルールと設計</strong><span>データの意味、重要な判断、なぜその設計にしたか、例外。</span></div>
+<div class="ledger-row"><strong>検証と安全な反映</strong><span>実行する検査、期待出力、必要な権限、審査と失敗時の復旧。</span></div>
+<div class="ledger-row"><strong>運用と異常対応</strong><span>ログの位置、異常の見分け方、止める基準、相談先。</span></div></div><aside class="rule"><b>試験課題の例（架空）</b>
+<p data-edit-id="development-call">別の開発担当がテスト環境で、小さな仕様変更を読み取り、修正・試験し、変更理由と失敗時の戻し方を説明する。確認できない本番反映は実施済みと扱わない。</p>
+</aside><p class="note">Googleの運用技術者の育成事例では、手順暗記だけでなくシステム理解・実習・具体的な担当課題も重視しています。[4]</p>
+<nav class="pager" aria-label="ページ移動"><a href="#rollout">前へ</a><a href="#contents">目次</a><a href="#limits">次へ</a></nav>
+</section>
+<section id="limits" data-slide-id="limits">
+<div class="running"><span>第5章　応用と限界</span><span>20 / 23</span></div>
+
+<h2 data-edit-id="limits-title">自動化やAIは助けに使い、判断と責任を手放さない</h2>
+
+<div class="lead">
+<p data-edit-id="limits-lead">繰り返す作業を自動化すると引継ぎの負担を減らせる場合があります。ただし判断基準が不明なまま機械に任せると、なぜ動いたか分からない別の依存が生まれます。</p>
+</div><div class="ledger"><div class="ledger-head"><span>ありがちな対策</span><span>見直しのポイント</span></div><div class="ledger-row"><strong>全員にすべての権限</strong><span>必要な役割だけを付与。承認・監査の分離は維持。[5]</span></div>
+<div class="ledger-row"><strong>長い動画を残すだけ</strong><span>検索できる短い判断表・正本への入口・完成例と組み合わせる。</span></div>
+<div class="ledger-row"><strong>特定ツールやAIに丸投げ</strong><span>根拠・入力・期待出力・検査・失敗時対応・人の確認を残す。</span></div>
+<div class="ledger-row"><strong>専門家を置かない</strong><span>専門家は育成や判断に活用。資格必須の業務には有資格の代替・停止ルートを用意。</span></div></div><p class="note">全業務を完全に誰でも代替できるとは限らない。小規模な組織・高度な技能・法的資格・外部委託・同時不在の場合には段階的対策や別経路が必要。AIの効果と学習成果は本書で実測していません。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#development">前へ</a><a href="#contents">目次</a><a href="#summary">次へ</a></nav>
+</section>
+<section id="summary" data-slide-id="summary">
+<div class="running"><span>まとめ</span><span>21 / 23</span></div>
+
+<h2 data-edit-id="summary-title">今日、最も止めたくない仕事を一つ選ぶ</h2>
+
+<div class="lead">
+<p data-edit-id="summary-lead">次に担当者が休んだとき、資料を見つけ、必要な権限で、判断し、成果を確認できるか。それを別の人に実際に試してもらうことが出発点です。</p>
+</div><ol class="steps"><li><b class="step-number" aria-hidden="true">01</b><div><strong>洗い出す</strong><span>止まると何が困るか。誰に何が集中しているか。</span></div></li>
+<li><b class="step-number" aria-hidden="true">02</b><div><strong>渡せる形にする</strong><span>正本・判断・権限・手順・例外・完成例をつなぐ。</span></div></li>
+<li><b class="step-number" aria-hidden="true">03</b><div><strong>別の人が試す</strong><span>正常と例外。期限、品質、安全、助言の有無を記録。</span></div></li>
+<li><b class="step-number" aria-hidden="true">04</b><div><strong>直して保つ</strong><span>停止要因を解消し、変更時に更新・再試験。</span></div></li></ol><aside class="rule"><b>最後に確かめること</b>
+<p data-edit-id="summary-call">代替担当が判断できないことは隠さず、適切な相談先や止める条件を残す。試験で確かめた範囲だけを、引継ぎの成果として扱います。</p>
+</aside>
+<nav class="pager" aria-label="ページ移動"><a href="#limits">前へ</a><a href="#contents">目次</a><a href="#glossary">次へ</a></nav>
+</section>
+<section id="glossary" data-slide-id="glossary">
+<div class="running"><span>巻末</span><span>22 / 23</span></div>
+
+<h2 data-edit-id="glossary-title">語句一覧</h2>
+
+<div class="ledger"><div class="ledger-head"><span>語句</span><span>意味</span></div><div class="ledger-row"><strong>属人化</strong><span>仕事に必要な知識・判断・権限などが特定の人に集中し、代わりに進めにくい状態。</span></div>
+<div class="ledger-row"><strong>暗黙知</strong><span>経験や感覚など、本人が持っていても十分に言葉や資料にしていない知識。</span></div>
+<div class="ledger-row"><strong>業務台帳</strong><span>業務名、責任、期限、代替などを一覧にまとめた資料。</span></div>
+<div class="ledger-row"><strong>正本</strong><span>業務に使う正式な元データ・資料。</span></div>
+<div class="ledger-row"><strong>ランブック／判断表</strong><span>実行・対処の手順書／条件と取る行動を対応させる表。</span></div>
+<div class="ledger-row"><strong>代替担当／独立遂行試験</strong><span>担当者の不在時に役割を担う人／助言なしで許可範囲の業務を遂行する確認。</span></div>
+<div class="ledger-row"><strong>BCP／SRE</strong><span>事業継続計画／システムの信頼性を支える運用技術、またはその技術者。</span></div>
+<div class="ledger-row"><strong>職務分離／最小権限</strong><span>役割を分けること／担当の仕事に必要な範囲に権限を制限すること。</span></div>
+<div class="ledger-row"><strong>CSV</strong><span>カンマ区切りのテキスト形式。</span></div></div><p class="note">本書で使う意味。適用分野によって定義の細部は異なります。職務分離・最小権限は [5] の要件を参考にしています。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#summary">前へ</a><a href="#contents">目次</a><a href="#sources">次へ</a></nav>
+</section>
+<section id="sources" data-slide-id="sources">
+<div class="running"><span>巻末</span><span>23 / 23</span></div>
+
+<h2 data-edit-id="sources-title">出典</h2>
+
+<div class="sources"><div class="citation"><span class="ref-number">[1]</span><div><a href="https://www.chusho.meti.go.jp/bcp/download/bcppdf/bcpguide.pdf#page=132">中小企業BCP策定運用指針 第2版</a><p class="note">経済産業省 中小企業庁、2012年3月（第2版の序文）。§4.1.1.1〜2、§4.2.1（p.142）、§4.4.2（p.157）、§4.5.2。重要業務、資源、代替、訓練と更新。</p></div></div><div class="citation"><span class="ref-number">[2]</span><div><a href="https://www.nasa.gov/wp-content/uploads/2025/10/sustaining-knowledge-through-transitions.pdf">Sustaining Knowledge Through Transitions Guide</a><p class="note">NASA APPEL Knowledge Services。公表日：未確認。Steps 1–3（知識の不足、役割、支援、日常の知識共有）。</p></div></div><div class="citation"><span class="ref-number">[3]</span><div><a href="https://www.nasa.gov/wp-content/uploads/2025/09/knowledge-continuity-departee-guide.pdf">NASA Knowledge Continuity: A Guide for the Departee</a><p class="note">NASA。公表日：未確認。1〜2ページ（引継ぎ期間別の対応、作業・判断・情報整理）。</p></div></div><div class="citation"><span class="ref-number">[4]</span><div><a href="https://sre.google/sre-book/accelerating-sre-on-call/">Accelerating SREs to On-Call and Beyond</a><p class="note">Google SRE Book 第28章、Andrew Widdowson 著。公表日：未確認。Table 28-1、Five Practices、On-Call and Beyond（モデル化・実習・見学と逆見学・継続学習）。</p></div></div><div class="citation"><span class="ref-number">[5]</span><div><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/800-171r3/NIST.SP.800-171r3.html">Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations (SP 800-171 Rev. 3)</a><p class="note">米国国立標準技術研究所（NIST）、2024年5月。03.01.04〜05（職務分離・最小権限）。米国の管理対象非機密情報の保護要件。</p></div></div></div><p class="note">すべて2026年12月30日確認。本文の段階・テンプレート・指標・例は原典を一般の日常業務へ応用するための自作の提案。原文引用ではなく要約です。実在の組織での効果は未測定です。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#glossary">前へ</a><a href="#contents">目次</a><span>最後のページ</span></nav>
+</section>
+</main>
+<script>
+(function(){
+  'use strict';
+  const pages=Array.from(document.querySelectorAll('main > section[data-slide-id]'));
+  function current(){
+    let i=0;
+    for(let k=0;k<pages.length;k++){if(pages[k].getBoundingClientRect().top<=24)i=k;else break}
+    if(window.scrollY>0&&window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3)i=pages.length-1;
+    return i;
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||
+       (e.target instanceof Element&&e.target.closest('input,textarea,select,[contenteditable],a,button')))return;
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    e.preventDefault();
+    const i=Math.max(0,Math.min(pages.length-1,current()+(e.key==='ArrowRight'?1:-1)));
+    pages[i].scrollIntoView({block:'start',behavior:'auto'});
+  });
+})();
+</script>
+</body>
+</html>
