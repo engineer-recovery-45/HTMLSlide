@@ -16,7 +16,11 @@
 
 ## Codexで作る
 
-リポジトリ内から `$html-slide-authoring` を指定。推敲だけなら `$japanese-slide-copy` を指定します。[キーワード生成プロンプト](prompts/keyword-to-html-slides.md) をコピーすれば、キーワードだけでも構成から作成できます。[調査と設計の根拠](docs/research.md) に採用・不採用の理由があります。
+リポジトリ内から `$html-slide-authoring` を指定。推敲だけなら `$japanese-slide-copy` を指定します。[キーワード生成プロンプト](prompts/keyword-to-html-slides.md) をコピーすれば、キーワードだけでも構成から作成できます。生成するHTMLは [slide/](slide/) に作成日のJSTで `YYYYMMDD_<短いスラッグ>.html` の形で新規保存します（同名があれば短い枝番を付ける）。内容には原典を追える出典と、重要な語の語句一覧を含めます。予備知識がなくても読める段階的な説明にし、対象者を示す「初学者」「中学生」の語句はスライド内に記載しません。[調査と設計の根拠](docs/research.md) に採用・不採用の理由があります。
+
+## GitHub Pagesで公開する場合
+
+[公開手順書](docs/github-pages.md) に設定方法、`slide/` のみ配信する方法、公開・費用の注意点があります。このリポジトリのコミットだけではPagesの有効化・公開を行いません。
 
 ## 開発時の確認
 
