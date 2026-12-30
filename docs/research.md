@@ -89,3 +89,19 @@ Kalyugaほかの2003年の専門性逆転の論文の出版社ページは取得
 - 章内でNASA等の根拠を提示するのは検証上有用。複数機関の説明を身近な出荷例と結び付け、専門機関の名前を覚えることが目的にならないよう、例→何が言えるか→近くの出典番号の順を選ぶ。
 
 この観察から、[調査・理解設計](../.agents/skills/html-slide-authoring/references/research-learning.md) を新設し、日本語・書籍型スキルと生成プロンプトに接続した。[書籍型見本](../examples/book-starter.html) では、集合案内の一貫した例、完成例の考え方、別の条件の練習、理由のある解答、戻るリンクを用意する。既存の公開教材と索引には変更を加えない。
+
+## 実在例と、視覚・操作の設計を見直す（2026-12-30 JST）
+
+日本語・英語の検索で「教材の段階化／実例と判断」「シグナリングと図の注釈」「小画面と対比」「補足の開閉とキーボード」を別に調べた。以下は本文・該当節または明記した公開抄録を確認できた採用資料。公開日と対象となる版を分け、日付が表示されていない資料に推定日を補っていない。
+
+| 読んだ資料・確認範囲 | 取り入れる判断 | 適用限界 |
+|---|---|---|
+| 豪州 AERO [At a glance: Explicit instruction](https://www.edresearch.edu.au/guides-resources/practice-guides/glance-explicit-instruction)（2026-11-18更新）、NSW州教育省 [Cognitive load theory in practice](https://education.nsw.gov.au/about-us/education-data-and-research/cese/publications/practical-guides-for-educators/cognitive-load-theory-in-practice)（2018-11、戦略1〜5） | 前提に合わせた順序、例題を見せてから実践、不要な情報の削除、同時に必要な情報を近くに。題材の前提→原理→応用→発展・補足を必須の理解に合わせて編成する。 | 学校・指導者のある場面の知見。本リポジトリの自己学習教材に効果の量を転用しない。 |
+| 米国教育省 IES/WWC [Organizing Instruction and Study to Improve Student Learning](https://ies.ed.gov/ncee/wwc/PracticeGuide/1)（2007-09、[勧告3本文](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf#page=25)、勧告2/3/4/7） | 図と近接する文、具体と抽象の対応、途中の判断を示す例題、理由を考える練習。例示は観察・再計算できる実在の資料をまず探す。 | 実在例を優先するのは根拠追跡の方針。歴史事例を使えば常に学習効果が上がる、とは資料は示していない。 |
+| Noetelほか [Multimedia Design for Learning](https://journals.sagepub.com/doi/abs/10.3102/00346543211052329)（2021-10-23オンライン、2022、第92巻3号。査読済みのメタレビューの公開抄録まで）、米国 CAST [UDL Guidelines 3.0, 3.2](https://udlguidelines.cast.org/representation/building-knowledge/patterns-features/)（2024、本文） | 要点の手掛かり、関連する文と図の近接、余分な装飾を減らす施策を採用。CASTは重要な関係や特徴に明示的な手掛かりを置く設計指針。 | 査読レビューも本文未取得の細かい効果量は使わない。媒体や進行方法が異なり、静的HTMLで同等の効果を意味しない。 |
+| 英国 ONS [Annotations](https://service-manual.ons.gov.uk/data-visualisation/guidance/annotations)／[Chart text](https://service-manual.ons.gov.uk/data-visualisation/guidance/chart-text)（発行日は未確認） | 説明する箇所の近くに短い注釈を置き、主要情報を本文にも残す。単位、対象、時期、重要な比較を明示し、小画面で確認する。 | 公的統計グラフの制作ガイダンス。全種類の図の有効性を比較した研究ではない。 |
+| W3C [WCAG 2.2](https://www.w3.org/TR/WCAG22/)（W3C勧告 2024-12-12。1.4.1、1.4.3、1.4.4、1.4.10、2.1.1、2.4.7、2.4.11）、WAI [Complex Images](https://www.w3.org/WAI/tutorials/images/complex/) | 色以外の手掛かり、文字対比、リフロー、フォーカス、図の近くの同等な説明を確認。色が消える場合やJSなしでも読める設計を選ぶ。 | 受入試験はWCAG適合監査や補助技術の実機調査ではない。 |
+| デジタル庁デザインシステムβ版 v2.18.5 [見出し](https://design.digital.go.jp/dads/components/heading/accessibility/)・[ディスクロージャー](https://design.digital.go.jp/dads/components/disclosure/)（2026-11-27更新）／英国 GDS [Details](https://design-system.service.gov.uk/components/details/)／WHATWG [The details element](https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element) | 論理的な見出しを保ち、必要な情報を折りたたまない。少数の任意の補足には、状態の分かる既定のHTML開閉を使う。 | 公的サービスの設計指針とHTML仕様。開閉機能やアニメーションが学習を改善するとまでは言わない。 |
+| HTMLSlide [公開変更記録 b1a90a5](https://github.com/engineer-recovery-45/HTMLSlide/commit/b1a90a525608a144a76d55e5089d62ea2b7fedd3)（2026-12-30、index.html） | 書籍見本の中心を架空の集合案内から、実際に索引の先頭へ教材を1件追加した変更へ。既存項目を残すという確認手法は教材の説明と明示する。 | 差分はリンクの追加・周辺行の保存を示す。リンク先の稼働や変更担当者の意図を、差分そのものから断定しない。 |
+
+採用しなかった案：全ページの同じ配色・強調、横並び図の縮小、根拠なしのグラフ、全章の折りたたみ、説明に使わない動き、操作しないと判断条件・出典・解答が読めない状態。図の種類や装飾の数、DOM検査や機械的な正答率を認知負荷の値に換算しない。実際の読者で確かめる場合は、答えと理由・根拠に到達できたか、どこで戻ったか道筋を確認し、同じ課題と条件で比較する。
