@@ -105,3 +105,21 @@ Kalyugaほかの2003年の専門性逆転の論文の出版社ページは取得
 | HTMLSlide [公開変更記録 b1a90a5](https://github.com/engineer-recovery-45/HTMLSlide/commit/b1a90a525608a144a76d55e5089d62ea2b7fedd3)（2026-12-30、index.html） | 書籍見本の中心を架空の集合案内から、実際に索引の先頭へ教材を1件追加した変更へ。既存項目を残すという確認手法は教材の説明と明示する。 | 差分はリンクの追加・周辺行の保存を示す。リンク先の稼働や変更担当者の意図を、差分そのものから断定しない。 |
 
 採用しなかった案：全ページの同じ配色・強調、横並び図の縮小、根拠なしのグラフ、全章の折りたたみ、説明に使わない動き、操作しないと判断条件・出典・解答が読めない状態。図の種類や装飾の数、DOM検査や機械的な正答率を認知負荷の値に換算しない。実際の読者で確かめる場合は、答えと理由・根拠に到達できたか、どこで戻ったか道筋を確認し、同じ課題と条件で比較する。
+
+## 見本の「最初の一画面」を直す（2026-12-30 JST）
+
+利用者の指摘を受け、前回の[見本の実ファイル](https://github.com/engineer-recovery-45/HTMLSlide/blob/8fb85b284038aada0869b7b6a92c300e714e8664/examples/book-starter.html)をChromiumで開き、画面とDOMの両方を確認した。旧版は表紙に別名保存、索引の既存項目、HTMLの意味、A/Bの図と凡例、四つの学習ラベルが重なっていた。利用者が最初に知りたい答えを絞らず、特に小画面では記号と意味を行き来する必要があった。機能試験に合格したことと、読み筋の分かりやすさは別の問題。
+
+| 原典で確認した項目・範囲（2026-12-30） | 採用する判断と適用の限界 |
+|---|---|
+| 英国政府 GDS [Create a clear structure for your content](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/tone-of-voice/clear-structure/) | 見出しの先頭で内容を示し、要約を本文冒頭で言い直さない。英国の公的Web向け指針なので、長文を読む日本語教材に視線の動きまで同じと仮定しない。 |
+| W3C WAI [COGA Design Guide](https://www.w3.org/TR/coga-usable/design_guide.html)・[Separate Each Instruction](https://www.w3.org/WAI/WCAG2/supplemental/patterns/o3p09-separated-instructions/) | 目的の分かる見出し、短い区切り、余白。手順や判断の要素を分けるが、理由と条件のつながりを失うほど分割しない。認知アクセシビリティの指針であり、この文書の全員への効果は未測定。 |
+| 豪州 AERO [At a glance: Explicit instruction](https://www.edresearch.edu.au/guides-resources/practice-guides/glance-explicit-instruction)（2026-11-18更新）、米国 IES/WWC [Organizing Instruction and Study to Improve Student Learning](https://ies.ed.gov/ncee/wwc/PracticeGuide/1)（2007-09、勧告2・3・7） | 一つの説明・実例を見てから、別の判断を求めて理由を確かめる。教室での指導や支援と、個人の自己学習HTMLで生まれる効果を同一視しない。 |
+| Fiorella・Mayer、Cambridge UP [Principles for Reducing Extraneous Processing in Multimedia Learning](https://www.cambridge.org/core/books/abs/cambridge-handbook-of-multimedia-learning/principles-for-reducing-extraneous-processing-in-multimedia-learning/F29A19FCD34C542806F736E0661C05F5)（第3版、2021-11-19オンライン、著者公開要約）、Noetelほか [Multimedia Design for Learning](https://journals.sagepub.com/doi/full/10.3102/00346543211052329)（2021オンライン／2022巻号、公開抄録） | 不要な装飾と重複を減らし、手掛かりを少数にして、図と対応する語を近づける。静的日本語HTMLで同じ効果量が得られるとは主張しない。代替説明や安全上の条件は削らない。 |
+| デジタル庁 [タイポグラフィ概要](https://design.digital.go.jp/dads/foundations/typography/)（2026-12-23更新）、文化庁 [公用文作成の考え方](https://www.bunka.go.jp/koho_hodo_oshirase/hodohappyo/93650001.html)（2022-01-07建議）、W3C [WCAG 2.2](https://www.w3.org/TR/WCAG22/)（2024-12-12勧告版） | 和文は通常17px・行高1.75を見本の開始値とし、複数の太さ・枠・色が競わないようにする。文字の拡大と狭幅時の縦積み、色だけに依らない強調、フォーカスを確認。規格適合の監査ではない。 |
+
+新版では、気象庁の[緊急地震速報のしくみ](https://www.jma.go.jp/jma/kishou/know/jishin/eew/shikumi/shikumi.html)、[特性や限界](https://www.jma.go.jp/jma/kishou/know/jishin/eew/shikumi/tokusei.html)、[能登の警報発表状況](https://www.data.jma.go.jp/eew/data/nc/pub_hist/2024/01/20240101161010/reachtime/reachtime.html)の該当箇所を使い、速報を受け取る時間と「検知から警報発表までの6秒」を混同しないようにした。主経路は「最初の答え→波が届く順→間に合わない条件→実在記録→自分で確認→別方式」。PLUM法は発展に置き、原典の表の特定方法だけを任意の補足に置いた。旧版と新版で題材が異なるため、配置の差と学習時間・理解度の差は同一ではない。
+
+320×740 CSS px・文字標準・初期スクロール位置で、旧版の最初の図は下端869px、新版の同位置の役割を持つ図は466px。新版では問い・短い答え・図と「近くでは間に合わない」条件が、リンク操作やスクロールなしに読める。頁数14→7、図9→6は題材変更後の観測値であり、教材一般に適用する上限・効果量ではない。各ページの表示、A4縦、編集経路は試験対象。実読者の理解度・認知負荷・実端末での操作感は未測定。
+
+同じ観察を手元の旧版と比較する場合は、`VERIFY_OLD_BOOK` に旧HTMLのパス、`VERIFY_CAPTURE_DIR` に一時撮影先を指定して [書籍型見本の試験](../tests/book_starter_browser.py) を実行する。

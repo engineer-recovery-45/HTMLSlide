@@ -3,521 +3,241 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
-<title>HTMLの編集と別名保存｜縦長書籍型見本</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>緊急地震速報はなぜ揺れより先に届く？</title>
 <style>
-:root{--paper:#fffdf7;--ink:#25343b;--accent:#184b50;--muted:#465c60;--line:#c7d6cf;--soft:#e8f0ec;--warm:#f3e7d2;--warn:#8d4126;--ground:#e4ebe6}
+:root{--ink:#182928;--muted:#445b58;--accent:#07544d;--line:#acbfba;--wash:#eff6f3;--paper:#fff;--ground:#e6eeeb;--warn:#744314;--warn-bg:#fff6e7}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font:1rem/1.75 "Noto Sans CJK JP","Yu Gothic",Meiryo,system-ui,sans-serif;line-break:strict;overflow-wrap:anywhere}
-main{max-width:48rem;margin:auto;padding:1rem}
-section{background:var(--paper);border:1px solid var(--line);padding:clamp(1.1rem,4vw,2.5rem);min-height:min(65rem,calc((100vw - 2rem)*1.414));margin:0 0 1.35rem;display:flex;flex-direction:column;gap:1rem;scroll-margin-top:.6rem}
+body{margin:0;color:var(--ink);background:var(--ground);font:1.0625rem/1.75 "Noto Sans CJK JP","Yu Gothic",Meiryo,system-ui,sans-serif;line-break:strict;overflow-wrap:anywhere}
+main{max-width:46rem;margin:auto;padding:1.15rem .9rem}
+section{background:var(--paper);padding:clamp(1.25rem,5.25vw,3rem);border:1px solid var(--line);margin:0 0 1.2rem;min-height:min(62rem,calc((100vw - 1.8rem)*1.414));display:flex;flex-direction:column;gap:1rem;scroll-margin-block-start:.55rem}
 section>*{min-width:0}
-h1,h2,h3,p,ol,ul,dl,figure{margin:0}
-h1,h2,h3{line-height:1.4;color:var(--accent);text-wrap:balance}
-h1,h2{font-family:"Noto Serif CJK JP","Yu Mincho",serif}
-h1{font-size:clamp(2.15rem,4vw,3.2rem);font-weight:800;text-wrap:balance}
-h2{font-size:clamp(1.6rem,2.6vw,2.2rem)}
-h3{font-size:1.1rem;font-weight:700}
-p,li,dd{font-size:clamp(1.06rem,1.25vw,1.14rem);line-height:1.8}
-p{max-width:38em}
-.running{display:flex;justify-content:space-between;align-items:flex-start;gap:.65rem;border-bottom:1px solid var(--line);padding-bottom:.55rem;color:var(--accent);font-size:.85rem;font-weight:700}
-.running span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
-.cover,.chapter{border-top:.45rem solid var(--accent)}
-.cover-kicker{font-size:clamp(1.1rem,1.8vw,1.45rem);color:var(--accent);font-weight:700}
-.lead{border-left:.25rem solid var(--accent);padding:.1rem 0 .1rem .8rem}
-.lead>p{font-size:clamp(1.11rem,1.6vw,1.25rem);font-weight:600}
-.cover-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:.1rem 0}
-.cover-map span{padding:.55rem .1rem .15rem;border-top:3px solid var(--accent);font-weight:700;color:var(--accent)}
-.note,figcaption{font-size:.9rem;color:var(--muted);line-height:1.6}
-.figure{border-top:2px solid var(--accent);padding-top:.55rem;display:flex;flex-direction:column;gap:.55rem}
-.figure-title{font-size:.97rem;color:var(--accent);font-weight:700}
-.figure-title b{font-variant-numeric:tabular-nums}
-.branch{width:100%;height:auto;max-width:33rem;display:block;margin:auto}
-.diagram-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;font-size:.95rem;color:var(--accent);font-weight:700}
-figcaption{padding-bottom:.6rem;border-bottom:1px solid var(--line)}
-a{color:#104f49;text-underline-offset:.2em;overflow-wrap:anywhere}
-a:focus-visible,summary:focus-visible{outline:3px solid #a25407;outline-offset:3px;background:var(--warm)}
-.toc{padding:0;list-style:none}
-.toc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65rem;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--line)}
-.toc li span{white-space:nowrap;color:var(--muted);font-size:.88rem}
-.toc a{font-weight:700}
-.flow,.proof{list-style:none;padding:0;display:grid;gap:.45rem}
-.flow li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);align-items:start;gap:.7rem;position:relative;padding:.65rem;background:var(--soft);border-left:.22rem solid var(--accent)}
-.flow li:not(:last-child){margin-bottom:.55rem}
-.flow li:not(:last-child)::after{content:"↓";color:var(--accent);position:absolute;left:1.1rem;bottom:-1.05rem;font-weight:700;line-height:1}
-.node-number{display:flex;align-items:center;justify-content:center;min-width:1.4rem;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--accent);color:white;font-weight:700;font-variant-numeric:tabular-nums}
-.flow strong,.proof b{color:var(--accent)}
-.flow p{font-size:.98rem;line-height:1.6;margin-top:.1rem}
-.callout{border-left:4px solid var(--warn);background:var(--warm);padding:.7rem .85rem;display:grid;gap:.3rem}
-.callout strong{font-size:.92rem;color:var(--warn)}
-.callout p{font-size:1rem}
-.revision{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:.55rem}
-.key-point{padding:.65rem .85rem;border-inline-start:4px solid var(--accent);background:var(--soft)}
-.key-point strong{display:block;margin-block-end:.22rem;font-size:.92rem;color:var(--accent)}
-.evidence-detail{border:1px solid var(--line);padding:0 .8rem}
-.evidence-detail summary{min-height:44px;padding:.65rem .1rem;cursor:pointer;font-weight:700;color:var(--accent)}
-.evidence-detail[open] summary{border-bottom:1px solid var(--line)}
-.evidence-detail p{margin:.55rem 0;font-size:.98rem}
-@media(forced-colors:active){a:focus-visible,summary:focus-visible{outline-color:Highlight}.key-point,.callout{border-inline-start-color:CanvasText}}
-.revision-before,.revision-after{padding:.85rem;border:1px solid var(--line);background:#f6f7f2}
-.revision-after{background:var(--soft);border:2px solid var(--accent)}
-.revision-label{font-size:.86rem;font-weight:700;color:var(--accent)}
-.revision p{font-size:clamp(1.15rem,1.8vw,1.35rem);font-weight:700;margin-top:.45rem}
-.revision-arrow{align-self:center;text-align:center;color:var(--accent);font-weight:700;font-size:.9rem}
-.revision-arrow::before{content:'→'}
-table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;line-height:1.6;font-size:1rem}
-table caption{text-align:left;font-weight:700;color:var(--accent);margin:.2rem 0}
-th,td{padding:.65rem .5rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}
-th{color:var(--accent);background:var(--soft)}
-thead th:first-child{width:32%}
-.editor-map,.safety{display:grid;gap:.65rem}
-.editor-map{border:1px solid var(--line);padding:.7rem;background:#f2f5f0}
-.editor-bar,.safety-panel{display:grid;gap:.2rem;background:var(--paper);border-left:3px solid var(--accent);padding:.6rem .75rem}
-.editor-bar strong,.editor-area b,.safety-panel b{color:var(--accent)}
-.editor-bar span,.editor-area small{font-size:.9rem;color:var(--muted)}
-.editor-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
-.editor-area>div{display:grid;gap:.35rem;background:var(--paper);padding:.65rem;min-width:0}
-.editor-slot{border:1px dashed var(--accent);padding:.4rem;background:var(--soft);font-size:.92rem}
-.editor-code{background:var(--soft);padding:.4rem;font-size:.92rem}
-.editor-slot,.editor-code{min-width:0}
-.instruction{padding-left:1.4rem}
-.instruction li+li{margin-top:.4rem}
-.decision{display:grid;gap:.6rem}
-.decision-question{background:var(--accent);color:white;padding:.7rem;text-align:center}
-.decision-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
-.decision-branches>div{display:grid;gap:.4rem;border-top:3px solid var(--accent);background:var(--soft);padding:.65rem}
-.decision-branches>div.warn{border-color:var(--warn);background:var(--warm)}
-.branch-label{font-size:.9rem;font-weight:700;color:var(--accent)}
-.warn .branch-label{color:var(--warn)}
-.decision-branches span:last-child{font-size:.92rem}
-.safety-panel{background:var(--soft);border-top:1px solid var(--line)}
-.safety-panel p{font-size:.97rem}
-.safety-mid{text-align:center;color:var(--accent);font-weight:700}
-.proof li{border-bottom:1px solid var(--line);padding:.55rem .35rem}
-.proof p{margin-top:.2rem}
-.glossary div{border-bottom:1px solid var(--line);padding:.55rem 0}
-dt{font-weight:700;color:var(--accent)}
-dd{margin:0;font-size:1.03rem}
-.sources p+ p{margin:.3rem 0 .7rem}
-.question{border-top:2px solid var(--line);padding-top:.65rem;display:grid;gap:.5rem}.question h3{font-size:1.13rem}.question p{margin:0}.question+.question{margin-top:.25rem}
-.pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:auto;border-top:1px solid var(--line);padding-top:.6rem}
-.pager a,.pager span{display:inline-flex;align-items:center;min-height:44px;padding:.3rem;font-size:.9rem}
-@media(max-width:42rem){main{padding:.45rem}section{min-height:0;gap:.85rem;padding:.9rem}.cover-map{grid-template-columns:repeat(2,minmax(0,1fr))}.diagram-labels,.editor-area,.decision-branches,.revision{grid-template-columns:minmax(0,1fr)}.revision-arrow::before{content:'↓'}.flow li{grid-template-columns:1.8rem minmax(0,1fr);gap:.45rem;padding:.6rem .4rem}.node-number{width:1.75rem;height:1.75rem}.flow li:not(:last-child)::after{left:.7rem}.running{gap:.35rem}section:last-child{min-height:calc(100vh - .9rem)}th,td{padding:.45rem .25rem}.pager a{font-size:.85rem}}
+h1,h2,h3,p,ol,dl,dd,figure{margin:0}
+h1,h2,h3{line-height:1.3}
+h1{font-size:clamp(1.9rem,4.2vw,3.15rem);letter-spacing:-.025em}
+h2{font-size:clamp(1.6rem,3.2vw,2.38rem);letter-spacing:-.02em}
+h3{font-size:1.12rem}
+p{max-width:34em}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.running{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .7rem;color:var(--muted);font-size:.88rem;font-weight:700}
+.running span:last-child,time{font-variant-numeric:tabular-nums}
+.answer{border-left:.24rem solid var(--accent);padding-inline-start:.75rem;font-weight:700;font-size:1.12rem;color:var(--accent)}
+.cue{color:var(--accent);font-weight:750}
+.caution{color:var(--warn);border-inline-start:.22rem solid currentColor;background:var(--warn-bg);padding:.65rem .75rem}
+figure{display:grid;gap:.42rem}
+figcaption,.fine{color:var(--muted);font-size:.91rem;line-height:1.55}
+.diagram{padding:.8rem;background:var(--wash);border:1px solid var(--line)}
+.routes{display:grid;gap:.62rem}
+.route{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.18rem .65rem}
+.route b{font-size:1.025rem}
+.route span{font-size:1rem;font-weight:700}
+.route svg{display:block;width:100%;height:16px;flex:0 0 100%;overflow:visible}
+.along{list-style:none;padding:0;display:grid;gap:.3rem}
+.along li{display:grid;grid-template-columns:1.1ch minmax(0,1fr);gap:.5rem;align-items:baseline;padding:.24rem 0}
+.along li+li{border-top:1px solid var(--line)}
+.num{color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
+.compare{display:grid;gap:.65rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.compare>div{display:grid;gap:.22rem;border-inline-start:2px solid var(--accent);padding-inline-start:.55rem}
+.compare strong,.record strong{color:var(--accent)}
+.record{display:grid;gap:.52rem;grid-template-columns:1fr 1fr}
+.record>div{display:grid;gap:.2rem}
+.record>div+div{border-inline-start:1px solid var(--line);padding-inline-start:.65rem}
+.record time{font-size:1.18rem;font-weight:800}
+.toc{border-top:1px solid var(--line);padding-top:.62rem}
+.toc ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem;list-style:none;padding:0}
+.toc a,.pager a{display:inline-flex;align-items:center;min-height:44px}
+.toc h2{font-size:1.08rem;letter-spacing:0}
+.pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.38rem .75rem;border-top:1px solid var(--line);margin-top:.45rem;font-size:.93rem}
+.pager a{padding-block:.15rem}
+.source-list{padding-left:1.8em}
+.source-list li+li,.terms div+div{margin-top:.36rem}
+.source-list small{display:block;color:var(--muted);font-size:.86rem}
+.terms dt{font-weight:750}
+.terms dt,.terms dd{display:inline}
+.terms dd::before{content:"　"}
+.supplement{border-block:1px solid var(--line);padding:.15rem .2rem}
+summary{min-block-size:44px;padding-block:.45rem;cursor:pointer;font-weight:700;color:var(--accent)}
+details p{margin-block:.3rem .7rem}
+@media(max-width:42rem){
+  main{padding:0}
+  section{border-inline:0;min-height:0;margin:0 0 .55rem;gap:.85rem;padding:clamp(12px,5vw,20px)}
+  .answer{padding-inline-start:clamp(8px,2.6vw,12px)}
+  .diagram,.caution{padding:clamp(10px,3.2vw,16px)}
+  section:last-child{min-height:100vh}
+}
+@media(max-width:25rem){.compare,.toc ol{grid-template-columns:1fr}.record{grid-template-columns:1fr}.record>div+div{border-inline-start:0;padding-inline-start:0;border-block-start:1px solid var(--line);padding-block-start:.35rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-@page{size:A4 portrait;margin:12mm}
+@media(forced-colors:active){a:focus-visible,summary:focus-visible{outline-color:Highlight}.answer,.caution,.compare>div{border-inline-start-color:CanvasText}}
+@page{size:A4 portrait;margin:13mm}
 @media print{
-body{background:#fff}main{max-width:none;padding:0}
-section,section:last-child{min-height:269mm;padding:8mm;margin:0;gap:3.5mm;break-after:page;break-inside:avoid}
-section:last-child{break-after:auto}
-.pager,.evidence-detail{display:none}a:focus-visible{outline:none;background:transparent}
-h1{font-size:29pt}h2{font-size:23pt}h3{font-size:15pt}
-p,li,dd{font-size:12.5pt;line-height:1.6}.lead>p{font-size:14pt}
-.note,figcaption,.running{font-size:9.8pt}.figure-title{font-size:11pt}
-.branch{max-width:145mm}.cover-map{grid-template-columns:repeat(4,minmax(0,1fr))}
-.diagram-labels,.editor-area,.decision-branches{grid-template-columns:repeat(2,minmax(0,1fr))}
-.flow{gap:1mm}.flow li{padding:2mm;grid-template-columns:8mm 1fr;gap:2mm}.node-number{width:7mm;height:7mm}.flow p,.safety-panel p,.callout p{font-size:11.5pt}.flow li:not(:last-child){margin-bottom:2mm}
-.callout,.key-point{padding:2.5mm}.revision{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.revision-arrow::before{content:'→'}.revision-before,.revision-after{padding:3mm}.revision p{font-size:15pt}
-.editor-map,.editor-area{gap:2mm}.editor-map{padding:2mm}.editor-map div,.editor-bar{padding:2mm}
-figure{break-inside:avoid}table{font-size:11pt}
+ body{background:white}main{max-width:none;padding:0}
+ section,section:last-child{min-height:267mm;margin:0;padding:10mm;border:0;gap:4mm;break-after:page}
+ section:last-child{break-after:auto}
+ .pager,.supplement{display:none}
+ figure,.terms div,.source-list li{break-inside:avoid}
+ h1{font-size:30pt}h2{font-size:23pt}h3{font-size:15pt}
+ body{font-size:12pt;line-height:1.6}
+ .toc a{min-height:7mm}.toc ol,.compare,.record{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
 <body>
 <main>
-<section class="cover" id="cover" data-slide-id="cover">
-<div class="running"><span>HTMLSlide 操作と判断の教材</span><span>1 / 14</span></div>
-
-<h1 data-edit-id="cover-title">HTMLの編集と別名保存</h1>
-
-<div class="cover-kicker">時刻の変更から、元ファイルを残す方法を学ぶ。</div>
-<div class="lead">
-
-<p data-edit-id="cover-lead">本を索引に載せるとき、もともとあった項目が消えていないかも確かめます。実際の教材索引の変更をもとに、HTML（Web文書の構造を表す形式）の別名保存と変更点の見方を学びます。[1][2][5]</p>
-
+<section id="cover" data-slide-id="cover">
+<div class="running"><span>地震のしくみ</span><span>1 / 7</span></div>
+<h1 data-edit-id="cover-title">緊急地震速報はなぜ揺れより先に届く？</h1>
+<div class="answer">
+<p data-edit-id="cover-answer">地震が始まった場所の近くで揺れをとらえ、信号で知らせます。信号は地面の揺れより速く伝わります。</p>
 </div>
-<figure id="cover-diagram" class="figure">
-<p class="figure-title"><b>図1</b>　元の版と新しい版は別のファイル</p>
-<svg class="branch" viewBox="0 0 320 188" width="320" height="188" role="img" aria-labelledby="cover-svg-title cover-svg-desc">
-<title id="cover-svg-title">元のHTMLから新しいHTMLへ</title><desc id="cover-svg-desc">番号Aの元ファイルを残し、編集した内容を番号Bの新ファイルに保存する。</desc>
-<rect x="9" y="10" width="302" height="168" rx="8" fill="#e7efeb"/>
-<g stroke="#21464b" stroke-width="2.4" stroke-linejoin="round">
-<path d="M35 31H82L103 52V132H35Z" fill="#fffdf7"/><path d="M82 31V52H103" fill="none"/><path d="M48 65H88M48 76H88M48 87H76" stroke="#789b95" stroke-linecap="round"/>
-<path d="M217 31H264L285 52V132H217Z" fill="#fffdf7"/><path d="M264 31V52H285" fill="none"/><path d="M230 65H270M230 76H270M230 87H261" stroke="#789b95" stroke-linecap="round"/><path d="M231 102H271" stroke="#a04b28" stroke-width="4" stroke-linecap="round"/>
-<path d="M124 81H195" fill="none" stroke-width="3"/><polygon points="195,81 184,74 184,88" fill="#21464b" stroke="none"/>
-</g>
-<circle cx="69" cy="153" r="13" fill="#21464b"/><text x="69" y="154" font-family="system-ui,sans-serif" font-weight="700" font-size="14" fill="#fff" text-anchor="middle" dominant-baseline="central">A</text>
-<circle cx="251" cy="153" r="13" fill="#21464b"/><text x="251" y="154" font-family="system-ui,sans-serif" font-weight="700" font-size="14" fill="#fff" text-anchor="middle" dominant-baseline="central">B</text>
-</svg><div class="diagram-labels"><span>A　元のファイル（保管）</span><span>B　編集したファイル（別名）</span></div>
-<figcaption>自作概念図。矢印は元ファイルに上書きせず、新しいファイルを作る方向を示します。[1]</figcaption>
+<figure id="cover-diagram">
+<div class="routes diagram">
+<div class="route">
+<b>速報の情報</b><span>先に届く</span>
+<svg viewBox="0 0 250 16" preserveAspectRatio="none" width="250" height="16" role="img" aria-label="速報の情報が先に到着する経路"><path d="M2 8H242M232 3L242 8L232 13" fill="none" stroke="#07544d" stroke-width="3"/></svg>
+</div>
+<div class="route">
+<b>地面の強い揺れ</b><span>あとから届く</span>
+<svg viewBox="0 0 250 16" preserveAspectRatio="none" width="250" height="16" role="img" aria-label="強い揺れがあとから到着する経路"><path d="M2 8H13M21 8H32M40 8H51M59 8H70M78 8H89M97 8H108M116 8H127M135 8H146M154 8H165M173 8H184M192 8H203M211 8H222M230 8H242M232 3L242 8L232 13" fill="none" stroke="#445b58" stroke-width="2"/></svg>
+</div>
+</div>
+<figcaption>図1　先に届く地点の模式図。線の長さは時間や距離を表しません。根拠 <a href="#src-1">[1]</a></figcaption>
 </figure>
-<div class="cover-map"><span>読む</span><span>比べる</span><span>保存する</span><span>確かめる</span></div><p class="note">図はHTMLSlideの使い方 [1] と索引の変更記録 [5] をもとに描きました。後半の練習で実際とは条件が異なる箇所は、仮定と明記しています。</p>
-
-<nav class="pager" aria-label="ページ移動"><span>最初のページ</span><a href="#contents">目次へ</a></nav>
-</section>
-<section id="contents" data-slide-id="contents">
-<div class="running"><span>読み進め方</span><span>2 / 14</span></div>
-
-<h2 data-edit-id="contents-title">目次</h2>
-
-<ol class="toc">
-<li><a href="#chapter-one">基礎の基礎　元の版と編集した版</a><span>3頁</span></li>
-<li><a href="#diff-meaning">基礎　差分の読み方</a><span>5頁</span></li>
-<li><a href="#chapter-two">応用　変更を確かめて保存</a><span>6頁</span></li>
-<li><a href="#verify">発展　隔離表示と保存</a><span>9頁</span></li>
-<li><a href="#practice">練習　自分で変更を判断する</a><span>10頁</span></li>
-<li><a href="#answers">解答　なぜそう判断するか</a><span>11頁</span></li>
-<li><a href="#summary">まとめ　保存後に見るところ</a><span>12頁</span></li>
-<li><a href="#glossary">語句一覧</a><span>13頁</span></li>
-<li><a href="#sources">出典</a><span>14頁</span></li>
+<aside class="caution">
+<p data-edit-id="cover-limit">ただし、地震が始まった場所の近くでは、強い揺れが先に届くことがあります。</p>
+</aside>
+<nav class="toc" aria-label="目次" id="contents">
+<h2 data-edit-id="toc-title">知りたいところから読む</h2>
+<ol>
+<li><a href="#waves">1. 揺れをどう見つけるか</a></li>
+<li><a href="#race">2. いつ間に合わないか</a></li>
+<li><a href="#record">3. 能登の記録を読む</a></li>
+<li><a href="#practice">4. 6秒の意味を考える</a></li>
+<li><a href="#methods">5. 別の予測方法を知る</a></li>
+<li><a href="#sources">語句一覧と出典</a></li>
 </ol>
-<p data-edit-id="contents-lead">初めから順番に読むと、編集前後の違い、操作の順、保存してよいかの判断を学べます。慣れている場合は必要な章へ移動してください。練習は答えを見る前に考えてみましょう。</p>
-
-<aside class="callout"><strong>動かし方</strong>
-
-<p data-edit-id="contents-operation">前後リンクや左右の矢印キーでもページを移動できます。スマートフォンでは紙面の高さを固定せずに読み進めます。</p>
-
-</aside>
-
-<nav class="pager" aria-label="ページ移動"><a href="#cover">前へ</a><a href="#chapter-one">次へ</a></nav>
+</nav>
+<nav class="pager" aria-label="ページ移動"><a href="#waves">次：揺れをどう見つけるか →</a></nav>
 </section>
-<section class="chapter" id="chapter-one" data-slide-id="chapter-one">
-<div class="running"><span>基礎の基礎　元の版と編集した版</span><span>3 / 14</span></div>
-
-<h2 data-edit-id="chapter-one-title">基礎の基礎　元の版と編集した版</h2>
-
-<div class="lead">
-
-<p data-edit-id="chapter-one-lead">HTMLファイルを編集しても、元ファイルと編集中の内容、新しいファイルは同じものではありません。3つの状態を区別します。</p>
-
+<section id="waves" data-slide-id="waves">
+<div class="running"><span>基礎の基礎</span><span>2 / 7</span></div>
+<h2 data-edit-id="waves-title">地震計が先に届くP波をとらえる</h2>
+<p data-edit-id="waves-intro">地震が始まった地下の場所を「震源」と呼びます。そこから地面を伝わる揺れのうち、P波はS波より速く進みます。</p>
+<figure id="wave-diagram">
+<div class="routes diagram">
+<div class="route">
+<b>P波</b><span>先へ進んでいる</span>
+<svg viewBox="0 0 250 16" preserveAspectRatio="none" width="250" height="16" role="img" aria-label="P波は同じ出発点から遠くまで進む"><circle cx="6" cy="8" r="4" fill="#07544d"/><path d="M6 8H242M232 3L242 8L232 13" fill="none" stroke="#07544d" stroke-width="3"/></svg>
 </div>
-<figure id="state-diagram" class="figure">
-<p class="figure-title"><b>図2</b>　編集前・編集中・保存後を区別する</p>
-<ol class="flow">
-<li><span class="node-number">1</span><div><strong>元ファイル</strong><p>HTMLを開く。元の版を残しておく。</p></div></li>
-<li><span class="node-number">2</span><div><strong>編集中の内容</strong><p>表示したページやソースを修正する。まだ保存済みとは限らない。</p></div></li>
-<li><span class="node-number">3</span><div><strong>別名の保存ファイル</strong><p>変更後のHTMLをダウンロードし、元の版と別に保管する。</p></div></li>
-</ol>
-<figcaption>自作工程図。編集室ではダウンロードによる保存を行い、元ファイルを上書きしません。[1]</figcaption>
+<div class="route">
+<b>S波</b><span>あとを追う</span>
+<svg viewBox="0 0 250 16" preserveAspectRatio="none" width="250" height="16" role="img" aria-label="S波は同じ出発点から短い距離だけ進む"><circle cx="6" cy="8" r="4" fill="#445b58"/><path d="M6 8H138M128 3L138 8L128 13" fill="none" stroke="#445b58" stroke-width="2"/></svg>
+</div>
+</div>
+<figcaption>図2　同じ時間がたつと、P波の方が先へ進みます。左端の丸は同じ震源。距離は模式的です。根拠 <a href="#src-1">[1]</a></figcaption>
 </figure>
-
-<p data-edit-id="chapter-one-body">元ファイルの内容が残っているため、変更点や間違いを後で比較できます。ただし別の操作で元ファイルを上書きした場合まで保護する仕組みではありません。</p>
-
-<aside class="callout"><strong>ここで覚えること</strong>
-
-<p data-edit-id="chapter-one-rule">編集が終わったことと、正しいファイルが保存されたことは別です。保存物を開き直して確かめます。</p>
-
-</aside>
-
-<nav class="pager" aria-label="ページ移動"><a href="#contents">前へ</a><a href="#contents">目次</a><a href="#worked-example">次へ</a></nav>
+<p data-edit-id="waves-why">地震計が先にP波をとらえます。気象庁はその観測を手がかりに、後から来る揺れを見積もります。発表の基準を満たすと速報を出します。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#cover">← 前：表紙</a><a href="#contents">目次</a><a href="#race">次：間に合わない場所 →</a></nav>
 </section>
-<section id="worked-example" data-slide-id="worked-example">
-<div class="running"><span>基礎の基礎　元の版と編集した版</span><span>4 / 14</span></div>
-
-<h2 data-edit-id="worked-example-title">文章を直した箇所を比べる</h2>
-
-<div class="lead">
-
-<p data-edit-id="worked-body">実例：2026年12月30日、HTMLSlideの索引に教材「属人化の解消方法」が追加されました。索引の変更記録で、既存の項目に手を加えずに新しい項目を足せたか確かめます。[5]</p>
-
+<section id="race" data-slide-id="race">
+<div class="running"><span>基礎</span><span>3 / 7</span></div>
+<h2 data-edit-id="race-title">近くでは、計算中に強い揺れが届く</h2>
+<p data-edit-id="race-intro">速報を受け取るまでには、地震波を検知し、揺れを計算し、情報を届ける時間が必要です。そのあいだも、揺れは地面を伝わります。</p>
+<figure id="race-diagram">
+<div class="compare diagram">
+<div><strong>震源に近い場所</strong><span>強い揺れ → 速報</span><span>この順になることがある</span></div>
+<div><strong>揺れの到達が遅い場所</strong><span>速報 → 強い揺れ</span><span>この順なら時間が残る</span></div>
 </div>
-<figure id="worked-diagram" class="figure">
-<p class="figure-title"><b>図3</b>　索引の同じ場所で変更前と変更後を比べる</p>
-<div class="revision"><div class="revision-before"><div class="revision-label">変更前　A</div>
-
-<p data-edit-id="worked-before">新教材のリンクはありません。</p>
-
-</div><div class="revision-arrow" aria-hidden="true"></div><div class="revision-after"><div class="revision-label">変更後　B</div>
-
-<p data-edit-id="worked-after">新教材「属人化の解消方法」へのリンクがあります。</p>
-
-</div></div>
-<figcaption>変更記録 [5] の索引部分から再構成。先頭に1項目が加わり、その下に既存の項目が残っています。</figcaption>
+<figcaption>図3　矢印は先に起きることから後へ。距離だけで順序が決まるわけではありません。根拠 <a href="#src-2">[2]</a></figcaption>
 </figure>
-
-<p data-edit-id="worked-explanation">図3を確かめるには、[5] の index.html の差分を開きます。新しい項目の題名・日付・リンクは追加ですが、直下の「AIエージェントとは？」へのリンクは残っています。これは索引の変更であり、既存の教材の内容が変わったことを示しません。</p>
-
-<aside class="key-point"><strong>要点：追加と不変を分ける</strong>
-
-<p data-edit-id="worked-practice">追加した項目と、残すべき項目を分けて確かめます。リンクが実際に開くかは、索引をブラウザーで開いて別に確認します。</p>
-
+<aside class="caution">
+<p data-edit-id="race-limit">速報が来ていなくても、まだ揺れないとは判断できません。</p>
 </aside>
-
-<details class="evidence-detail" id="worked-evidence">
-<summary>補足：変更記録で照合する位置</summary>
-<p>[5] の変更一覧にある index.html の差分を見ます。先頭の追加行と、次の既存項目を並べると、差分がどこを示しているかを確かめやすくなります。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#waves">← 前：P波</a><a href="#contents">目次</a><a href="#record">次：能登の記録 →</a></nav>
+</section>
+<section id="record" data-slide-id="record">
+<div class="running"><span>応用・実例</span><span>4 / 7</span></div>
+<h2 data-edit-id="record-title">能登の記録では、検知から最初の警報まで6秒</h2>
+<p data-edit-id="record-intro">2024年1月1日、気象庁が公表した能登の緊急地震速報の記録を読みます。</p>
+<figure id="record-diagram">
+<div class="record diagram">
+<div><strong>地震波を検知</strong><time datetime="2024-01-01T16:10:10+09:00">16時10分10.0秒</time></div>
+<div><strong>最初の警報を発表</strong><time datetime="2024-01-01T16:10:16+09:00">16時10分16.0秒</time></div>
+</div>
+<figcaption>図4　気象庁の発表記録から抜粋。時刻はJST。根拠 <a href="#src-3">[3]</a></figcaption>
+</figure>
+<p data-edit-id="record-reason">時刻の差は6.0秒です。引き算の始めは「地震の発生」ではなく「地震波の検知」、終わりは「受信」ではなく「警報の発表」です。</p>
+<details class="supplement" id="record-note">
+<summary>補足：原典の表で照合する行</summary>
+<p data-edit-id="record-supplement">原典は「緊急地震速報の詳細」の「地震波 検知時刻」と「1」の行を読みます。後続の警報もありますが、ここでは最初の警報だけを比べています。</p>
 </details>
-<nav class="pager" aria-label="ページ移動"><a href="#chapter-one">前へ</a><a href="#contents">目次</a><a href="#diff-meaning">次へ</a></nav>
-</section>
-<section id="diff-meaning" data-slide-id="diff-meaning">
-<div class="running"><span>基礎　差分の読み方</span><span>5 / 14</span></div>
-
-<h2 data-edit-id="diff-meaning-title">行の差分と見た目の違いを分ける</h2>
-
-<div class="lead">
-
-<p data-edit-id="diff-meaning-lead">元の索引と新しい索引にどんな違いがあるかを調べます。変更前後の違いを差分と呼びます。HTMLSlideは行の増減と、どのページが変わったかを示します。ページを識別する一意な名前がスライドIDです。[1]</p>
-
-</div>
-<figure id="diff-diagram" class="figure">
-<p class="figure-title"><b>図4</b>　差分と通常表示を組み合わせる</p>
-<div class="table-wrap"><table><caption>確認する対象によって分かる内容が違う</caption><thead><tr><th scope="col">観点</th><th scope="col">見るところ</th></tr></thead><tbody><tr><th scope="row">行差分</th><td>HTMLのどの行が減り、どの行が加わったか。</td></tr><tr><th scope="row">スライドID</th><td>どのページが追加・削除・更新されたか。</td></tr><tr><th scope="row">通常閲覧</th><td>文字や図が意図した位置に出て、リンクが動くか。</td></tr></tbody></table></div>
-<figcaption>編集室の差分表示仕様 [1] と、通常表示を別のブラウザーで確かめる提案を対応させた自作表。</figcaption>
-</figure>
-
-<p data-edit-id="diff-example">同じ文章でも改行やタグ（HTMLの要素を示す記号）を変えれば行の差分が出る場合があります。文字が正しくても図が画面からはみ出すことがあります。HTMLSlideは画素（ピクセル）を比べる機能ではないため、見た目は通常表示でも確かめます。[1]</p>
-
-<nav class="pager" aria-label="ページ移動"><a href="#worked-example">前へ</a><a href="#contents">目次</a><a href="#chapter-two">次へ</a></nav>
-</section>
-<section class="chapter" id="chapter-two" data-slide-id="chapter-two">
-<div class="running"><span>応用　変更を確かめて保存</span><span>6 / 14</span></div>
-
-<h2 data-edit-id="chapter-two-title">応用　変更を確かめて保存</h2>
-
-<div class="lead">
-
-<p data-edit-id="chapter-two-lead">編集する対象を開き、変更し、差分を調べ、別名で保存します。最後に新しいファイルを開き直すところまでが、本書の手順です。</p>
-
-</div>
-<figure id="journey-diagram" class="figure">
-<p class="figure-title"><b>図5</b>　確認しながら保存へ進む</p>
-<ol class="flow">
-<li><span class="node-number">1</span><div><strong>開く</strong><p>編集するHTMLを読み込む。正しい元の版を選ぶ。</p></div></li>
-<li><span class="node-number">2</span><div><strong>編集する</strong><p>点線の本文や見出しを修正する。構造の変更はソースで行う。</p></div></li>
-<li><span class="node-number">3</span><div><strong>差分を見る</strong><p>予定と違う変更があれば直す。</p></div></li>
-<li><span class="node-number">4</span><div><strong>別名で保存</strong><p>元のファイルを保管したままダウンロード。</p></div></li>
-<li><span class="node-number">5</span><div><strong>再読込で確認</strong><p>新しいファイルを開き、変更と残す内容を見る。</p></div></li>
-</ol>
-<figcaption>自作手順図。編集室の操作 [1] を順番に並べています。</figcaption>
-</figure>
-<aside class="callout"><strong>変更を見つけたとき</strong>
-
-<p data-edit-id="chapter-two-body">意図していない箇所が変わっていたら保存前に原因を確認します。必要な場合は元の版からやり直せます。</p>
-
-</aside>
-
-<nav class="pager" aria-label="ページ移動"><a href="#diff-meaning">前へ</a><a href="#contents">目次</a><a href="#procedure">次へ</a></nav>
-</section>
-<section id="procedure" data-slide-id="procedure">
-<div class="running"><span>応用　変更を確かめて保存</span><span>7 / 14</span></div>
-
-<h2 data-edit-id="procedure-title">編集室で実行する操作を確かめる</h2>
-
-<div class="lead">
-
-<p data-edit-id="procedure-lead">editor.htmlをブラウザーで開き、編集できる欄を画面から修正します。HTMLを構成する文字やタグは、HTMLソースと呼びます。図6で操作の場所を確かめます。[1]</p>
-
-</div>
-<figure id="editor-map" class="figure">
-<p class="figure-title"><b>図6</b>　編集室の操作を役割で分ける</p>
-<div class="editor-map"><div class="editor-bar"><strong>① 編集するHTML</strong><span>元の版を選ぶ</span></div><div class="editor-area"><div><b>② 表示（点線の欄）</b><span class="editor-slot">編集する文</span><small>本文・見出しを直接編集</small></div><div><b>HTMLソース</b><span class="editor-code">構造・レイアウト</span><small>対応しない編集はソースを調整</small></div></div><div class="editor-bar"><strong>③ 差分を表示</strong><span>変更した行とページ</span></div><div class="editor-bar"><strong>④ HTMLを保存</strong><span>別名のファイル</span></div></div>
-<figcaption>画面の実寸や配置の再現ではなく、操作名と役割を示す自作模式図。[1]</figcaption>
-</figure>
-<ol class="instruction">
-
-<li data-edit-id="procedure-open">editor.htmlをブラウザーで開き、編集するHTMLを読み込みます。</li>
-
-<li data-edit-id="procedure-edit">点線の見出しや本文を書き換え、「差分を表示」で変更箇所を確かめます。</li>
-
-<li data-edit-id="procedure-save">「HTMLを保存」で変更後のHTMLをダウンロードします。</li>
-
-</ol><p class="note">点線で示した見出し・段落・箇条書きの一部を画面で編集できます。対応外の構造や配置はHTMLソースで編集します。[1]</p>
-
-<nav class="pager" aria-label="ページ移動"><a href="#chapter-two">前へ</a><a href="#contents">目次</a><a href="#decision">次へ</a></nav>
-</section>
-<section id="decision" data-slide-id="decision">
-<div class="running"><span>応用　変更を確かめて保存</span><span>8 / 14</span></div>
-
-<h2 data-edit-id="decision-title">保存前に、違いが説明できるか判断する</h2>
-
-<div class="lead">
-
-<p data-edit-id="decision-lead">行の差分があることは、それだけで失敗を意味しません。依頼された変更かどうか、ほかのページに影響しないかを確認します。</p>
-
-</div>
-<figure id="decision-diagram" class="figure">
-<p class="figure-title"><b>図7</b>　変更結果を保存してよいかの判断</p>
-<div class="decision"><div class="decision-question"><b>変更点を説明できるか？</b></div><div class="decision-branches"><div><span class="branch-label">はい</span><b>必要な変更だけか確認</b><span>→ 保存し、再読込</span></div><div class="warn"><span class="branch-label">いいえ・不明</span><b>差分と元の版を再確認</b><span>→ 修正して、もう一度判定</span></div></div></div>
-<figcaption>本書の判断手順の提案。確認できない変更があれば、正しく修正されるまで完成扱いしません。</figcaption>
-</figure>
-
-<p data-edit-id="decision-explain">内容の変更だけでなく、見出しID・内部リンク・出典・図の対応も確認します。保存できたという通知と、変更の正しさは同じではありません。</p>
-
-<aside class="callout"><strong>例外</strong>
-
-<p data-edit-id="decision-exception">意図せず複数ページが変わった場合は、予定した変更範囲と差分を照合します。元の版があるので比較や修正をやり直せます。</p>
-
-</aside>
-
-<nav class="pager" aria-label="ページ移動"><a href="#procedure">前へ</a><a href="#contents">目次</a><a href="#verify">次へ</a></nav>
-</section>
-<section id="verify" data-slide-id="verify">
-<div class="running"><span>発展　隔離表示と保存</span><span>9 / 14</span></div>
-
-<h2 data-edit-id="verify-title">編集室の表示と保存した文書を区別する</h2>
-
-<div class="lead">
-
-<p data-edit-id="verify-lead">編集室では取り込んだHTMLをそのまま実行せず、許可した部分だけを表示します。これを隔離表示と呼びます。HTMLに書かれた処理命令（スクリプト）は動かしませんが、保存したファイルには元の命令が残る場合があります。[1]</p>
-
-</div>
-<figure id="security-diagram" class="figure">
-<p class="figure-title"><b>図8</b>　安全なプレビューと通常閲覧は同じ実行環境ではない</p>
-<div class="safety"><div class="safety-panel"><b>編集室のプレビュー</b><p>許可した構造や見た目を指定する規則、対応する図だけで表示を作る。外部の素材は取得せず、処理命令も動かさない。</p></div><div class="safety-mid">保存　↓</div><div class="safety-panel"><b>ダウンロードしたHTML</b><p>元のソースが残る。通常のブラウザーではHTML側の動作が行われる場合がある。</p></div></div>
-<figcaption>編集室の隔離と保存は別という設計 [1] の自作概念図。隔離表示を元データの無害化とはみなしません。</figcaption>
-</figure>
-<aside class="callout"><strong>安全の境界</strong>
-
-<p data-edit-id="verify-warning">出所不明の保存物は通常のブラウザーで開かないでください。動作確認は信頼できる入力を使い、画面表示と保存内容の両方を確認します。</p>
-
-</aside>
-
-<nav class="pager" aria-label="ページ移動"><a href="#decision">前へ</a><a href="#contents">目次</a><a href="#practice">次へ</a></nav>
+<nav class="pager" aria-label="ページ移動"><a href="#race">← 前：到着順</a><a href="#contents">目次</a><a href="#practice">次：6秒の意味 →</a></nav>
 </section>
 <section id="practice" data-slide-id="practice">
-<div class="running"><span>練習　2つの場面</span><span>10 / 14</span></div>
-
-<h2 data-edit-id="practice-title">自分で変更を判断する</h2>
-
-<p data-edit-id="practice-lead">実例を見た後に、条件を一つ変えて判断を練習します。どちらも練習用の仮定で、実際に起きたことではありません。</p>
-
-<div class="question">
-<h3 data-edit-id="practice-q1-title">問1　既存教材のリンクまで変わった</h3>
-
-<p data-edit-id="practice-q1">索引に新しい教材を足すだけの依頼です。もし前からあった教材のリンク先も、別のファイルに変わっていたら、保存して完成としてよいでしょうか。</p>
-
-</div>
-<div class="question">
-<h3 data-edit-id="practice-q2-title">問2　知らない人のHTMLを開く</h3>
-
-<p data-edit-id="practice-q2">出所の分からないHTMLを編集室で見たら、静かに表示されました。別名で保存したファイルを、すぐ通常のブラウザーで開いてよいでしょうか。</p>
-
-</div>
-<p data-edit-id="practice-hint">答えを思い出せない場合は、4頁の例題、8頁の判断、9頁の安全の境界を読み返してください。</p>
-
-<p class="note">考えた後に次のページへ。答えだけでなく、なぜそう判断したかを確かめます。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#verify">前へ</a><a href="#contents">目次</a><a href="#answers">次へ（解答）</a></nav>
-</section>
-
-<section id="answers" data-slide-id="answers">
-<div class="running"><span>解答　判断の理由</span><span>11 / 14</span></div>
-
-<h2 data-edit-id="answers-title">なぜそう判断するか</h2>
-
-<div class="question">
-<h3 data-edit-id="answer-q1-title">問1　完成とせず、既存のリンク先を確かめる</h3>
-
-<p data-edit-id="answer-q1">依頼は新教材の追加だけです。既存のリンク先の変更は説明できないので、元の版と比べて直します。再び差分を開き、必要な追加だけになったか確かめます。</p>
-
-<p data-edit-id="answer-q1-mistake">題名が同じでも、リンク先が違えば別のファイルを開いてしまいます。移転などでリンク先も変える必要がある場合は、その変更の根拠と到達先を別に確かめます。</p>
-
-</div>
-<div class="question">
-<h3 data-edit-id="answer-q2-title">問2　すぐには開かない</h3>
-
-<p data-edit-id="answer-q2">編集室の隔離表示ではスクリプトが動かない設計ですが、保存したHTMLには元の命令が残る場合があります。静かに表示されたことは、通常のブラウザーで安全に開ける根拠ではありません。[1]</p>
-
-<p data-edit-id="answer-q2-mistake">保存が完了したという通知を安全性の確認と混同しないでください。通常表示の確認には出所と内容を確かめた教材を使います。</p>
-
-</div>
-<p class="note">理由を説明できなければ、前の練習や該当する本文に戻ってもう一度考えます。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#practice">前へ（練習）</a><a href="#contents">目次</a><a href="#summary">次へ</a></nav>
-</section>
-
-<section id="summary" data-slide-id="summary">
-<div class="running"><span>まとめ</span><span>12 / 14</span></div>
-
-<h2 data-edit-id="summary-title">まとめ　保存後に見るところ</h2>
-
-<div class="lead">
-
-<p data-edit-id="summary-body">別名で残したファイルを開き直せば、指定した変更が保存されたかを確かめられます。本書の手順を、実際に使う小さなチェックリストにまとめます。</p>
-
-</div>
-<figure id="summary-diagram" class="figure">
-<p class="figure-title"><b>図9</b>　元の版・変更・出力を3点で確認</p>
-<ol class="proof"><li><b>01　元の版</b>
-
-<p data-edit-id="summary-original">元ファイルが変更されていない。</p>
-
-</li><li><b>02　変更</b>
-
-<p data-edit-id="summary-changed">修正箇所が新しいファイルに残っている。</p>
-
-</li><li><b>03　残す情報</b>
-
-<p data-edit-id="summary-other">それ以外の説明・出典が意図せず変わっていない。</p>
-
-</li></ol>
-<figcaption>本見本が提案する確認項目。通常の表示、狭い画面、印刷を併せて確かめます。</figcaption>
+<div class="running"><span>応用・確認問題</span><span>5 / 7</span></div>
+<h2 data-edit-id="practice-title">警報で身を守る時間も6秒だった？</h2>
+<p data-edit-id="practice-question">「最初の警報まで6秒だったから、どの場所でも6秒の余裕があった」。この説明のどこが違うでしょうか。</p>
+<figure id="practice-diagram">
+<ol class="along diagram" aria-label="比べる時刻の組">
+<li><span class="num" aria-hidden="true">A</span><span><b>実際の記録</b><br>地震波を検知 → 警報を発表</span></li>
+<li><span class="num" aria-hidden="true">B</span><span><b>その場所で知りたいこと</b><br>速報を受信 → 強い揺れが到達</span></li>
+</ol>
+<figcaption>図5　AとBでは、時間を測り始める点も終える点も異なります。根拠 <a href="#src-2">[2]</a> <a href="#src-3">[3]</a></figcaption>
 </figure>
-
-<p data-edit-id="summary-next">新しいHTMLは、元の版と間違えない名前で保存します。読み手や使用環境が変わる場合は、実際のブラウザーで改めて確認します。</p>
-
-<nav class="pager" aria-label="ページ移動"><a href="#answers">前へ</a><a href="#contents">目次</a><a href="#glossary">次へ</a></nav>
+<h3 data-edit-id="practice-answer-title">答え：6秒は、受信した人の余裕時間ではない</h3>
+<p data-edit-id="practice-answer">6秒はAの時間です。Bを求めるには、その場所で速報を受け取った時刻と、強い揺れが着いた時刻が必要です。揺れの方が先なら、警報を受けてからの余裕はありません。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#record">← 前：発表記録</a><a href="#contents">目次</a><a href="#methods">次：別の予測方法 →</a></nav>
 </section>
-<section id="glossary" data-slide-id="glossary">
-<div class="running"><span>補足</span><span>13 / 14</span></div>
-
-<h2 data-edit-id="glossary-title">語句一覧</h2>
-
-<dl class="glossary">
-<div><dt>HTML</dt><dd>Web文書に内容の意味と構造を与える形式。[2]</dd></div>
-<div><dt>HTMLソース</dt><dd>HTMLを構成する文字やタグなど、文書の元になる内容。</dd></div>
-<div><dt>スクリプト</dt><dd>ブラウザーなどが実行する処理命令。保存したHTMLにも残ることがある。[1]</dd></div>
-<div><dt>ブラウザー</dt><dd>Web文書を読み込んで表示するアプリ。</dd></div>
-<div><dt>編集室</dt><dd>このリポジトリのeditor.htmlで動くローカル編集ツール。</dd></div>
-<div><dt>差分</dt><dd>変更前後のファイルの違い。</dd></div>
-<div><dt>スライドID</dt><dd>各ページを識別するための一意な名前。</dd></div>
-<div><dt>ピクセル比較</dt><dd>画像を構成する画素を比べる方法。</dd></div>
-<div><dt>隔離表示</dt><dd>元のHTMLをそのまま実行せず、許可した部分で静的に見せる仕組み。</dd></div>
-</dl><p class="note">この見本で使う語の意味です。編集室固有の仕様はREADME [1] を参照してください。</p>
-
-<nav class="pager" aria-label="ページ移動"><a href="#summary">前へ</a><a href="#contents">目次</a><a href="#sources">次へ</a></nav>
+<section id="methods" data-slide-id="methods">
+<div class="running"><span>発展</span><span>6 / 7</span></div>
+<h2 data-edit-id="methods-title">近くで観測した揺れからも予測できる</h2>
+<p data-edit-id="methods-intro">地震が広い範囲で起きると、震源の位置や地震の規模だけでは、各地の揺れをすぐ正確に見積もるのが難しくなります。</p>
+<figure id="method-diagram">
+<div class="compare diagram">
+<div><strong>地震の位置・規模を使う</strong><span>震源や規模を推定 → 各地の揺れを予測</span></div>
+<div><strong>近くで測った揺れを使う</strong><span>周辺の地震計で揺れを観測 → その地点の揺れを予測</span></div>
+</div>
+<figcaption>図6　同じ「揺れの予測」でも、手がかりが異なります。根拠 <a href="#src-1">[1]</a></figcaption>
+</figure>
+<p data-edit-id="methods-tradeoff">後者をPLUM法といいます。近くまで強い揺れが来てから観測するため、速報から到着までの時間は短くなります。一方で、地震を起こした範囲が広い場合でも、揺れの強さを予測する手がかりになります。</p>
+<div class="answer">
+<p data-edit-id="methods-summary">覚えておくこと：検知が先、速報はその後。強い揺れより早く届くかは場所によります。</p>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#practice">← 前：確認問題</a><a href="#contents">目次</a><a href="#sources">次：語句と原典 →</a></nav>
 </section>
 <section id="sources" data-slide-id="sources">
-<div class="running"><span>巻末</span><span>14 / 14</span></div>
-
-<h2 data-edit-id="sources-title">出典</h2>
-
-<div class="sources">
-<p><b>[1]</b> <a href="https://github.com/engineer-recovery-45/HTMLSlide/blob/53d19d836cf8d7a36c1bba0a4b368322e0ca93ed/README.md">HTMLSlide README「使い方」</a></p>
-<p class="note">発行主体：engineer-recovery-45。公表日：未確認。対象版の記録日・確認日：2026-12-30。差分、保存、入力・隔離表示の仕様。</p>
-
-<p><b>[2]</b> <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/The_web_standards_model">The web standards model</a></p>
-<p class="note">発行主体：MDN Web Docs。公表日：未確認。確認日：2026-12-30。「HTML, CSS, and JavaScript」節。</p>
-
-<p><b>[3]</b> <a href="https://www.w3.org/WAI/tutorials/images/complex/">Complex Images</a></p>
-<p class="note">発行主体：W3C WAI。更新日：2026-04-08。確認日：2026-12-30。図の識別名と内容を十分に伝えるテキストの設計。</p>
-
-<p><b>[4]</b> <a href="https://ies.ed.gov/ncee/wwc/PracticeGuide/1">Organizing Instruction and Study to Improve Student Learning</a></p>
-<p class="note">発行主体：米国教育省 IES/WWC。公表日：2007-09。確認日：2026-12-30。勧告2・3・7（例題・練習、図と文、理由を問う学習）。</p>
-
-<p><b>[5]</b> <a href="https://github.com/engineer-recovery-45/HTMLSlide/commit/b1a90a525608a144a76d55e5089d62ea2b7fedd3">属人化解消の書籍型教材と索引を追加</a></p>
-<p class="note">発行主体：engineer-recovery-45。変更・確認日：2026-12-30。index.html の追加行と既存項目を照合しました。</p>
-
-</div>
-<p data-edit-id="sources-context">図は独自に描きました。[3] の図と説明、[4] の例題と練習を参考に構成しました。学習効果や実機での使用感は測定していません。</p>
-
-<nav class="pager" aria-label="ページ移動"><a href="#glossary">前へ</a><a href="#contents">目次</a><span>最後のページ</span></nav>
+<div class="running"><span>補足</span><span>7 / 7</span></div>
+<h2 data-edit-id="sources-title">語句一覧と出典</h2>
+<h3 data-edit-id="glossary-title">語句一覧</h3>
+<dl class="terms">
+<div><dt>震源</dt><dd>地震が始まった地下の場所。</dd></div>
+<div><dt>P波とS波</dt><dd>地中を伝わる地震波。P波はS波より速い。</dd></div>
+<div><dt>検知</dt><dd>地震計の観測から地震波をとらえること。</dd></div>
+<div><dt>PLUM法</dt><dd>周辺で観測した揺れをもとに、その地点の揺れを予測する方法。</dd></div>
+</dl>
+<h3 data-edit-id="references-title">出典</h3>
+<ol class="source-list">
+<li id="src-1"><a href="https://www.jma.go.jp/jma/kishou/know/jishin/eew/shikumi/shikumi.html">緊急地震速報のしくみ</a><small>気象庁。公表日：未確認。確認日：2026-12-30。P波とS波、情報伝達、PLUM法。</small></li>
+<li id="src-2"><a href="https://www.jma.go.jp/jma/kishou/know/jishin/eew/shikumi/tokusei.html">緊急地震速報の特性や限界、利用上の注意</a><small>気象庁。公表日：未確認。確認日：2026-12-30。伝達時間と、震源付近で間に合わない条件。</small></li>
+<li id="src-3"><a href="https://www.data.jma.go.jp/eew/data/nc/pub_hist/2024/01/20240101161010/reachtime/reachtime.html">緊急地震速報提供から主要動到達までの時間：2024年1月1日16時10分の記録</a><small>気象庁。対象日：2024-01-01。ページの公表日：未確認。確認日：2026-12-30。「緊急地震速報の詳細」の検知と1の行。</small></li>
+</ol>
+<nav class="pager" aria-label="ページ移動"><a href="#methods">← 前：別の予測方法</a><a href="#contents">目次に戻る</a></nav>
 </section>
 </main>
 <script>
-(function(){
+(() => {
   'use strict';
-  const pages=Array.from(document.querySelectorAll('main > section[data-slide-id]'));
-  function current(){
-    let i=0;
-    for(let k=0;k<pages.length;k++){if(pages[k].getBoundingClientRect().top<=24)i=k;else break}
-    if(window.scrollY>0&&window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3)i=pages.length-1;
-    return i;
-  }
-  document.addEventListener('keydown',e=>{
-    if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||
-       (e.target instanceof Element&&e.target.closest('input,textarea,select,[contenteditable],a,button,summary')))return;
-    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
-    e.preventDefault();
-    const i=Math.max(0,Math.min(pages.length-1,current()+(e.key==='ArrowRight'?1:-1)));
-    pages[i].scrollIntoView({block:'start',behavior:'auto'});
+  const pages = [...document.querySelectorAll('main > section[data-slide-id]')];
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        (event.target instanceof Element && event.target.closest('a, summary, button, input, textarea, select, [contenteditable]'))) return;
+    const movement = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!movement) return;
+    let current = 0;
+    for (let i = 1; i < pages.length && pages[i].getBoundingClientRect().top <= 24; i++) current = i;
+    const next = Math.max(0, Math.min(pages.length - 1, Math.max(0, current) + movement));
+    event.preventDefault();
+    pages[next].scrollIntoView({block:'start', behavior:'auto'});
   });
 })();
 </script>
