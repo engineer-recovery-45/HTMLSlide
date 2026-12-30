@@ -22,7 +22,7 @@
 
 **画面と保存。** 縦長書籍型を既定にし、PCは中央の1列、モバイルは可変高さ、印刷はA4縦に対応させます。固定16:9や、1画面に収めるための縮小・切り捨てはしません。[書籍型見本](examples/book-starter.html) と [設計・受入確認](.agents/skills/html-slide-authoring/references/book-design.md) を利用します。生成したHTMLは [slide/](slide/) に作成日のJSTで `YYYYMMDD_<短いスラッグ>.html` として新規保存します。同名があれば短い枝番を付けます。
 
-[書籍型見本](examples/book-starter.html)は、緊急地震速報を題材に、表紙に答えと図を置き、気象庁の実記録を読み解く7ページ構成です。題材ごとに、読者が最初に探す答えと判断に必要な条件を先に示します。比較や自己確認など、学ぶために必要なときだけ操作を加えます。補足を開かなくても主な内容を読めるようにします。[デザイン手引き](.agents/skills/html-slide-authoring/references/motion-design.md) と [単一HTMLの見本](examples/motion-starter.html) から、理解と操作を助ける技法だけを選びます。[調査と設計の根拠](docs/research.md) に採用・不採用の理由があります。
+[書籍型見本](examples/book-starter.html)は、緊急地震速報を題材に、観測・予測・伝達の違いをSVGで描き、気象庁の実記録と判断の限界を読み解く教材です。制作では実質のある20ページ以上を目指し、題材と根拠が支えない場合は枚数を優先しません。題材ごとに、読者が最初に探す答えと判断に必要な条件を先に示します。比較や自己確認など、学ぶために必要なときだけ操作を加えます。補足を開かなくても主な内容を読めるようにします。[デザイン手引き](.agents/skills/html-slide-authoring/references/motion-design.md) と [単一HTMLの見本](examples/motion-starter.html) から、理解と操作を助ける技法だけを選びます。[調査と設計の根拠](docs/research.md) に採用・不採用の理由があります。
 
 新規作成用の生成プロンプトは、検証合格した新規HTMLと、実在する全教材の相対リンク・日付・題名・枚数を載せたルートの `index.html` を同一mainコミットにする既定値です。最新mainに対し非強制更新、読み戻しを行います。個別に禁止・範囲指定された場合は従います。公開設定変更・手動GitHub Actions起動・課金はしません。既存教材は依頼がない限り改訂しません。
 

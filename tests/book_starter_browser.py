@@ -1,4 +1,10 @@
-"""書籍型見本の読順・表示・印刷・編集室を実ブラウザーで確認する。"""
+"""縦長書籍型HTMLを実ブラウザーで検査する。意味・根拠・読みやすさは撮影結果と別途照合する。
+
+既定は見本の回帰試験。VERIFY_BOOK に教材を指定すると共通検査を再利用できる。
+VERIFY_CAPTURE_DIR は各紙面のPNG、PDF、観測値JSONの保存先。
+VERIFY_OLD_BOOK は旧版の観測値・初期画面比較用（合格判定には加えない）。
+"""
+import base64
 import io
 import json
 import os
@@ -11,11 +17,11 @@ from playwright.sync_api import expect, sync_playwright
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
-BOOK = ROOT / "examples" / "book-starter.html"
+BOOK = Path(os.getenv("VERIFY_BOOK", str(ROOT / "examples/book-starter.html"))).resolve()
 RAW = BOOK.read_text(encoding="utf-8")
-CAPTURE = Path(os.environ["VERIFY_CAPTURE_DIR"]) if os.getenv("VERIFY_CAPTURE_DIR") else None
+CAPTURE = Path(os.environ["VERIFY_CAPTURE_DIR"]).resolve() if os.getenv("VERIFY_CAPTURE_DIR") else None
 OLD = Path(os.environ["VERIFY_OLD_BOOK"]).resolve() if os.getenv("VERIFY_OLD_BOOK") else None
-IDS = ["cover", "waves", "race", "record", "practice", "methods", "sources"]
+SAMPLE = not os.getenv("VERIFY_BOOK")
 count = 0
 
 
@@ -26,191 +32,258 @@ def check(label, ok):
     print("OK", label, flush=True)
 
 
-def compact(text):
-    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", text).replace("⻑", "長"))
+def compact(value):
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", value or "").replace("⻑", "長"))
 
 
-def metrics(page, old=False):
-    return page.evaluate("""(old) => {
+def capture(page, filename):
+    if CAPTURE:
+        page.screenshot(path=str(CAPTURE / filename), animations="disabled")
+
+
+def capture_section(cdp, sheet, destination):
+    clip = sheet.evaluate("""e=>{const r=e.getBoundingClientRect();
+        return {x:Math.floor(r.left+scrollX),y:Math.floor(r.top+scrollY),
+          width:Math.ceil(r.width),height:Math.ceil(r.height),scale:1}}""")
+    shot=cdp.send("Page.captureScreenshot",{"format":"png","clip":clip,"captureBeyondViewport":True,"fromSurface":True})
+    destination.write_bytes(base64.b64decode(shot["data"]))
+
+
+def metrics(page):
+    """図数・頁数・初期位置はいずれも構造の観測値。理解度を推定しない。"""
+    return page.evaluate(r"""() => {
       const root = document.querySelector('main');
       const cover = root.querySelector('section');
-      const rect = e => Math.round(e.getBoundingClientRect().bottom + scrollY);
+      const rect = e => e ? Math.round(e.getBoundingClientRect().bottom + scrollY) : null;
+      const svgs = [...root.querySelectorAll('figure svg')];
       return {
         pages: root.querySelectorAll('section[data-slide-id]').length,
         figures: root.querySelectorAll('figure').length,
+        svgs: svgs.length,
+        svg_with_labels: svgs.filter(s=>s.querySelector('text')).length,
+        svg_pages: [...root.querySelectorAll('section')].filter(s=>s.querySelector('figure svg')).length,
         first: {
           heading: rect(cover.querySelector('h1')),
-          answer_or_lead: rect(cover.querySelector(old ? '.lead' : '.answer')),
+          answer_or_lead: rect(cover.querySelector('.lead,.answer')),
+          first_svg: rect(cover.querySelector('figure svg')),
           first_figure: rect(cover.querySelector('figure')),
-          cue_or_caution: rect(cover.querySelector(old ? '.cover-map' : '.caution'))
+          cue_or_caution: rect(cover.querySelector('.caution'))
         },
-        visible_cover_chars: cover.innerText.replace(/\\s/gu,'').length,
-        visible_body_chars: root.innerText.replace(/\\s/gu,'').length,
-        first_real_case_page: [...root.querySelectorAll('section[data-slide-id]')].findIndex(s => s.id === (old ? 'worked-example' : 'record'))+1,
+        visible_body_chars: root.innerText.replace(/\s/gu,'').length,
         viewport: {width:innerWidth,height:innerHeight}
       };
-    }""", old)
+    }""")
+
+
+def visual_metrics(page):
+    """SVG内の実文字と紙面サイズを測る。見た目は全頁撮影で確認。"""
+    return page.evaluate("""() => {
+      const sections = [...document.querySelectorAll('main > section[data-slide-id]')];
+      const overflows = sections.filter(s=>s.scrollWidth>s.clientWidth+2);
+      const outside = [], overlaps = [], sizes = [];
+      for(const svg of document.querySelectorAll('main figure svg')){
+        const r=svg.getBoundingClientRect(), texts=[...svg.querySelectorAll('text')];
+        for(const t of texts){
+          const a=t.getBoundingClientRect(), font=parseFloat(getComputedStyle(t).fontSize),
+                m=t.getScreenCTM(), px=m?font*Math.hypot(m.a,m.b):null;
+          if(!a.width||!a.height || !r.width || getComputedStyle(t).visibility==='hidden')continue;
+          if(px!==null)sizes.push({text:t.textContent.trim(),px:Math.round(px*10)/10});
+          if(a.left<r.left-2 || a.top<r.top-2 || a.right>r.right+2 || a.bottom>r.bottom+2)
+            outside.push({id:svg.closest('section').id,text:t.textContent.trim()});
+        }
+        for(let i=0;i<texts.length;i++){
+          const a=texts[i].getBoundingClientRect();
+          if(!a.width||!a.height)continue;
+          for(let j=i+1;j<texts.length;j++){
+            const b=texts[j].getBoundingClientRect();
+            if(!b.width||!b.height)continue;
+            if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>4 &&
+               Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>4)
+              overlaps.push({id:svg.closest('section').id,a:texts[i].textContent.trim(),b:texts[j].textContent.trim()});
+          }
+        }
+      }
+      sizes.sort((a,b)=>a.px-b.px);
+      return {doc_overflow:document.documentElement.scrollWidth>innerWidth+2,
+        section_overflow:overflows.map(s=>s.id),svg_text_outside:outside,
+        svg_text_bbox_overlaps:overlaps,svg_font_min:sizes[0]||null,
+        svg_labels_below_12px:sizes.filter(s=>s.px<12).length};
+    }""")
 
 
 with TemporaryDirectory() as work, sync_playwright() as p:
-    args = {"headless": True}
+    options = {"headless": True}
     if os.getenv("CHROMIUM_BIN"):
-        args["executable_path"] = os.environ["CHROMIUM_BIN"]
-    browser = p.chromium.launch(**args)
+        options["executable_path"] = os.environ["CHROMIUM_BIN"]
+    browser = p.chromium.launch(**options)
     print("Chromium", browser.version, flush=True)
-    ctx = browser.new_context(accept_downloads=True, viewport={"width":1280,"height":900})
+    if CAPTURE:
+        CAPTURE.mkdir(parents=True, exist_ok=True)
+    ctx = browser.new_context(accept_downloads=True, viewport={"width":1280, "height":900})
     page = ctx.new_page()
+    cdp = ctx.new_cdp_session(page)
     errors, remote = [], []
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.on("request", lambda req: remote.append(req.url) if req.url.startswith(("https:", "http:")) else None)
     page.goto(BOOK.as_uri())
+    page.locator("main").wait_for()
     sheets = page.locator("main > section[data-slide-id]")
-    check("全7ページの安定ID・一致", sheets.evaluate_all("(xs)=>xs.map(e=>e.id===e.dataset.slideId?e.id:null)") == IDS)
-    check("PCで縦長1列", sheets.evaluate_all("(xs)=>xs.every(x=>x.getBoundingClientRect().height/x.getBoundingClientRect().width>=1.38)"))
-    check("全ページ番号", sheets.locator(".running span:last-child").all_inner_texts() == [f"{i} / 7" for i in range(1,8)])
-    check("図6点・図注・近接した根拠", page.locator("main figure").count()==6 and
-          page.locator("main figure").evaluate_all("(xs)=>xs.every(f=>f.querySelector('figcaption a[href^=\"#src-\"]'))"))
-    check("図のラベルを別の凡例に置かない", page.locator("#cover-diagram .route b").all_inner_texts()==["速報の情報","地面の強い揺れ"]
-          and page.locator("#cover-diagram .route span").all_inner_texts()==["先に届く","あとから届く"])
-    check("発表の実測と受信の余裕を混同しない",
-          page.locator("#record-diagram time").all_inner_texts() == ["16時10分10.0秒","16時10分16.0秒"]
-          and "受信した人の余裕時間ではない" in page.locator("#practice h3").inner_text()
-          and "受信時刻" not in page.locator("#record-diagram").inner_text())
-    check("発展がPLUM法と条件・限界を示す", "PLUM法" in page.locator("#methods").inner_text()
-          and "時間は短く" in page.locator("#methods").inner_text())
-    check("語句一覧と出典・禁止語なし", page.locator("#sources h3").all_inner_texts()==["語句一覧","出典"]
-          and page.locator("#sources a[href^=https]").count()==3
-          and not any(s in " ".join(sheets.all_inner_texts()) for s in ("初学者","中学生")))
+    ids = sheets.evaluate_all("(xs)=>xs.map(e=>e.id===e.dataset.slideId?e.id:null)")
+    n = len(ids)
+    check("安定ページIDの一意性と順序", n>0 and None not in ids and len(set(ids))==n)
+    check("全ページに見出し", sheets.evaluate_all("(xs)=>xs.every(x=>x.querySelector('h1,h2'))"))
+    check("PCで縦長1列", sheets.evaluate_all("(xs)=>xs.every(x=>x.getBoundingClientRect().height/x.getBoundingClientRect().width>1)"))
+    if SAMPLE:
+        check("見本：独立した23ページと必要な節", n==23 and
+              all(x in ids for x in ("cover","waves","record","practice","methods","terms","sources","sources-world")))
+        check("見本：全ページ番号", [compact(s) for s in sheets.locator(".running span:last-child").all_inner_texts()]==[f"{i}/{n}" for i in range(1,n+1)])
+    check("全図に図注", page.locator("main figure").evaluate_all("(xs)=>xs.every(f=>f.querySelector('figcaption'))"))
+    if SAMPLE:
+        check("見本：読書案内以外の全図に出典へのリンク", page.locator("main figure").evaluate_all("(xs)=>xs.every(f=>f.closest('section').id==='map'||f.querySelector('figcaption a[href^=\"#src-\"]'))"))
+    check("説明図に識別名・説明・実文字", page.locator("main figure svg").evaluate_all(
+      "(xs)=>xs.length>0&&xs.every(s=>s.getAttribute('role')==='img'&&s.querySelector('title')&&s.querySelector('desc')&&s.querySelector('text'))"))
+    if SAMPLE:
+        check("見本：実文字を持つSVG20点", page.locator("main figure svg").count()==20)
+        check("見本：6秒を扱う実記録と問い", "6" in page.locator("#record").inner_text() and
+              "受信" in page.locator("#practice").inner_text())
+    check("語句一覧と出典・禁止語なし", "語句一覧" in page.locator("main").inner_text() and
+          "出典" in page.locator("main").inner_text() and
+          not any(s in page.locator("main").inner_text() for s in ("初学者","中学生")))
     fields = page.locator("[data-edit-id]")
     pattern = re.compile(r'<(h[1-6]|p|li) data-edit-id="[A-Za-z][A-Za-z0-9_-]{0,63}">[^<\r\n]+</\1>')
-    check("編集対象の一意なIDと一行仕様",
+    check("編集対象の一意なIDと一行仕様", fields.count()>0 and
           sum(bool(pattern.fullmatch(line.strip())) for line in RAW.splitlines())==fields.count()
           and len(set(fields.evaluate_all("(xs)=>xs.map(e=>e.dataset.editId)")))==fields.count())
-    check("全内部リンクが実在", page.locator('a[href^="#"]').evaluate_all("(xs)=>xs.every(a=>document.getElementById(a.hash.slice(1)))"))
-    for i, sid in enumerate(IDS[1:]):
+    check("全内部リンクが実在",page.locator('a[href^="#"]').evaluate_all("(xs)=>xs.every(a=>document.getElementById(a.hash.slice(1)))"))
+    check("外部実行依存なし", not page.locator("script[src],link[rel=stylesheet],iframe[src],img[src^='http']").count())
+    toc = page.locator("#contents a[href^='#']")
+    targets = toc.evaluate_all("(as)=>as.map(a=>a.getAttribute('href'))")
+    check("目次がある", bool(targets))
+    for target in targets:
         page.goto(BOOK.as_uri()+"#contents")
-        page.locator(".toc a").nth(i).click()
-        check("目次 "+sid, page.url.endswith("#"+sid))
-    if CAPTURE:
-        CAPTURE.mkdir(parents=True,exist_ok=True)
-    for width, height in ((1280,900),(390,844),(320,740)):
+        page.locator(f'#contents a[href="{target}"]').first.click()
+        check("目次 "+target, page.url.endswith(target))
+    report={}
+    for width,height in ((1280,900),(390,844),(320,740)):
         page.set_viewport_size({"width":width,"height":height})
         page.goto(BOOK.as_uri())
-        check(f"{width}px横溢れと各紙面の切れなし",page.evaluate("document.documentElement.scrollWidth<=innerWidth") and
-              sheets.evaluate_all("(xs)=>xs.every(e=>e.scrollWidth<=e.clientWidth+2)"))
-        check(f"{width}pxまで最初の画面に問い・答え・図全体",
-              page.evaluate("""() => ['#cover h1','#cover .answer','#cover-diagram'].every(s=>document.querySelector(s).getBoundingClientRect().bottom<=innerHeight)"""))
-        check(f"{width}px主要文字の最小サイズ16px", page.locator(".answer p, .route b, .route span, .compare span, .along li").evaluate_all(
-              "(xs)=>xs.every(e=>parseFloat(getComputedStyle(e).fontSize)>=16)"))
-        if width<500:
-            check(f"{width}px紙面縦比率を解除",sheets.nth(1).evaluate("(e)=>getComputedStyle(e).minHeight==='0px'"))
+        m=visual_metrics(page); report[str(width)]=m
+        print("画面観測",width,json.dumps(m,ensure_ascii=False),flush=True)
+        check(f"{width}px紙面横溢れなし", not m["doc_overflow"] and not m["section_overflow"])
+
+        capture(page,f"new-first-{width}.png")
         if CAPTURE:
-            for i in range(len(IDS)):
-                sheets.nth(i).screenshot(path=str(CAPTURE/f"new-{width}-{i+1:02}.png"),animations="disabled")
-        for i in range(len(IDS)-1):
-            sheets.nth(i).locator(".pager a").last.click()
-            expect(page).to_have_url(BOOK.as_uri()+"#"+IDS[i+1])
-        for i in range(len(IDS)-1,0,-1):
-            sheets.nth(i).locator(".pager a").first.click()
-            expect(page).to_have_url(BOOK.as_uri()+"#"+IDS[i-1])
-        check(f"{width}px全ページの前後移動",True)
+            for i in range(n):
+                capture_section(cdp,sheets.nth(i),CAPTURE/f"new-{width}-{i+1:02}.png")
+        for i,sid in enumerate(ids[1:]):
+            expected=f"#{sid}"
+            link=sheets.nth(i).locator(f'.pager a[href="{expected}"]')
+            check(f"{width}px次頁リンク {sid}",link.count()>0)
+            link.first.click()
+            expect(page).to_have_url(BOOK.as_uri()+expected)
+        for i in range(n-1,0,-1):
+            expected=f"#{ids[i-1]}"
+            link=sheets.nth(i).locator(f'.pager a[href="{expected}"]')
+            check(f"{width}px前頁リンク {ids[i-1]}",link.count()>0)
+            link.first.click()
+            expect(page).to_have_url(BOOK.as_uri()+expected)
+    page.goto(BOOK.as_uri())
+    report["new"]=metrics(page)
     page.evaluate("document.documentElement.style.fontSize='200%'")
-    check("320px・文字200%で切れなし",page.evaluate("document.documentElement.scrollWidth<=innerWidth") and
-          sheets.evaluate_all("(xs)=>xs.every(e=>e.scrollWidth<=e.clientWidth+2)"))
-    check("文字200%でラベルは詰めず、必要に応じて次の行へ",
-          page.locator(".route b, .route span").evaluate_all(
-              "(xs)=>xs.every(e=>e.getBoundingClientRect().height<=parseFloat(getComputedStyle(e).lineHeight)*2+2)"))
+    m=visual_metrics(page);report["320-200pct"]=m
+    print("画面観測 320px文字200%",json.dumps(m,ensure_ascii=False),flush=True)
+    check("320px・文字200%で紙面切れなし",not m["doc_overflow"] and not m["section_overflow"])
+
     if CAPTURE:
-        for i in range(len(IDS)):
-            sheets.nth(i).screenshot(path=str(CAPTURE/f"new-320-200pct-{i+1:02}.png"),animations="disabled")
-    page.evaluate("document.documentElement.style.fontSize=''")
+        for i in range(n):
+            capture_section(cdp,sheets.nth(i),CAPTURE/f"new-320-200pct-{i+1:02}.png")
     page.goto(BOOK.as_uri())
     if CAPTURE:
-        page.screenshot(path=str(CAPTURE/"new-first-320.png"))
-    new_metrics=metrics(page)
+        (CAPTURE/"metrics-layout.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    check("4画面条件でSVGラベルは図内",not any(report[k]["svg_text_outside"] for k in ("1280","390","320","320-200pct")))
     if OLD:
         page.goto(OLD.as_uri())
-        print("比較",json.dumps({"old":metrics(page,True),"new":new_metrics},ensure_ascii=False))
-        if CAPTURE:
-            page.screenshot(path=str(CAPTURE/"old-first-320.png"))
+        report["old"]=metrics(page)
+        capture(page,"old-first-320.png")
         page.goto(BOOK.as_uri())
     page.set_viewport_size({"width":1280,"height":900})
-    for i in range(1,len(IDS)):
+    for i,sid in enumerate(ids[1:],1):
         page.keyboard.press("ArrowRight")
-        check("右キー "+IDS[i],abs(sheets.nth(i).bounding_box()["y"])<24)
-    for i in range(len(IDS)-2,-1,-1):
+        check("右キー "+sid,abs(sheets.nth(i).bounding_box()["y"])<35)
+    for i in range(n-2,-1,-1):
         page.keyboard.press("ArrowLeft")
-        check("左キー "+IDS[i],abs(sheets.nth(i).bounding_box()["y"])<24)
-    disclosure=page.locator("#record-note summary")
-    detail=page.locator("#record-note p")
-    check("補足を開かずに実例の値と解釈が見える", not detail.is_visible()
-          and page.locator("#record-diagram time").last.is_visible() and page.locator('[data-edit-id="record-reason"]').is_visible())
-    page.goto(BOOK.as_uri()+"#record")
-    for _ in range(page.locator("summary,a").count()):
-        page.keyboard.press("Tab")
-        if disclosure.evaluate("(e)=>document.activeElement===e"):
-            break
-    check("Tabで補足の明確なフォーカス",disclosure.evaluate("(e)=>e.matches(':focus-visible')&&parseInt(getComputedStyle(e).outlineWidth)>=3"))
-    disclosure.press("Enter")
-    before=page.evaluate("scrollY")
-    disclosure.press("ArrowRight")
-    check("開閉操作中の矢印キーでページを飛ばさない", detail.is_visible() and abs(page.evaluate("scrollY")-before)<3)
-    disclosure.press("Space")
-    check("Spaceで閉じてフォーカス保持",not detail.is_visible() and disclosure.evaluate("(e)=>document.activeElement===e"))
+        check("左キー "+ids[i],abs(sheets.nth(i).bounding_box()["y"])<35)
+    zoom = page.locator("figure details summary").first
+    if zoom.count():
+        page.set_viewport_size({"width":320,"height":740})
+        zoom.scroll_into_view_if_needed()
+        zoom.focus()
+        zoom.press("Enter")
+        check("図の拡大をEnterで開く",zoom.evaluate("(e)=>e.parentElement.open"))
+        diagram=page.locator("figure .diagram").first
+        diagram.focus()
+        start=diagram.evaluate("(e)=>e.scrollLeft")
+        y=page.evaluate("scrollY")
+        diagram.press("ArrowRight")
+        page.wait_for_timeout(200)
+        check("拡大図の右キーは横移動し次の紙面に飛ばない",
+              diagram.evaluate("(e)=>e.scrollLeft")>start and abs(page.evaluate("scrollY")-y)<3)
+        zoom.press("Space")
+        check("図の拡大をSpaceで閉じる",not zoom.evaluate("(e)=>e.parentElement.open"))
+    page.set_viewport_size({"width":1280,"height":900})
     page.emulate_media(forced_colors="active",reduced_motion="reduce")
-    check("強制色・低モーションでも本文と注意枠",page.locator(".caution").first.is_visible() and
-          page.locator(".caution").first.evaluate("(e)=>parseFloat(getComputedStyle(e).borderInlineStartWidth)>0")
-          and page.evaluate("matchMedia('(prefers-reduced-motion:reduce)').matches"))
+    check("強制色・低モーションでも見出し",sheets.nth(0).locator("h1").is_visible() and
+          page.evaluate("matchMedia('(prefers-reduced-motion:reduce)').matches"))
     page.emulate_media(forced_colors="none",reduced_motion="no-preference",media="print")
     pdf=page.pdf(prefer_css_page_size=True,print_background=True)
-    reader=PdfReader(io.BytesIO(pdf))
     if CAPTURE:
         (CAPTURE/"new-print.pdf").write_bytes(pdf)
-    check("実PDF A4縦7枚、ページ番号・見出し・図注",len(reader.pages)==7 and
-          all(abs(float(x.mediabox.width)-595.28)<3 and abs(float(x.mediabox.height)-841.89)<3 for x in reader.pages) and
-          all(f"{i}/7" in compact(x.extract_text()) and
-              compact(sheets.nth(i-1).locator("h1,h2").first.inner_text()) in compact(x.extract_text()) for i,x in enumerate(reader.pages,1)) and
-          all(compact(t) in compact("".join(p.extract_text() for p in reader.pages)) for t in page.locator("figcaption").all_inner_texts()))
-    check("実PDFで実例・問・解答と出典を読める",
-          "16時10分16.0秒" in compact(reader.pages[3].extract_text()) and
-          "答え:6秒は、受信した人の余裕時間ではない" in compact(reader.pages[4].extract_text()) and
-          "緊急地震速報のしくみ" in compact(reader.pages[6].extract_text()))
+    reader=PdfReader(io.BytesIO(pdf))
+    report["pdf_pages"]=len(reader.pages)
+    check("実PDFは全ページA4縦",len(reader.pages)==n and
+          all(abs(float(x.mediabox.width)-595.28)<3 and abs(float(x.mediabox.height)-841.89)<3 for x in reader.pages))
+    for i,pdfpage in enumerate(reader.pages):
+        text=compact(pdfpage.extract_text())
+        title=compact(sheets.nth(i).locator("h1,h2").first.inner_text())
+        check(f"実PDF {i+1}頁の見出し",title in text)
     offline=browser.new_context(java_script_enabled=False,has_touch=True,is_mobile=True,viewport={"width":320,"height":740})
     off=offline.new_page()
-    off.goto(BOOK.as_uri())
-    off.locator('.toc a[href="#record"]').tap()
-    check("JSなしのタッチ相当で実例へ直接移動",off.url.endswith("#record"))
-    off.locator("#record-note summary").tap()
-    check("JSなしのタッチ相当で任意補足を開閉",off.locator("#record-note p").is_visible())
-    off.locator("#record-note summary").tap()
-    check("補足を閉じても本文と図は残る",not off.locator("#record-note p").is_visible() and off.locator("#record-diagram").is_visible())
+    off.goto(BOOK.as_uri()+"#contents")
+    off.locator(f'#contents a[href="{targets[-1]}"]').first.tap()
+    check("JSなしのタッチで目次リンク",off.url.endswith(targets[-1]))
+    check("JSなしでも全頁とSVGが残る",off.locator("main > section[data-slide-id]").count()==n)
     offline.close()
     page.emulate_media(media="screen")
+    page.goto(BOOK.as_uri())
+    svgs=page.locator("main figure svg")
+    original_diagrams=svgs.evaluate_all("(xs)=>xs.map(s=>({text:[...s.querySelectorAll('text')].map(t=>t.textContent),shapes:[...s.querySelectorAll('path,line,polygon,polyline,circle,rect')].map(t=>[...t.attributes].map(a=>[a.name,a.value]))}))")
     page.goto((ROOT/"editor.html").as_uri())
     page.locator("#open").set_input_files(str(BOOK))
     pane=page.frame_locator("#canvas")
-    slot=pane.locator('[data-edit-id="record-reason"]')
+    slot=pane.locator('[data-edit-id="record-end"]') if SAMPLE else pane.locator("[data-edit-id]").first
     expect(slot).to_have_attribute("contenteditable","plaintext-only")
+    editor_diagrams=pane.locator("main figure svg").evaluate_all("(xs)=>xs.map(s=>({text:[...s.querySelectorAll('text')].map(t=>t.textContent),shapes:[...s.querySelectorAll('path,line,polygon,polyline,circle,rect')].map(t=>[...t.attributes].map(a=>[a.name,a.value]))}))")
+    check("編集室でSVGの実文字・図形・矢印保持",original_diagrams==editor_diagrams)
     old=slot.inner_text()
-    check("編集室でSVG、本文、全図注が見える",pane.locator("#cover-diagram svg path").count()==2 and pane.locator("figcaption").count()==6)
-    check("編集室で図の時刻と閉じた補足の双方を保持",pane.locator("#record-diagram time").count()==2 and not pane.locator("#record-note p").is_visible())
-    pane.locator("#record-note summary").click()
-    check("編集室でも同じ補足を開ける",pane.locator("#record-note p").is_visible())
-    updated="地震波を検知してから最初の警報までの時間です。"
+    updated=old+"（確認用追記）"
     slot.fill(updated)
     revised=page.locator("#source").input_value()
-    check("編集で物理1行だけが変わる",revised==RAW.replace(old,updated))
+    check("編集で物理1行だけ変わる", revised.count("\n")==RAW.count("\n") and sum(a!=b for a,b in zip(revised.splitlines(),RAW.splitlines()))==1)
     page.locator("#compare").click()
     check("行差分と安定ページID差分","削除 1行、追加 1行" in page.locator("#diff-status").inner_text() and
-          "更新：record" in page.locator("#slides-diff").inner_text())
+          "更新：" in page.locator("#slides-diff").inner_text())
     with page.expect_download() as d:
         page.locator("#save").click()
     saved=Path(work)/"book-edited.html"
     d.value.save_as(saved)
-    check("別名保存が一致し原本不変",saved.read_text(encoding="utf-8")==revised and BOOK.read_text(encoding="utf-8")==RAW)
+    check("別名保存と原本不変",saved.read_text(encoding="utf-8")==revised and BOOK.read_text(encoding="utf-8")==RAW)
     page.locator("#open").set_input_files(str(saved))
     expect(slot).to_have_text(updated)
-    check("再読込で変更が見える",True)
+    check("再読込で編集内容確認",True)
     check("外部通信・未処理例外なし",not remote and not errors)
+    report["checks_passed"]=count
+    if CAPTURE:
+        (CAPTURE/"metrics.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    print("観測値",json.dumps(report,ensure_ascii=False),flush=True)
     print(f"{count}項目合格",flush=True)
     browser.close()

@@ -1,227 +1,341 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>緊急地震速報はなぜ揺れより先に届く？</title>
-<style>
-:root{--ink:#182928;--muted:#445b58;--accent:#07544d;--line:#acbfba;--wash:#eff6f3;--paper:#fff;--ground:#e6eeeb;--warn:#744314;--warn-bg:#fff6e7}
-*{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:var(--ground);font:1.0625rem/1.75 "Noto Sans CJK JP","Yu Gothic",Meiryo,system-ui,sans-serif;line-break:strict;overflow-wrap:anywhere}
-main{max-width:46rem;margin:auto;padding:1.15rem .9rem}
-section{background:var(--paper);padding:clamp(1.25rem,5.25vw,3rem);border:1px solid var(--line);margin:0 0 1.2rem;min-height:min(62rem,calc((100vw - 1.8rem)*1.414));display:flex;flex-direction:column;gap:1rem;scroll-margin-block-start:.55rem}
-section>*{min-width:0}
-h1,h2,h3,p,ol,dl,dd,figure{margin:0}
-h1,h2,h3{line-height:1.3}
-h1{font-size:clamp(1.9rem,4.2vw,3.15rem);letter-spacing:-.025em}
-h2{font-size:clamp(1.6rem,3.2vw,2.38rem);letter-spacing:-.02em}
-h3{font-size:1.12rem}
-p{max-width:34em}
-a{color:var(--accent);text-underline-offset:.2em}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.running{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .7rem;color:var(--muted);font-size:.88rem;font-weight:700}
-.running span:last-child,time{font-variant-numeric:tabular-nums}
-.answer{border-left:.24rem solid var(--accent);padding-inline-start:.75rem;font-weight:700;font-size:1.12rem;color:var(--accent)}
-.cue{color:var(--accent);font-weight:750}
-.caution{color:var(--warn);border-inline-start:.22rem solid currentColor;background:var(--warn-bg);padding:.65rem .75rem}
-figure{display:grid;gap:.42rem}
-figcaption,.fine{color:var(--muted);font-size:.91rem;line-height:1.55}
-.diagram{padding:.8rem;background:var(--wash);border:1px solid var(--line)}
-.routes{display:grid;gap:.62rem}
-.route{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.18rem .65rem}
-.route b{font-size:1.025rem}
-.route span{font-size:1rem;font-weight:700}
-.route svg{display:block;width:100%;height:16px;flex:0 0 100%;overflow:visible}
-.along{list-style:none;padding:0;display:grid;gap:.3rem}
-.along li{display:grid;grid-template-columns:1.1ch minmax(0,1fr);gap:.5rem;align-items:baseline;padding:.24rem 0}
-.along li+li{border-top:1px solid var(--line)}
-.num{color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
-.compare{display:grid;gap:.65rem;grid-template-columns:repeat(2,minmax(0,1fr))}
-.compare>div{display:grid;gap:.22rem;border-inline-start:2px solid var(--accent);padding-inline-start:.55rem}
-.compare strong,.record strong{color:var(--accent)}
-.record{display:grid;gap:.52rem;grid-template-columns:1fr 1fr}
-.record>div{display:grid;gap:.2rem}
-.record>div+div{border-inline-start:1px solid var(--line);padding-inline-start:.65rem}
-.record time{font-size:1.18rem;font-weight:800}
-.toc{border-top:1px solid var(--line);padding-top:.62rem}
-.toc ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem;list-style:none;padding:0}
-.toc a,.pager a{display:inline-flex;align-items:center;min-height:44px}
-.toc h2{font-size:1.08rem;letter-spacing:0}
-.pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.38rem .75rem;border-top:1px solid var(--line);margin-top:.45rem;font-size:.93rem}
-.pager a{padding-block:.15rem}
-.source-list{padding-left:1.8em}
-.source-list li+li,.terms div+div{margin-top:.36rem}
-.source-list small{display:block;color:var(--muted);font-size:.86rem}
-.terms dt{font-weight:750}
-.terms dt,.terms dd{display:inline}
-.terms dd::before{content:"　"}
-.supplement{border-block:1px solid var(--line);padding:.15rem .2rem}
-summary{min-block-size:44px;padding-block:.45rem;cursor:pointer;font-weight:700;color:var(--accent)}
-details p{margin-block:.3rem .7rem}
-@media(max-width:42rem){
-  main{padding:0}
-  section{border-inline:0;min-height:0;margin:0 0 .55rem;gap:.85rem;padding:clamp(12px,5vw,20px)}
-  .answer{padding-inline-start:clamp(8px,2.6vw,12px)}
-  .diagram,.caution{padding:clamp(10px,3.2vw,16px)}
-  section:last-child{min-height:100vh}
-}
-@media(max-width:25rem){.compare,.toc ol{grid-template-columns:1fr}.record{grid-template-columns:1fr}.record>div+div{border-inline-start:0;padding-inline-start:0;border-block-start:1px solid var(--line);padding-block-start:.35rem}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-@media(forced-colors:active){a:focus-visible,summary:focus-visible{outline-color:Highlight}.answer,.caution,.compare>div{border-inline-start-color:CanvasText}}
-@page{size:A4 portrait;margin:13mm}
-@media print{
- body{background:white}main{max-width:none;padding:0}
- section,section:last-child{min-height:267mm;margin:0;padding:10mm;border:0;gap:4mm;break-after:page}
- section:last-child{break-after:auto}
- .pager,.supplement{display:none}
- figure,.terms div,.source-list li{break-inside:avoid}
- h1{font-size:30pt}h2{font-size:23pt}h3{font-size:15pt}
- body{font-size:12pt;line-height:1.6}
- .toc a{min-height:7mm}.toc ol,.compare,.record{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-</style>
-</head>
-<body>
-<main>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>緊急地震速報は、どうして揺れに先回りできる？</title><style>
+
+*{box-sizing:border-box} html{color-scheme:light;scroll-behavior:auto}body{margin:0;background:#dce6e4;color:#182c37;font-family:"Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif;line-height:1.8;overflow-wrap:anywhere}main{max-width:49rem;margin:auto;padding:1rem .8rem}section{position:relative;background:#fffdf7;max-width:47rem;min-height:66rem;margin:0 auto 1.25rem;padding:clamp(18px,5.5vw,61px);display:flex;flex-direction:column;gap:1rem;border:1px solid #b8c8c8}*{min-width:0}h1,h2,h3,p,figure,ol,dl{margin:0}h1,h2{font-family:"Noto Serif CJK JP","Yu Mincho",serif;font-weight:720;color:#102f40;line-height:1.38;letter-spacing:-.025em;text-wrap:pretty}h1{font-size:clamp(2rem,5.4vw,3.25rem)}h2{font-size:clamp(1.65rem,4.3vw,2.5rem)}h3{font-size:1.1rem;line-height:1.5}.running,.pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;font-size:.88rem;line-height:1.5}.running{border-top:4px solid #164657;padding-top:.45rem;color:#34525e}.running span:last-child{font-variant-numeric:tabular-nums}.lead p{font-size:1.13rem;line-height:1.82}p{max-width:40em}a{color:#005368;text-decoration-thickness:.08em;text-underline-offset:.17em}a:focus-visible,summary:focus-visible,.diagram:focus-visible{outline:3px solid #8a472d;outline-offset:2px}.refs{font-size:.9rem;color:#3b555f}.refs a{display:inline-block;padding:1px 4px}figure{margin:.3rem 0;break-inside:avoid}.diagram{background:#f1f4ec;border-left:4px solid #155b64;padding:clamp(8px,2.4vw,18px);overflow:auto;color:#182c37}.diagram svg{width:100%;max-width:24rem;height:auto;display:block;margin:0 auto;font-family:"Noto Sans CJK JP","Yu Gothic",sans-serif}figure figcaption{font-size:1rem;margin-top:.4rem;line-height:1.6;color:#364f58}figcaption b{color:#005368;margin-right:.5em;white-space:nowrap}.zoom{display:none}details[open]~.diagram svg{min-width:34rem;max-width:none}.pager{margin-top:auto;padding-top:1rem;border-top:1px solid #a7bbba}.pager a,.toc a,summary{min-height:44px;display:inline-flex;align-items:center}.toc ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .85rem}.toc a{font-size:.96rem}.indexterm{display:grid;grid-template-columns:8.3rem 1fr;border-bottom:1px solid #c5d0cc;padding:.32rem 0;gap:.6rem}.indexterm dt{font-weight:bold;color:#164657}.indexterm dd{margin:0}.bibliography{list-style:none;padding:0;display:grid;gap:.48rem}.bibliography b{display:block;font-size:.98rem}.bibliography small{display:block;font-size:.88rem;line-height:1.48;color:#3b555f}.notice{font-size:.91rem;color:#4d5d5f}.topic{margin-top:.6rem}.source-scope{margin:.3rem 0}.end{margin-bottom:1rem}.end h3{border-left:3px solid #915138;padding-left:.55em;margin-bottom:.3rem;color:#764126}.toc h3{margin-bottom:.15rem}.diagram g{forced-color-adjust:auto}
+@media(max-width:45rem){main{max-width:none;padding:0}section{min-height:0;margin:0 auto .6rem;padding:clamp(12px,4vw,22px);gap:.78rem;border:0}.zoom{display:block;text-align:right;line-height:1.45}.zoom summary{cursor:pointer;color:#005368;font-size:.9rem;text-decoration:underline;min-height:40px}.zoom summary::before{content:"＋ ";padding-right:.2em}.zoom[open] summary::before{content:"− "}.pager{margin-top:.55rem}.toc ol,.indexterm{grid-template-columns:1fr}.indexterm{gap:0}.lead p{font-size:1.07rem}.diagram svg{max-width:21rem}.running{font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}@media(forced-colors:active){.diagram,.running,.pager{border-color:CanvasText}svg{forced-color-adjust:none;background:#f1f4ec}.diagram:focus-visible{outline:3px solid Highlight}}
+@page{size:A4 portrait;margin:12mm 15mm}@media print{body{background:#fff;font-size:12pt;line-height:1.65}main{max-width:none;padding:0}section{border:0;padding:8mm 6mm 2mm;margin:0;max-width:none;min-height:0;gap:3.8mm;break-after:page;background:white}section:last-child{break-after:auto}.running{font-size:10pt}h1{font-size:26pt}h2{font-size:22pt}.pager,.zoom{display:none}.diagram{overflow:visible;padding:3mm}.diagram svg,details[open]~.diagram svg{max-width:86mm;min-width:0}.diagram,.running{print-color-adjust:exact}.toc a{min-height:5mm}.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}.bibliography{gap:2.8mm}.bibliography small{font-size:10pt}.lead p{font-size:13pt}figcaption{font-size:11pt}.end{margin-bottom:0}}
+
+</style></head><body><main>
 <section id="cover" data-slide-id="cover">
-<div class="running"><span>地震のしくみ</span><span>1 / 7</span></div>
-<h1 data-edit-id="cover-title">緊急地震速報はなぜ揺れより先に届く？</h1>
-<div class="answer">
-<p data-edit-id="cover-answer">地震が始まった場所の近くで揺れをとらえ、信号で知らせます。信号は地面の揺れより速く伝わります。</p>
+<header class="running"><span>序</span><span>1 / 23</span></header>
+<h1 data-edit-id="cover-title">緊急地震速報は、どうして揺れに先回りできる？</h1>
+<div class="lead">
+<p data-edit-id="cover-lead">離れた町には、地面を伝わる強い揺れより、観測点からの知らせが先に着くことがあります。地震はすでに始まっており、震源の近くでは知らせが間に合わないこともあります。</p>
 </div>
-<figure id="cover-diagram">
-<div class="routes diagram">
-<div class="route">
-<b>速報の情報</b><span>先に届く</span>
-<svg viewBox="0 0 250 16" preserveAspectRatio="none" width="250" height="16" role="img" aria-label="速報の情報が先に到着する経路"><path d="M2 8H242M232 3L242 8L232 13" fill="none" stroke="#07544d" stroke-width="3"/></svg>
+<figure id="fig-cover"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図1。拡大時は横に移動できます"><svg viewBox="0 0 275 186" role="img" aria-labelledby="svg-cover-title svg-cover-desc"><title id="svg-cover-title">緊急地震速報は、どうして揺れに先回りできる？</title><desc id="svg-cover-desc">二つの道は同じ地震から始まる。先に着くのは場所と伝達時間による。 ①、観測した知らせが先行、観測点、離れた町、震源、②、強い揺れが到着</desc><text x="10" y="20" font-size="17" font-weight="720" fill="#005d69">① 観測した知らせが先行</text><path d="M46 81Q126 14 216 73" fill="none" stroke="#005d69" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M204 72L216 73L213 62" fill="none" stroke="#005d69" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="93" width="267" height="60" fill="#e5e6d9"/><path d="M3 93L270 93" fill="none" stroke="#47606a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M216 91v-24.96h15.600000000000001v24.96m-11.700000000000001 -17.16h7.800000000000001m-7.800000000000001 6.24h7.800000000000001" fill="none" stroke="#47606a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44" cy="89" r="5" fill="#005d69"/><text x="7" y="71" font-size="15" font-weight="500" fill="#182c37">観測点</text><text x="189" y="49" font-size="15" font-weight="500" fill="#182c37">離れた町</text><path d="M27 132L42 99" fill="none" stroke="#005d69" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 131q58 9 91 -3t89 -25" fill="none" stroke="#47606a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M196 102l10 1 -6 8" fill="none" stroke="#47606a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="131" r="6" fill="#182c37"/><text x="9" y="175" font-size="15" font-weight="500" fill="#182c37">震源</text><text x="69" y="161" font-size="17" font-weight="720" fill="#182c37">② 強い揺れが到着</text></svg></div>
+<figcaption><b>図1</b>二つの道は同じ地震から始まる。先に着くのは場所と伝達時間による。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-7" aria-label="出典7">[7]</a></figcaption></figure>
+<div class="end">
+<h3 data-edit-id="cover-sub">速報を待たない場合</h3>
+<p data-edit-id="cover-end">震源の近くでは順序が逆になります。速報より先に揺れたら、通知を待たず身を守ります。</p>
+<div class="refs">根拠 <a href="#src-8" aria-label="出典8">[8]</a></div>
 </div>
-<div class="route">
-<b>地面の強い揺れ</b><span>あとから届く</span>
-<svg viewBox="0 0 250 16" preserveAspectRatio="none" width="250" height="16" role="img" aria-label="強い揺れがあとから到着する経路"><path d="M2 8H13M21 8H32M40 8H51M59 8H70M78 8H89M97 8H108M116 8H127M135 8H146M154 8H165M173 8H184M192 8H203M211 8H222M230 8H242M232 3L242 8L232 13" fill="none" stroke="#445b58" stroke-width="2"/></svg>
+<nav class="pager" aria-label="ページ移動"><a href="#contents">目次</a> <a href="#map">次へ →</a></nav>
+</section>
+<section id="map" data-slide-id="map">
+<header class="running"><span>読書案内</span><span>2 / 23</span></header>
+<h2 data-edit-id="map-title">「先に」の意味を、三つの場所で確かめる</h2>
+<div class="lead">
+<p data-edit-id="map-lead">同じ「地震の時刻」でも、地下でずれが始まる時刻、地震計がとらえる時刻、受け手の町に揺れが着く時刻は別です。この区別ができれば、発表記録の数字を読み解けます。</p>
 </div>
+<figure id="fig-map"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図2。拡大時は横に移動できます"><svg viewBox="0 0 275 188" role="img" aria-labelledby="svg-map-title svg-map-desc"><title id="svg-map-title">「先に」の意味を、三つの場所で確かめる</title><desc id="svg-map-desc">調べたい順に下の目次から各章へ。図は時間の流れではなく、この本で観点を移す道順。 地下、どこから波が伝わる？、発表機関、何を測り、何を予測する？、受け手、自分の時計で何秒ある？</desc><path d="M15 30 L15 72 M19.0 65.0 L15 72 L11.0 65.0" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="23" r="4" fill="#47606a"/><text x="38" y="25" font-size="17" font-weight="720" fill="#182c37">地下</text><text x="38" y="48" font-size="15" font-weight="500" fill="#182c37">どこから波が伝わる？</text><path d="M15 94 L15 136 M19.0 129.0 L15 136 L11.0 129.0" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="87" r="4" fill="#47606a"/><text x="38" y="89" font-size="17" font-weight="720" fill="#182c37">発表機関</text><text x="38" y="112" font-size="15" font-weight="500" fill="#182c37">何を測り、何を予測する？</text><circle cx="15" cy="151" r="6" fill="#005d69"/><rect x="34" y="132" width="61" height="28" fill="#dcece6"/><text x="38" y="153" font-size="17" font-weight="720" fill="#005d69">受け手</text><text x="38" y="176" font-size="15" font-weight="500" fill="#182c37">自分の時計で何秒ある？</text></svg></div>
+<figcaption><b>図2</b>調べたい順に下の目次から各章へ。図は時間の流れではなく、この本で観点を移す道順。 </figcaption></figure>
+<div class="end">
+<p data-edit-id="map-end">通して読むなら、まず地下で起こることから。警報に示された「何秒」を確かめたいなら、能登の発表記録から読めます。</p>
+
 </div>
-<figcaption>図1　先に届く地点の模式図。線の長さは時間や距離を表しません。根拠 <a href="#src-1">[1]</a></figcaption>
-</figure>
-<aside class="caution">
-<p data-edit-id="cover-limit">ただし、地震が始まった場所の近くでは、強い揺れが先に届くことがあります。</p>
-</aside>
-<nav class="toc" aria-label="目次" id="contents">
-<h2 data-edit-id="toc-title">知りたいところから読む</h2>
-<ol>
-<li><a href="#waves">1. 揺れをどう見つけるか</a></li>
-<li><a href="#race">2. いつ間に合わないか</a></li>
-<li><a href="#record">3. 能登の記録を読む</a></li>
-<li><a href="#practice">4. 6秒の意味を考える</a></li>
-<li><a href="#methods">5. 別の予測方法を知る</a></li>
-<li><a href="#sources">語句一覧と出典</a></li>
-</ol>
-</nav>
-<nav class="pager" aria-label="ページ移動"><a href="#waves">次：揺れをどう見つけるか →</a></nav>
+<nav id="contents" class="toc" aria-label="章の目次"><h3>目次</h3><ol><li><a href="#origin">01　地下から観測点へ</a></li><li><a href="#signals">02　予測から警報へ</a></li><li><a href="#record">03　能登の実記録</a></li><li><a href="#methods">04　予測の限界</a></li><li><a href="#delivery">05　米国の記録</a></li><li><a href="#action">06　判断と行動</a></li><li><a href="#terms">語句一覧</a></li><li><a href="#sources">出典・日本</a></li><li><a href="#sources-world">出典・海外と研究</a></li></ol></nav>
+<nav class="pager" aria-label="ページ移動"><a href="#cover">← 前へ</a> <a href="#contents">目次</a> <a href="#origin">次へ →</a></nav>
+</section>
+<section id="origin" data-slide-id="origin">
+<header class="running"><span>01　地下から観測点へ</span><span>3 / 23</span></header>
+<h2 data-edit-id="origin-title">地図の一点は、地下のどこを指すのか</h2>
+<div class="lead">
+<p data-edit-id="origin-lead">地下で岩盤がずれ始めた点が「震源」です。その真上の地表の点を「震央」と呼びます。地図に一つの印があっても、一点だけがずれたとは限りません。</p>
+</div>
+<figure id="fig-origin"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図3。拡大時は横に移動できます"><svg viewBox="0 0 275 185" role="img" aria-labelledby="svg-origin-title svg-origin-desc"><title id="svg-origin-title">地図の一点は、地下のどこを指すのか</title><desc id="svg-origin-desc">地下を横から見た模式図。斜めの太線はずれた部分、丸はずれ始めた点。距離・傾きは模式的。 地表、震央（真上）、震源（開始点）、太線：ずれた範囲</desc><rect x="5" y="62" width="250" height="94" fill="#e5e6d9"/><path d="M5 62L255 62" fill="none" stroke="#47606a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="6" y="47" font-size="15" font-weight="500" fill="#182c37">地表</text><text x="103" y="40" font-size="16" font-weight="500" fill="#182c37">震央（真上）</text><circle cx="118" cy="62" r="4" fill="#182c37"/><path d="M118 70v8m0 6v8m0 6v8" fill="none" stroke="#47606a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 148L180 81" fill="none" stroke="#005d69" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="118" cy="109" r="8" fill="#182c37"/><text x="127" y="133" font-size="16" font-weight="720" fill="#182c37">震源（開始点）</text><text x="5" y="174" font-size="15" font-weight="500" fill="#182c37">太線：ずれた範囲</text></svg></div>
+<figcaption><b>図3</b>地下を横から見た模式図。斜めの太線はずれた部分、丸はずれ始めた点。距離・傾きは模式的。 <a href="#src-2" aria-label="出典2">[2]</a></figcaption></figure>
+<div class="end">
+<p data-edit-id="origin-end">実際にずれた領域を「震源域」と呼びます。大きな地震を読むときは、震央の印までの距離と、ずれた領域までの距離を区別します。</p>
+<div class="refs">根拠 <a href="#src-2" aria-label="出典2">[2]</a></div>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#map">← 前へ</a> <a href="#contents">目次</a> <a href="#waves">次へ →</a></nav>
 </section>
 <section id="waves" data-slide-id="waves">
-<div class="running"><span>基礎の基礎</span><span>2 / 7</span></div>
-<h2 data-edit-id="waves-title">地震計が先に届くP波をとらえる</h2>
-<p data-edit-id="waves-intro">地震が始まった地下の場所を「震源」と呼びます。そこから地面を伝わる揺れのうち、P波はS波より速く進みます。</p>
-<figure id="wave-diagram">
-<div class="routes diagram">
-<div class="route">
-<b>P波</b><span>先へ進んでいる</span>
-<svg viewBox="0 0 250 16" preserveAspectRatio="none" width="250" height="16" role="img" aria-label="P波は同じ出発点から遠くまで進む"><circle cx="6" cy="8" r="4" fill="#07544d"/><path d="M6 8H242M232 3L242 8L232 13" fill="none" stroke="#07544d" stroke-width="3"/></svg>
+<header class="running"><span>01　地下から観測点へ</span><span>4 / 23</span></header>
+<h2 data-edit-id="waves-title">同じ地震から、速さの違う波が出る</h2>
+<div class="lead">
+<p data-edit-id="waves-lead">揺れは地下を波として伝わります。代表的な二つがP波とS波です。同じ場所から同時に出れば、速いP波が先に観測点へ届きます。</p>
 </div>
-<div class="route">
-<b>S波</b><span>あとを追う</span>
-<svg viewBox="0 0 250 16" preserveAspectRatio="none" width="250" height="16" role="img" aria-label="S波は同じ出発点から短い距離だけ進む"><circle cx="6" cy="8" r="4" fill="#445b58"/><path d="M6 8H138M128 3L138 8L128 13" fill="none" stroke="#445b58" stroke-width="2"/></svg>
+<figure id="fig-waves"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図4。拡大時は横に移動できます"><svg viewBox="0 0 275 173" role="img" aria-labelledby="svg-waves-title svg-waves-desc"><title id="svg-waves-title">同じ地震から、速さの違う波が出る</title><desc id="svg-waves-desc">同じ時点での位置を比べた模式図。P波の先端のほうが出発点から遠い。 同じ時間だけ進んだ位置、P波：先を進む、S波：後を進む、出発点</desc><text x="9" y="22" font-size="16" font-weight="500" fill="#182c37">同じ時間だけ進んだ位置</text><path d="M13 41L13 145" fill="none" stroke="#47606a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="15" y="64" font-size="17" font-weight="720" fill="#005d69">P波：先を進む</text><path d="M15 78 L239 78 M232.0 74.0 L239 78 L232.0 82.0" fill="none" stroke="#005d69" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="15" y="112" font-size="17" font-weight="500" fill="#182c37">S波：後を進む</text><path d="M15 126 L142 126 M135.0 122.0 L142 126 L135.0 130.0" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="6" y="161" font-size="15" font-weight="500" fill="#182c37">出発点</text></svg></div>
+<figcaption><b>図4</b>同じ時点での位置を比べた模式図。P波の先端のほうが出発点から遠い。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-7" aria-label="出典7">[7]</a></figcaption></figure>
+<div class="end">
+<p data-edit-id="waves-end">P波をとらえたとき、遅いS波はすでに移動中です。「これから地震が起きる」のではありません。地表を伝わる波もあり、すべての揺れをP波とS波だけで表した図ではありません。</p>
+<div class="refs">根拠 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-7" aria-label="出典7">[7]</a></div>
 </div>
+<nav class="pager" aria-label="ページ移動"><a href="#origin">← 前へ</a> <a href="#contents">目次</a> <a href="#measure">次へ →</a></nav>
+</section>
+<section id="measure" data-slide-id="measure">
+<header class="running"><span>01　地下から観測点へ</span><span>5 / 23</span></header>
+<h2 data-edit-id="measure-title">一つの地震でも、揺れの強さは場所ごとに違う</h2>
+<div class="lead">
+<p data-edit-id="measure-lead">マグニチュード（M）は地震そのものの規模です。一方、震度はある場所での揺れの強さです。震源からの距離や地盤が違うと、同じ地震でも震度は変わります。</p>
 </div>
-<figcaption>図2　同じ時間がたつと、P波の方が先へ進みます。左端の丸は同じ震源。距離は模式的です。根拠 <a href="#src-1">[1]</a></figcaption>
-</figure>
-<p data-edit-id="waves-why">地震計が先にP波をとらえます。気象庁はその観測を手がかりに、後から来る揺れを見積もります。発表の基準を満たすと速報を出します。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#cover">← 前：表紙</a><a href="#contents">目次</a><a href="#race">次：間に合わない場所 →</a></nav>
+<figure id="fig-measure"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図5。拡大時は横に移動できます"><svg viewBox="0 0 275 139" role="img" aria-labelledby="svg-measure-title svg-measure-desc"><title id="svg-measure-title">一つの地震でも、揺れの強さは場所ごとに違う</title><desc id="svg-measure-desc">一つの地震から地点ごとの値へ。線は値の対応で、時間順や実測距離ではない。 一つの地震の規模：M、地点Aの震度、地点Bの震度、地盤や震源からの距離が異なる</desc><rect x="10" y="3" width="180" height="28" fill="#dcece6"/><text x="14" y="24" font-size="17" font-weight="720" fill="#005d69">一つの地震の規模：M</text><path d="M125 33V50H55V69M125 50H198V69" fill="none" stroke="#47606a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 61 L55 71 M59.0 64.0 L55 71 L51.0 64.0" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M198 61 L198 71 M202.0 64.0 L198 71 L194.0 64.0" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="7" y="95" font-size="16" font-weight="720" fill="#182c37">地点Aの震度</text><text x="145" y="95" font-size="16" font-weight="720" fill="#182c37">地点Bの震度</text><text x="8" y="127" font-size="15" font-weight="500" fill="#182c37">地盤や震源からの距離が異なる</text></svg></div>
+<figcaption><b>図5</b>一つの地震から地点ごとの値へ。線は値の対応で、時間順や実測距離ではない。 <a href="#src-2" aria-label="出典2">[2]</a></figcaption></figure>
+<div class="end">
+<p data-edit-id="measure-end">「Mが同じなら、わが家も同じだけ揺れる」という読み方はできません。「最大震度」は観測した地点のうち最大の値で、全地点の値ではありません。</p>
+<div class="refs">根拠 <a href="#src-2" aria-label="出典2">[2]</a></div>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#waves">← 前へ</a> <a href="#contents">目次</a> <a href="#signals">次へ →</a></nav>
+</section>
+<section id="signals" data-slide-id="signals">
+<header class="running"><span>02　予測から警報へ</span><span>6 / 23</span></header>
+<h2 data-edit-id="signals-title">観測した値を、まだ揺れていない地点の予測に変える</h2>
+<div class="lead">
+<p data-edit-id="signals-lead">気象庁は、地震計がとらえた波から震源と規模を推定する方法で、各地の揺れを見積もります。「観測」はその場で測ったこと。「予測」は、その情報から先を見積もったことです。</p>
+</div>
+<figure id="fig-signals"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図6。拡大時は横に移動できます"><svg viewBox="0 0 275 188" role="img" aria-labelledby="svg-signals-title svg-signals-desc"><title id="svg-signals-title">観測した値を、まだ揺れていない地点の予測に変える</title><desc id="svg-signals-desc">観測点の記録から別の場所の予測へ。矢印の中央は計算であって、将来の揺れを測った値ではない。 地震計で観測、すでに届いた波を記録、規模・震源を推定、観測した地点から計算、各地の揺れを予測、まだ測っていない地点も対象</desc><path d="M15 30 L15 72 M19.0 65.0 L15 72 L11.0 65.0" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="23" r="4" fill="#47606a"/><text x="38" y="25" font-size="17" font-weight="720" fill="#182c37">地震計で観測</text><text x="38" y="48" font-size="15" font-weight="500" fill="#182c37">すでに届いた波を記録</text><path d="M15 94 L15 136 M19.0 129.0 L15 136 L11.0 129.0" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="87" r="6" fill="#005d69"/><rect x="34" y="68" width="146" height="28" fill="#dcece6"/><text x="38" y="89" font-size="17" font-weight="720" fill="#005d69">規模・震源を推定</text><text x="38" y="112" font-size="15" font-weight="500" fill="#182c37">観測した地点から計算</text><circle cx="15" cy="151" r="4" fill="#47606a"/><text x="38" y="153" font-size="17" font-weight="720" fill="#182c37">各地の揺れを予測</text><text x="38" y="176" font-size="15" font-weight="500" fill="#182c37">まだ測っていない地点も対象</text></svg></div>
+<figcaption><b>図6</b>観測点の記録から別の場所の予測へ。矢印の中央は計算であって、将来の揺れを測った値ではない。 <a href="#src-1" aria-label="出典1">[1]</a></figcaption></figure>
+<div class="end">
+<p data-edit-id="signals-end">観測点が増えれば使える情報は増えますが、最初から全地点の結果を待つと速報になりません。予測の値が後で変わるのは、この仕組みの一部です。</p>
+<div class="refs">根拠 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-3" aria-label="出典3">[3]</a></div>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#measure">← 前へ</a> <a href="#contents">目次</a> <a href="#race">次へ →</a></nav>
 </section>
 <section id="race" data-slide-id="race">
-<div class="running"><span>基礎</span><span>3 / 7</span></div>
-<h2 data-edit-id="race-title">近くでは、計算中に強い揺れが届く</h2>
-<p data-edit-id="race-intro">速報を受け取るまでには、地震波を検知し、揺れを計算し、情報を届ける時間が必要です。そのあいだも、揺れは地面を伝わります。</p>
-<figure id="race-diagram">
-<div class="compare diagram">
-<div><strong>震源に近い場所</strong><span>強い揺れ → 速報</span><span>この順になることがある</span></div>
-<div><strong>揺れの到達が遅い場所</strong><span>速報 → 強い揺れ</span><span>この順なら時間が残る</span></div>
+<header class="running"><span>02　予測から警報へ</span><span>7 / 23</span></header>
+<h2 data-edit-id="race-title">速報が「間に合った」かは受け取った場所で決まる</h2>
+<div class="lead">
+<p data-edit-id="race-lead">比べるのは、その地点で速報を受けた時刻と、その地点で強い揺れが始まった時刻です。受信が先なら時間が残り、揺れが先なら受信後の余裕はありません。</p>
 </div>
-<figcaption>図3　矢印は先に起きることから後へ。距離だけで順序が決まるわけではありません。根拠 <a href="#src-2">[2]</a></figcaption>
-</figure>
-<aside class="caution">
-<p data-edit-id="race-limit">速報が来ていなくても、まだ揺れないとは判断できません。</p>
-</aside>
-<nav class="pager" aria-label="ページ移動"><a href="#waves">← 前：P波</a><a href="#contents">目次</a><a href="#record">次：能登の記録 →</a></nav>
+<figure id="fig-race"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図7。拡大時は横に移動できます"><svg viewBox="0 0 275 177" role="img" aria-labelledby="svg-race-title svg-race-desc"><title id="svg-race-title">速報が「間に合った」かは受け取った場所で決まる</title><desc id="svg-race-desc">左右は早い・遅いの順だけを示す。二つの地点とも同じ長さの余裕があるという意味ではない。 地点A、受信後に余裕あり、受信、強い揺れ、地点B、揺れが先、強い揺れ、受信、時刻：早い、→、遅い</desc><text x="6" y="20" font-size="16" font-weight="720" fill="#005d69">地点A　受信後に余裕あり</text><path d="M10 53 L257 53 M250.0 49.0 L257 53 L250.0 57.0" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="53" r="5" fill="#005d69"/><circle cx="190" cy="53" r="5" fill="#005d69"/><text x="40" y="44" font-size="15" font-weight="500" fill="#182c37">受信</text><text x="159" y="44" font-size="15" font-weight="500" fill="#182c37">強い揺れ</text><text x="6" y="103" font-size="16" font-weight="720" fill="#182c37">地点B　揺れが先</text><path d="M10 136 L257 136 M250.0 132.0 L257 136 L250.0 140.0" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="136" r="5" fill="#005d69"/><circle cx="190" cy="136" r="5" fill="#005d69"/><text x="26" y="127" font-size="15" font-weight="500" fill="#182c37">強い揺れ</text><text x="172" y="127" font-size="15" font-weight="500" fill="#182c37">受信</text><text x="122" y="165" font-size="15" font-weight="500" fill="#182c37">時刻：早い → 遅い</text></svg></div>
+<figcaption><b>図7</b>左右は早い・遅いの順だけを示す。二つの地点とも同じ長さの余裕があるという意味ではない。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-3" aria-label="出典3">[3]</a></figcaption></figure>
+<div class="end">
+<p data-edit-id="race-end">震源に近いと、気象庁が解析し情報を伝えるあいだに人のいる場所へ揺れが届きます。遠ければ必ず間に合うわけでもありません。強い揺れを見積もるのが遅い場合もあります。</p>
+<div class="refs">根拠 <a href="#src-3" aria-label="出典3">[3]</a></div>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#signals">← 前へ</a> <a href="#contents">目次</a> <a href="#threshold">次へ →</a></nav>
+</section>
+<section id="threshold" data-slide-id="threshold">
+<header class="running"><span>02　予測から警報へ</span><span>8 / 23</span></header>
+<h2 data-edit-id="threshold-title">警報を「出す条件」と「知らせる地域」は違う</h2>
+<div class="lead">
+<p data-edit-id="threshold-lead">日本の緊急地震速報（警報）は、二つ以上の観測点で地震波を観測し、強い揺れが基準に達すると予想したときに発表します。地震を一つ見つけるたびに全国へ出すわけではありません。</p>
+</div>
+<figure id="fig-threshold"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図8。拡大時は横に移動できます"><svg viewBox="0 0 275 188" role="img" aria-labelledby="svg-threshold-title svg-threshold-desc"><title id="svg-threshold-title">警報を「出す条件」と「知らせる地域」は違う</title><desc id="svg-threshold-desc">発表時の条件を上から確認。最大予測震度と最大予測長周期地震動階級は、両方ではなくどちらかで判定する。 2地点以上で観測、同じ地震の波をとらえる、最大予測値で判定、震度5弱以上か、長周期3以上、どの地域に伝える？、震度4以上か、長周期3以上</desc><path d="M15 30 L15 72 M19.0 65.0 L15 72 L11.0 65.0" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="23" r="4" fill="#47606a"/><text x="38" y="25" font-size="17" font-weight="720" fill="#182c37">2地点以上で観測</text><text x="38" y="48" font-size="15" font-weight="500" fill="#182c37">同じ地震の波をとらえる</text><path d="M15 94 L15 136 M19.0 129.0 L15 136 L11.0 129.0" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="87" r="6" fill="#005d69"/><rect x="34" y="68" width="146" height="28" fill="#dcece6"/><text x="38" y="89" font-size="17" font-weight="720" fill="#005d69">最大予測値で判定</text><text x="38" y="112" font-size="15" font-weight="500" fill="#182c37">震度5弱以上か、長周期3以上</text><circle cx="15" cy="151" r="4" fill="#47606a"/><text x="38" y="153" font-size="17" font-weight="720" fill="#182c37">どの地域に伝える？</text><text x="38" y="176" font-size="15" font-weight="500" fill="#182c37">震度4以上か、長周期3以上</text></svg></div>
+<figcaption><b>図8</b>発表時の条件を上から確認。最大予測震度と最大予測長周期地震動階級は、両方ではなくどちらかで判定する。 <a href="#src-4" aria-label="出典4">[4]</a></figcaption></figure>
+<div class="end">
+<p data-edit-id="threshold-end">最大震度5弱以上か、長周期地震動階級3以上の予想が発表の基準です。そのとき震度4以上、または長周期地震動階級3以上が予想される地域を知らせます。自分の地域名が出ても、自宅が必ず震度5弱になるとはいえません。</p>
+<div class="refs">根拠 <a href="#src-4" aria-label="出典4">[4]</a></div>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#race">← 前へ</a> <a href="#contents">目次</a> <a href="#longperiod">次へ →</a></nav>
+</section>
+<section id="longperiod" data-slide-id="longperiod">
+<header class="running"><span>02　予測から警報へ</span><span>9 / 23</span></header>
+<h2 data-edit-id="longperiod-title">震度だけでは、高い建物のゆっくりした揺れを捉えきれない</h2>
+<div class="lead">
+<p data-edit-id="longperiod-lead">ゆっくり繰り返す揺れを「長周期地震動」と呼びます。高い建物などでの影響は、地面の震度と同じ尺度だけでは表しきれません。日本では2023年2月1日から、警報の基準に長周期地震動階級も加わりました。</p>
+</div>
+<figure id="fig-longperiod"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図9。拡大時は横に移動できます"><svg viewBox="0 0 275 177" role="img" aria-labelledby="svg-longperiod-title svg-longperiod-desc"><title id="svg-longperiod-title">震度だけでは、高い建物のゆっくりした揺れを捉えきれない</title><desc id="svg-longperiod-desc">二つの基準が同じ警報へ集まる。違いを知らせるために別々の警報音を鳴らす仕組みではない。 発表基準に合う入口、震度、長周期、または、同じ警報</desc><text x="7" y="22" font-size="16" font-weight="500" fill="#182c37">発表基準に合う入口</text><path d="M48 55V111H129M205 55V111H129" fill="none" stroke="#47606a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="7" y="50" font-size="18" font-weight="720" fill="#182c37">震度</text><text x="145" y="50" font-size="18" font-weight="720" fill="#182c37">長周期</text><text x="55" y="82" font-size="15" font-weight="500" fill="#182c37">または</text><path d="M129 111 L129 133 M133.0 126.0 L129 133 L125.0 126.0" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="70" y="142" width="78" height="28" fill="#dcece6"/><text x="74" y="163" font-size="17" font-weight="720" fill="#005d69">同じ警報</text></svg></div>
+<figcaption><b>図9</b>二つの基準が同じ警報へ集まる。違いを知らせるために別々の警報音を鳴らす仕組みではない。 <a href="#src-4" aria-label="出典4">[4]</a> <a href="#src-5" aria-label="出典5">[5]</a></figcaption></figure>
+<div class="end">
+<p data-edit-id="longperiod-end">2011年の東北地方太平洋沖地震の記録を使って、気象庁が新基準で再計算すると、大阪府南部は震度の条件でなく長周期の条件で対象になりました。これは当時その基準で警報が出たという記録ではありません。</p>
+<div class="refs">根拠 <a href="#src-5" aria-label="出典5">[5]</a></div>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#threshold">← 前へ</a> <a href="#contents">目次</a> <a href="#record">次へ →</a></nav>
 </section>
 <section id="record" data-slide-id="record">
-<div class="running"><span>応用・実例</span><span>4 / 7</span></div>
-<h2 data-edit-id="record-title">能登の記録では、検知から最初の警報まで6秒</h2>
-<p data-edit-id="record-intro">2024年1月1日、気象庁が公表した能登の緊急地震速報の記録を読みます。</p>
-<figure id="record-diagram">
-<div class="record diagram">
-<div><strong>地震波を検知</strong><time datetime="2024-01-01T16:10:10+09:00">16時10分10.0秒</time></div>
-<div><strong>最初の警報を発表</strong><time datetime="2024-01-01T16:10:16+09:00">16時10分16.0秒</time></div>
+<header class="running"><span>03　能登の実記録を読む</span><span>10 / 23</span></header>
+<h2 data-edit-id="record-title">能登の記録にある「6秒」は、何から何まで？</h2>
+<div class="lead">
+<p data-edit-id="record-lead">2024年1月1日の能登の発表表では、地震波を検知したのは16時10分10.0秒、最初の警報の提供は16時10分16.0秒です。二つの欄を同じ時計で引くと、6.0秒になります。</p>
 </div>
-<figcaption>図4　気象庁の発表記録から抜粋。時刻はJST。根拠 <a href="#src-3">[3]</a></figcaption>
-</figure>
-<p data-edit-id="record-reason">時刻の差は6.0秒です。引き算の始めは「地震の発生」ではなく「地震波の検知」、終わりは「受信」ではなく「警報の発表」です。</p>
-<details class="supplement" id="record-note">
-<summary>補足：原典の表で照合する行</summary>
-<p data-edit-id="record-supplement">原典は「緊急地震速報の詳細」の「地震波 検知時刻」と「1」の行を読みます。後続の警報もありますが、ここでは最初の警報だけを比べています。</p>
-</details>
-<nav class="pager" aria-label="ページ移動"><a href="#race">← 前：到着順</a><a href="#contents">目次</a><a href="#practice">次：6秒の意味 →</a></nav>
+<figure id="fig-record"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図10。拡大時は横に移動できます"><svg viewBox="0 0 275 148" role="img" aria-labelledby="svg-record-title svg-record-desc"><title id="svg-record-title">能登の記録にある「6秒」は、何から何まで？</title><desc id="svg-record-desc">気象庁の表の「地震波 検知時刻」と「1」の行。時刻は日本標準時。 16時10分（日本標準時）、検知、発表、10.0秒、16.0秒、差は、6.0、秒</desc><text x="9" y="26" font-size="16" font-weight="500" fill="#182c37">16時10分（日本標準時）</text><rect x="30" y="58" width="192" height="12" fill="#dcece6"/><path d="M30 65L222 65" fill="none" stroke="#005d69" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="65" r="6" fill="#005d69"/><circle cx="222" cy="65" r="6" fill="#005d69"/><text x="10" y="51" font-size="16" font-weight="500" fill="#182c37">検知</text><text x="198" y="51" font-size="16" font-weight="720" fill="#182c37">発表</text><text x="9" y="96" font-size="16" font-weight="500" fill="#182c37">10.0秒</text><text x="197" y="96" font-size="16" font-weight="720" fill="#182c37">16.0秒</text><text x="78" y="135" font-size="20" font-weight="720" fill="#005d69">差は 6.0 秒</text></svg></div>
+<figcaption><b>図10</b>気象庁の表の「地震波 検知時刻」と「1」の行。時刻は日本標準時。 <a href="#src-6" aria-label="出典6">[6]</a></figcaption></figure>
+<div class="end">
+<h3 data-edit-id="record-sub">この6秒が測っていないこと</h3>
+<p data-edit-id="record-end">この6秒が示すのは検知から最初の警報まで。受信端末に届いた時刻も、そこで強く揺れた時刻もこの引き算には入っていません。</p>
+<div class="refs">根拠 <a href="#src-6" aria-label="出典6">[6]</a></div>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#longperiod">← 前へ</a> <a href="#contents">目次</a> <a href="#updates">次へ →</a></nav>
+</section>
+<section id="updates" data-slide-id="updates">
+<header class="running"><span>03　能登の実記録を読む</span><span>11 / 23</span></header>
+<h2 data-edit-id="updates-title">同じ表の続報では、能登の揺れの見積もりが変わった</h2>
+<div class="lead">
+<p data-edit-id="updates-lead">能登の記録では、警報は予報の第1・20・30報の時点で発表されました。「20」は20回目の警報という意味ではありません。表の注記と石川県能登の予想震度を組にして読みます。</p>
+</div>
+<figure id="fig-updates"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図11。拡大時は横に移動できます"><svg viewBox="0 0 275 181" role="img" aria-labelledby="svg-updates-title svg-updates-desc"><title id="svg-updates-title">同じ表の続報では、能登の揺れの見積もりが変わった</title><desc id="svg-updates-desc">震度は石川県能登に対する各報の予測。数字は観測震度の時間変化ではない。 同じ「石川県能登」の予測、第1報、5弱〜5強、6弱〜7、第20報、6強〜7程度、第30報</desc><text x="7" y="21" font-size="16" font-weight="500" fill="#182c37">同じ「石川県能登」の予測</text><path d="M14 144L87 144" fill="none" stroke="#47606a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M87 144L87 107" fill="none" stroke="#47606a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M87 107L159 107" fill="none" stroke="#47606a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M159 107L159 72" fill="none" stroke="#47606a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M159 72L253 72" fill="none" stroke="#005d69" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="11" y="166" font-size="15" font-weight="500" fill="#182c37">第1報</text><text x="10" y="131" font-size="15" font-weight="500" fill="#182c37">5弱〜5強</text><text x="82" y="93" font-size="15" font-weight="500" fill="#182c37">6弱〜7</text><text x="94" y="131" font-size="15" font-weight="500" fill="#182c37">第20報</text><text x="165" y="57" font-size="15" font-weight="720" fill="#005d69">6強〜7程度</text><text x="179" y="94" font-size="15" font-weight="500" fill="#182c37">第30報</text></svg></div>
+<figcaption><b>図11</b>震度は石川県能登に対する各報の予測。数字は観測震度の時間変化ではない。 <a href="#src-6" aria-label="出典6">[6]</a></figcaption></figure>
+<div class="end">
+<p data-edit-id="updates-end">第1報の「5弱から5強程度」が、第20報で「6弱から7程度」、第30報で「6強から7程度」に変わります。これは同じ地点が各時刻にこの順で揺れた、という観測記録ではありません。</p>
+<div class="refs">根拠 <a href="#src-6" aria-label="出典6">[6]</a></div>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#record">← 前へ</a> <a href="#contents">目次</a> <a href="#practice">次へ →</a></nav>
 </section>
 <section id="practice" data-slide-id="practice">
-<div class="running"><span>応用・確認問題</span><span>5 / 7</span></div>
-<h2 data-edit-id="practice-title">警報で身を守る時間も6秒だった？</h2>
-<p data-edit-id="practice-question">「最初の警報まで6秒だったから、どの場所でも6秒の余裕があった」。この説明のどこが違うでしょうか。</p>
-<figure id="practice-diagram">
-<ol class="along diagram" aria-label="比べる時刻の組">
-<li><span class="num" aria-hidden="true">A</span><span><b>実際の記録</b><br>地震波を検知 → 警報を発表</span></li>
-<li><span class="num" aria-hidden="true">B</span><span><b>その場所で知りたいこと</b><br>速報を受信 → 強い揺れが到達</span></li>
-</ol>
-<figcaption>図5　AとBでは、時間を測り始める点も終える点も異なります。根拠 <a href="#src-2">[2]</a> <a href="#src-3">[3]</a></figcaption>
-</figure>
-<h3 data-edit-id="practice-answer-title">答え：6秒は、受信した人の余裕時間ではない</h3>
-<p data-edit-id="practice-answer">6秒はAの時間です。Bを求めるには、その場所で速報を受け取った時刻と、強い揺れが着いた時刻が必要です。揺れの方が先なら、警報を受けてからの余裕はありません。</p>
-<nav class="pager" aria-label="ページ移動"><a href="#record">← 前：発表記録</a><a href="#contents">目次</a><a href="#methods">次：別の予測方法 →</a></nav>
+<header class="running"><span>03　能登の実記録を読む</span><span>12 / 23</span></header>
+<h2 data-edit-id="practice-title">時刻を引く前に、記録にないものを探す</h2>
+<div class="lead">
+<p data-edit-id="practice-lead">問：この表から「ある家庭には6秒あった」と結論づけられるでしょうか。まず、誰がどこで計った時刻なのかを、二本のものさしに分けます。</p>
+</div>
+<figure id="fig-practice"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図12。拡大時は横に移動できます"><svg viewBox="0 0 275 121" role="img" aria-labelledby="svg-practice-title svg-practice-desc"><title id="svg-practice-title">時刻を引く前に、記録にないものを探す</title><desc id="svg-practice-desc">上段は原表にある二つの時刻。下段は家庭での判定に必要な二つの時刻で、原表では不明。 記録がある区間、検知、→、発表、6.0秒、この表にない区間、家庭で受信、→、そこで揺れ</desc><text x="8" y="24" font-size="15" font-weight="500" fill="#182c37">記録がある区間</text><path d="M18 34 L35 51 M32.9 43.2 L35 51 L27.2 48.9" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="44" y="55" font-size="17" font-weight="720" fill="#182c37">検知 → 発表　6.0秒</text><text x="8" y="80" font-size="15" font-weight="500" fill="#182c37">この表にない区間</text><path d="M18 90 L35 107 M32.9 99.2 L35 107 L27.2 104.9" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="44" y="111" font-size="17" font-weight="720" fill="#005d69">家庭で受信 → そこで揺れ</text></svg></div>
+<figcaption><b>図12</b>上段は原表にある二つの時刻。下段は家庭での判定に必要な二つの時刻で、原表では不明。 <a href="#src-3" aria-label="出典3">[3]</a> <a href="#src-6" aria-label="出典6">[6]</a></figcaption></figure>
+<div class="end">
+<h3 data-edit-id="practice-sub">答えと理由</h3>
+<p data-edit-id="practice-end">答えは「この表だけでは決められない」です。家庭の受信時刻と、同じ場所での強い揺れの到達時刻が必要です。原表の到達時間図にも計算の基準があり、個々の端末の受信ログではありません。</p>
+<div class="refs">根拠 <a href="#src-6" aria-label="出典6">[6]</a></div>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#updates">← 前へ</a> <a href="#contents">目次</a> <a href="#methods">次へ →</a></nav>
 </section>
 <section id="methods" data-slide-id="methods">
-<div class="running"><span>発展</span><span>6 / 7</span></div>
-<h2 data-edit-id="methods-title">近くで観測した揺れからも予測できる</h2>
-<p data-edit-id="methods-intro">地震が広い範囲で起きると、震源の位置や地震の規模だけでは、各地の揺れをすぐ正確に見積もるのが難しくなります。</p>
-<figure id="method-diagram">
-<div class="compare diagram">
-<div><strong>地震の位置・規模を使う</strong><span>震源や規模を推定 → 各地の揺れを予測</span></div>
-<div><strong>近くで測った揺れを使う</strong><span>周辺の地震計で揺れを観測 → その地点の揺れを予測</span></div>
+<header class="running"><span>04　予測が難しくなるとき</span><span>13 / 23</span></header>
+<h2 data-edit-id="methods-title">近くの揺れから予測する方法もある</h2>
+<div class="lead">
+<p data-edit-id="methods-lead">震源と規模から広がりを見積もるほかに、周囲の地震計で測った揺れを直接使う「PLUM法（プラム法）」があります。「すぐ近くが強く揺れているなら、こちらも同程度に揺れる」と考える方法です。</p>
 </div>
-<figcaption>図6　同じ「揺れの予測」でも、手がかりが異なります。根拠 <a href="#src-1">[1]</a></figcaption>
-</figure>
-<p data-edit-id="methods-tradeoff">後者をPLUM法といいます。近くまで強い揺れが来てから観測するため、速報から到着までの時間は短くなります。一方で、地震を起こした範囲が広い場合でも、揺れの強さを予測する手がかりになります。</p>
-<div class="answer">
-<p data-edit-id="methods-summary">覚えておくこと：検知が先、速報はその後。強い揺れより早く届くかは場所によります。</p>
+<figure id="fig-methods"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図13。拡大時は横に移動できます"><svg viewBox="0 0 275 121" role="img" aria-labelledby="svg-methods-title svg-methods-desc"><title id="svg-methods-title">近くの揺れから予測する方法もある</title><desc id="svg-methods-desc">予測に入れる材料の違い。PLUM法の経路には震源と規模の推定を挟まない。 震源を推定する方法、位置・規模、→、各地の予測、PLUM法、近くの揺れ、→、地点の予測</desc><text x="8" y="24" font-size="15" font-weight="500" fill="#182c37">震源を推定する方法</text><path d="M18 34 L35 51 M32.9 43.2 L35 51 L27.2 48.9" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="44" y="55" font-size="17" font-weight="720" fill="#182c37">位置・規模 → 各地の予測</text><text x="8" y="80" font-size="15" font-weight="500" fill="#182c37">PLUM法</text><path d="M18 90 L35 107 M32.9 99.2 L35 107 L27.2 104.9" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="44" y="111" font-size="17" font-weight="720" fill="#005d69">近くの揺れ → 地点の予測</text></svg></div>
+<figcaption><b>図13</b>予測に入れる材料の違い。PLUM法の経路には震源と規模の推定を挟まない。 <a href="#src-1" aria-label="出典1">[1]</a></figcaption></figure>
+<div class="end">
+<p data-edit-id="methods-end">破壊が広く進む大地震では、最初にわかった一つの位置と規模だけでは揺れを捉えにくくなります。PLUM法はその場合にも役立つ反面、近くの強い揺れを待つので、予測後に残る時間は短くなります。</p>
+<div class="refs">根拠 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-3" aria-label="出典3">[3]</a></div>
 </div>
-<nav class="pager" aria-label="ページ移動"><a href="#practice">← 前：確認問題</a><a href="#contents">目次</a><a href="#sources">次：語句と原典 →</a></nav>
+<nav class="pager" aria-label="ページ移動"><a href="#practice">← 前へ</a> <a href="#contents">目次</a> <a href="#deep">次へ →</a></nav>
+</section>
+<section id="deep" data-slide-id="deep">
+<header class="running"><span>04　予測が難しくなるとき</span><span>14 / 23</span></header>
+<h2 data-edit-id="deep-title">震央に近い順に強く揺れるとは限らない</h2>
+<div class="lead">
+<p data-edit-id="deep-lead">地下深くで起きた地震では、沈み込んだ岩盤の板（プレート）に沿って波が弱まりにくいことがあります。震央の真上より、離れた太平洋側の地点が強く揺れる場合があります。</p>
+</div>
+<figure id="fig-deep"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図14。拡大時は横に移動できます"><svg viewBox="0 0 275 190" role="img" aria-labelledby="svg-deep-title svg-deep-desc"><title id="svg-deep-title">震央に近い順に強く揺れるとは限らない</title><desc id="svg-deep-desc">縦の近道と、波が伝わりやすい斜めの経路を区別した断面の模式図。すべての深い地震に当てはまる形ではない。 震央付近、離れた地点、深い震源、プレートに沿う波</desc><rect x="5" y="59" width="250" height="106" fill="#e5e6d9"/><path d="M5 58L255 58" fill="none" stroke="#47606a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 58v-17.6h11.0v17.6m-8.25 -12.100000000000001h5.5m-5.5 4.4h5.5" fill="none" stroke="#47606a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M202 58v-22.4h14.0v22.4m-10.5 -15.399999999999999h7.0m-7.0 5.6h7.0" fill="none" stroke="#47606a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="9" y="23" font-size="16" font-weight="500" fill="#182c37">震央付近</text><text x="159" y="23" font-size="16" font-weight="720" fill="#182c37">離れた地点</text><path d="M28 146Q135 127 226 63" fill="none" stroke="#005d69" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M59 137v-9m0-6v-8m0-6v-8m0-6v-8" fill="none" stroke="#47606a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="59" cy="139" r="7" fill="#182c37"/><text x="7" y="179" font-size="15" font-weight="720" fill="#182c37">深い震源</text><text x="90" y="154" font-size="15" font-weight="720" fill="#182c37">プレートに沿う波</text></svg></div>
+<figcaption><b>図14</b>縦の近道と、波が伝わりやすい斜めの経路を区別した断面の模式図。すべての深い地震に当てはまる形ではない。 <a href="#src-2" aria-label="出典2">[2]</a> <a href="#src-3" aria-label="出典3">[3]</a></figcaption></figure>
+<div class="end">
+<p data-edit-id="deep-end">気象庁は2007年7月16日の京都府沖の地震（深さ374 km、M6.7）を「異常震域」の実例に挙げています。弱まり方が経路によって違うため、単純な距離だけで強さを決められない例です。</p>
+<div class="refs">根拠 <a href="#src-2" aria-label="出典2">[2]</a></div>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#methods">← 前へ</a> <a href="#contents">目次</a> <a href="#rupture">次へ →</a></nav>
+</section>
+<section id="rupture" data-slide-id="rupture">
+<header class="running"><span>04　予測が難しくなるとき</span><span>15 / 23</span></header>
+<h2 data-edit-id="rupture-title">計算が速くても、まだ起きていない破壊は観測できない</h2>
+<div class="lead">
+<p data-edit-id="rupture-lead">大きな地震では、断層のずれが時間をかけて広がります。速報を出す時点で破壊が続いていれば、記録にあるのはその途中までです。初めの規模の推定と後の推定が異なる理由の一つです。</p>
+</div>
+<figure id="fig-rupture"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図15。拡大時は横に移動できます"><svg viewBox="0 0 275 165" role="img" aria-labelledby="svg-rupture-title svg-rupture-desc"><title id="svg-rupture-title">計算が速くても、まだ起きていない破壊は観測できない</title><desc id="svg-rupture-desc">時点1と時点2は同じ断層の模式図。太線が、その時点までにずれた部分。秒数や規模の数値を表したものではない。 時点1、ずれ始めたところ、時点2、破壊が広がった、薄い線：まだずれていない部分</desc><text x="7" y="22" font-size="16" font-weight="500" fill="#182c37">時点1　ずれ始めたところ</text><path d="M12 47L235 47" fill="none" stroke="#adb9b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 47L64 47" fill="none" stroke="#005d69" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="47" r="5" fill="#182c37"/><text x="7" y="88" font-size="16" font-weight="720" fill="#182c37">時点2　破壊が広がった</text><path d="M12 113L235 113" fill="none" stroke="#adb9b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 113L185 113" fill="none" stroke="#005d69" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="113" r="5" fill="#182c37"/><text x="7" y="150" font-size="15" font-weight="500" fill="#182c37">薄い線：まだずれていない部分</text></svg></div>
+<figcaption><b>図15</b>時点1と時点2は同じ断層の模式図。太線が、その時点までにずれた部分。秒数や規模の数値を表したものではない。 <a href="#src-2" aria-label="出典2">[2]</a> <a href="#src-3" aria-label="出典3">[3]</a> <a href="#src-10" aria-label="出典10">[10]</a></figcaption></figure>
+<div class="end">
+<p data-edit-id="rupture-end">Minsonらは通信・計算の遅れをゼロと置いたモデルでも、弱い揺れを通知の基準にする場合より、強い揺れを基準にする場合のほうが平均して残る時間が短くなると報告しました。この計算は、どの端末にも何秒届くかを測ったものではありません。</p>
+<div class="refs">根拠 <a href="#src-10" aria-label="出典10">[10]</a></div>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#deep">← 前へ</a> <a href="#contents">目次</a> <a href="#delivery">次へ →</a></nav>
+</section>
+<section id="delivery" data-slide-id="delivery">
+<header class="running"><span>05　別の国の記録で確かめる</span><span>16 / 23</span></header>
+<h2 data-edit-id="delivery-title">警報システムの発信と、端末の受信は別の出来事</h2>
+<div class="lead">
+<p data-edit-id="delivery-lead">米国西海岸のShakeAlertでは、米国地質調査所（USGS）が地震情報を出し、提携先が端末や設備へ通知します。情報が出た段階で、すべての受け手がすでに知ったわけではありません。</p>
+</div>
+<figure id="fig-delivery"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図16。拡大時は横に移動できます"><svg viewBox="0 0 275 139" role="img" aria-labelledby="svg-delivery-title svg-delivery-desc"><title id="svg-delivery-title">警報システムの発信と、端末の受信は別の出来事</title><desc id="svg-delivery-desc">同じ発信から複数の受け手へ分かれる。米国の配信経路を模式化したもので、日本の発表基準を示さない。 USGSが情報を発信、アプリ等で通知、設備を自動制御、各経路の終点で結果を確かめる</desc><rect x="10" y="3" width="180" height="28" fill="#dcece6"/><text x="14" y="24" font-size="17" font-weight="720" fill="#005d69">USGSが情報を発信</text><path d="M125 33V50H55V69M125 50H198V69" fill="none" stroke="#47606a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 61 L55 71 M59.0 64.0 L55 71 L51.0 64.0" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M198 61 L198 71 M202.0 64.0 L198 71 L194.0 64.0" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="7" y="95" font-size="16" font-weight="720" fill="#182c37">アプリ等で通知</text><text x="145" y="95" font-size="16" font-weight="720" fill="#182c37">設備を自動制御</text><text x="8" y="127" font-size="15" font-weight="500" fill="#182c37">各経路の終点で結果を確かめる</text></svg></div>
+<figcaption><b>図16</b>同じ発信から複数の受け手へ分かれる。米国の配信経路を模式化したもので、日本の発表基準を示さない。 <a href="#src-7" aria-label="出典7">[7]</a></figcaption></figure>
+<div class="end">
+<p data-edit-id="delivery-end">スマートフォンへの通知と、設備を自動で動かす通知では終点が異なります。比較したいのが配信の速さなら、「発信」「最初の1台への到着」「全端末への到着」を混ぜないことです。</p>
+<div class="refs">根拠 <a href="#src-7" aria-label="出典7">[7]</a> <a href="#src-9" aria-label="出典9">[9]</a></div>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#rupture">← 前へ</a> <a href="#contents">目次</a> <a href="#california">次へ →</a></nav>
+</section>
+<section id="california" data-slide-id="california">
+<header class="running"><span>05　別の国の記録で確かめる</span><span>17 / 23</span></header>
+<h2 data-edit-id="california-title">米国の実例では、0.7秒と15.8秒は同時に正しい</h2>
+<div class="lead">
+<p data-edit-id="california-lead">2024年12月5日、カリフォルニア州メンドシノ岬沖でM7.0の地震が起きました。州の資料には、最初の情報発信は発生から15.1秒、MyShakeアプリの最初の1台への到着は発生から15.8秒とあります。</p>
+</div>
+<figure id="fig-california"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図17。拡大時は横に移動できます"><svg viewBox="0 0 275 183" role="img" aria-labelledby="svg-california-title svg-california-desc"><title id="svg-california-title">米国の実例では、0.7秒と15.8秒は同時に正しい</title><desc id="svg-california-desc">横軸は地震発生からの秒数に比例。右端の太い区間だけを見ると、発信から最初の端末まで15.8 − 15.1 = 0.7秒。 地震発生からの経過時間、最初の発信、15.1秒、発生、0秒、最初の受信、15.8秒、発信から受信：0.7秒</desc><text x="7" y="21" font-size="16" font-weight="500" fill="#182c37">地震発生からの経過時間</text><path d="M17 84L241 84" fill="none" stroke="#47606a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M231 84L241 84" fill="none" stroke="#005d69" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="84" r="5" fill="#182c37"/><path d="M231 52L231 78" fill="none" stroke="#47606a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="231" cy="84" r="4" fill="#47606a"/><path d="M241 89L241 108" fill="none" stroke="#47606a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="241" cy="84" r="5" fill="#005d69"/><text x="82" y="45" font-size="16" font-weight="500" fill="#182c37">最初の発信 15.1秒</text><text x="9" y="114" font-size="15" font-weight="500" fill="#182c37">発生 0秒</text><text x="95" y="131" font-size="16" font-weight="720" fill="#182c37">最初の受信 15.8秒</text><rect x="30" y="148" width="197" height="28" fill="#dcece6"/><text x="34" y="169" font-size="17" font-weight="720" fill="#005d69">発信から受信：0.7秒</text></svg></div>
+<figcaption><b>図17</b>横軸は地震発生からの秒数に比例。右端の太い区間だけを見ると、発信から最初の端末まで15.8 − 15.1 = 0.7秒。 <a href="#src-9" aria-label="出典9">[9]</a></figcaption></figure>
+<div class="end">
+<h3 data-edit-id="california-sub">この記録だけで言えないこと</h3>
+<p data-edit-id="california-end">0.7秒は最初の発信から最初の1台への配信にかかった時間です。2026年に発表された解析は、沖合の震源近くに観測点が少なかったことも説明しています。両資料の数字を全国の平均や今後の保証には使えません。</p>
+<div class="refs">根拠 <a href="#src-9" aria-label="出典9">[9]</a> <a href="#src-11" aria-label="出典11">[11]</a></div>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#delivery">← 前へ</a> <a href="#contents">目次</a> <a href="#transfer">次へ →</a></nav>
+</section>
+<section id="transfer" data-slide-id="transfer">
+<header class="running"><span>05　別の国の記録で確かめる</span><span>18 / 23</span></header>
+<h2 data-edit-id="transfer-title">練習：能登の6秒と米国の15.8秒を比べてもよい？</h2>
+<div class="lead">
+<p data-edit-id="transfer-lead">「6秒のほうが短いから、日本のシステムは速い」。この結論を出す前に、二つの時計の開始点・終了点を見比べてください。</p>
+</div>
+<figure id="fig-transfer"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図18。拡大時は横に移動できます"><svg viewBox="0 0 275 172" role="img" aria-labelledby="svg-transfer-title svg-transfer-desc"><title id="svg-transfer-title">練習：能登の6秒と米国の15.8秒を比べてもよい？</title><desc id="svg-transfer-desc">線は時間に比例せず、どの出来事を結ぶかを示す。能登は検知から発表、米国は発生から最初の端末到着。 能登、6.0秒、検知、警報、米国、15.8秒、発生、最初の端末着</desc><text x="5" y="22" font-size="17" font-weight="720" fill="#182c37">能登　6.0秒</text><circle cx="76" cy="46" r="5" fill="#005d69"/><path d="M76 46L168 46" fill="none" stroke="#005d69" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="168" cy="46" r="5" fill="#005d69"/><text x="54" y="73" font-size="15" font-weight="500" fill="#182c37">検知</text><text x="140" y="73" font-size="15" font-weight="500" fill="#182c37">警報</text><text x="5" y="107" font-size="17" font-weight="720" fill="#182c37">米国　15.8秒</text><circle cx="23" cy="132" r="5" fill="#005d69"/><path d="M23 132L221 132" fill="none" stroke="#005d69" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="221" cy="132" r="5" fill="#005d69"/><text x="8" y="158" font-size="15" font-weight="500" fill="#182c37">発生</text><text x="137" y="158" font-size="15" font-weight="500" fill="#182c37">最初の端末着</text></svg></div>
+<figcaption><b>図18</b>線は時間に比例せず、どの出来事を結ぶかを示す。能登は検知から発表、米国は発生から最初の端末到着。 <a href="#src-6" aria-label="出典6">[6]</a> <a href="#src-9" aria-label="出典9">[9]</a></figcaption></figure>
+<div class="end">
+<h3 data-edit-id="transfer-sub">答えと理由</h3>
+<p data-edit-id="transfer-end">答え：この2値は速さの国際比較になりません。比較したい段階を一つに定め、同じ両端の記録を両事例で探します。仮に同じ区間が得られても、各1地震の値を国の平均とはいえません。</p>
+<div class="refs">根拠 <a href="#src-6" aria-label="出典6">[6]</a> <a href="#src-9" aria-label="出典9">[9]</a></div>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#california">← 前へ</a> <a href="#contents">目次</a> <a href="#action">次へ →</a></nav>
+</section>
+<section id="action" data-slide-id="action">
+<header class="running"><span>06　読んだことを使う</span><span>19 / 23</span></header>
+<h2 data-edit-id="action-title">揺れと警報のどちらが先でも、安全を確保する</h2>
+<div class="lead">
+<p data-edit-id="action-lead">速報を見聞きしたときは、余裕が何秒かを調べるより先に、周囲に応じて身を守ります。速報より揺れが先だったときも同じです。</p>
+</div>
+<figure id="fig-action"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図19。拡大時は横に移動できます"><svg viewBox="0 0 275 126" role="img" aria-labelledby="svg-action-title svg-action-desc"><title id="svg-action-title">揺れと警報のどちらが先でも、安全を確保する</title><desc id="svg-action-desc">二つの入口は、同じ最初の行動に集まる。図は気象庁の案内をもとにした自作図。 速報が先、揺れが先、まず身を守る</desc><text x="6" y="26" font-size="16" font-weight="720" fill="#182c37">速報が先</text><text x="146" y="26" font-size="16" font-weight="720" fill="#182c37">揺れが先</text><path d="M54 38V54H127M200 38V54H127" fill="none" stroke="#47606a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M127 54 L127 81 M131.0 74.0 L127 81 L123.0 74.0" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="42" y="89" width="112" height="28" fill="#dcece6"/><text x="46" y="110" font-size="17" font-weight="720" fill="#005d69">まず身を守る</text></svg></div>
+<figcaption><b>図19</b>二つの入口は、同じ最初の行動に集まる。図は気象庁の案内をもとにした自作図。 <a href="#src-8" aria-label="出典8">[8]</a></figcaption></figure>
+<div class="end">
+<h3 data-edit-id="action-sub">家にいる場合</h3>
+<p data-edit-id="action-end">たとえば家の中なら、頭を守り、丈夫な机の下など安全な場所へ。あわてて外に飛び出さないようにします。施設や屋外では状況が異なるので、場所ごとの具体例は気象庁の案内で確認してください。</p>
+<div class="refs">根拠 <a href="#src-8" aria-label="出典8">[8]</a></div>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#transfer">← 前へ</a> <a href="#contents">目次</a> <a href="#audit">次へ →</a></nav>
+</section>
+<section id="audit" data-slide-id="audit">
+<header class="running"><span>06　読んだことを使う</span><span>20 / 23</span></header>
+<h2 data-edit-id="audit-title">報告を見たら「どこの、何から何まで」と聞く</h2>
+<div class="lead">
+<p data-edit-id="audit-lead">速報の数字を説明するときは、発表機関なのか特定の端末なのかを先に決めます。次に始点と終点を記します。最後に、実測した値、予測や計算値、資料からはわからない値を分けます。</p>
+</div>
+<figure id="fig-audit"><details class="zoom"><summary>図の拡大を切り替える</summary></details><div class="diagram" tabindex="0" aria-label="図20。拡大時は横に移動できます"><svg viewBox="0 0 275 188" role="img" aria-labelledby="svg-audit-title svg-audit-desc"><title id="svg-audit-title">報告を見たら「どこの、何から何まで」と聞く</title><desc id="svg-audit-desc">数字、両端、結論の順に照合するための自作の読解手順。法令や警報の発表手順ではない。 どこの数字か、機関・端末・地点を特定、何から何までか、同じ時計の両端を示す、何を言えるか、観測・予測・不明を分ける</desc><path d="M15 30 L15 72 M19.0 65.0 L15 72 L11.0 65.0" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="23" r="4" fill="#47606a"/><text x="38" y="25" font-size="17" font-weight="720" fill="#182c37">どこの数字か</text><text x="38" y="48" font-size="15" font-weight="500" fill="#182c37">機関・端末・地点を特定</text><path d="M15 94 L15 136 M19.0 129.0 L15 136 L11.0 129.0" fill="none" stroke="#47606a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="87" r="6" fill="#005d69"/><rect x="34" y="68" width="129" height="28" fill="#dcece6"/><text x="38" y="89" font-size="17" font-weight="720" fill="#005d69">何から何までか</text><text x="38" y="112" font-size="15" font-weight="500" fill="#182c37">同じ時計の両端を示す</text><circle cx="15" cy="151" r="4" fill="#47606a"/><text x="38" y="153" font-size="17" font-weight="720" fill="#182c37">何を言えるか</text><text x="38" y="176" font-size="15" font-weight="500" fill="#182c37">観測・予測・不明を分ける</text></svg></div>
+<figcaption><b>図20</b>数字、両端、結論の順に照合するための自作の読解手順。法令や警報の発表手順ではない。 <a href="#src-6" aria-label="出典6">[6]</a> <a href="#src-9" aria-label="出典9">[9]</a></figcaption></figure>
+<div class="end">
+<h3 data-edit-id="audit-sub">最後に、別の数字で試す</h3>
+<p data-edit-id="audit-end">試すなら「米国の最初の端末は発生後15.8秒に受信した」から出発してください。その端末で強い揺れまで何秒あったかは、同じ地点での強い揺れの時刻がない限り答えられません。</p>
+<div class="refs">根拠 <a href="#src-9" aria-label="出典9">[9]</a></div>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#action">← 前へ</a> <a href="#contents">目次</a> <a href="#terms">次へ →</a></nav>
+</section>
+<section id="terms" data-slide-id="terms">
+<header class="running"><span>用語の手引き</span><span>21 / 23</span></header>
+<h2 data-edit-id="terms-title">語句一覧：場所・強さ・時刻を取り違えない</h2>
+<div class="lead">
+<p data-edit-id="terms-lead">本文で迷ったら、まず語が何を指すかを確かめてください。地点、地震全体、情報の時刻は、互いに置き換えられません。</p>
+</div>
+<dl><div class="indexterm"><dt>震源／震央</dt><dd>地震が始まった地下の点／その真上の地表の点。</dd></div><div class="indexterm"><dt>震源域</dt><dd>断層のうち、地震で実際にずれ動いた領域。</dd></div><div class="indexterm"><dt>地震波・P波・S波</dt><dd>地面を伝わる揺れの波。P波はS波より速く進む。</dd></div><div class="indexterm"><dt>観測・推定・予測</dt><dd>測ること、測った情報から未知の量を見積もること、これから起きる事柄を見積もること。</dd></div><div class="indexterm"><dt>M・震度</dt><dd>マグニチュードは地震自体の規模。震度は地点の揺れの強さ。</dd></div><div class="indexterm"><dt>長周期地震動階級</dt><dd>長い周期の揺れが高層ビルなどにもたらす影響の程度を示す尺度。</dd></div><div class="indexterm"><dt>PLUM法</dt><dd>周囲で観測した揺れを使い、これからの地点の揺れを予測する方法。</dd></div><div class="indexterm"><dt>猶予時間</dt><dd>何を起点にするかに注意。この本では特に、受信からその場所の強い揺れまでの時間を区別した。</dd></div><div class="indexterm"><dt>ShakeAlert／MyShake</dt><dd>米国地質調査所の早期警報システム／その情報をもとに端末へ通知するアプリの一つ。</dd></div></dl>
+<div class="refs">根拠 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-2" aria-label="出典2">[2]</a> <a href="#src-4" aria-label="出典4">[4]</a> <a href="#src-5" aria-label="出典5">[5]</a> <a href="#src-7" aria-label="出典7">[7]</a> <a href="#src-9" aria-label="出典9">[9]</a></div>
+<nav class="pager" aria-label="ページ移動"><a href="#audit">← 前へ</a> <a href="#contents">目次</a> <a href="#sources">次へ →</a></nav>
 </section>
 <section id="sources" data-slide-id="sources">
-<div class="running"><span>補足</span><span>7 / 7</span></div>
-<h2 data-edit-id="sources-title">語句一覧と出典</h2>
-<h3 data-edit-id="glossary-title">語句一覧</h3>
-<dl class="terms">
-<div><dt>震源</dt><dd>地震が始まった地下の場所。</dd></div>
-<div><dt>P波とS波</dt><dd>地中を伝わる地震波。P波はS波より速い。</dd></div>
-<div><dt>検知</dt><dd>地震計の観測から地震波をとらえること。</dd></div>
-<div><dt>PLUM法</dt><dd>周辺で観測した揺れをもとに、その地点の揺れを予測する方法。</dd></div>
-</dl>
-<h3 data-edit-id="references-title">出典</h3>
-<ol class="source-list">
-<li id="src-1"><a href="https://www.jma.go.jp/jma/kishou/know/jishin/eew/shikumi/shikumi.html">緊急地震速報のしくみ</a><small>気象庁。公表日：未確認。確認日：2026-12-30。P波とS波、情報伝達、PLUM法。</small></li>
-<li id="src-2"><a href="https://www.jma.go.jp/jma/kishou/know/jishin/eew/shikumi/tokusei.html">緊急地震速報の特性や限界、利用上の注意</a><small>気象庁。公表日：未確認。確認日：2026-12-30。伝達時間と、震源付近で間に合わない条件。</small></li>
-<li id="src-3"><a href="https://www.data.jma.go.jp/eew/data/nc/pub_hist/2024/01/20240101161010/reachtime/reachtime.html">緊急地震速報提供から主要動到達までの時間：2024年1月1日16時10分の記録</a><small>気象庁。対象日：2024-01-01。ページの公表日：未確認。確認日：2026-12-30。「緊急地震速報の詳細」の検知と1の行。</small></li>
+<header class="running"><span>原典を読む</span><span>22 / 23</span></header>
+<h2 data-edit-id="sources-title">出典：日本の仕組みと発表記録</h2>
+<div class="lead">
+<p data-edit-id="sources-lead">制度の説明には気象庁の現行案内、過去の事例には対象日の発表記録を使いました。過去の表を、今の発表基準の根拠にはしていません。</p>
+</div>
+<p class="source-scope">各資料の確認日：2026年12月30日（日本時間）。図はすべて本教材の自作です。</p>
+<ol class="bibliography">
+<li id="src-1"><b>[1] <a href="https://www.jma.go.jp/jma/kishou/know/jishin/eew/shikumi/shikumi.html">緊急地震速報のしくみ</a></b><small>気象庁。P波・S波、震源からの推定、PLUM法。観測点配置図の基準日：2026年3月12日。本文の公表日は未確認。</small></li>
+<li id="src-2"><b>[2] <a href="https://www.jma.go.jp/jma/kishou/know/svd/text/chapter_2.html">地震・津波・火山を知る</a></b><small>気象庁。第2章「地震の発生メカニズム」「震源の深い地震と異常震域」。京都府沖の事例は2007年7月16日。公表日は未確認。</small></li>
+<li id="src-3"><b>[3] <a href="https://www.jma.go.jp/jma/kishou/know/jishin/eew/shikumi/tokusei.html">緊急地震速報の特性や限界、利用上の注意</a></b><small>気象庁。解析と伝達の時間、震源近く・深い地震・大規模な破壊の限界。公表日は未確認。</small></li>
+<li id="src-4"><b>[4] <a href="https://www.jma.go.jp/jma/kishou/know/jishin/eew/shikumi/shousai.html">緊急地震速報（警報）及び（予報）について</a></b><small>気象庁。「緊急地震速報（警報）」の発表条件・内容。長周期を含む現行条件。公表日は未確認。</small></li>
+<li id="src-5"><b>[5] <a href="https://www.jma.go.jp/jma/kishou/know/jishin/eew/lpgm_start/lpgm_start.html">緊急地震速報の発表基準の変更について</a></b><small>気象庁。適用日：2023年2月1日。2011年の観測データによる大阪府南部のシミュレーション。ページ公表日は未確認。</small></li>
+<li id="src-6"><b>[6] <a href="https://www.data.jma.go.jp/eew/data/nc/pub_hist/2024/01/20240101161010/reachtime/reachtime.html">緊急地震速報提供から主要動到達までの時間</a></b><small>気象庁。2024年1月1日16時10分の発表記録。「緊急地震速報の詳細」検知時刻・第1／20／30報。公表日は未確認。</small></li>
+<li id="src-8"><b>[8] <a href="https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html">緊急地震速報を見聞きしたときは</a></b><small>気象庁。「はじめに」「家庭では」。警報と揺れ、先に来た方に応じて身の安全を図る。公表日は未確認。</small></li>
 </ol>
-<nav class="pager" aria-label="ページ移動"><a href="#methods">← 前：別の予測方法</a><a href="#contents">目次に戻る</a></nav>
+<nav class="pager" aria-label="ページ移動"><a href="#terms">← 前へ</a> <a href="#contents">目次</a> <a href="#sources-world">次へ →</a></nav>
+</section>
+<section id="sources-world" data-slide-id="sources-world">
+<header class="running"><span>原典を読む</span><span>23 / 23</span></header>
+<h2 data-edit-id="sources-world-title">出典：米国の配信記録と研究</h2>
+<div class="lead">
+<p data-edit-id="sources-world-lead">州の運用資料と研究論文は別の問いに答えます。何秒だったかは計時の区間まで、なぜ限界があるかは研究の前提まで戻ると確認できます。</p>
+</div>
+<p class="source-scope">各資料の確認日：2026年12月30日（日本時間）。図はすべて本教材の自作です。</p>
+<ol class="bibliography">
+<li id="src-7"><b>[7] <a href="https://www.usgs.gov/programs/earthquake-hazards/science/earthquake-early-warning-overview?page=1">Earthquake Early Warning – Overview</a></b><small>米国地質調査所（USGS）。How the ShakeAlert System Works：検知、発信、提携先からの通知。公表日は未確認。</small></li>
+<li id="src-9"><b>[9] <a href="https://www.caloes.ca.gov/wp-content/uploads/Earthquake-Tsunami-Volcano/Documents/Cal-OES-EEW-Presentation-for-June-25.pdf#page=7">California Earthquake Early Warning Advisory Board Meeting</a></b><small>カリフォルニア州緊急事態管理局（Cal OES）。2025年6月25日会議資料「M7.0 | EEW Latency」。2024年12月5日のMyShake初回配信。</small></li>
+<li id="src-10"><b>[10] <a href="https://www.usgs.gov/publications/limits-earthquake-early-warning-timeliness-ground-motion-estimates">The limits of earthquake early warning: Timeliness of ground motion estimates</a></b><small>Minsonほか／Science Advances。2018年、4巻、eaaq0504。USGSの著者要旨。伝達遅延ゼロの理想条件と通知を出すしきい値。</small></li>
+<li id="src-11"><b>[11] <a href="https://authors.library.caltech.edu/records/emq7h-xwh27">ShakeAlert Earthquake Early Warning System Performance During the Mw 7.0 Offshore Cape Mendocino Earthquake</a></b><small>Luxほか／Bulletin of the Seismological Society of America。2026年8月号（4月17日オンライン公開）。著者公開版の要旨。地震発生から最初の震源解推定までと沖合観測の限界。</small></li>
+</ol>
+<nav class="pager" aria-label="ページ移動"><a href="#sources">← 前へ</a> <a href="#contents">目次</a></nav>
 </section>
 </main>
 <script>
@@ -230,7 +344,7 @@ details p{margin-block:.3rem .7rem}
   const pages = [...document.querySelectorAll('main > section[data-slide-id]')];
   document.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
-        (event.target instanceof Element && event.target.closest('a, summary, button, input, textarea, select, [contenteditable]'))) return;
+        (event.target instanceof Element && event.target.closest('a, summary, .diagram, button, input, textarea, select, [contenteditable]'))) return;
     const movement = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
     if (!movement) return;
     let current = 0;
@@ -241,5 +355,4 @@ details p{margin-block:.3rem .7rem}
   });
 })();
 </script>
-</body>
-</html>
+</body></html>
