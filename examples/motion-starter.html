@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>動きを選んで使う｜HTMLSlideデザイン見本</title>
+<style>
+:root{--paper:#fbfaf5;--ink:#20312c;--soft:#ecf2ea;--accent:#175a51;--line:#bccdc2;--muted:#455a50;--ease-enter:cubic-bezier(0.22,1,0.36,1);--ease-bounce:cubic-bezier(0.34,1.56,0.64,1);--ease-weight:cubic-bezier(0.16,1,0.3,1);--t-enter:420ms;--t-tap:150ms;--radius:18px}
+*{box-sizing:border-box}
+body{margin:0;background:#e4ebe4;color:var(--ink);font:1rem/1.65 "Noto Sans CJK JP","Yu Gothic",Meiryo,system-ui,sans-serif;line-break:strict}
+main{max-width:65rem;margin:auto;padding:1rem}
+section{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--accent);margin:0 0 1rem;padding:clamp(1.1rem,4vw,2.8rem);display:flex;flex-direction:column;gap:.85rem;min-height:25rem;scroll-margin-top:.5rem}
+section:last-child{min-height:calc(100vh - 2rem)}
+section>*{min-width:0}
+p,h1,h2,h3,figure,ol,dl,ul{margin:0}
+h1,h2{line-height:1.24;font-weight:800}
+h1{font-size:clamp(2rem,4.5vw,3.3rem)}h2{font-size:clamp(1.5rem,3vw,2.3rem)}h3{font-size:1.13rem}
+p,li,dd{font-size:clamp(1rem,1.5vw,1.15rem);overflow-wrap:anywhere}
+li+li{margin-top:.3rem}
+.note,.running{font-size:.88rem;color:var(--muted)}
+.running{display:flex;justify-content:space-between;gap:.8rem;border-bottom:1px solid var(--line);padding-bottom:.6rem;font-weight:700}
+.running span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+a{color:#104f49;text-underline-offset:.2em;overflow-wrap:anywhere}
+a:focus-visible,button:focus-visible{outline:3px solid #a25407;outline-offset:4px}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.7rem;margin-top:auto;border-top:1px solid var(--line);padding-top:.65rem}
+nav a{min-height:44px;padding:.3rem}
+button{font:inherit;font-weight:700;background:var(--accent);color:white;border:1px solid #104f49;border-radius:12px;padding:.6rem .9rem;min-height:44px;cursor:pointer;transition:transform var(--t-tap) var(--ease-enter),background-color var(--t-tap) var(--ease-enter)}
+button:active{transform:scale(.97);background:#104f49}
+@media(hover:hover) and (pointer:fine){button:hover{transform:scale(1.02);background:#104f49}}
+button:disabled{opacity:.75;cursor:default;transform:none}
+[hidden]{display:none!important}
+.controls{display:none;gap:.65rem;flex-wrap:wrap;align-items:center}
+.js .controls:not([hidden]){display:flex}
+.decorative-preview:empty{display:none}
+.controls p{font-size:.9rem}
+.switch{position:relative;display:inline-flex;align-items:center;gap:.6rem}
+.track{display:inline-block;width:2.6rem;height:1.3rem;background:#a3b4a9;border-radius:1rem;padding:2px;flex:none}
+.thumb{display:block;width:1rem;height:1rem;background:white;border-radius:50%;transform:translateX(0);transition:transform 320ms var(--ease-bounce)}
+.switch[aria-pressed=true] .track{background:#d9bb72}
+.switch[aria-pressed=true] .thumb{transform:translateX(1.3rem)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.grid>div{min-width:0;background:var(--soft);padding:.8rem;border-left:3px solid var(--accent)}
+.grid.stacked{grid-template-columns:minmax(0,1fr)}
+#compare-grid>div{max-width:20rem}
+.metric{font:700 clamp(1.2rem,2.5vw,1.8rem)/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}
+.roll-preview{display:block;font:700 clamp(1.2rem,3vw,2.1rem)/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}
+.digit-window{display:inline-block;vertical-align:bottom;width:1ch;height:1.3em;overflow:hidden}
+.digit-stack{display:block;transform:translateY(-50%)}
+.digit-stack span{display:block;width:1ch;height:1.3em;line-height:1.3em;text-align:center}
+.fixed-digit{display:inline-block;width:1ch;text-align:center}
+.motion-word{display:inline-block;white-space:pre;line-height:1.45}
+.decorative-preview{color:var(--accent);font-size:clamp(1.2rem,2.5vw,1.65rem);font-weight:700;overflow-wrap:anywhere}
+.glass-stage{background:linear-gradient(120deg,#cee3d4,#f5e5bd);padding:1rem;border:1px solid var(--line)}
+.glass{background:#f2f5f0;color:#20312c;border:1px solid #b7c8bc;border-radius:var(--radius);box-shadow:0 8px 24px rgb(0 0 0 / .09);padding:1rem;position:relative}
+@supports (backdrop-filter: blur(12px)){.glass{background:rgb(242 245 240 / .92);backdrop-filter:blur(12px) saturate(150%)}}
+.glass::before{content:"";position:absolute;inset:1px;border-radius:inherit;border-top:1px solid rgba(255,255,255,.8);pointer-events:none}
+dl>div{border-bottom:1px solid var(--line);padding:.35rem 0}
+dt{font-weight:700;color:var(--accent)}dd{margin:0;font-size:.98rem}
+.sources{padding-left:1.3rem}
+.sources li{font-size:.89rem}
+[data-reduce=true] *,[data-reduce=true] *::before,[data-reduce=true] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:42rem){main{padding:.6rem}section{min-height:0;gap:.65rem}.grid{gap:.55rem}.glass-stage{padding:.6rem}.glass{padding:.75rem}}
+@media(forced-colors:active){.glass{background:Canvas;color:CanvasText;backdrop-filter:none;box-shadow:none}}
+@page{size:A4 landscape;margin:10mm}
+@media print{*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}body{background:white}main{padding:0;max-width:none}section{min-height:175mm;break-after:page;break-inside:avoid;margin:0;padding:8mm;gap:3mm}section:last-child{min-height:175mm;break-after:auto}.controls,nav,.decorative-preview,.roll-preview{display:none!important}.glass,.glass-stage{background:white;color:#20312c;backdrop-filter:none;box-shadow:none}.glass::before{display:none}h1{font-size:28pt}h2{font-size:20pt}p,li,dd{font-size:12pt}.note,.running,.sources li{font-size:9pt}}
+</style>
+</head>
+<body>
+<main>
+<section id="cover" data-slide-id="cover">
+<div class="running"><span>HTMLSlide デザイン見本</span><span>1 / 6</span></div>
+<h1 data-edit-id="cover-title">動きを選んで使う</h1>
+<p data-edit-id="cover-body">数字、配置、操作の変化を伝えるときだけ動かします。本文と確定値はいつでも読めるように残します。</p>
+<ol>
+<li><a href="#numbers">第1章　数字のロールとイージング</a></li>
+<li><a href="#layout">第2章　配置と操作フィードバック</a></li>
+<li><a href="#texture">第3章　面の質感と文字の出現</a></li>
+<li><a href="#summary">まとめ・語句一覧</a></li>
+<li><a href="#sources">出典</a></li>
+</ol>
+<div class="controls" hidden id="motion-controls">
+<button id="motion-toggle" class="switch" type="button" aria-pressed="false">動きを控える<span class="track" aria-hidden="true"><span class="thumb"></span></span></button>
+<p id="motion-status" role="status"></p>
+</div>
+<p class="note">動きは操作で開始し、端末の低モーション設定を優先します。サンプルの数値・内容は架空です。</p>
+<nav aria-label="ページ移動"><a href="#numbers">次へ</a></nav>
+</section>
+<section id="numbers" data-slide-id="numbers">
+<div class="running"><span>第1章　数字のロールとイージング</span><span>2 / 6</span></div>
+<h2 data-edit-id="numbers-title">値が変わる桁だけを動かす</h2>
+<p data-edit-id="numbers-body">符号・単位・小数点・区切り記号を残し、確定した前後の値を先に表示します。下の金額は架空の作例です。</p>
+<div class="grid">
+<div><h3>変更前</h3><div class="metric">
+<p data-edit-id="metric-before">−$1,250.50</p>
+</div></div>
+<div><h3>変更後</h3><div class="metric">
+<p data-edit-id="metric-after">+$2,450.60</p>
+</div></div>
+</div>
+<div class="controls" hidden id="number-controls"><button id="roll" type="button">数字の動きを見る</button><p id="number-status" role="status"></p></div>
+<div id="roll-preview" class="roll-preview decorative-preview" aria-hidden="true" hidden></div>
+<p class="note">イージング（速度変化）は420msの減速曲線を使用。確定値は演出と別に保持します。[1][2][3]</p>
+<nav aria-label="ページ移動"><a href="#cover">前へ・目次</a><a href="#layout">次へ</a></nav>
+</section>
+<section id="layout" data-slide-id="layout">
+<div class="running"><span>第2章　配置と操作フィードバック</span><span>3 / 6</span></div>
+<h2 data-edit-id="layout-title">配置を切り替えても、内容と順序を保つ</h2>
+<p data-edit-id="layout-body">組み替えの前後の位置を測り、必要な要素だけ短く移動します。比較する内容は同じです。[2]</p>
+<div id="compare-grid" class="grid">
+<div><h3>案A（架空）</h3>
+<p data-edit-id="case-a">手元の資料を読む。</p>
+</div>
+<div><h3>案B（架空）</h3>
+<p data-edit-id="case-b">公式の資料を探す。</p>
+</div>
+</div>
+<div class="controls" id="layout-controls" hidden><button id="layout-toggle" type="button" aria-pressed="false">縦並びにする</button><p id="layout-status" role="status"></p></div>
+<div class="controls" id="copy-controls" hidden>
+<button id="copy" type="button">案Aの文をコピー</button><p id="copy-status" role="status"></p>
+</div>
+<p class="note">コピーは実際の処理に成功した場合だけ成功を通知します。許可されない場合は文章を選んで手動でコピーできます。[4][5]</p>
+<nav aria-label="ページ移動"><a href="#numbers">前へ</a><a href="#cover">目次</a><a href="#texture">次へ</a></nav>
+</section>
+<section id="texture" data-slide-id="texture">
+<div class="running"><span>第3章　面の質感と文字の出現</span><span>4 / 6</span></div>
+<h2 data-edit-id="texture-title">読みやすい面の上に、必要な効果だけ</h2>
+<div class="glass-stage">
+<div class="glass">
+<h3>補助面の見本</h3>
+<p data-edit-id="glass-body">効果が使えないブラウザーでも、読みやすい背景と文字を維持します。</p>
+</div>
+</div>
+<h3>元の見出しを保つ</h3>
+<div class="metric">
+<p data-edit-id="text-example">が・学ぶ・👩‍💻</p>
+</div>
+<div class="controls" id="text-controls" hidden><button id="text-play" type="button">文字の動きを見る</button><p id="text-status" role="status"></p></div>
+<div id="text-preview" class="decorative-preview" aria-hidden="true" hidden></div>
+<p class="note">文字は見た目の単位で分ける方法を使い、元の文章は変えません。ガラス風の面はCSSの対応状況で単色の面に戻ります。[6][7]</p>
+<nav aria-label="ページ移動"><a href="#layout">前へ</a><a href="#cover">目次</a><a href="#summary">次へ</a></nav>
+</section>
+<section id="summary" data-slide-id="summary">
+<div class="running"><span>まとめ・語句一覧</span><span>5 / 6</span></div>
+<h2 data-edit-id="summary-title">同じ内容を、動かさずにも読む</h2>
+<p data-edit-id="summary-body">目次から各章へ進み、効果の有無を切り替えて比べてください。見た目の好みより、正しい情報と操作結果が先です。</p>
+<dl>
+<div><dt>イージング</dt><dd>動き始めから終わりまでの進み方。</dd></div>
+<div><dt>文字単位（書記素）</dt><dd>結合文字や絵文字などを含め、見た目の一文字として扱うまとまり。</dd></div>
+<div><dt>低モーション</dt><dd>不要な動きの表示を抑える設定。</dd></div>
+<div><dt>ガラス効果</dt><dd>背景のぼかしと透過を組み合わせる表示。</dd></div>
+</dl>
+<nav aria-label="ページ移動"><a href="#texture">前へ</a><a href="#cover">目次</a><a href="#sources">次へ</a></nav>
+</section>
+<section id="sources" data-slide-id="sources">
+<div class="running"><span>出典</span><span>6 / 6</span></div>
+<h2 data-edit-id="sources-title">出典</h2>
+<p class="note">すべて2026年12月30日確認。公表日が分からない場合は未確認。</p>
+<ol class="sources">
+<li>[1] <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier">cubic-bezier() CSS function</a> — MDN Web Docs、公表日：未確認。</li>
+<li>[2] <a href="https://web.dev/articles/animations-guide">How to create high-performance CSS animations</a> — web.dev、2020-10-06最終更新。</li>
+<li>[3] <a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-hidden">ARIA: aria-hidden attribute</a>／<a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions">Animation from Interactions</a> — MDN Web Docs（公表日：未確認）、W3C WAI（2025-09-16更新）。</li>
+<li>[4] <a href="https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText">Clipboard: writeText() method</a> — MDN Web Docs、公表日：未確認。</li>
+<li>[5] <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/hover">hover CSS media feature</a>／<a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role">ARIA: status role</a> — MDN Web Docs、公表日：未確認。</li>
+<li>[6] <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter">backdrop-filter CSS property</a> — MDN Web Docs、公表日：未確認。</li>
+<li>[7] <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter">Intl.Segmenter</a> — MDN Web Docs、公表日：未確認。</li>
+</ol>
+<p class="note">この見本の曲線と秒数は設計上の候補です。特定のUIライブラリを再現したものではなく、性能・印象の改善値は測定していません。</p>
+<nav aria-label="ページ移動"><a href="#summary">前へ</a><a href="#cover">目次へ</a></nav>
+</section>
+</main>
+<script>
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const source=id=>document.querySelector('[data-edit-id="'+id+'"]').textContent.trim();
+  const root=document.documentElement;
+  const media=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const easeEnter='cubic-bezier(0.22, 1, 0.36, 1)';
+  const easeWeight='cubic-bezier(0.16, 1, 0.3, 1)';
+  const running=new Set();
+  let manual=false, copying=false;
+  function reduce(){return manual||media.matches}
+  function cancelAll(){
+    for(const animation of running){try{animation.cancel()}catch(_){}}
+    running.clear();
+  }
+  function animate(node,keyframes,options){
+    if(reduce()||typeof node.animate!=='function')return;
+    try{
+      const a=node.animate(keyframes,options);
+      running.add(a);
+      a.finished.then(()=>running.delete(a),()=>running.delete(a));
+    }catch(_){/* 静的な完了状態のまま表示する。 */}
+  }
+  function setup(){
+    root.dataset.reduce=String(reduce());
+    $('motion-toggle').setAttribute('aria-pressed',String(manual));
+    $('motion-status').textContent=reduce()?'動きなし（端末または手動の設定）':'動きあり（操作したときだけ）';
+    if(reduce())cancelAll();
+  }
+  root.classList.add('js');
+  for(const id of ['motion-controls','number-controls','layout-controls','copy-controls','text-controls'])$(id).hidden=false;
+  $('motion-toggle').addEventListener('click',()=>{manual=!manual;setup()});
+  if(typeof media.addEventListener==='function')media.addEventListener('change',setup);
+  else if(typeof media.addListener==='function')media.addListener(setup);
+  window.addEventListener('beforeprint',cancelAll);
+  setup();
+
+  const digit=c=>/^[0-9]$/.test(c);
+  const sign=c=>['−','-','+'].includes(c);
+  const formatMatch=(a,b)=>a.length===b.length&&a.length<=32&&a.some(digit)&&
+    a.every((x,i)=>(digit(x)&&digit(b[i]))||(!digit(x)&&!digit(b[i])&&(x===b[i]||(sign(x)&&sign(b[i])))));
+  $('roll').addEventListener('click',()=>{
+    cancelAll();
+    const before=Array.from(source('metric-before')), after=Array.from(source('metric-after')), target=after.join('');
+    const preview=$('roll-preview');
+    preview.replaceChildren();
+    preview.hidden=false;
+    $('number-status').textContent='変更後 '+target;
+    if(reduce()||typeof Element.prototype.animate!=='function'||!formatMatch(before,after)){
+      preview.textContent=target;return;
+    }
+    for(let i=0;i<after.length;i++){
+      const n=after[i],o=before[i];
+      if(!digit(n)||n===o){
+        const s=document.createElement('span');s.className=digit(n)?'fixed-digit':'literal';
+        s.textContent=n;preview.append(s);continue;
+      }
+      const win=document.createElement('span');win.className='digit-window';
+      const stack=document.createElement('span');stack.className='digit-stack';
+      for(const v of [o,n]){const s=document.createElement('span');s.textContent=v;stack.append(s)}
+      win.append(stack);preview.append(win);
+      animate(stack,[{transform:'translateY(0)'},{transform:'translateY(-50%)'}],{duration:420,easing:easeEnter});
+    }
+    // アニメ完了後は重複した旧桁を残さず、確定値の表示に戻す。再実行は古い描画を取り消す。
+    const active=Array.from(running);
+    const own=preview.firstChild;
+    Promise.allSettled(active.map(a=>a.finished)).then(()=>{
+      if(preview.firstChild===own)preview.textContent=target;
+    });
+  });
+
+  $('layout-toggle').addEventListener('click',()=>{
+    cancelAll();
+    const grid=$('compare-grid'),items=Array.from(grid.children);
+    const before=items.map(el=>el.getBoundingClientRect());
+    const stacked=grid.classList.toggle('stacked');
+    $('layout-toggle').setAttribute('aria-pressed',String(stacked));
+    $('layout-toggle').textContent=stacked?'横並びにする':'縦並びにする';
+    $('layout-status').textContent=stacked?'縦並びに変更':'横並びに変更';
+    const after=items.map(el=>el.getBoundingClientRect()), bounds=grid.getBoundingClientRect();
+    for(let i=0;i<items.length;i++){
+      const x=before[i].left-after[i].left,y=before[i].top-after[i].top;
+      // 大きさが変わるレイアウトでは、移動途中のはみ出しを避けて短いフェードだけにする。
+      const sameSize=Math.abs(before[i].width-after[i].width)<1&&Math.abs(before[i].height-after[i].height)<1;
+      const safeStart=before[i].left>=bounds.left-1&&before[i].right<=bounds.right+1&&before[i].top>=bounds.top-1&&before[i].bottom<=bounds.bottom+1;
+      if(sameSize&&safeStart&&(x||y))animate(items[i],[{transform:'translate('+x+'px,'+y+'px)',opacity:.94},{transform:'none',opacity:1}],{duration:420,easing:easeWeight});
+      else if(!sameSize||!safeStart)animate(items[i],[{opacity:.8},{opacity:1}],{duration:300,easing:easeEnter});
+    }
+  });
+  window.addEventListener('resize',cancelAll,{passive:true});
+  const pages=Array.from(document.querySelectorAll('main > section[data-slide-id]'));
+  document.addEventListener('keydown',e=>{
+    if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||
+       (e.target instanceof Element&&e.target.closest('input,textarea,select,[contenteditable],a,button')))return;
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    e.preventDefault();
+    let i=0;
+    for(let k=0;k<pages.length;k++){if(pages[k].getBoundingClientRect().top<=24)i=k;else break}
+    if(window.scrollY>0&&window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3)i=pages.length-1;
+    const next=Math.max(0,Math.min(pages.length-1,i+(e.key==='ArrowRight'?1:-1)));
+    pages[next].scrollIntoView({block:'start',behavior:'auto'});
+  });
+
+  $('copy').addEventListener('click',async()=>{
+    const button=$('copy');
+    if(copying)return;
+    copying=true;button.setAttribute('aria-disabled','true');
+    try{
+      if(!navigator.clipboard||typeof navigator.clipboard.writeText!=='function')throw Error('unavailable');
+      await navigator.clipboard.writeText(source('case-a'));
+      $('copy-status').textContent='コピーしました';
+    }catch(_){$('copy-status').textContent='コピーできませんでした。案Aの文を選択して手動でコピーしてください。'}
+    finally{copying=false;button.removeAttribute('aria-disabled')}
+  });
+
+  $('text-play').addEventListener('click',()=>{
+    cancelAll();
+    const preview=$('text-preview'),value=source('text-example');
+    preview.replaceChildren();preview.hidden=false;
+    $('text-status').textContent='元の文字列を表示';
+    if(reduce()||typeof Intl.Segmenter!=='function'||typeof Element.prototype.animate!=='function'){
+      preview.textContent=value;return;
+    }
+    let parts;
+    try{parts=Array.from(new Intl.Segmenter('ja',{granularity:'grapheme'}).segment(value),x=>x.segment)}
+    catch(_){preview.textContent=value;return}
+    if(parts.length>18){preview.textContent=value;return}
+    for(const [i,part] of parts.entries()){
+      const s=document.createElement('span');s.className='motion-word';s.textContent=part;preview.append(s);
+      animate(s,[{transform:'translateY(.3em)',opacity:.55},{transform:'none',opacity:1}],{duration:270,delay:i*16,easing:easeWeight,fill:'backwards'});
+    }
+  });
+})();
+</script>
+</body>
+</html>

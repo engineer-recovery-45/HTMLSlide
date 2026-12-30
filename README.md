@@ -16,7 +16,7 @@
 
 ## Codexで作る
 
-リポジトリ内から `$html-slide-authoring` を指定。推敲だけなら `$japanese-slide-copy` を指定します。[キーワード生成プロンプト](prompts/keyword-to-html-slides.md) をコピーすれば、キーワードだけでも構成から作成できます。生成するHTMLは [slide/](slide/) に作成日のJSTで `YYYYMMDD_<短いスラッグ>.html` の形で新規保存します（同名があれば短い枝番を付ける）。書籍型を既定に、表紙、リンク付き目次、章立て、本文、まとめ、語句一覧と原典を追える出典を含めます。章とページの量は内容に合わせ、[書籍型見本](examples/book-starter.html) と [設計・受入確認](.agents/skills/html-slide-authoring/references/book-design.md) を利用します。予備知識がなくても読める段階的な説明にし、対象者を示す「初学者」「中学生」の語句はスライド内に記載しません。[調査と設計の根拠](docs/research.md) に採用・不採用の理由があります。
+リポジトリ内から `$html-slide-authoring` を指定。推敲だけなら `$japanese-slide-copy` を指定します。[キーワード生成プロンプト](prompts/keyword-to-html-slides.md) をコピーすれば、キーワードだけでも構成から作成できます。生成するHTMLは [slide/](slide/) に作成日のJSTで `YYYYMMDD_<短いスラッグ>.html` の形で新規保存します（同名があれば短い枝番を付ける）。書籍型を既定に、表紙、リンク付き目次、章立て、本文、まとめ、語句一覧と原典を追える出典を含めます。章とページの量は内容に合わせ、[書籍型見本](examples/book-starter.html) と [設計・受入確認](.agents/skills/html-slide-authoring/references/book-design.md) を利用します。予備知識がなくても読める段階的な説明にし、対象者を示す「初学者」「中学生」の語句はスライド内に記載しません。数字や文字のアニメーション、操作フィードバックやガラス効果を使う場合は [デザイン手引き](.agents/skills/html-slide-authoring/references/motion-design.md) と [単一HTMLの見本](examples/motion-starter.html) に沿って必要な技法だけを選びます。[調査と設計の根拠](docs/research.md) に採用・不採用の理由があります。
 
 ## GitHub Pagesで公開する場合
 
@@ -31,6 +31,7 @@ python3 -m pip install playwright
 python3 -m playwright install chromium
 python3 tests/editor_browser.py
 python3 tests/book_starter_browser.py
+python3 tests/motion_starter_browser.py
 ```
 
 ブラウザーを実際に開いて編集、埋め込み、差分、保存、再読込、隔離と表示幅を確認します。書籍型見本は目次、全ページ移動、JavaScriptなしでの閲覧、編集室での保存、印刷用レイアウトも確認します。スキルの読み込みや生成品質、実スマートフォン・Safari・Firefox・読み上げ支援は別の検証です。

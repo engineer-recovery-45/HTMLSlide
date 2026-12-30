@@ -33,3 +33,19 @@
 | OpenAI Developers [Testing Agent Skills Systematically with Evals](https://developers.openai.com/blog/eval-skills)（2026-01-22） | スキルの成功条件を決め、実行と成果物を対象とした検査で回帰を見つける。 | [書籍型見本](../examples/book-starter.html) と [ブラウザー検証](../tests/book_starter_browser.py)、作成スキルの受入確認を追加する。モデルでの生成品質評価は別の課題。 |
 
 以上は選定根拠であり、世界中にある全資料を網羅した主張や、どの題材・読者でも「最高」となる効果の測定結果ではない。生成時には対象分野の原典を改めて確認する。
+
+## 単一HTMLのモーションと質感（2026-12-30 JST）
+
+ユーザー提示の7技法（Bézierのイージング・数字ロール・レイアウト補間・マイクロインタラクション・ガラス・文字単位・統一ルール）を設計候補として受け取り、技法の実装方法と制約を以下の原典で確認した。指定のUI名・曲線・時間は発想と候補であり、各ライブラリのコード・外観・性能を調査して再現したものではない。
+
+| 一次資料・開発元の技術資料（確認日：2026-12-30） | 採用する考え方・適用条件 |
+|---|---|
+| MDN [cubic-bezier()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier)／[transition-property](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition-property) | 曲線のx制御点とyの行き過ぎを確認し、ユーザー提示値を役割別に使う。transition:allはやめて対象プロパティを限定。 |
+| Google Chromeチーム等 [How to create high-performance CSS animations](https://web.dev/articles/animations-guide)（2020-10-06更新）／MDN [Element.animate()](https://developer.mozilla.org/en-US/docs/Web/API/Element/animate) | transform・opacity中心とし、状態を先に確定して必要な演出だけ動かす。実測なしに高速性を保証しない。 |
+| W3C WAI [Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions)（2025-09-16更新）／MDN [prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion) | 余計な動きを避け、CSSとJSの両方で低モーション設定・画面内切替を尊重する。静的/JSなし/印刷でも情報を保つ。 |
+| MDN [aria-hidden](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-hidden)／[status role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role) | 動画用の重複文字だけを支援技術から除き、実際の値を平文に残す。通知は必要な更新だけ。 |
+| MDN [hover](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/hover)／[Clipboard.writeText()](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText) | hover可能な入力装置でのみ装飾hoverを追加し、キーボード・タッチでも操作可能にする。コピー成功は実際の成功時のみ表示。 |
+| MDN [backdrop-filter](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter)／W3C WAI [Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | 透過で背景効果を見せる仕組みを参考にするが、読みやすい不透明色を先に定義。コントラストと非対応時の代替を確認。 |
+| MDN [Intl.Segmenter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter) | 日本語等の文字列を見た目の文字単位で扱い、非対応時は分割しない。元の編集可能見出しを保持。 |
+
+上記から書籍型スライド内で必要な箇所にだけ効果を加える [デザイン手引き](../.agents/skills/html-slide-authoring/references/motion-design.md)、自作の [単一HTML実装見本](../examples/motion-starter.html)、[ブラウザー試験](../tests/motion_starter_browser.py) を作成した。外部コード・素材をコピーせず、各機能の確認は実装見本の試験に限定する。
