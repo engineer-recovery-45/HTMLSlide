@@ -19,7 +19,7 @@
 - [教科書型の見本（23頁）](examples/book-starter.html)：定義、仕組み、実記録、条件と例外をじっくり読む。
 - [キーワード強調型の見本（1頁）](examples/keyword-starter.html)：正式名と短い定義を示し、因果・関係図、同じ判断の誤解と確認、行動を一枚で復習する。
 
-両方は地震速報の題材です。一冊内で紙面を混ぜて使用できます。[紙面を選ぶ手引き](.agents/skills/html-slide-authoring/references/keyword-design.md)。
+両方は地震速報の題材です。同じ生成りの紙面・書体・案内色・主経路と注意の色を保ち、一冊内で紙面を混ぜて使用できます。[共通の視覚ルールとAIslop校閲](.agents/skills/html-slide-authoring/references/editorial-design.md)。[紙面を選ぶ手引き](.agents/skills/html-slide-authoring/references/keyword-design.md)。
 
 ## Codexで作る
 
@@ -29,7 +29,7 @@
 
 **画面と保存。** 縦長書籍型を既定にし、PCは中央の1列、モバイルは可変高さ、印刷はA4縦に対応させます。固定16:9や、1画面に収めるための縮小・切り捨てはしません。[書籍型見本](examples/book-starter.html) と [設計・受入確認](.agents/skills/html-slide-authoring/references/book-design.md) を利用します。生成したHTMLは [slide/](slide/) に作成日のJSTで `YYYYMMDD_<短いスラッグ>.html` として新規保存します。同名があれば短い枝番を付けます。
 
-[書籍型見本](examples/book-starter.html)では、[地下の断面](examples/book-starter.html#origin)を指でたどり、[能登の6秒](examples/book-starter.html#record)を数直線で読み、[米国の記録とはどこが違うか](examples/book-starter.html#transfer)を考えます。[配色・SVG・記憶研究の採否](.agents/skills/html-slide-authoring/references/visual-evidence.md)と[日本語の校閲例](.agents/skills/japanese-slide-copy/editorial-audit.md)を制作に使います。制作では実質のある20ページ以上を目指し、題材と根拠が支えない場合は枚数を優先しません。題材ごとに、読者が最初に探す答えと判断に必要な条件を先に示します。比較や自己確認など、学ぶために必要なときだけ操作を加えます。補足を開かなくても主な内容を読めるようにします。[デザイン手引き](.agents/skills/html-slide-authoring/references/motion-design.md) と [単一HTMLの見本](examples/motion-starter.html) から、理解と操作を助ける技法だけを選びます。[調査と設計の根拠](docs/research.md) に採用・不採用の理由があります。
+[書籍型見本](examples/book-starter.html)では、[地下の断面](examples/book-starter.html#origin)を指でたどり、[能登の6秒](examples/book-starter.html#record)を二つの時刻の記録で読み、[米国の記録とはどこが違うか](examples/book-starter.html#transfer)を考えます。[配色・SVG・記憶研究の採否](.agents/skills/html-slide-authoring/references/visual-evidence.md)と[日本語の校閲例](.agents/skills/japanese-slide-copy/editorial-audit.md)を制作に使います。制作では実質のある20ページ以上を目指し、題材と根拠が支えない場合は枚数を優先しません。題材ごとに、読者が最初に探す答えと判断に必要な条件を先に示します。比較や自己確認など、学ぶために必要なときだけ操作を加えます。補足を開かなくても主な内容を読めるようにします。[デザイン手引き](.agents/skills/html-slide-authoring/references/motion-design.md) と [単一HTMLの見本](examples/motion-starter.html) から、理解と操作を助ける技法だけを選びます。[調査と設計の根拠](docs/research.md) に採用・不採用の理由があります。
 
 新規作成用の生成プロンプトは、検証合格した新規HTMLと、実在する全教材の相対リンク・日付・題名・枚数を載せたルートの `index.html` を同一mainコミットにする既定値です。最新mainに対し非強制更新、読み戻しを行います。個別に禁止・範囲指定された場合は従います。公開設定変更・手動GitHub Actions起動・課金はしません。既存教材は依頼がない限り改訂しません。
 
@@ -48,7 +48,8 @@ python3 tests/editor_browser.py
 python3 tests/book_copy.py examples/book-starter.html --check-starter
 python3 tests/book_starter_browser.py
 python3 tests/japanese_layout_browser.py
+python3 tests/visual_design_browser.py
 python3 tests/motion_starter_browser.py
 ```
 
-ブラウザーを実際に開いて編集、埋め込み、差分、保存、再読込、隔離と表示幅を確認します。縦長書籍型見本は図解の通常/静的編集室での表示、1280/390/320px・文字200%の収まり、目次、全ページ移動、JavaScriptなしでの閲覧、編集室での保存、A4縦実PDFの向き・ページ数も確認します。pypdfは試験だけに利用し、HTML自体は依存しません。書籍型見本では最初の画面の問い・答え・図、実例の測定区間と練習、静的・印刷表示を確認します。[日本語の組版手順](.agents/skills/japanese-slide-copy/typesetting.md)で意味を保つ改稿と画面の折返しを別々に確認します。 自然な日本語と説明の順は、見出し・段落の冒頭・図から読者が答えを説明できるかを [読者の確認手順](.agents/skills/japanese-slide-copy/reader-review.md) で確かめます。`book_copy.py` は本文の読み筋を抜き出す補助と見本の既知の説明箇所の退行検査で、文意や認知負荷を機械判定するものではありません。調査・根拠と認知負荷を減らす観点の確認は生成教材ごとに行います。実際の読者の理解度、認知負荷、スキルの読み込みや生成品質、実スマートフォン・Safari・Firefox・読み上げ支援は別の検証です。
+ブラウザーを実際に開いて編集、埋め込み、差分、保存、再読込、隔離と表示幅を確認します。縦長書籍型見本は図解の通常/静的編集室での表示、1280/390/320px・文字200%の収まり、目次、全ページ移動、JavaScriptなしでの閲覧、編集室での保存、A4縦実PDFの向き・ページ数も確認します。pypdfは試験だけに利用し、HTML自体は依存しません。書籍型見本では最初の画面の問い・答え・図、実例の測定区間と練習、静的・印刷表示を確認します。[日本語の組版手順](.agents/skills/japanese-slide-copy/typesetting.md)で意味を保つ改稿と画面の折返しを別々に確認します。 自然な日本語と説明の順は、見出し・段落の冒頭・図から読者が答えを説明できるかを [読者の確認手順](.agents/skills/japanese-slide-copy/reader-review.md) で確かめます。`book_copy.py` は本文の読み筋を抜き出す補助と見本の既知の説明箇所の退行検査で、文意や認知負荷を機械判定するものではありません。visual_design_browser.py は見本の実背景と文字の対比、同じ関係を表す色、条件・答えを読む順、反例を確認します。調査・根拠と認知負荷を減らす観点の確認は生成教材ごとに行います。実際の読者の理解度、認知負荷、スキルの読み込みや生成品質、実スマートフォン・Safari・Firefox・読み上げ支援は別の検証です。

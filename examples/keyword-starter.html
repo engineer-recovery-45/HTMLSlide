@@ -6,34 +6,44 @@
 <title>緊急地震速報｜キーワード強調紙面の見本</title>
 <style>
 *{box-sizing:border-box;min-width:0}
-:root{color-scheme:light;--paper:#f6f1e5;--ink:#252320;--accent:#a23726;--muted:#514d44;--rule:#6e6659;--fine:#b9ad98}
-html{background:#dad5cb;line-break:strict;word-break:normal;overflow-wrap:anywhere}
-body{margin:0;font-family:"Noto Serif CJK JP","Yu Mincho",serif;color:var(--ink);font-size:1.06rem;line-height:1.7}
+/* 共通の紙面トークン。両見本は同じ値と意味を保つ。 */
+:root{
+  color-scheme:light;
+  --paper:#F8F4E9;--desk:#E3DFD5;--ink:#242722;--muted:#514C43;
+  --guide:#605345;--rule:#8A8071;--fine:#C8BEB0;
+  --signal:#145B53;--signal-wash:#E1EDE5;
+  --caution:#913823;--caution-wash:#F3E1D5;
+  --plate:#F0EBDF;--figure-paper:#FCF9F0;
+  --body-font:"Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif;
+  --heading-font:"Noto Serif CJK JP","Yu Mincho",serif;
+}
+html{background:var(--desk);line-break:strict;word-break:normal;overflow-wrap:anywhere}
+body{margin:0;font-family:var(--body-font);color:var(--ink);font-size:1.06rem;line-height:1.7}
 main{max-width:54rem;margin:auto;padding:1.5rem}
-section{background:var(--paper);padding:1.85rem 3.1rem 1.6rem;box-shadow:0 4px 22px #4a40321a}
+section{background:var(--paper);padding:1.85rem 3.1rem 1.6rem;border:1px solid var(--fine)}
 h1,h2,h3,p,figure,ol{margin:0}
 h1,h2,h3,.term-en,.definition,.summary-line,.definition p,.summary-line p{word-break:normal;word-break:auto-phrase;line-break:strict;text-wrap:pretty}
 p,li{word-break:normal;line-break:strict;overflow-wrap:anywhere}.compare p,.action-list li,.sources li{word-break:normal;word-break:auto-phrase}
-.runhead,.runfoot{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;color:var(--muted);font-family:"Noto Sans CJK JP","Yu Gothic",sans-serif;font-size:.87rem;line-height:1.5}
+.runhead,.runfoot{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;color:var(--muted);font-family:var(--body-font);font-size:.87rem;line-height:1.5}
 .runhead{padding-bottom:.65rem;border-bottom:1px solid var(--rule)}
 .title-block{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:1.2rem;padding:1.05rem 0 1rem;border-bottom:1px solid var(--rule)}
-.title-number{border-inline-end:1px solid var(--fine);font-size:5.7rem;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1.2;letter-spacing:-.045em}
-h1{font-size:clamp(2rem,5.2vw,3.3rem);font-weight:650;line-height:1.25;letter-spacing:.015em}
-.term-en{font-family:Georgia,"Times New Roman",serif;color:var(--accent);font-size:1.28rem;font-style:italic;margin-top:.35rem;line-height:1.45}
+.title-number{border-inline-end:1px solid var(--fine);font-size:5.7rem;font-variant-numeric:tabular-nums;color:var(--guide);line-height:1.2;letter-spacing:-.045em}
+h1{font-family:var(--heading-font);font-size:clamp(2rem,5.2vw,3.3rem);font-weight:650;line-height:1.25;letter-spacing:.015em}
+.term-en{font-family:Georgia,"Times New Roman",serif;color:var(--signal);font-size:1.28rem;font-style:italic;margin-top:.35rem;line-height:1.45}
 .definition{font-size:1.15rem;margin-top:.48rem;line-height:1.65}
 .sources-near{font-family:"Noto Sans CJK JP","Yu Gothic",sans-serif;font-size:.84rem;color:var(--muted)}
-a{color:#64291f;text-decoration:underline;text-underline-offset:.17em}
-a:focus-visible{outline:3px solid #64291f;outline-offset:3px}
+a{color:var(--signal);text-decoration:underline;text-underline-offset:.17em}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 figure{padding:1.1rem 0 .85rem}
 .diagram{max-width:31rem;margin:auto}
 svg{width:100%;height:auto;display:block;margin:auto;font-family:"Noto Sans CJK JP","Yu Gothic",sans-serif}
 figcaption{text-align:left;max-width:43rem;font-size:.99rem;line-height:1.6;color:var(--muted);margin:.6rem auto 0}
-.summary-line{text-align:center;color:var(--accent);font-weight:750;font-size:1.13rem;line-height:1.6;margin:.55rem 0 0}
+.summary-line{text-align:center;color:var(--caution);font-weight:750;font-size:1.13rem;line-height:1.6;margin:.55rem 0 0}
 .compare{border-block:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:.85rem 0;column-gap:1.2rem;row-gap:.55rem}
 .compare h2{font-size:1.15rem;line-height:1.5;margin-bottom:.35rem}
-.compare .paired-cell:not(.correction) h2{color:var(--accent)}
+.compare .paired-cell:not(.correction) h2{color:var(--caution)}
 .compare .paired-cell{padding:.7rem .85rem .7rem 0;line-height:1.65}
-.compare .correction{border-inline-start:1px solid var(--fine);padding-inline-start:1.2rem;padding-inline-end:0}
+.compare .correction h2{color:var(--signal)}.compare .correction{border-inline-start:1px solid var(--fine);padding-inline-start:1.2rem;padding-inline-end:0}
 .compare .second{border-top:1px solid var(--fine)}
 .compare .pair-head{font-family:"Noto Sans CJK JP","Yu Gothic",sans-serif;line-height:1.5}
 .actions{padding:1rem 0;border-bottom:1px solid var(--rule)}
@@ -42,19 +52,19 @@ figcaption{text-align:left;max-width:43rem;font-size:.99rem;line-height:1.6;colo
 .action-list{list-style:decimal inside;padding:0;margin:.65rem 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .action-list li{padding:.15rem .7rem;line-height:1.65;border-inline-start:1px solid var(--fine)}
 .action-list li:first-child{border-inline-start:0;padding-inline-start:0}
-.action-list li::marker{font-family:Georgia,"Times New Roman",serif;color:var(--accent);font-size:1.7em;font-weight:bold}
+.action-list li::marker{font-family:Georgia,"Times New Roman",serif;color:var(--guide);font-size:1.7em;font-weight:bold}
 .safety{margin:.6rem 0 0;color:var(--ink);font-weight:650;font-size:1rem;line-height:1.65}
 .sources{padding:.8rem 0 .5rem;font-family:"Noto Sans CJK JP","Yu Gothic",sans-serif;font-size:.86rem;line-height:1.65}
 .sources h2{font-size:.94rem;color:var(--ink);margin-bottom:.35rem}
 .sources ol{padding-left:1.15em}
 .sources li{margin:.24rem 0}
 .runfoot{border-top:1px solid var(--rule);padding-top:.55rem}
-@media(max-width:45rem){main{padding:0}section{padding:1.05rem 1rem 1.2rem;box-shadow:none}.title-block{grid-template-columns:4rem minmax(0,1fr);gap:.72rem;padding:.8rem 0}.title-number{font-size:3.4rem}h1{font-size:clamp(1.8rem,5.6vw,2.8rem)}.term-en{font-size:1.05rem}.definition{font-size:1.07rem}.compare{display:block;padding:.25rem 0}.compare .paired-cell,.compare .correction{padding:.65rem 0;border:0}.compare .pair-head{display:none}.compare .second{border-top:1px solid var(--fine)}.compare .second.correction{border-top:0}.compare .paired-cell h2{display:block}.action-list{display:block}.action-list li,.action-list li:first-child{border:0;padding:.35rem 0}.action-list li::marker{font-size:1.45em}.actions h2,.actions .when{text-align:left}.diagram{max-width:28rem}.runhead,.runfoot{font-size:.83rem}}
+@media(max-width:45rem){main{padding:0}section{padding:1.05rem 1rem 1.2rem;border:0}.title-block{grid-template-columns:4rem minmax(0,1fr);gap:.72rem;padding:.8rem 0}.title-number{font-size:3.4rem}h1{font-size:clamp(1.8rem,5.6vw,2.8rem)}.term-en{font-size:1.05rem}.definition{font-size:1.07rem}.compare{display:block;padding:.25rem 0}.compare .paired-cell,.compare .correction{padding:.65rem 0;border:0}.compare .pair-head{display:none}.compare .second{border-top:1px solid var(--fine)}.compare .second.correction{border-top:0}.compare .paired-cell h2{display:block}.action-list{display:block}.action-list li,.action-list li:first-child{border:0;padding:.35rem 0}.action-list li::marker{font-size:1.45em}.actions h2,.actions .when{text-align:left}.diagram{max-width:28rem}.runhead,.runfoot{font-size:.83rem}}
 
 @media(max-width:24rem){.title-block{grid-template-columns:1fr;gap:.45rem}.title-number{border:0;font-size:2.85rem;line-height:1}}
 @page{size:A4 portrait;margin:9mm 12mm}
-@media print{html,body{background:#fff}body{font-size:11.3pt;line-height:1.6}main{max-width:none;padding:0}section{box-shadow:none;padding:2mm 3mm 0;background:white}.title-block{grid-template-columns:22mm minmax(0,1fr);gap:3mm;padding:1.6mm 0}.title-number{font-size:43pt;border-inline-end:1px solid var(--fine);line-height:1.2}h1{font-size:25pt}.term-en{font-size:13pt;margin-top:1mm}.definition{font-size:12pt;margin-top:1mm}.sources-near{line-height:1.3}figure{padding:1mm 0}.diagram{max-width:94mm}figcaption{margin:1mm auto 0}.summary-line{font-size:12pt;margin:.1mm 0}.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1mm 4mm;padding:1.4mm 0}.compare .pair-head{display:block}.compare .paired-cell{padding:1mm 3mm 1mm 0}.compare .correction{border-inline-start:1px solid var(--fine);padding:1mm 0 1mm 3mm}.compare .second{border-top:1px solid var(--fine)}.compare h2{font-size:12pt;margin:0 0 1mm}.actions{padding:1.5mm 0}.actions h2{font-size:12pt;text-align:center}.actions .when{text-align:center;font-size:9.5pt}.action-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:1.2mm 0}.action-list li{border-inline-start:1px solid var(--fine);padding:0 2mm}.action-list li:first-child{border:0;padding-left:0}.action-list li::marker{font-size:15pt}.safety{font-size:11pt}.sources{font-size:9.5pt;padding:1.4mm 0}.sources li{margin:0}.runhead{padding-bottom:1.5mm}.runfoot{padding-top:1.5mm}.sources h2{font-size:10pt}.runhead,.runfoot{font-size:9.5pt}}
-@media(forced-colors:active){.title-number,.title-block,.runhead,.runfoot,.compare,.compare .paired-cell,.action-list li,.actions{border-color:CanvasText}.summary-line,.term-en,.title-number,.compare .paired-cell:not(.correction) h2,.action-list li::marker{color:CanvasText}svg,svg *{forced-color-adjust:none}svg{background:#fffdf7}a:focus-visible{outline-color:Highlight}}
+@media print{html,body{background:#fff}body{font-size:11.3pt;line-height:1.6}main{max-width:none;padding:0}section{border:0;padding:2mm 3mm 0;background:white}.title-block{grid-template-columns:22mm minmax(0,1fr);gap:3mm;padding:1.6mm 0}.title-number{font-size:43pt;border-inline-end:1px solid var(--fine);line-height:1.2}h1{font-size:25pt}.term-en{font-size:13pt;margin-top:1mm}.definition{font-size:12pt;margin-top:1mm}.sources-near{line-height:1.3}figure{padding:1mm 0}.diagram{max-width:94mm}figcaption{margin:1mm auto 0}.summary-line{font-size:12pt;margin:.1mm 0}.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1mm 4mm;padding:1.4mm 0}.compare .pair-head{display:block}.compare .paired-cell{padding:1mm 3mm 1mm 0}.compare .correction{border-inline-start:1px solid var(--fine);padding:1mm 0 1mm 3mm}.compare .second{border-top:1px solid var(--fine)}.compare h2{font-size:12pt;margin:0 0 1mm}.actions{padding:1.5mm 0}.actions h2{font-size:12pt;text-align:center}.actions .when{text-align:center;font-size:9.5pt}.action-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:1.2mm 0}.action-list li{border-inline-start:1px solid var(--fine);padding:0 2mm}.action-list li:first-child{border:0;padding-left:0}.action-list li::marker{font-size:15pt}.safety{font-size:11pt}.sources{font-size:9.5pt;padding:1.4mm 0}.sources li{margin:0}.runhead{padding-bottom:1.5mm}.runfoot{padding-top:1.5mm}.sources h2{font-size:10pt}.runhead,.runfoot{font-size:9.5pt}}
+@media(forced-colors:active){.title-number,.title-block,.runhead,.runfoot,.compare,.compare .paired-cell,.action-list li,.actions{border-color:CanvasText}.summary-line,.term-en,.title-number,.compare .paired-cell:not(.correction) h2,.compare .correction h2,.action-list li::marker{color:CanvasText}svg,svg *{forced-color-adjust:none}svg{background:var(--figure-paper)}a:focus-visible{outline-color:Highlight}}
 </style>
 </head>
 <body>
@@ -79,22 +89,22 @@ figcaption{text-align:left;max-width:43rem;font-size:.99rem;line-height:1.6;colo
 <svg viewBox="0 0 320 150" role="img" aria-labelledby="flow-title flow-desc">
 <title id="flow-title">地震発生後、情報と揺れが別の経路で町に届く</title>
 <desc id="flow-desc">地震が起きると、地震計で波を観測して揺れを予測し、発表条件を満たせば速報を提供する。情報は町の端末などで受信される。一方で強い揺れは地面を伝わる。情報が揺れより早く届くかどうかは場所によって異なる。経路の長さは実測ではない。</desc>
-<rect x="5" y="55" width="70" height="39" rx="6" fill="#fffaf1" stroke="#252320" stroke-width="1.5"/>
-<text x="40" y="80" text-anchor="middle" font-size="15.5" fill="#252320" font-weight="650">地震発生</text>
-<text x="104" y="21" font-size="16.5" fill="#a23726" font-weight="730">観測情報を伝える経路</text>
-<path d="M75 66H86V47H104M96 42L104 47 96 52" stroke="#a23726" stroke-width="2.6" fill="none"/>
-<rect x="104" y="31" width="91" height="36" rx="4" fill="#f7e2d7" stroke="#a23726" stroke-width="1.5"/>
-<text x="149.5" y="54" font-size="16" text-anchor="middle" fill="#252320">観測・予測</text>
-<path d="M195 49H216M208 44L216 49 208 54" stroke="#a23726" stroke-width="2.6" fill="none"/>
-<rect x="216" y="31" width="99" height="36" rx="4" fill="#fffaf1" stroke="#a23726" stroke-width="1.5"/>
-<text x="265.5" y="54" font-size="16" text-anchor="middle" fill="#252320">町で受信</text>
-<text x="104" y="85" font-size="14.5" fill="#a23726" font-weight="650">基準を満たせば速報を発表</text>
-<path d="M75 84H82M86 84V91M86 95V102M86 106V113M88 115H95M99 115H106M110 115H117M121 115H128M132 115H139M143 115H150M154 115H161M165 115H172M176 115H183M187 115H194M198 115H205M209 115H216" stroke="#423a2e" stroke-width="2.7" fill="none"/>
-<path d="M208 110L216 115 208 120" stroke="#423a2e" stroke-width="2.7" fill="none"/>
-<text x="104" y="106" font-size="14.5" fill="#423a2e">地面を伝わる</text>
-<text x="104" y="139" font-size="16" fill="#423a2e" font-weight="650">強い揺れ</text>
-<rect x="216" y="97" width="99" height="37" rx="4" fill="#ede7da" stroke="#423a2e" stroke-width="1.5"/>
-<text x="265.5" y="120" font-size="16" text-anchor="middle" fill="#252320">町で揺れる</text>
+<rect x="5" y="55" width="70" height="39" rx="6" fill="#FCF9F0" stroke="#242722" stroke-width="1.5"/>
+<text x="40" y="80" text-anchor="middle" font-size="15.5" fill="#242722" font-weight="650">地震発生</text>
+<text x="104" y="21" font-size="16.5" fill="#145B53" font-weight="730">観測情報を伝える経路</text>
+<path d="M75 66H86V47H104M96 42L104 47 96 52" stroke="#145B53" stroke-width="2.6" fill="none"/>
+<rect x="104" y="31" width="91" height="36" rx="4" fill="#E1EDE5" stroke="#145B53" stroke-width="1.5"/>
+<text x="149.5" y="54" font-size="16" text-anchor="middle" fill="#242722">観測・予測</text>
+<path d="M195 49H216M208 44L216 49 208 54" stroke="#145B53" stroke-width="2.6" fill="none"/>
+<rect x="216" y="31" width="99" height="36" rx="4" fill="#FCF9F0" stroke="#145B53" stroke-width="1.5"/>
+<text x="265.5" y="54" font-size="16" text-anchor="middle" fill="#242722">町で受信</text>
+<text x="104" y="85" font-size="14.5" fill="#145B53" font-weight="650">基準を満たせば速報を発表</text>
+<path d="M75 84H82M86 84V91M86 95V102M86 106V113M88 115H95M99 115H106M110 115H117M121 115H128M132 115H139M143 115H150M154 115H161M165 115H172M176 115H183M187 115H194M198 115H205M209 115H216" stroke="#913823" stroke-width="2.7" fill="none"/>
+<path d="M208 110L216 115 208 120" stroke="#913823" stroke-width="2.7" fill="none"/>
+<text x="104" y="106" font-size="14.5" fill="#913823">地面を伝わる</text>
+<text x="104" y="139" font-size="16" fill="#913823" font-weight="650">強い揺れ</text>
+<rect x="216" y="97" width="99" height="37" rx="4" fill="#F3E1D5" stroke="#913823" stroke-width="1.5"/>
+<text x="265.5" y="120" font-size="16" text-anchor="middle" fill="#242722">町で揺れる</text>
 </svg>
 </div>
 <div class="summary-line">

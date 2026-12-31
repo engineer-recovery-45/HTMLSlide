@@ -11,9 +11,22 @@
 | [Richter, Scheiter & Eitel (2016), Signaling text-picture relations in multimedia learning](https://www.sciencedirect.com/science/article/abs/pii/S1747938X15000664)。研究統合の公開抄録。[Mayer (2002), Multimedia Learning](https://finaid.jsu.edu/online/faculty/MULTIMEDIA%20LEARNING%20by%20Richard%20E.%20Mayer.pdf) 第V・VI節。 | 対象に名前を直結させ、図注では同じ語を使う。例：軸のそばに「検知」「警報の提供」と置き、その差と分かる括弧で結ぶ。 | 信号の有用性は事前知識などにも左右される。「鮮やかな色ほど良い」という研究ではない。 |
 | [Karpicke & Roediger (2008), The critical importance of retrieval for learning](https://pubmed.ncbi.nlm.nih.gov/18276894/)。外国語語彙の想起と再学習を比べた原著の公開抄録。 | 図を見て説明するだけで終えず、別の事例でもう一度、何を手掛かりにしたか尋ねる。答えと理由を残す。 | 語彙実験の成績を、図の記憶や本教材の改善率として使えない。 |
 
+## 2026年の研究から、手掛かりを増やす案を反証する
+
+次の情報は2026-12-31 JSTに公開本文と該当箇所を確認した。日本語で自己学習する今回の見本を対象とする比較試験ではない。色の選択はこれらの研究から導ける単一の正解ではない。
+
+| 原典・範囲 | 何を採るか／限界 |
+|---|---|
+| Schellerほか [Signals to remember: investigating the retrieval function of colors](https://link.springer.com/article/10.1007/s11423-026-10745-5)（2026-10-19、Methods/Results、スイスのドイツ語圏の生徒168名、オーロラの教材、単色/複数色と学習時/再生時の提示を比較） | 記憶や負荷に色の種類・再提示の効果は確認されなかった。色を記憶促進の仕掛けとして過信せず、意味を付け、別条件の問いを置く。色覚異常の参加者を含まない対象であり、全読者への最適色を示さない。 |
+| Maほか [Effects of cueing interventions on online learning outcomes: a meta-analytic review of 40 studies](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1717604/full)（2026-03-24、Methods/Results/Discussion、2000〜2025年の40研究・5,049名） | 手掛かりによる改善の平均傾向はあるが、対象・媒体・手掛かりの種類で差があり、社会的+視覚的な手掛かりの組では悪化も報告された。著者の対象は主にオンライン学習の教材。静的日本語HTMLの色・矢印だけで同じ効果量が出るとは言わず、競合する信号を減らす。 |
+| Engel-Hermann・Skulmowski [Visual cues as perceptual load](https://www.sciencedirect.com/science/article/pii/S2211949326000141)（2026-06、大学生191名、解剖学の視覚化の静止/限定操作と境界の手掛かり） | 静止画像では手掛かりが有益だったが、限定的に動かせる条件では手掛かりが記憶を妨げた結果もある。役に立つと感じることと得点は別。操作・境界・強調の追加は必要なときだけ比較し、静止画で済む場合は残す。 |
+| W3C [COGA 4.2.3](https://www.w3.org/TR/coga-usable/#use-a-consistent-visual-design-pattern)（2021-04-29 Working Group Note）、[WCAG 視覚的提示の解説](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html)、デジタル庁 [カラーの概要](https://design.digital.go.jp/dads/foundations/color/)（β版v2.18.5、2026-08-05更新） | 位置・見出し・色の役割を一貫させる。図・テキストを別の背景色で見たコントラストを計測する。和文40字は行長点検の目安として使う。COGAは認知アクセシビリティの補足ガイド、視覚的提示はAAAの設定手段を含む基準、デジタル庁は公的Web設計の指針である。教材の認知負荷の実測・全規格適合を意味しない。 |
+
+心理学の名前を借りた特定色の記憶増強、万人が一度で理解する規則、数値のない効果の倍率を宣伝文にしない。読み取る対象が同じなら、普通の文字と区切りで済む場合は二重の手掛かりを足さない。
+
 ## 役割色と白黒で同じ意味にする
 
-**見本の見取り図。** インク色は本文と構造、青緑は今追う経路、赤土色は異なる経路・注意する境界。章色は欄外だけに置く。対象を見れば区別できるように、速報には観測器、強い揺れには地中の線、記録には始点と終点を描く。常に暖色を「危険」に見立てず、個々の対象に名前を付ける。別の題材なら、この色をコピーするのではなく、原典の慣例・読者の作業に合わせて再設計する。
+**見本の見取り図。** [共通の視覚ルール](editorial-design.md) で紙面と書体・案内、主経路の深緑、例外や注意の朱を両型に統一した。章は番号と名称で示す。単なる第二の値や国名には注意色を割り当てない。対象を見れば区別できるように、速報には観測器、強い揺れには地中の線、記録には始点と終点を描く。常に暖色を「危険」に見立てず、個々の対象に名前を付ける。別の題材なら、この色をコピーするのではなく、原典の慣例・読者の作業に合わせて再設計する。
 
 本文・SVGラベルと背景は4.5:1以上をこの見本の目安とし、意味を伝える非文字図形は隣接色と3:1以上。色がなくても輪郭・形・線種・直接ラベルで区別し、実画像でも見る。[WCAG 2.2：色の使用](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)、[文字のコントラスト](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)、[非文字のコントラスト](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) を参照。全規格への適合宣言ではない。[CUD推奨配色セット](https://jfly.uni-koeln.de/colorset/index.html)と[東京都ガイドライン](https://www.fukushi.metro.tokyo.lg.jp/documents/d/fukushi/tokyouniversaldesignguideline-pdf)で扱う色は、任意の組合せが安全という意味ではない。図を見ない人も同じ判断ができるよう、[W3C WAI Complex Images](https://www.w3.org/WAI/tutorials/images/complex/) に沿って値・条件・関係を近くの本文にも書く。
 
