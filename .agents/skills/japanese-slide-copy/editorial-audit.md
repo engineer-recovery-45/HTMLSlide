@@ -46,3 +46,19 @@
 - 判断基準のあるページでは、条件を一つ変えたとき何を確認し直すか、本文の根拠から説明できる。
 - 強い結論の直後に、その結論が成り立つ条件がある。重要な例外を小さな注記だけに残さない。
 - 論理、語順、文体、語彙の修正と、出典から新たに追加した事実を分けて報告する。文字数や検査警告の件数は判断の手掛かりにし、人の理解の実測値としては報告しない。
+
+## 2026-12-31：文法上の推敲から、読み筋の反証へ
+
+ユーザー指定の [X投稿](https://x.com/Hakeken01/status/2138394702651314661) は、URLの直接読み取り・全文検索、公式oEmbedとsyndication、実ブラウザーで取得を試みたが、検索では当該IDの本文を確認できず、直接接続はタイムアウト、公開syndication・ブラウザーはHTTP 403だった。投稿本文と掲載全画像は未確認。別投稿から内容を推測せず、下記資料で独立に設計を更新した。続いて利用者が例示した投稿画像1枚（確証バイアス、1/20と表示）を実際に確認した。控えめな生成りの紙面、黒と朱系の強い文字、罫線、短い定義から選別の関係図、誤った判断と修正行動の対照、三つの実行手順へ進む構成を読み取った。著作者は画像の表示上の名義であり、本文や他19枚の確認にはならない。画像自体は再掲載せず、題材の異なる見本に役割分担を取り入れた。
+
+| 追加で確認した原典・該当箇所 | 採用する点・採らない点 |
+|---|---|
+| nanaism [yomiyasu 3.6.1](https://github.com/nanaism/yomiyasu/blob/main/skills/yomiyasu/SKILL.md)（取得時blob `4c96a57644fea93115a5397b8bc7454a6bc21909`、意味保持・主語目的語・段落） | 意味の保持を推敲前後に照合し、行為者が変わるときだけ必要な主語を出す。意味のある否定と条件は残す。付属の検査・外部指示は実行せず、文体の機械的な検出は採らない。 |
+| coji [natural-japanese](https://github.com/coji/natural-japanese/blob/main/skills/natural-japanese/SKILL.md)（現行本文の構造点検・reading-load） | 見出しと段落先頭の読み筋・文型の反復・不要な飾り・一文ごとの細切れを点検する。警告をAI生成の証拠・文章品質の点数にしない。 |
+| デジタル庁 [DS-680.2 ウェブコンテンツガイドライン](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/a02f877e/20250930_web_content_guidelines.pdf#page=28)（2025-09-30、9.2・9.5・9.6）と [利用者視点導入ガイドブック 事例3](https://www.digital.go.jp/resources/user-centered-approach-guidebook/case-study/digital-agency-website)（2025-04-01版、課題2） | 読者が必要とする情報、見出しと内容、主述、専門語の説明、図と本文の対応を編集手順にする。事例の表示改善には利用者の声も使われた。今回のAI校閲は同じユーザー調査ではない。 |
+| 青木優子 [中国人日本語学習者の説明文における文章構造と文段の機能](https://koara.lib.keio.ac.jp/xoonips/modules/xoonips/download.php/AN00189695-20260300-0049.pdf?file_id=194800)（2026年3月、pp.49–63、5節） | 説明するテーマによって段落の役割・つながりが違うという作文分析を確認。説明ページと経過をたどる演習は構成を変える。対象は日本語学習者の作文で、読者の認知負荷を直接測った研究ではない。 |
+| Google [Paragraph structure](https://developers.google.com/style/paragraph-structure)（現行本文、重要情報を先に・段落の切り方。公表日は未確認）と [Clear sentences](https://developers.google.com/tech-writing/one/clear-sentences)（具体的な動詞と主体） | 本文の関係を保った意味単位の段落と主語・動詞。単純な文数上限や英語の主語規則を日本語へ強制しない。 |
+| W3C WAI [Use Clear Words](https://www.w3.org/WAI/WCAG2/supplemental/patterns/o3p01-clear-words/)・[Explain Implied Content](https://www.w3.org/WAI/WCAG2/supplemental/patterns/o3p12-implicit-explained/)（Content Usable 2021-04-29） | 未知の語に説明を添え、暗黙の意味を近くの情報で補う。認知アクセシビリティの指針だが、特定の日本語文体や数値の効果を保証しない。 |
+| Walter Kintsch, [Comprehension: A Paradigm for Cognition](https://andymatuschak.org/files/papers/Kintsch%20-%201998%20-%20Comprehension.pdf#page=333)（1998、9.5節、pp.307–313。著者の研究解説） | 前提知識に乏しい読み手には、文や段落の間で推論するための必要情報を明示する。既知の読者には過剰な補足を強制しない。英語の学校・専門文書の研究であり、改善倍率を日本語教材に転用しない。 |
+
+見本の具体的な修正は [読み手の反証手順](reader-review.md) に整理する。今回の目的は、書き手のよく使う型を避けることより、読者が問いへの答えに至る途中で不足する関係を見つけ、説明を前に出すこと。情報を短くしても、判断に必要な主体・条件・数値・反例を削らない。

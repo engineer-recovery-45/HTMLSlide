@@ -241,6 +241,13 @@ with TemporaryDirectory() as work, sync_playwright() as p:
         m=visual_metrics(page); report[str(width)]=m
         print("画面観測",width,json.dumps(m,ensure_ascii=False),flush=True)
         check(f"{width}px紙面横溢れなし", not m["doc_overflow"] and not m["section_overflow"])
+        if SAMPLE:
+            pair = page.locator("#transfer .paired-reading > div").evaluate_all("(xs)=>xs.map(e=>{const r=e.getBoundingClientRect();return {top:r.top,left:r.left,bottom:r.bottom}})")
+            steps = page.locator("#transfer .reading-steps > li").evaluate_all("(xs)=>xs.map(e=>{const r=e.getBoundingClientRect();return {top:r.top,left:r.left,bottom:r.bottom}})")
+            if width >= 1280:
+                check("対照と手順をPCで横に並べる", len(pair)==2 and len(steps)==3 and abs(pair[0]["top"]-pair[1]["top"])<2 and all(abs(s["top"]-steps[0]["top"])<2 for s in steps))
+            else:
+                check(f"{width}px対照と手順を読む順に縦積み",len(pair)==2 and len(steps)==3 and pair[0]["bottom"]<=pair[1]["top"]+2 and all(steps[i]["bottom"]<=steps[i+1]["top"]+2 for i in range(2)))
 
         capture(page,f"new-first-{width}.png")
         if CAPTURE:
@@ -264,6 +271,8 @@ with TemporaryDirectory() as work, sync_playwright() as p:
     m=visual_metrics(page);report["320-200pct"]=m
     print("画面観測 320px文字200%",json.dumps(m,ensure_ascii=False),flush=True)
     check("320px・文字200%で紙面切れなし",not m["doc_overflow"] and not m["section_overflow"])
+    if SAMPLE:
+        check("拡大時も対照の読み順が保持される",page.locator("#transfer .paired-reading > div").evaluate_all("(xs)=>xs.length===2&&xs[0].getBoundingClientRect().bottom<=xs[1].getBoundingClientRect().top+2"))
 
     if CAPTURE:
         for i in range(n):
@@ -337,6 +346,10 @@ with TemporaryDirectory() as work, sync_playwright() as p:
         text=compact(pdfpage.extract_text())
         title=compact(sheets.nth(i).locator("h1,h2").first.inner_text())
         check(f"実PDF {i+1}頁の見出し",title in text)
+        if SAMPLE and ids[i]=="transfer":
+            for edit_id in ("transfer-risk-title","transfer-correction-title","transfer-step-1","transfer-step-2","transfer-step-3","transfer-end"):
+                line=compact(sheets.nth(i).locator(f'[data-edit-id="{edit_id}"]').inner_text())
+                check("A4に判断の対照と手順が残る "+edit_id,line in text)
     offline=browser.new_context(java_script_enabled=False,has_touch=True,is_mobile=True,viewport={"width":320,"height":740})
     off=offline.new_page()
     off.goto(BOOK.as_uri()+"#contents")

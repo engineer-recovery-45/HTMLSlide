@@ -38,8 +38,9 @@
 python3 -m pip install playwright pypdf pillow
 python3 -m playwright install chromium
 python3 tests/editor_browser.py
+python3 tests/book_copy.py examples/book-starter.html --check-starter
 python3 tests/book_starter_browser.py
 python3 tests/motion_starter_browser.py
 ```
 
-ブラウザーを実際に開いて編集、埋め込み、差分、保存、再読込、隔離と表示幅を確認します。縦長書籍型見本は図解の通常/静的編集室での表示、1280/390/320px・文字200%の収まり、目次、全ページ移動、JavaScriptなしでの閲覧、編集室での保存、A4縦実PDFの向き・ページ数も確認します。pypdfは試験だけに利用し、HTML自体は依存しません。書籍型見本では最初の画面の問い・答え・図、実例の測定区間と練習、静的・印刷表示を確認します。調査・根拠と認知負荷を減らす観点の確認は生成教材ごとに行います。実際の読者の理解度、認知負荷、スキルの読み込みや生成品質、実スマートフォン・Safari・Firefox・読み上げ支援は別の検証です。
+ブラウザーを実際に開いて編集、埋め込み、差分、保存、再読込、隔離と表示幅を確認します。縦長書籍型見本は図解の通常/静的編集室での表示、1280/390/320px・文字200%の収まり、目次、全ページ移動、JavaScriptなしでの閲覧、編集室での保存、A4縦実PDFの向き・ページ数も確認します。pypdfは試験だけに利用し、HTML自体は依存しません。書籍型見本では最初の画面の問い・答え・図、実例の測定区間と練習、静的・印刷表示を確認します。自然な日本語と説明の順は、見出し・段落の冒頭・図から読者が答えを説明できるかを [読者の確認手順](.agents/skills/japanese-slide-copy/reader-review.md) で確かめます。`book_copy.py` は本文の読み筋を抜き出す補助と見本の既知の説明箇所の退行検査で、文意や認知負荷を機械判定するものではありません。調査・根拠と認知負荷を減らす観点の確認は生成教材ごとに行います。実際の読者の理解度、認知負荷、スキルの読み込みや生成品質、実スマートフォン・Safari・Firefox・読み上げ支援は別の検証です。
