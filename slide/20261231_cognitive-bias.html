@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="20の認知バイアスを原典と図でたどり、判断する前にどの条件を比べるかを学ぶ。"><title>認知バイアス｜その判断は何で変わった？</title><style>*{box-sizing:border-box}html{scroll-behavior:auto;color-scheme:light}body{margin:0;background:#dfe6e6;color:#182d35;font-family:"Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif;line-height:1.8;overflow-wrap:anywhere}main{max-width:50rem;margin:auto;padding:1.3rem 1rem}section{--edge:#31575c;background:#fffdf8;max-width:48rem;min-height:59rem;margin:0 auto 1.3rem;padding:clamp(1.2rem,5vw,3.05rem);display:flex;flex-direction:column;gap:.83rem;border:1px solid #c6cec8;box-shadow:0 3px 12px #213f4212}section.c2{--edge:#81522e}section.c3{--edge:#375c88}section.c4{--edge:#755269}section.c5{--edge:#4a6240}.running{display:flex;justify-content:space-between;align-items:baseline;gap:.7em;border-bottom:1px solid #9eaaa8;padding-bottom:.5rem;font-size:.86rem;font-weight:bold;color:var(--edge)}.running span:first-child{border-left:.43rem solid var(--edge);padding-left:.55em}.running span:last-child{white-space:nowrap}h1,h2,h3,p,figure,ol,dl{margin:0}h1,h2,h3{line-height:1.45;letter-spacing:.01em;text-wrap:pretty}h1{font-size:clamp(2rem,4.6vw,3.2rem)}h2{font-size:clamp(1.5rem,3.8vw,2.22rem)}h3{font-size:1.04rem}.eyebrow{font-size:.89rem;color:var(--edge);font-weight:700;letter-spacing:.04em}.lead{font-size:1.14rem}.prose{max-width:37em}.prose p+p{margin-top:.54rem}.figure{background:#f1f5ee;border:1px solid #c0cfc7;padding:.55rem}.figure svg{display:block;max-width:26rem;width:100%;height:auto;margin:auto}.figure svg text{font-family:"Noto Sans CJK JP","Yu Gothic",sans-serif}figcaption,.src{font-size:.91rem;color:#394e54}figcaption{margin-top:.3rem}.label{font-weight:750;color:#145752}a{color:#095962;text-underline-offset:.17em}a:focus-visible{outline:3px solid #985019;outline-offset:2px}.test{border-left:4px solid #ac6845;padding:.65rem .85rem;background:#f5f1e8}.test p{margin-top:.22rem}.pager{margin-top:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;border-top:1px solid #afbcb6;padding-top:.55rem;font-size:.9rem}.pager a,.toc a{min-height:44px;display:inline-flex;align-items:center}.toc{list-style:none;padding:0}.toc li,.entry{border-bottom:1px solid #c4cfca;padding:.3rem 0}.toc small,.entry small{display:block}.terms dt{font-weight:bold}.terms dd{margin:0 0 .4rem}.bibliography{padding:0;list-style:none}.entry a{font-weight:bold}.stamp{font-size:.88rem;color:#475d60}.paperbody{color:#182d35}.badge{font-weight:bold}.src a{margin-left:.16rem}.steps p{margin-bottom:.5rem}#cover{border-top:.65rem solid #194748}#cover .eyebrow{font-size:.82rem;letter-spacing:.12em}.toc a{font-weight:bold}.nofig{border-top:1px solid #b0bdb8;padding-top:.5rem}
+@media(max-width:46rem){main{padding:0}section{min-height:0;margin:0 auto .6rem;padding:clamp(.85rem,4vw,1.45rem);border:0;gap:.73rem;box-shadow:none}.lead{font-size:1.05rem}.running{flex-wrap:wrap}.figure{padding:.15rem}.pager{margin-top:1rem}.toc li{padding:.42rem 0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media(forced-colors:active){.figure{background:Canvas;border-color:CanvasText}.figure svg{forced-color-adjust:none;background:#f1f5ee}.running span:first-child,.test,#cover,.pager{border-color:CanvasText}}
+@page{size:A4 portrait;margin:13mm 16mm}
+@media print{html,body,main{margin:0;padding:0;background:#fff;max-width:none}body{font-size:11.5pt;line-height:1.62}section{min-height:0;max-width:none;margin:0;padding:5mm 2mm;border:0;box-shadow:none;gap:3mm;break-after:page;display:block}section:last-of-type{break-after:auto}section>*+*{margin-top:3mm}h1{font-size:27pt}h2{font-size:22pt}.lead{font-size:13pt}.figure{padding:1mm}.figure svg{width:87mm;max-height:55mm}.pager{display:none}.toc a{min-height:0}.entry{padding:2mm 0}.test{background:white}.terms dd{margin-bottom:2mm}.running{font-size:10pt}a{color:#183638}.prose{max-width:none}}
+</style></head><body><main>
+<section id="cover" data-slide-id="cover" class="c0">
+<header class="running"><span>はじめに</span><span>01 / 31</span></header>
+<div class="eyebrow">同じ報告書なのに、評判を聞くと点が変わるのはなぜ？</div>
+<h1 data-edit-id="cover-title">認知バイアス｜その判断は何で変わった？</h1>
+<div class="lead">
+<p data-edit-id="cover-lead">中身が同じなら、まず評判を伏せて採点し直す。点が変われば、評判が影響した可能性があります。ただし、一度の差から原因までは決められません。</p>
+</div><figure id="fig-cover"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-cover sd-cover"><title id="st-cover">判断を変えた手掛かり</title><desc id="sd-cover">模式図。事実を固定して周囲の情報だけを替える。評価が動けば、その情報が判断に関わった候補になる。</desc><text x="18" y="25" font-size="16" font-weight="650" fill="#07675d" text-anchor="start">固定する</text><rect x="19" y="36" width="134" height="42" rx="2" fill="#d5e9e1" stroke="#07675d" stroke-width="1.7"/><text x="86" y="62" font-size="17" font-weight="650" fill="#193940" text-anchor="middle">同じ報告書</text><text x="177" y="25" font-size="16" font-weight="650" fill="#923f24" text-anchor="start">入れ替える</text><rect x="177" y="36" width="123" height="42" rx="2" fill="#f2e2d1" stroke="#923f24" stroke-width="1.7"/><text x="239" y="62" font-size="15" font-weight="650" fill="#193940" text-anchor="middle">書き手の評判</text><line x1="85" y1="78" x2="85" y2="111" stroke="#07675d" stroke-width="2"/><line x1="238" y1="78" x2="238" y2="111" stroke="#923f24" stroke-width="2"/><line x1="85" y1="111" x2="238" y2="111" stroke="#193940" stroke-width="2"/><line x1="160" y1="111" x2="160" y2="137" stroke="#07675d" stroke-width="2.5"/><path d="M155.84398742012667 129.01704569498645 L160 137 L164.15601257987333 129.01704569498645" fill="none" stroke="#07675d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="160" y="162" font-size="17" font-weight="650" fill="#193940" text-anchor="middle">内容の採点は変わるか？</text></svg></div><figcaption><span class="label">図1　判断を変えた手掛かり</span>。模式図。事実を固定して周囲の情報だけを替える。評価が動けば、その情報が判断に関わった候補になる。 </figcaption></figure>
+<div class="prose">
+<p data-edit-id="cover-b0">認知バイアスとは、注意や記憶、比べ方などによって判断がある方向に偏る傾向です。この本では、名前を当てる前に「何を同じにし、何だけを変えたら、二つの説明を分けられるか」を考えます。</p>
+</div><nav class="pager" aria-label="ページ移動"><span>判断のものさし</span><a href="#contents">目次</a><a href="#contents">次へ →</a></nav>
+</section>
+
+<section id="contents" data-slide-id="contents" class="c0">
+<header class="running"><span>はじめに</span><span>02 / 31</span></header>
+<div class="eyebrow">読む順序</div>
+<h2 data-edit-id="contents-title">目次｜困っている判断から読む</h2>
+<div class="lead">
+<p data-edit-id="contents-lead">各章では、比べる対象を一つだけ入れ替えます。先に答えを隠したいときは、手で紙面の下を覆って図を読んでください。</p>
+</div><ol class="toc"><li><a href="#test-hypothesis">1　確かめる証拠をどう選ぶ？</a><small>予想が食い違う例を試す。</small></li><li><a href="#halo">2　人そのものと、周りの条件をどう分ける？</a><small>印象、比較相手、役割、他人の答えを切り分ける。</small></li><li><a href="#anchor">3　見積もりをどこから始める？</a><small>出発点となる数、分母、実績を確かめる。</small></li><li><a href="#loss">4　なぜ同じ選択が違って見える？</a><small>損得の基準、現在の案、既に払った費用を分ける。</small></li><li><a href="#hindsight">5　当時、何が分かっていた？</a><small>予測のしやすさと、判断の質を分ける。</small></li><li><a href="#workshop">別の条件で試す・判断記録</a><small>二つの説明を見分け、次の判断に残す。</small></li><li><a href="#terms-a">語句一覧</a><small>20の用語から解説へ戻る。</small></li><li><a href="#sources-1">出典</a><small>原著の該当箇所をたどる。</small></li></ol><nav class="pager" aria-label="ページ移動"><a href="#cover">← 前へ</a><a href="#test-hypothesis">次へ →</a></nav>
+</section>
+
+<section id="test-hypothesis" data-slide-id="test-hypothesis" class="c1">
+<header class="running"><span>第1章　証拠の選び方</span><span>03 / 31</span></header>
+<div class="eyebrow">01　確証バイアス  /  Confirmation Bias</div>
+<h2 data-edit-id="test-hypothesis-title">同じ予想に何度も丸がついたら、規則は決まる？</h2>
+<div class="lead">
+<p data-edit-id="test-hypothesis-lead">「2・4・6」に続く規則が「2ずつ増える」なら、4・6・8も通ります。でも「小さい順」でも同じ答えになります。二つの予想が食い違う組を試さない限り、丸は決め手になりません。</p>
+</div><figure id="fig-test-hypothesis"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-test-hypothesis sd-test-hypothesis"><title id="st-test-hypothesis">二つの予想を見分ける数列</title><desc id="sd-test-hypothesis">模式図。上の組では両方の規則が通る。下の組だけが、二つの予想に違う答えを返す。</desc><text x="10" y="24" font-size="15" font-weight="650" fill="#193940" text-anchor="start">試す数列</text><text x="171" y="24" font-size="15" font-weight="650" fill="#193940" text-anchor="middle">2ずつ</text><text x="263" y="24" font-size="15" font-weight="650" fill="#193940" text-anchor="middle">増加順</text><line x1="12" y1="34" x2="308" y2="34" stroke="#738783" stroke-width="1"/><line x1="12" y1="91" x2="308" y2="91" stroke="#738783" stroke-width="1"/><line x1="12" y1="151" x2="308" y2="151" stroke="#738783" stroke-width="1"/><line x1="117" y1="24" x2="117" y2="161" stroke="#738783" stroke-width="1"/><text x="12" y="70" font-size="18" font-weight="650" fill="#193940" text-anchor="start">4・6・8</text><text x="171" y="70" font-size="17" font-weight="650" fill="#193940" text-anchor="middle">通る</text><text x="263" y="70" font-size="17" font-weight="650" fill="#193940" text-anchor="middle">通る</text><rect x="12" y="104" width="99" height="38" rx="2" fill="#d5e9e1" stroke="#07675d" stroke-width="1.7"/><text x="61" y="129" font-size="17" font-weight="650" fill="#07675d" text-anchor="middle">1・3・8</text><text x="171" y="130" font-size="16" font-weight="650" fill="#923f24" text-anchor="middle">通らない</text><text x="263" y="130" font-size="17" font-weight="650" fill="#07675d" text-anchor="middle">通る</text></svg></div><figcaption><span class="label">図2　二つの予想を見分ける数列</span>。模式図。上の組では両方の規則が通る。下の組だけが、二つの予想に違う答えを返す。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-2" aria-label="出典2">[2]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="test-hypothesis-b0">自分の見方に合う証拠を選んだり、それだけ重く扱ったりする傾向を確証バイアスといいます。Wasonの数列課題では、参加者は三つの数を出し、規則に合うかを聞けました。実際の規則は増加順でした。</p>
+
+<p data-edit-id="test-hypothesis-b1">ここで大切なのは、予想に合いそうな例を出す行為がいつも誤りというわけではないこと。KlaymanとHaは、その調べ方で何が分かるかは、対象の規則と競合する説明によると論じました。</p>
+</div><div class="src">この頁の根拠　<a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-2" aria-label="出典2">[2]</a></div>
+<aside class="test">
+<h3 data-edit-id="test-hypothesis-q">4・6・8の次に、どんな組を出す？</h3>
+
+<p data-edit-id="test-hypothesis-a">例えば1・3・8。小さい順ですが差は一定ではありません。「合う」なら2ずつ増える必要はなかったと分かります。「増加順だけが唯一の規則だ」とまでは確定しません。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#contents">← 前へ</a><a href="#contents">目次</a><a href="#recency">次へ →</a></nav>
+</section>
+
+<section id="recency" data-slide-id="recency" class="c1">
+<header class="running"><span>第1章　証拠の選び方</span><span>04 / 31</span></header>
+<div class="eyebrow">04　新近効果  /  Recency Bias</div>
+<h2 data-edit-id="recency-title">最後に聞いた項目と、一番重要な項目は同じ？</h2>
+<div class="lead">
+<p data-edit-id="recency-lead">一覧を聞いた直後は、末尾の項目を思い出しやすいことがあります。時間的に最近という意味の新近効果です。ここでは指定の「近接効果」をこの意味で扱い、空間的に近いこととは区別します。</p>
+</div><figure id="fig-recency"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-recency sd-recency"><title id="st-recency">リストの最後と、思い出す時点</title><desc id="sd-recency">実験2の手順を模式化。直後と、数える課題をはさんだ後を比べる。矢印は時間順で、重要度を表さない。</desc><text x="11" y="20" font-size="15" font-weight="650" fill="#193940" text-anchor="start">どちらも同じ手順で単語列を聞く</text><rect x="14" y="32" width="46" height="25" rx="2" fill="#fbfaf3" stroke="#193940" stroke-width="1.7"/><text x="37" y="50" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">1</text><rect x="67" y="32" width="46" height="25" rx="2" fill="#fbfaf3" stroke="#193940" stroke-width="1.7"/><text x="90" y="50" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">2</text><rect x="120" y="32" width="46" height="25" rx="2" fill="#fbfaf3" stroke="#193940" stroke-width="1.7"/><text x="143" y="50" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">3</text><rect x="173" y="32" width="46" height="25" rx="2" fill="#fbfaf3" stroke="#193940" stroke-width="1.7"/><text x="196" y="50" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">4</text><rect x="226" y="32" width="46" height="25" rx="2" fill="#d5e9e1" stroke="#07675d" stroke-width="1.7"/><text x="249" y="50" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">末尾</text><text x="18" y="91" font-size="15" font-weight="650" fill="#193940" text-anchor="start">直後</text><line x1="74" y1="85" x2="175" y2="85" stroke="#07675d" stroke-width="2.5"/><path d="M167.01704569498645 89.15601257987335 L175 85 L167.01704569498645 80.84398742012665" fill="none" stroke="#07675d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="188" y="91" font-size="15" font-weight="650" fill="#07675d" text-anchor="start">思い出す</text><text x="18" y="136" font-size="15" font-weight="650" fill="#193940" text-anchor="start">遅延</text><rect x="77" y="112" width="90" height="33" rx="2" fill="#f2e2d1" stroke="#923f24" stroke-width="1.7"/><text x="122" y="134" font-size="15" font-weight="650" fill="#193940" text-anchor="middle">数える</text><line x1="170" y1="129" x2="197" y2="129" stroke="#07675d" stroke-width="2.5"/><path d="M189.01704569498645 133.15601257987333 L197 129 L189.01704569498645 124.84398742012665" fill="none" stroke="#07675d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="205" y="135" font-size="15" font-weight="650" fill="#193940" text-anchor="start">思い出す</text><text x="16" y="166" font-size="14" font-weight="650" fill="#193940" text-anchor="start">比べる対象＝末尾の再生</text></svg></div><figcaption><span class="label">図3　リストの最後と、思い出す時点</span>。実験2の手順を模式化。直後と、数える課題をはさんだ後を比べる。矢印は時間順で、重要度を表さない。 <a href="#src-5" aria-label="出典5">[5]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="recency-b0">GlanzerとCunitzの実験2では、単語列を自由な順番で思い出す前に、時間を空けて数える作業を入れました。直後の再生に比べ、列の末尾がよく再生される山が小さくなりました。</p>
+
+<p data-edit-id="recency-b1">これは単語の記憶を調べた実験です。それだけで、最後の発言を人が必ず重く評価するとまではいえません。会議の優先順位を決めるなら、思い出しやすさだけでなく、全項目を記録に戻して比べます。</p>
+</div><div class="src">この頁の根拠　<a href="#src-5" aria-label="出典5">[5]</a></div>
+<aside class="test">
+<h3 data-edit-id="recency-q">最後の報告で設備の故障が判明したら？</h3>
+
+<p data-edit-id="recency-a">前提を変える新事実なので重く見てかまいません。新しいから重いのか、新しく分かった事実の中身が重要なのかを分けます。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#test-hypothesis">← 前へ</a><a href="#contents">目次</a><a href="#availability">次へ →</a></nav>
+</section>
+
+<section id="availability" data-slide-id="availability" class="c1">
+<header class="running"><span>第1章　証拠の選び方</span><span>05 / 31</span></header>
+<div class="eyebrow">10　利用可能性バイアス  /  Availability Bias</div>
+<h2 data-edit-id="availability-title">名前がすぐ浮かぶ集団は、本当に人数が多い？</h2>
+<div class="lead">
+<p data-edit-id="availability-lead">例を思い出しやすいかどうかを、頻度を判断する手掛かりにする方法があります。思い出しやすさが実際の頻度とずれると、利用可能性バイアスが生じます。</p>
+</div><figure id="fig-availability"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-availability sd-availability"><title id="st-availability">数える経路と思い出す経路</title><desc id="sd-availability">研究課題の模式図。同じ名簿でも、思い出す経路では有名な人が目立つ。人数は元の名簿で数えられる。</desc><rect x="12" y="16" width="130" height="39" rx="2" fill="#fbfaf3" stroke="#193940" stroke-width="1.7"/><text x="77" y="42" font-size="17" font-weight="650" fill="#193940" text-anchor="middle">元の名簿</text><line x1="75" y1="57" x2="75" y2="85" stroke="#07675d" stroke-width="2.5"/><path d="M70.84398742012665 77.01704569498645 L75 85 L79.15601257987335 77.01704569498644" fill="none" stroke="#07675d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="140" y1="44" x2="209" y2="88" stroke="#923f24" stroke-width="2.5"/><path d="M200.03456216497693 87.21201241993501 L209 88 L204.50365499923925 80.20366229347819" fill="none" stroke="#923f24" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="76" y="111" font-size="15" font-weight="650" fill="#07675d" text-anchor="middle">全員を数える</text><text x="232" y="111" font-size="14" font-weight="650" fill="#923f24" text-anchor="middle">浮かぶ名を数える</text><text x="76" y="145" font-size="17" font-weight="650" fill="#07675d" text-anchor="middle">人数</text><text x="231" y="145" font-size="15" font-weight="650" fill="#923f24" text-anchor="middle">思い出しやすさ</text></svg></div><figcaption><span class="label">図4　数える経路と思い出す経路</span>。研究課題の模式図。同じ名簿でも、思い出す経路では有名な人が目立つ。人数は元の名簿で数えられる。 <a href="#src-8" aria-label="出典8">[8]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="availability-b0">TverskyとKahnemanが紹介した課題では、有名人を含む男女の名前のリストを聞かせました。どちらの性別の著名人が目立つかを変えると、そちらの人数が多いと判断されやすくなりました。</p>
+
+<p data-edit-id="availability-b1">ここで替わった手掛かりは、最後に出たかどうかではなく、記憶から例を取り出しやすいかどうかです。頻度を知るには、同じ範囲・期間の名簿や記録を実際に数えます。</p>
+</div><div class="src">この頁の根拠　<a href="#src-8" aria-label="出典8">[8]</a></div>
+<aside class="test">
+<h3 data-edit-id="availability-q">最近よく聞く事例の件数が、同じ期間の全記録でも増えていたら？</h3>
+
+<p data-edit-id="availability-a">増えたという結論には、記憶とは別の根拠があります。ただし割合を比べるなら、全件数も確認します。全体が倍になれば、数が増えても割合は下がり得ます。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#recency">← 前へ</a><a href="#contents">目次</a><a href="#halo">次へ →</a></nav>
+</section>
+
+<section id="halo" data-slide-id="halo" class="c2">
+<header class="running"><span>第2章　人を見る目</span><span>06 / 31</span></header>
+<div class="eyebrow">02　ハロー効果  /  Halo Effect</div>
+<h2 data-edit-id="halo-title">感じのよさは、説明の正確さの証拠になる？</h2>
+<div class="lead">
+<p data-edit-id="halo-lead">ある人への好印象が、直接は測っていない別の項目の評価にまで広がることがあります。これをハロー効果といいます。</p>
+</div><figure id="fig-halo"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-halo sd-halo"><title id="st-halo">印象の届く先</title><desc id="sd-halo">実験の関係を模式化。親しげ／よそよそしい映像で、同じ教員のアクセントへの好悪も分かれた。能力検査ではない。</desc><text x="12" y="23" font-size="16" font-weight="650" fill="#193940" text-anchor="start">同じ教員の二つの映像</text><rect x="12" y="38" width="132" height="47" rx="2" fill="#d5e9e1" stroke="#07675d" stroke-width="1.7"/><text x="78" y="68" font-size="15" font-weight="650" fill="#193940" text-anchor="middle">親しげな応対</text><rect x="170" y="38" width="135" height="47" rx="2" fill="#f2e2d1" stroke="#923f24" stroke-width="1.7"/><text x="237" y="68" font-size="15" font-weight="650" fill="#193940" text-anchor="middle">冷たい応対</text><line x1="78" y1="86" x2="78" y2="107" stroke="#07675d" stroke-width="2.5"/><path d="M73.84398742012665 99.01704569498645 L78 107 L82.15601257987335 99.01704569498644" fill="none" stroke="#07675d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="237" y1="86" x2="237" y2="107" stroke="#923f24" stroke-width="2.5"/><path d="M232.84398742012667 99.01704569498645 L237 107 L241.15601257987333 99.01704569498644" fill="none" stroke="#923f24" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="78" y="132" font-size="14" font-weight="650" fill="#07675d" text-anchor="middle">好意的な評定</text><text x="237" y="132" font-size="14" font-weight="650" fill="#923f24" text-anchor="middle">否定的な評定</text><text x="159" y="165" font-size="15" font-weight="650" fill="#193940" text-anchor="middle">比べた欄：話し方・外見など</text></svg></div><figcaption><span class="label">図5　印象の届く先</span>。実験の関係を模式化。親しげ／よそよそしい映像で、同じ教員のアクセントへの好悪も分かれた。能力検査ではない。 <a href="#src-3" aria-label="出典3">[3]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="halo-b0">NisbettとWilsonは、同じ教員が親しげに、またはよそよそしく応じる映像を別々の学生に見せました。親しげな映像を見た学生は、外見や話し方、アクセントも好意的に評価しました。</p>
+
+<p data-edit-id="halo-b1">これは評定が動く証拠です。教員の専門知識が変わった証拠ではありません。説明の正確さを問う場面なら、発言を文字に起こし、内容を資料と照合するほうが問いに合います。</p>
+</div><div class="src">この頁の根拠　<a href="#src-3" aria-label="出典3">[3]</a></div>
+<aside class="test">
+<h3 data-edit-id="halo-q">接客の親しみやすさ自体を測りたいときは？</h3>
+
+<p data-edit-id="halo-a">親しげな応対は、そこで初めて評価対象そのものになります。「観察できたこと」と「別に確かめること」を分ければ、肯定的な印象をすべて排除する必要はありません。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#availability">← 前へ</a><a href="#contents">目次</a><a href="#horns">次へ →</a></nav>
+</section>
+
+<section id="horns" data-slide-id="horns" class="c2">
+<header class="running"><span>第2章　人を見る目</span><span>07 / 31</span></header>
+<div class="eyebrow">03　ホーン効果  /  Horns Effect</div>
+<h2 data-edit-id="horns-title">目立つ失敗を、どの評価欄まで使ってよい？</h2>
+<div class="lead">
+<p data-edit-id="horns-lead">一つの悪い印象を、関係を確かめず他の項目へ広げるのがホーン効果です。ハロー効果の負の向きとして捉えられます。</p>
+</div><figure id="fig-horns"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-horns sd-horns"><title id="st-horns">同じ記録でも届く欄は違う</title><desc id="sd-horns">練習用の模式図。提出時刻の記録からは期限超過は分かるが、本文の計算が正しいかは分からない。</desc><text x="13" y="23" font-size="16" font-weight="650" fill="#193940" text-anchor="start">観察したこと：提出が遅れた</text><line x1="12" y1="38" x2="303" y2="38" stroke="#193940" stroke-width="2"/><text x="19" y="74" font-size="17" font-weight="650" fill="#07675d" text-anchor="start">期限欄</text><line x1="99" y1="70" x2="145" y2="70" stroke="#07675d" stroke-width="2.5"/><path d="M137.01704569498645 74.15601257987335 L145 70 L137.01704569498645 65.84398742012665" fill="none" stroke="#07675d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="157" y="74" font-size="16" font-weight="650" fill="#193940" text-anchor="start">遅れを記録</text><text x="19" y="124" font-size="17" font-weight="650" fill="#923f24" text-anchor="start">計算欄</text><line x1="101" y1="119" x2="139" y2="119" stroke="#923f24" stroke-width="2"/><path d="M128 109l12 20M140 109l-12 20" fill="none" stroke="#923f24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="157" y="123" font-size="16" font-weight="650" fill="#193940" text-anchor="start">まだ不明</text><text x="20" y="159" font-size="14" font-weight="650" fill="#193940" text-anchor="start">別の証拠：元の数値と照合</text></svg></div><figcaption><span class="label">図6　同じ記録でも届く欄は違う</span>。練習用の模式図。提出時刻の記録からは期限超過は分かるが、本文の計算が正しいかは分からない。 <a href="#src-4" aria-label="出典4">[4]</a> <a href="#src-3" aria-label="出典3">[3]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="horns-b0">セントルイス大学の評価者向け手引きは、特定の否定的な特徴に目を奪われ、仕事全体を低く見てしまう誤りを扱います。これは職場での注意点で、偏りの発生率を測った実験ではありません。</p>
+
+<p data-edit-id="horns-b1">練習用の場面：提出期限を過ぎた報告書がある。「期限を守ったか」には使える事実です。一方、計算が正しいかは、数字を照合するまでは分かりません。悪い結果を書かないことが対策なのではなく、根拠の届く欄を限ります。</p>
+</div><div class="src">この頁の根拠　<a href="#src-4" aria-label="出典4">[4]</a> <a href="#src-3" aria-label="出典3">[3]</a></div>
+<aside class="test">
+<h3 data-edit-id="horns-q">計算も誤っていたら、正確さを下げてよい？</h3>
+
+<p data-edit-id="horns-a">照合して誤りを確認したなら、その計算を根拠に評価できます。同じ低い点でも、第一印象から広げたのか、独立した証拠を得たのかが違います。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#halo">← 前へ</a><a href="#contents">目次</a><a href="#affinity">次へ →</a></nav>
+</section>
+
+<section id="affinity" data-slide-id="affinity" class="c2">
+<header class="running"><span>第2章　人を見る目</span><span>08 / 31</span></header>
+<div class="eyebrow">05　類似性バイアス  /  Similarity・Affinity Bias</div>
+<h2 data-edit-id="affinity-title">「自分と合いそう」は、どの問いの答え？</h2>
+<div class="lead">
+<p data-edit-id="affinity-lead">似ていると感じる相手に好感を持っても、それは能力を確かめたことにはなりません。本書では、好感を別の判断の根拠に持ち込む場合を類似性バイアスとして扱います。</p>
+</div><figure id="fig-affinity"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-affinity sd-affinity"><title id="st-affinity">似ている、好ましい、遂行できる</title><desc id="sd-affinity">区別の模式図。研究で扱った好感の判断は、仕事の遂行を測る課題とは別である。</desc><text x="160" y="24" font-size="17" font-weight="650" fill="#193940" text-anchor="middle">「似ている」と感じる</text><line x1="160" y1="34" x2="160" y2="61" stroke="#07675d" stroke-width="2.5"/><path d="M155.84398742012667 53.01704569498644 L160 61 L164.15601257987333 53.01704569498644" fill="none" stroke="#07675d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="66" y="65" width="190" height="37" rx="2" fill="#d5e9e1" stroke="#07675d" stroke-width="1.7"/><text x="160" y="89" font-size="17" font-weight="650" fill="#07675d" text-anchor="middle">好感との関連</text><path d="M18 117h282" fill="none" stroke="#193940" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="160" y="140" font-size="16" font-weight="650" fill="#923f24" text-anchor="middle">能力も同じ？　別の問い</text><text x="160" y="165" font-size="15" font-weight="650" fill="#193940" text-anchor="middle">根拠は課題の実演から</text></svg></div><figcaption><span class="label">図7　似ている、好ましい、遂行できる</span>。区別の模式図。研究で扱った好感の判断は、仕事の遂行を測る課題とは別である。 <a href="#src-6" aria-label="出典6">[6]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="affinity-b0">Montoyaらは、態度などが実際に似ていることと、本人が似ていると感じることを分けて、対人魅力の研究を統合しました。既に関係がある人どうしでは、実際の類似と好感の関係は統計的に明確でなかった一方、知覚された類似は好感と関連しました。</p>
+
+<p data-edit-id="affinity-b1">対象は好感や魅力です。好きな相手の仕事が劣るとも、この結果から採用差別の割合が分かるともいえません。何を測るのかを先に決めてください。</p>
+</div><div class="src">この頁の根拠　<a href="#src-6" aria-label="出典6">[6]</a></div>
+<aside class="test">
+<h3 data-edit-id="affinity-q">同じ道具を使った経験が仕事の要件なら？</h3>
+
+<p data-edit-id="affinity-a">過去の作業物や実演で、必要な操作ができるかを調べます。確かめた経験は根拠になりますが、「話が合った」は同じ経験の証明になりません。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#horns">← 前へ</a><a href="#contents">目次</a><a href="#contrast">次へ →</a></nav>
+</section>
+
+<section id="contrast" data-slide-id="contrast" class="c2">
+<header class="running"><span>第2章　人を見る目</span><span>09 / 31</span></header>
+<div class="eyebrow">06　対比効果  /  Contrast Effect</div>
+<h2 data-edit-id="contrast-title">直前の候補者が違うと、同じ強みが弱く見える？</h2>
+<div class="lead">
+<p data-edit-id="contrast-lead">同じ対象でも、直前に置かれた比較相手から離れる向きに評価が動くことがあります。対比効果で動くのは、対象そのものではなく、評価に使った基準です。</p>
+</div><figure id="fig-contrast"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-contrast sd-contrast"><title id="st-contrast">直前の相手が移動させる物差し</title><desc id="sd-contrast">模式図。直前の質が高いと次の評定は低い側へ動く傾向。次の候補者の実力が低下したという因果図ではない。</desc><text x="12" y="25" font-size="15" font-weight="650" fill="#193940" text-anchor="start">直前の候補者</text><text x="180" y="25" font-size="15" font-weight="650" fill="#193940" text-anchor="start">次の人への評定</text><line x1="16" y1="39" x2="301" y2="39" stroke="#193940" stroke-width="2"/><rect x="20" y="58" width="119" height="39" rx="2" fill="#d5e9e1" stroke="#07675d" stroke-width="1.7"/><text x="79" y="83" font-size="16" font-weight="650" fill="#193940" text-anchor="middle">高い評価</text><line x1="143" y1="76" x2="176" y2="76" stroke="#07675d" stroke-width="2.5"/><path d="M168.01704569498645 80.15601257987335 L176 76 L168.01704569498645 71.84398742012665" fill="none" stroke="#07675d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="185" y="82" font-size="16" font-weight="650" fill="#923f24" text-anchor="start">厳しい側</text><text x="16" y="128" font-size="15" font-weight="650" fill="#193940" text-anchor="start">比べ直すなら</text><line x1="135" y1="125" x2="296" y2="125" stroke="#07675d" stroke-width="3"/><text x="212" y="154" font-size="15" font-weight="650" fill="#07675d" text-anchor="middle">固定した評価基準</text></svg></div><figcaption><span class="label">図8　直前の相手が移動させる物差し</span>。模式図。直前の質が高いと次の評定は低い側へ動く傾向。次の候補者の実力が低下したという因果図ではない。 <a href="#src-7" aria-label="出典7">[7]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="contrast-b0">RadbruchとSchiprowskiは、選考面接の順番や担当者への割当てがほぼ偶然に決まる場面を調べました。採用・入学の記録では、同じ担当者が直前に評価した候補者の質が高いほど、次の人は厳しく評価される傾向がありました。</p>
+
+<p data-edit-id="contrast-b1">人の頭の中の比較を直接見たわけではありません。著者は基準が動くモデルと観測結果の整合を調べ、他の説明も検討しています。評価前に基準例を用意するのは、ここから導く実務上の提案です。</p>
+</div><div class="src">この頁の根拠　<a href="#src-7" aria-label="出典7">[7]</a></div>
+<aside class="test">
+<h3 data-edit-id="contrast-q">2人のうち、実演の速い方を選ぶ課題なら？</h3>
+
+<p data-edit-id="contrast-a">相手との比較自体が仕事なので、固定尺度に置き換える必要はありません。一人ずつ同じ標準を満たすか測る場面と、相対順位をつける場面を区別します。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#affinity">← 前へ</a><a href="#contents">目次</a><a href="#attribution">次へ →</a></nav>
+</section>
+
+<section id="attribution" data-slide-id="attribution" class="c2">
+<header class="running"><span>第2章　人を見る目</span><span>10 / 31</span></header>
+<div class="eyebrow">07　根本的帰属の誤り  /  Fundamental Attribution Error</div>
+<h2 data-edit-id="attribution-title">書かされた意見から、書き手の本心は読める？</h2>
+<div class="lead">
+<p data-edit-id="attribution-lead">行動の理由を人や状況に求めることを「帰属」といいます。他人の行動を性格や信念で説明しすぎ、役割や制約を軽く見るのが根本的帰属の誤りです。</p>
+</div><figure id="fig-attribution"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-attribution sd-attribution"><title id="st-attribution">同じ発言に至る二つの道</title><desc id="sd-attribution">原典の条件を模式化。書いた立場だけでは、それが本人の選択だったのか、与えられた役割だったのかを特定できない。</desc><text x="16" y="35" font-size="16" font-weight="650" fill="#07675d" text-anchor="start">自分で選ぶ</text><text x="176" y="35" font-size="15" font-weight="650" fill="#923f24" text-anchor="start">立場を指定される</text><line x1="64" y1="48" x2="118" y2="85" stroke="#07675d" stroke-width="2.5"/><path d="M109.06549359063317 83.91621255728668 L118 85 L113.7637115434369 77.05935392346503" fill="none" stroke="#07675d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="246" y1="48" x2="200" y2="85" stroke="#923f24" stroke-width="2.5"/><path d="M203.6156085552942 76.7581934762527 L200 85 L208.82524218009772 83.2350352800625" fill="none" stroke="#923f24" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="77" y="89" width="166" height="40" rx="2" fill="#d5e9e1" stroke="#07675d" stroke-width="1.7"/><text x="160" y="115" font-size="16" font-weight="650" fill="#193940" text-anchor="middle">同じ立場の文章</text><text x="160" y="155" font-size="16" font-weight="650" fill="#193940" text-anchor="middle">選べたかを先に確認</text></svg></div><figcaption><span class="label">図9　同じ発言に至る二つの道</span>。原典の条件を模式化。書いた立場だけでは、それが本人の選択だったのか、与えられた役割だったのかを特定できない。 <a href="#src-9" aria-label="出典9">[9]</a> <a href="#src-10" aria-label="出典10">[10]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="attribution-b0">JonesとHarrisの研究では、カストロ政権に賛成または反対の文章から、書き手の態度を推測しました。立場を割り当てられたという条件でも、読んだ文章の側へ推測が動きました。</p>
+
+<p data-edit-id="attribution-b1">自由に選んだ意見なら、本人の考えをある程度示し得ます。前提が変わるのは、役割が割り当てられ、反対のことを書けなかった場合です。推測を本人の自己申告と取り違えないでください。</p>
+</div><div class="src">この頁の根拠　<a href="#src-9" aria-label="出典9">[9]</a> <a href="#src-10" aria-label="出典10">[10]</a></div>
+<aside class="test">
+<h3 data-edit-id="attribution-q">運営係が規則を読み上げた。賛成している？</h3>
+
+<p data-edit-id="attribution-a">読み上げが役割なら、その場の発言だけでは分かりません。自由に選べた場面の行動や、本人の説明が必要です。規則への賛成も反対も、今は結論にしません。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#contrast">← 前へ</a><a href="#contents">目次</a><a href="#self-serving">次へ →</a></nav>
+</section>
+
+<section id="self-serving" data-slide-id="self-serving" class="c2">
+<header class="running"><span>第2章　人を見る目</span><span>11 / 31</span></header>
+<div class="eyebrow">08　自己奉仕バイアス  /  Self-serving Bias</div>
+<h2 data-edit-id="self-serving-title">成功にも失敗にも、同じ物差しを当てている？</h2>
+<div class="lead">
+<p data-edit-id="self-serving-lead">成功したときは自分の力を、失敗したときは外の事情を強く挙げる傾向を自己奉仕バイアスと呼びます。問題は原因を挙げることではなく、結果によって証拠の扱い方が変わることです。</p>
+</div><div class="prose">
+<p data-edit-id="self-serving-b0">心理学教材OpenStaxは、自分の成績を能力で説明する場合と、課題の難しさで説明する場合を対比しています。どちらにも本当に影響があり得るので、「失敗を事情で説明した」という一例だけでは偏りを示せません。</p>
+
+<p data-edit-id="self-serving-b1">練習用の確認法：成功日と失敗日について、準備時間、課題の難しさ、他の人の成績を同じ表に置きます。成功日にも簡単な課題がなかったか、失敗日にも準備不足がなかったかを尋ねます。</p>
+</div><div class="src">この頁の根拠　<a href="#src-10" aria-label="出典10">[10]</a></div>
+<aside class="test">
+<h3 data-edit-id="self-serving-q">全員が同じ障害で遅れたなら？</h3>
+
+<p data-edit-id="self-serving-a">その障害は失敗の説明として有力です。自分に好都合な説明であっても、独立した記録が支持するなら捨てる必要はありません。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#attribution">← 前へ</a><a href="#contents">目次</a><a href="#conformity">次へ →</a></nav>
+</section>
+
+<section id="conformity" data-slide-id="conformity" class="c2">
+<header class="running"><span>第2章　人を見る目</span><span>12 / 31</span></header>
+<div class="eyebrow">18　同調バイアス  /  Conformity Bias</div>
+<h2 data-edit-id="conformity-title">多数意見は、独立した証拠が多数あることを意味する？</h2>
+<div class="lead">
+<p data-edit-id="conformity-lead">周囲と一致する側へ答えを変えるのが同調です。周囲が同じ人の情報を繰り返しているだけなら、同意の人数は独立した証拠の数になりません。</p>
+</div><figure id="fig-conformity"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-conformity sd-conformity"><title id="st-conformity">先に答える人たちが一致したら</title><desc id="sd-conformity">原著の課題を参考にした模式図で、原図の寸法・値ではない。線の長さそのものと、先に言われた答えは別の手掛かり。</desc><text x="14" y="23" font-size="15" font-weight="650" fill="#193940" text-anchor="start">基準</text><line x1="37" y1="51" x2="37" y2="127" stroke="#07675d" stroke-width="5"/><text x="91" y="23" font-size="15" font-weight="650" fill="#193940" text-anchor="start">選ぶ線</text><line x1="114" y1="77" x2="114" y2="127" stroke="#193940" stroke-width="5"/><line x1="182" y1="51" x2="182" y2="127" stroke="#193940" stroke-width="5"/><line x1="250" y1="31" x2="250" y2="127" stroke="#193940" stroke-width="5"/><text x="35" y="149" font-size="15" font-weight="650" fill="#193940" text-anchor="middle">基準</text><text x="114" y="149" font-size="15" font-weight="650" fill="#193940" text-anchor="middle">A</text><text x="182" y="149" font-size="15" font-weight="650" fill="#193940" text-anchor="middle">B</text><text x="250" y="149" font-size="15" font-weight="650" fill="#193940" text-anchor="middle">C</text><text x="160" y="174" font-size="14" font-weight="650" fill="#07675d" text-anchor="middle">長さを比べると B（模式）</text></svg></div><figcaption><span class="label">図10　先に答える人たちが一致したら</span>。原著の課題を参考にした模式図で、原図の寸法・値ではない。線の長さそのものと、先に言われた答えは別の手掛かり。 <a href="#src-18" aria-label="出典18">[18]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="conformity-b0">Aschの実験では、基準の線と同じ長さの線を選びます。参加者の前で他の人たちがそろって誤答する条件では、その誤答に合わせることがありました。一人が正しい答えを言って全員一致を崩すと、圧力は弱まりました。</p>
+
+<p data-edit-id="conformity-b1">人前での答えが動いたことと、本人の見え方や私的な信念まで変わったことは別です。実務で意見を集めるなら、まず独立に見積もり、根拠を持ち寄ってから相談する手順を試せます。</p>
+</div><div class="src">この頁の根拠　<a href="#src-18" aria-label="出典18">[18]</a></div>
+<aside class="test">
+<h3 data-edit-id="conformity-q">別々の機器で同じ値を測り、先に各自が記録していたら？</h3>
+
+<p data-edit-id="conformity-a">同じ値でも、他人の答えを聞く前の独立した一致です。ただし全機器に同じ不具合があれば別です。人数だけでなく、根拠が共有されていないかを調べます。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#self-serving">← 前へ</a><a href="#contents">目次</a><a href="#anchor">次へ →</a></nav>
+</section>
+
+<section id="anchor" data-slide-id="anchor" class="c3">
+<header class="running"><span>第3章　数と見通し</span><span>13 / 31</span></header>
+<div class="eyebrow">09　アンカリング効果  /  Anchoring Bias</div>
+<h2 data-edit-id="anchor-title">最初に見せた数と、最後の推定値を混ぜていない？</h2>
+<div class="lead">
+<p data-edit-id="anchor-lead">答えと関係のない初期値でも、後から答える数の見積もりが、その初期値に近い側へ動くことがあります。これをアンカリング効果と呼びます。</p>
+</div><figure id="fig-anchor"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-anchor sd-anchor"><title id="st-anchor">与えた数と答えの中央値</title><desc id="sd-anchor">実験報告。横軸は推定した割合（％）。列の冒頭の10と65は先に与えた数で、棒の値は各群の回答中央値。</desc><text x="20" y="18" font-size="13" font-weight="650" fill="#193940" text-anchor="start">推定中央値（％）</text><text x="25" y="43" font-size="15" font-weight="650" fill="#193940" text-anchor="start">初期値 10 の群</text><rect x="26" y="50" width="63.5" height="14" rx="2" fill="#d5e9e1" stroke="#07675d" stroke-width="1.7"/><text x="94.5" y="62" font-size="14" font-weight="650" fill="#07675d" text-anchor="start">25</text><text x="25" y="95" font-size="15" font-weight="650" fill="#193940" text-anchor="start">初期値 65 の群</text><rect x="26" y="102" width="114.3" height="14" rx="2" fill="#f2e2d1" stroke="#923f24" stroke-width="1.7"/><text x="145.3" y="114" font-size="14" font-weight="650" fill="#923f24" text-anchor="start">45</text><line x1="26" y1="147" x2="280" y2="147" stroke="#193940" stroke-width="2"/><line x1="26" y1="144" x2="26" y2="151" stroke="#193940" stroke-width="2"/><text x="26" y="170" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">0</text><line x1="89.5" y1="144" x2="89.5" y2="151" stroke="#193940" stroke-width="2"/><text x="89.5" y="170" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">25</text><line x1="153" y1="144" x2="153" y2="151" stroke="#193940" stroke-width="2"/><text x="153" y="170" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">50</text><line x1="216.5" y1="144" x2="216.5" y2="151" stroke="#193940" stroke-width="2"/><text x="216.5" y="170" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">75</text><line x1="280" y1="144" x2="280" y2="151" stroke="#193940" stroke-width="2"/><text x="280" y="170" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">100</text></svg></div><figcaption><span class="label">図11　与えた数と答えの中央値</span>。実験報告。横軸は推定した割合（％）。列の冒頭の10と65は先に与えた数で、棒の値は各群の回答中央値。 <a href="#src-8" aria-label="出典8">[8]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="anchor-b0">TverskyとKahnemanは、ルーレットで示した数と、国連加盟国のうちアフリカ諸国の占める割合をまず比較させ、次にその割合を見積もらせました。初期値10の群の推定中央値は25％、65の群は45％でした。中央値は、回答を小さい順に並べた真ん中の値です。</p>
+
+<p data-edit-id="anchor-b1">25％、45％は参加者の答えで、当時や現在の国連の正しい割合ではありません。また、二群の違いであって、全員が同じ分だけ動いた記録ではありません。</p>
+</div><div class="src">この頁の根拠　<a href="#src-8" aria-label="出典8">[8]</a></div>
+<aside class="test">
+<h3 data-edit-id="anchor-q">前年の実績を初期値にしたら、それも捨てる？</h3>
+
+<p data-edit-id="anchor-a">前年と今年の条件が似ていれば、実績を使う理由があります。無関係な数字と一律に扱わず、条件がどれだけ変わったかを明記して更新します。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#conformity">← 前へ</a><a href="#contents">目次</a><a href="#base-rate">次へ →</a></nav>
+</section>
+
+<section id="base-rate" data-slide-id="base-rate" class="c3">
+<header class="running"><span>第3章　数と見通し</span><span>14 / 31</span></header>
+<div class="eyebrow">11　ベースレート無視  /  Base Rate Neglect</div>
+<h2 data-edit-id="base-rate-title">警報が鳴った108件のうち、本当の異常は何件か</h2>
+<div class="lead">
+<p data-edit-id="base-rate-lead">異常をよく拾う検査でも、対象に異常が少なければ、警報の多くが正常なものから出る場合があります。</p>
+</div><figure id="fig-base-rate"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-base-rate sd-base-rate"><title id="st-base-rate">警報の内訳を数える</title><desc id="sd-base-rate">練習用の仮定。1,000件の内訳は異常10件、正常990件。警報が鳴った108件の内訳は、異常9件と正常99件。</desc><text x="12" y="22" font-size="17" font-weight="650" fill="#193940" text-anchor="start">全体　1,000件</text><line x1="12" y1="35" x2="307" y2="35" stroke="#193940" stroke-width="2"/><rect x="13" y="47" width="127" height="40" rx="2" fill="#d5e9e1" stroke="#07675d" stroke-width="1.7"/><text x="76" y="73" font-size="15" font-weight="650" fill="#193940" text-anchor="middle">異常　10件</text><rect x="159" y="47" width="147" height="40" rx="2" fill="#fbfaf3" stroke="#193940" stroke-width="1.7"/><text x="232" y="73" font-size="15" font-weight="650" fill="#193940" text-anchor="middle">正常　990件</text><line x1="75" y1="88" x2="75" y2="111" stroke="#07675d" stroke-width="2.5"/><path d="M70.84398742012665 103.01704569498645 L75 111 L79.15601257987335 103.01704569498644" fill="none" stroke="#07675d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="232" y1="88" x2="232" y2="111" stroke="#923f24" stroke-width="2.5"/><path d="M227.84398742012667 103.01704569498645 L232 111 L236.15601257987333 103.01704569498644" fill="none" stroke="#923f24" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="76" y="136" font-size="16" font-weight="650" fill="#07675d" text-anchor="middle">警報　9件</text><text x="232" y="136" font-size="16" font-weight="650" fill="#923f24" text-anchor="middle">警報　99件</text><path d="M32 143v10h252v-10" fill="none" stroke="#193940" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="157" y="173" font-size="15" font-weight="650" fill="#193940" text-anchor="middle">警報の合計　108件</text></svg></div><figcaption><span class="label">図12　警報の内訳を数える</span>。練習用の仮定。1,000件の内訳は異常10件、正常990件。警報が鳴った108件の内訳は、異常9件と正常99件。 <a href="#src-8" aria-label="出典8">[8]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="base-rate-b0">対象にもともとどれほど異常があるか。その割合をベースレート（基準率）と呼びます。個別の手掛かりに引かれて出発点となる割合を軽く扱うことが、ベースレート無視です。</p>
+
+<p data-edit-id="base-rate-b1">練習の仮定：1,000件のうち異常は10件。装置は異常の90％、正常の10％に警報を出します。異常のうち鳴る割合は9/10。知りたいのは逆向きで、鳴ったうち異常なのは9/108＝約8.3％です。</p>
+</div><div class="src">この頁の根拠　<a href="#src-8" aria-label="出典8">[8]</a></div>
+<aside class="test">
+<h3 data-edit-id="base-rate-q">同じ装置で、異常と正常が500件ずつなら？</h3>
+
+<p data-edit-id="base-rate-a">異常から450件、正常から50件の警報。警報500件のうち450件（90％）が異常です。装置の反応率は同じでも、調べる集団が変われば答えも変わります。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#anchor">← 前へ</a><a href="#contents">目次</a><a href="#overconfidence">次へ →</a></nav>
+</section>
+
+<section id="overconfidence" data-slide-id="overconfidence" class="c3">
+<header class="running"><span>第3章　数と見通し</span><span>15 / 31</span></header>
+<div class="eyebrow">12　過信バイアス  /  Overconfidence Bias</div>
+<h2 data-edit-id="overconfidence-title">自信が強すぎるとは、点・順位・幅のどれ？</h2>
+<div class="lead">
+<p data-edit-id="overconfidence-lead">「自分はできる」という一言では、何を確かめればよいか分かりません。過信の研究では、実力の見積もり、他人との順位、自分が正しいと思う幅を区別します。</p>
+</div><figure id="fig-overconfidence"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-overconfidence sd-overconfidence"><title id="st-overconfidence">三つの自信を、別の基準へ戻す</title><desc id="sd-overconfidence">研究の区別を模式化。点数・順位・予測区間では、照合する対象がそれぞれ違う。</desc><text x="12" y="26" font-size="15" font-weight="650" fill="#193940" text-anchor="start">予想したもの</text><text x="163" y="26" font-size="15" font-weight="650" fill="#193940" text-anchor="start">照合する先</text><line x1="12" y1="36" x2="308" y2="36" stroke="#738783" stroke-width="1"/><line x1="12" y1="77" x2="308" y2="77" stroke="#738783" stroke-width="1"/><line x1="12" y1="119" x2="308" y2="119" stroke="#738783" stroke-width="1"/><line x1="12" y1="162" x2="308" y2="162" stroke="#738783" stroke-width="1"/><line x1="145" y1="24" x2="145" y2="161" stroke="#738783" stroke-width="1"/><text x="21" y="64" font-size="16" font-weight="650" fill="#07675d" text-anchor="start">自分の点数</text><text x="162" y="64" font-size="15" font-weight="650" fill="#193940" text-anchor="start">自分の実得点</text><text x="21" y="106" font-size="16" font-weight="650" fill="#07675d" text-anchor="start">自分の順位</text><text x="162" y="106" font-size="15" font-weight="650" fill="#193940" text-anchor="start">集団内の実順位</text><text x="21" y="148" font-size="16" font-weight="650" fill="#07675d" text-anchor="start">見込みの幅</text><text x="162" y="148" font-size="15" font-weight="650" fill="#193940" text-anchor="start">繰り返した的中率</text></svg></div><figcaption><span class="label">図13　三つの自信を、別の基準へ戻す</span>。研究の区別を模式化。点数・順位・予測区間では、照合する対象がそれぞれ違う。 <a href="#src-11" aria-label="出典11">[11]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="overconfidence-b0">MooreとHealyは、実際より高い得点を見込む過大評価、自分を人より上に置きすぎる相対評価、見込みの幅を狭く取りすぎる過度の精密さを区別しました。難しい課題で、自分の得点は高く見積もりつつ、人よりはできないと思うこともあります。</p>
+
+<p data-edit-id="overconfidence-b1">したがって、点の見込みは実得点と、順位は他の人の実績と比べます。幅の適切さは、何回も予測を書き残し、例えば「8割はこの範囲に入る」とした区間に実際どの程度入ったかで調べます。</p>
+</div><div class="src">この頁の根拠　<a href="#src-11" aria-label="出典11">[11]</a></div>
+<aside class="test">
+<h3 data-edit-id="overconfidence-q">一度だけ予測が外れたら、予測の幅が狭すぎる？</h3>
+
+<p data-edit-id="overconfidence-a">それだけでは分かりません。8割を見込む区間なら、適切に作っても外れることがあります。繰り返し記録し、難しさが違う課題を混ぜていないかも見ます。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#base-rate">← 前へ</a><a href="#contents">目次</a><a href="#planning">次へ →</a></nav>
+</section>
+
+<section id="planning" data-slide-id="planning" class="c3">
+<header class="running"><span>第3章　数と見通し</span><span>16 / 31</span></header>
+<div class="eyebrow">13　計画錯誤  /  Planning Fallacy</div>
+<h2 data-edit-id="planning-title">手順を最後まで描いたのに、なぜ日程を外す？</h2>
+<div class="lead">
+<p data-edit-id="planning-lead">今回の手順ばかりを想像して、似た仕事で実際にかかった時間を軽く見ると、完成を早く見込みがちです。こうした楽観的な所要時間の見積もりを計画錯誤といいます。</p>
+</div><figure id="fig-planning"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-planning sd-planning"><title id="st-planning">論文提出までの日数</title><desc id="sd-planning">原表1の「もっとも妥当な予測」と実際の日数。観測中に完了した33人の平均。楽観条件の予測とは区別した。</desc><text x="20" y="18" font-size="13" font-weight="650" fill="#193940" text-anchor="start">調査日からの日数（平均・日）</text><text x="25" y="43" font-size="15" font-weight="650" fill="#193940" text-anchor="start">もっとも妥当な予測</text><rect x="26" y="50" width="143.51" height="14" rx="2" fill="#d5e9e1" stroke="#07675d" stroke-width="1.7"/><text x="174.51" y="62" font-size="14" font-weight="650" fill="#07675d" text-anchor="start">33.9</text><text x="25" y="95" font-size="15" font-weight="650" fill="#193940" text-anchor="start">提出までの実績</text><rect x="26" y="102" width="234.95000000000002" height="14" rx="2" fill="#f2e2d1" stroke="#923f24" stroke-width="1.7"/><text x="265.95000000000005" y="114" font-size="14" font-weight="650" fill="#923f24" text-anchor="start">55.5</text><line x1="26" y1="147" x2="280" y2="147" stroke="#193940" stroke-width="2"/><line x1="26" y1="144" x2="26" y2="151" stroke="#193940" stroke-width="2"/><text x="26" y="170" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">0</text><line x1="89.5" y1="144" x2="89.5" y2="151" stroke="#193940" stroke-width="2"/><text x="89.5" y="170" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">15</text><line x1="153" y1="144" x2="153" y2="151" stroke="#193940" stroke-width="2"/><text x="153" y="170" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">30</text><line x1="216.5" y1="144" x2="216.5" y2="151" stroke="#193940" stroke-width="2"/><text x="216.5" y="170" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">45</text><line x1="280" y1="144" x2="280" y2="151" stroke="#193940" stroke-width="2"/><text x="280" y="170" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">60</text></svg></div><figcaption><span class="label">図14　論文提出までの日数</span>。原表1の「もっとも妥当な予測」と実際の日数。観測中に完了した33人の平均。楽観条件の予測とは区別した。 <a href="#src-12" aria-label="出典12">[12]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="planning-b0">Buehlerらの研究1では、学生が卒業論文の提出までの日数を予想し、担当者が実際の提出日を記録しました。完了日が確認できた33人では、もっとも妥当だと考えた予測が平均33.9日、実績が55.5日。平均の差は21.6日です。観測終了時に未提出だった4人は、この日数の比較に入りません。</p>
+
+<p data-edit-id="planning-b1">これは33人の平均で、誰の予定にも一律に21.6日足せという意味ではありません。似た作業の実績を集め、今回は前提が何と違うのか、差を縮める根拠があるのかを調べます。</p>
+</div><div class="src">この頁の根拠　<a href="#src-12" aria-label="出典12">[12]</a></div>
+<aside class="test">
+<h3 data-edit-id="planning-q">原表の「すべて順調なら」の27.4日を使うと？</h3>
+
+<p data-edit-id="planning-a">55.5−27.4＝28.1日。ただしこれは楽観条件との差で、「もっとも妥当な予測」の外れとは別です。図は同じ対象・同じ予測条件に戻して読みます。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#overconfidence">← 前へ</a><a href="#contents">目次</a><a href="#loss">次へ →</a></nav>
+</section>
+
+<section id="loss" data-slide-id="loss" class="c4">
+<header class="running"><span>第4章　選択を変えるもの</span><span>17 / 31</span></header>
+<div class="eyebrow">14　損失回避  /  Loss Aversion</div>
+<h2 data-edit-id="loss-title">同じ大きさの増減なら、いつも損が二倍重い？</h2>
+<div class="lead">
+<p data-edit-id="loss-lead">ある基準から減ることを、同じ大きさだけ増えることより重く扱う傾向が損失回避です。どこを基準にするかで「損」と「得」が変わり、重みも一定ではありません。</p>
+</div><figure id="fig-loss"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-loss sd-loss"><title id="st-loss">比較の基準を中央に置く</title><desc id="sd-loss">模式図。左右は同額の減少と増加。長さは金額で、感情の強さを測ったものではない。重みは条件ごとに調べる。</desc><text x="160" y="25" font-size="17" font-weight="650" fill="#193940" text-anchor="middle">基準をどこに置くか</text><line x1="30" y1="83" x2="290" y2="83" stroke="#193940" stroke-width="2"/><line x1="35" y1="73" x2="35" y2="92" stroke="#193940" stroke-width="2"/><line x1="160" y1="73" x2="160" y2="92" stroke="#193940" stroke-width="2"/><line x1="285" y1="73" x2="285" y2="92" stroke="#193940" stroke-width="2"/><text x="35" y="113" font-size="17" font-weight="650" fill="#923f24" text-anchor="middle">−1</text><text x="160" y="113" font-size="16" font-weight="650" fill="#193940" text-anchor="middle">基準 0</text><text x="285" y="113" font-size="17" font-weight="650" fill="#07675d" text-anchor="middle">＋1</text><text x="75" y="143" font-size="16" font-weight="650" fill="#923f24" text-anchor="middle">同額の損</text><text x="246" y="143" font-size="16" font-weight="650" fill="#07675d" text-anchor="middle">同額の得</text><text x="160" y="171" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">金額の単位をそろえる</text></svg></div><figcaption><span class="label">図15　比較の基準を中央に置く</span>。模式図。左右は同額の減少と増加。長さは金額で、感情の強さを測ったものではない。重みは条件ごとに調べる。 <a href="#src-13" aria-label="出典13">[13]</a> <a href="#src-14" aria-label="出典14">[14]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="loss-b0">Brownらは1992～2017年に公表された150論文から607件の推定値を集め、損失の相対的な重みを表す係数を平均1.955と推定しました。これは集めた研究のモデルによる推定で、個人の痛みを測った倍率ではありません。</p>
+
+<p data-edit-id="loss-b1">Yechiamらは同じ資料のうち条件を分類できた研究を再分析しました。損と得の金額が対称で、大きさの順に並べない条件では係数は約1.07。損と得を同じ重さとする1を統計的に上回りませんでした。集めた全推定値と条件を絞った値は、答える問いが違います。</p>
+</div><div class="src">この頁の根拠　<a href="#src-13" aria-label="出典13">[13]</a> <a href="#src-14" aria-label="出典14">[14]</a></div>
+<aside class="test">
+<h3 data-edit-id="loss-q">くじを断ったことだけで損失回避といえる？</h3>
+
+<p data-edit-id="loss-a">いえません。結果のばらつきを嫌ったり、損をすると必要な支払いができなくなったりする可能性があります。同じ基準からの同額の得と損をどう比べたかまで確かめます。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#planning">← 前へ</a><a href="#contents">目次</a><a href="#status-quo">次へ →</a></nav>
+</section>
+
+<section id="status-quo" data-slide-id="status-quo" class="c4">
+<header class="running"><span>第4章　選択を変えるもの</span><span>18 / 31</span></header>
+<div class="eyebrow">15　現状維持バイアス  /  Status Quo Bias</div>
+<h2 data-edit-id="status-quo-title">候補の中に「今の案」があるだけで選択は変わる？</h2>
+<div class="lead">
+<p data-edit-id="status-quo-lead">同じ選択肢でも、現在の選択だと示された案を選びやすくなることがあります。続けた回数ではなく、「今の案」の指定を入れ替えたときに選び方がどう変わるかを見ます。</p>
+</div><figure id="fig-status-quo"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-status-quo sd-status-quo"><title id="st-status-quo">今の案という印だけを移す</title><desc id="sd-status-quo">質問紙の考え方を模式化。選択肢の内容を保ち、どれを現在の選択として示すかを変える。</desc><text x="15" y="25" font-size="15" font-weight="650" fill="#193940" text-anchor="start">同じ二つの候補を提示（模式）</text><text x="15" y="68" font-size="15" font-weight="650" fill="#193940" text-anchor="start">条件1</text><rect x="89" y="43" width="90" height="40" rx="2" fill="#d5e9e1" stroke="#07675d" stroke-width="3"/><text x="134" y="69" font-size="16" font-weight="650" fill="#193940" text-anchor="middle">今の A</text><rect x="200" y="43" width="91" height="40" rx="2" fill="#fbfaf3" stroke="#193940" stroke-width="1.7"/><text x="245" y="69" font-size="16" font-weight="650" fill="#193940" text-anchor="middle">B</text><text x="15" y="125" font-size="15" font-weight="650" fill="#193940" text-anchor="start">条件2</text><rect x="89" y="100" width="90" height="40" rx="2" fill="#fbfaf3" stroke="#193940" stroke-width="1.7"/><text x="134" y="126" font-size="16" font-weight="650" fill="#193940" text-anchor="middle">A</text><rect x="200" y="100" width="91" height="40" rx="2" fill="#d5e9e1" stroke="#07675d" stroke-width="3"/><text x="245" y="126" font-size="16" font-weight="650" fill="#193940" text-anchor="middle">今の B</text><text x="160" y="167" font-size="14" font-weight="650" fill="#193940" text-anchor="middle">選んだ割合を条件間で比較</text></svg></div><figcaption><span class="label">図16　今の案という印だけを移す</span>。質問紙の考え方を模式化。選択肢の内容を保ち、どれを現在の選択として示すかを変える。 <a href="#src-15" aria-label="出典15">[15]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="status-quo-b0">SamuelsonとZeckhauserの質問紙では、相続した現金を運用する設定と、ある商品ですでに運用している設定などを比べました。後者では乗り換えの税・手数料の影響は小さいと明示。現状に指定された選択肢が相対的に選ばれやすくなりました。</p>
+
+<p data-edit-id="status-quo-b1">実際の乗り換えには学習時間やデータ移行などの費用があり得ます。その費用を含めると、同じ案を選んでも偏りとは限りません。仮に両方とも初めてなら何を選ぶか、その後に移行費を戻すとどうかを分けて比べます。</p>
+</div><div class="src">この頁の根拠　<a href="#src-15" aria-label="出典15">[15]</a></div>
+<aside class="test">
+<h3 data-edit-id="status-quo-q">「変更なし」の方が移行費込みで安いなら？</h3>
+
+<p data-edit-id="status-quo-a">維持には偏りとは別の理由があります。現状という印だけを替えた比較と、現実の費用も違う比較を混ぜないことが重要です。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#loss">← 前へ</a><a href="#contents">目次</a><a href="#sunk-cost">次へ →</a></nav>
+</section>
+
+<section id="sunk-cost" data-slide-id="sunk-cost" class="c4">
+<header class="running"><span>第4章　選択を変えるもの</span><span>19 / 31</span></header>
+<div class="eyebrow">16　サンクコスト効果  /  Sunk Cost Effect</div>
+<h2 data-edit-id="sunk-cost-title">払ってしまった金額を、明日の判断に含める？</h2>
+<div class="lead">
+<p data-edit-id="sunk-cost-lead">今からどちらを選んでも取り戻せない支出をサンクコスト（埋没費用）といいます。「ここまで使ったから」という理由で、その先も続けようとする傾向がサンクコスト効果です。</p>
+</div><figure id="fig-sunk-cost"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-sunk-cost sd-sunk-cost"><title id="st-sunk-cost">これからの差を数える境界</title><desc id="sd-sunk-cost">模式図。既に払い、返金されない額は両案に共通。今から変わる時間・楽しさ・返金の有無が比較対象。</desc><text x="12" y="24" font-size="15" font-weight="650" fill="#193940" text-anchor="start">支払済み</text><text x="178" y="24" font-size="15" font-weight="650" fill="#193940" text-anchor="start">これから</text><line x1="142" y1="13" x2="142" y2="157" stroke="#923f24" stroke-width="3"/><rect x="12" y="50" width="108" height="50" rx="2" fill="#fbfaf3" stroke="#193940" stroke-width="1.7"/><text x="66" y="80" font-size="16" font-weight="650" fill="#193940" text-anchor="middle">返金なし</text><line x1="149" y1="82" x2="186" y2="57" stroke="#07675d" stroke-width="2.5"/><path d="M181.71218656950472 64.91294230898117 L186 57 L177.05863768109145 58.025689954129525" fill="none" stroke="#07675d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="149" y1="82" x2="186" y2="111" stroke="#923f24" stroke-width="2.5"/><path d="M177.15320064119314 109.34647615529305 L186 111 L182.28073654651985 102.80444758642793" fill="none" stroke="#923f24" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="193" y="60" font-size="15" font-weight="650" fill="#07675d" text-anchor="start">行く：体験</text><text x="192" y="117" font-size="15" font-weight="650" fill="#923f24" text-anchor="start">休む：時間</text><text x="163" y="169" font-size="14" font-weight="650" fill="#193940" text-anchor="middle">判断する時点</text></svg></div><figcaption><span class="label">図17　これからの差を数える境界</span>。模式図。既に払い、返金されない額は両案に共通。今から変わる時間・楽しさ・返金の有無が比較対象。 <a href="#src-16" aria-label="出典16">[16]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="sunk-cost-b0">ArkesとBlumerは劇場の定期券を扱った実地研究で、高い金額を支払った客ほど、その後の最初の半年に多く観劇したと報告しました。観劇回数は観察できますが、一人ひとりが「もったいない」と思ったかを回数から読み取ることはできません。</p>
+
+<p data-edit-id="sunk-cost-b1">今夜行くかを決めるなら、楽しさ、移動時間、他にできることを比べます。券代が返らない場合は、行く場合も行かない場合も支払済みなので、二つの選択の差にはなりません。</p>
+</div><div class="src">この頁の根拠　<a href="#src-16" aria-label="出典16">[16]</a></div>
+<aside class="test">
+<h3 data-edit-id="sunk-cost-q">欠席すれば返金があるなら？</h3>
+
+<p data-edit-id="sunk-cost-a">受け取れる返金は、今からの選択で変わる額です。行って得る体験と比べてよく、返金できない券と同じ扱いにはしません。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#status-quo">← 前へ</a><a href="#contents">目次</a><a href="#framing">次へ →</a></nav>
+</section>
+
+<section id="framing" data-slide-id="framing" class="c4">
+<header class="running"><span>第4章　選択を変えるもの</span><span>20 / 31</span></header>
+<div class="eyebrow">17　フレーミング効果  /  Framing Effect</div>
+<h2 data-edit-id="framing-title">「200人が助かる」と「400人が死亡する」は別の案？</h2>
+<div class="lead">
+<p data-edit-id="framing-lead">600人を同じ対象とし、生存と死亡だけを数える設問なら、二つは同じ確実な結果です。同じ選択を違う表現で示すと、選び方が変わることをフレーミング効果といいます。</p>
+</div><figure id="fig-framing"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-framing sd-framing"><title id="st-framing">確実な案を選んだ割合</title><desc id="sd-framing">原典の設問1のAと設問2のCを比較。確率で結果が変わる案の選択率28％・78％は、この棒には使っていない。</desc><text x="20" y="18" font-size="13" font-weight="650" fill="#193940" text-anchor="start">確実案を選んだ回答者（％）</text><text x="25" y="43" font-size="15" font-weight="650" fill="#193940" text-anchor="start">生存で聞いた群（152人）</text><rect x="26" y="50" width="182.88" height="14" rx="2" fill="#d5e9e1" stroke="#07675d" stroke-width="1.7"/><text x="213.88" y="62" font-size="14" font-weight="650" fill="#07675d" text-anchor="start">72</text><text x="25" y="95" font-size="15" font-weight="650" fill="#193940" text-anchor="start">死亡で聞いた群（155人）</text><rect x="26" y="102" width="55.88" height="14" rx="2" fill="#f2e2d1" stroke="#923f24" stroke-width="1.7"/><text x="86.88" y="114" font-size="14" font-weight="650" fill="#923f24" text-anchor="start">22</text><line x1="26" y1="147" x2="280" y2="147" stroke="#193940" stroke-width="2"/><line x1="26" y1="144" x2="26" y2="151" stroke="#193940" stroke-width="2"/><text x="26" y="170" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">0</text><line x1="89.5" y1="144" x2="89.5" y2="151" stroke="#193940" stroke-width="2"/><text x="89.5" y="170" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">25</text><line x1="153" y1="144" x2="153" y2="151" stroke="#193940" stroke-width="2"/><text x="153" y="170" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">50</text><line x1="216.5" y1="144" x2="216.5" y2="151" stroke="#193940" stroke-width="2"/><text x="216.5" y="170" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">75</text><line x1="280" y1="144" x2="280" y2="151" stroke="#193940" stroke-width="2"/><text x="280" y="170" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">100</text></svg></div><figcaption><span class="label">図18　確実な案を選んだ割合</span>。原典の設問1のAと設問2のCを比較。確率で結果が変わる案の選択率28％・78％は、この棒には使っていない。 <a href="#src-17" aria-label="出典17">[17]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="framing-b0">TverskyとKahnemanの二つの設問では、確実案と、全員が助かる確率1/3・誰も助からない確率2/3のくじに相当する案を比較しました。生存で表した群（152人）では72％が確実案を選び、死亡で表した別の群（155人）では22％が確実案を選びました。</p>
+
+<p data-edit-id="framing-b1">図の％は回答者が案を選んだ割合で、人が助かる確率ではありません。同じ人が選び直した結果でもありません。まず全案を同じ単位・同じ結末の言い方に戻し、その上で確実さをどれだけ重視するかを考えます。</p>
+</div><div class="src">この頁の根拠　<a href="#src-17" aria-label="出典17">[17]</a></div>
+<aside class="test">
+<h3 data-edit-id="framing-q">死亡で示した群の「78％」を確実案の値にすると？</h3>
+
+<p data-edit-id="framing-a">72％より大きくなり、差の向きまで逆になります。78％は同じ死亡表現でも、結果が確率で変わる案の回答です。設問1のAと設問2のCが、確実案どうしの比較です。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#sunk-cost">← 前へ</a><a href="#contents">目次</a><a href="#hindsight">次へ →</a></nav>
+</section>
+
+<section id="hindsight" data-slide-id="hindsight" class="c5">
+<header class="running"><span>第5章　結果を知ったあと</span><span>21 / 31</span></header>
+<div class="eyebrow">19　後知恵バイアス  /  Hindsight Bias</div>
+<h2 data-edit-id="hindsight-title">事後に「予想できた」と思うのは、予告していた証拠？</h2>
+<div class="lead">
+<p data-edit-id="hindsight-lead">起きた結末を知ると、知らなかったときにも、その結末を有力視できたはずだと思いやすくなります。後知恵バイアスで点検するのは、当時どの程度予測できたかという評価です。</p>
+</div><figure id="fig-hindsight"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-hindsight sd-hindsight"><title id="st-hindsight">結果を知らなかった時点へ戻る</title><desc id="sd-hindsight">時間順の模式図。後から想像した事前の確率と、その時点で記録した予測は別のもの。</desc><text x="15" y="24" font-size="15" font-weight="650" fill="#193940" text-anchor="start">予測を記録</text><text x="194" y="24" font-size="15" font-weight="650" fill="#193940" text-anchor="start">結果を知る</text><text x="14" y="61" font-size="14" font-weight="650" fill="#07675d" text-anchor="start"></text><line x1="38" y1="73" x2="256" y2="73" stroke="#07675d" stroke-width="3"/><circle cx="38" cy="73" r="4" fill="#fbfaf3" stroke="#07675d" stroke-width="2"/><circle cx="256" cy="73" r="4" fill="#07675d" stroke="#07675d" stroke-width="2"/><line x1="150" y1="73" x2="247" y2="73" stroke="#07675d" stroke-width="2.5"/><path d="M239.01704569498645 77.15601257987335 L247 73 L239.01704569498645 68.84398742012665" fill="none" stroke="#07675d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="19" y="109" font-size="15" font-weight="650" fill="#07675d" text-anchor="start">当時の見込み</text><text x="177" y="110" font-size="15" font-weight="650" fill="#923f24" text-anchor="start">あとの見込み</text><path d="M248 127q-70 48-171 8" fill="none" stroke="#923f24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 131l-10 4 5 9" fill="none" stroke="#923f24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="164" y="170" font-size="13" font-weight="650" fill="#193940" text-anchor="middle">後知恵で前の記録を書き換えない</text></svg></div><figcaption><span class="label">図19　結果を知らなかった時点へ戻る</span>。時間順の模式図。後から想像した事前の確率と、その時点で記録した予測は別のもの。 <a href="#src-19" aria-label="出典19">[19]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="hindsight-b0">Fischhoffの古典課題を追試したChenらの研究1では、過去の出来事について結末を知っている群と知らない群を比べました。結果を教えられた人は、その結末が起きる確率を高めに見積もりました。</p>
+
+<p data-edit-id="hindsight-b1">だからといって、現に出ていた警告を無視してよいわけではありません。結果を知る前に書かれた予測、その時点で候補に挙がっていた別の結末、後になって初めて分かった事実を分けます。</p>
+</div><div class="src">この頁の根拠　<a href="#src-19" aria-label="出典19">[19]</a></div>
+<aside class="test">
+<h3 data-edit-id="hindsight-q">事前の記録に「雨の見込み7割」とあって、実際に雨だったら？</h3>
+
+<p data-edit-id="hindsight-a">7割と予測した証拠は残っています。ただし「雨に決まっていた」という証拠ではありません。当時残していた3割の可能性まで消さないでください。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#framing">← 前へ</a><a href="#contents">目次</a><a href="#outcome">次へ →</a></nav>
+</section>
+
+<section id="outcome" data-slide-id="outcome" class="c5">
+<header class="running"><span>第5章　結果を知ったあと</span><span>22 / 31</span></header>
+<div class="eyebrow">20　結果バイアス  /  Outcome Bias</div>
+<h2 data-edit-id="outcome-title">うまくいった手順は、それだけでよい手順？</h2>
+<div class="lead">
+<p data-edit-id="outcome-lead">判断した時点の情報と選択が同じでも、後から成功したと知ると判断の質を高く評価する。これが結果バイアスです。「予測できたか」ではなく「よい決め方だったか」が対象です。</p>
+</div><figure id="fig-outcome"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-outcome sd-outcome"><title id="st-outcome">評価に加えたのは結果だけか</title><desc id="sd-outcome">比較の模式図。事前の情報と手順を固定し、成功・失敗だけを変えたときに判断の評点が動くかを調べる。</desc><text x="159" y="25" font-size="17" font-weight="650" fill="#193940" text-anchor="middle">共通：事前情報と決め方</text><line x1="58" y1="48" x2="266" y2="48" stroke="#193940" stroke-width="2"/><line x1="72" y1="48" x2="72" y2="77" stroke="#07675d" stroke-width="2.5"/><path d="M67.84398742012665 69.01704569498645 L72 77 L76.15601257987335 69.01704569498644" fill="none" stroke="#07675d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="245" y1="48" x2="245" y2="77" stroke="#923f24" stroke-width="2.5"/><path d="M240.84398742012667 69.01704569498645 L245 77 L249.15601257987333 69.01704569498644" fill="none" stroke="#923f24" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="19" y="83" width="108" height="38" rx="2" fill="#d5e9e1" stroke="#07675d" stroke-width="1.7"/><text x="73" y="108" font-size="15" font-weight="650" fill="#193940" text-anchor="middle">成功を知る</text><rect x="181" y="83" width="124" height="38" rx="2" fill="#f2e2d1" stroke="#923f24" stroke-width="1.7"/><text x="244" y="108" font-size="15" font-weight="650" fill="#193940" text-anchor="middle">失敗を知る</text><text x="160" y="158" font-size="16" font-weight="650" fill="#193940" text-anchor="middle">「手順の質」の評点を比べる</text></svg></div><figcaption><span class="label">図20　評価に加えたのは結果だけか</span>。比較の模式図。事前の情報と手順を固定し、成功・失敗だけを変えたときに判断の評点が動くかを調べる。 <a href="#src-20" aria-label="出典20">[20]</a> <a href="#src-21" aria-label="出典21">[21]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="outcome-b0">BaronとHersheyの実験は、同じ判断に良い結末または悪い結末を付け、参加者に判断の質などを評価してもらいました。Aiyerらの追試でも、決定の評価は成功した条件の方が高くなりました。実診療の優劣を測った研究ではなく、状況説明を読んだ人の評価です。</p>
+
+<p data-edit-id="outcome-b1">結果は捨てません。次の判断基準を改善するための情報に使います。ただし、当時の判断を採点するときには、当時アクセスできた情報で選択が妥当だったかを別欄で問います。</p>
+</div><div class="src">この頁の根拠　<a href="#src-20" aria-label="出典20">[20]</a> <a href="#src-21" aria-label="出典21">[21]</a></div>
+<aside class="test">
+<h3 data-edit-id="outcome-q">事後に、事前点検が実施されていなかった記録が見つかったら？</h3>
+
+<p data-edit-id="outcome-a">点検漏れの記録は手順そのものの証拠です。結果が悪かったからではなく、必要な点検を省いたからと理由を示して、当時の手順評価を改められます。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#hindsight">← 前へ</a><a href="#contents">目次</a><a href="#workshop">次へ →</a></nav>
+</section>
+
+<section id="workshop" data-slide-id="workshop" class="c6">
+<header class="running"><span>実践と索引</span><span>23 / 31</span></header>
+<div class="eyebrow">別条件の演習 1　／　架空の採点課題</div>
+<h2 data-edit-id="workshop-title">採点が割れた。評判と順番のどちらを調べる？</h2>
+<div class="lead">
+<p data-edit-id="workshop-lead">同じ企画書に、ある班は高い点、別の班は低い点をつけました。高い点の班だけが、作者の受賞歴を知り、直前には弱い企画書を読んでいました。</p>
+</div><div class="prose">
+<p data-edit-id="workshop-b0">受賞歴が好印象を広げたという説明と、直前に読んだ企画が比較の基準を変えたという説明がどちらも成り立ちます。この記録だけでは二つを選び分けられません。</p>
+
+<p data-edit-id="workshop-b1">調べ直すなら、採点基準と今回の企画書をそろえます。作者名と受賞歴を見せる班と伏せる班を作り、それぞれで直前に読む企画を入れ替えます。班分けはくじなどで決めます。</p>
+</div><div class="src">この頁の根拠　<a href="#src-3" aria-label="出典3">[3]</a> <a href="#src-7" aria-label="出典7">[7]</a></div>
+<aside class="test">
+<h3 data-edit-id="workshop-q">受賞歴を伏せても、直前の企画により点が変わったら？</h3>
+
+<p data-edit-id="workshop-a">受賞歴だけではその差を説明できません。直前の企画以外の条件もそろっていれば、対比効果という説明に合います。これは検証の提案で、この演習の架空の班ではまだ実施していません。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#outcome">← 前へ</a><a href="#contents">目次</a><a href="#workshop-numbers">次へ →</a></nav>
+</section>
+
+<section id="workshop-numbers" data-slide-id="workshop-numbers" class="c6">
+<header class="running"><span>実践と索引</span><span>24 / 31</span></header>
+<div class="eyebrow">別条件の演習 2　／　原著の課題と応用</div>
+<h2 data-edit-id="workshop-numbers-title">手掛かりが弱いとき、出発点に何を置く？</h2>
+<div class="lead">
+<p data-edit-id="workshop-numbers-lead">技術者70人・法律家30人の集団と、逆に技術者30人・法律家70人の集団があります。それぞれから無作為に一人ずつ選んだら、技術者である確率は同じでしょうか。</p>
+</div><div class="prose">
+<p data-edit-id="workshop-numbers-b0">TverskyとKahnemanが紹介した職業推定の研究では、人物の説明があると、出発点となる職業の割合の違いが判断に十分反映されませんでした。一方、人物の説明がなければ割合が考慮されました。</p>
+
+<p data-edit-id="workshop-numbers-b1">人物情報が一切ないこの問いでは、前者が70％、後者が30％です。どちらの集団でも、選んだ人を特定せず、抽出の機会を等しくしているからです。</p>
+</div><div class="src">この頁の根拠　<a href="#src-8" aria-label="出典8">[8]</a></div>
+<aside class="test">
+<h3 data-edit-id="workshop-numbers-q">もし一人を無作為に選ばず、設計の担当者から選んだら？</h3>
+
+<p data-edit-id="workshop-numbers-a">70％・30％をそのまま答えにしません。設計担当者という選び方で、技術者と法律家が同じ割合で残るとは限らないからです。必要なのは、選ばれる条件に合った集団の内訳です。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#workshop">← 前へ</a><a href="#contents">目次</a><a href="#ledger">次へ →</a></nav>
+</section>
+
+<section id="ledger" data-slide-id="ledger" class="c6">
+<header class="running"><span>実践と索引</span><span>25 / 31</span></header>
+<div class="eyebrow">実行に使うまとめ</div>
+<h2 data-edit-id="ledger-title">結果が出る前の一行を残す</h2>
+<div class="lead">
+<p data-edit-id="ledger-lead">次に迷った一件で試してください。結論だけでなく、「この証拠が出たら答えを変える」と先に書くと、結果の良し悪しとは別に、当時の決め方を点検できます。</p>
+</div><figure id="fig-ledger"><div class="figure"><svg viewBox="0 0 320 180" role="img" aria-labelledby="st-ledger sd-ledger"><title id="st-ledger">時点で仕分ける判断記録</title><desc id="sd-ledger">自作の記録用紙。事前の根拠と予測を固定し、結果と次回への学びは後から別の欄に書く。</desc><text x="15" y="23" font-size="17" font-weight="650" fill="#07675d" text-anchor="start">決める前</text><rect x="10" y="32" width="300" height="42" rx="2" fill="#d5e9e1" stroke="#07675d" stroke-width="1.7"/><text x="20" y="59" font-size="15" font-weight="650" fill="#193940" text-anchor="start">候補／根拠／予測／変える条件</text><line x1="160" y1="77" x2="160" y2="99" stroke="#07675d" stroke-width="2.5"/><path d="M155.84398742012667 91.01704569498645 L160 99 L164.15601257987333 91.01704569498644" fill="none" stroke="#07675d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="15" y="119" font-size="17" font-weight="650" fill="#923f24" text-anchor="start">結果が出た後</text><rect x="10" y="128" width="300" height="40" rx="2" fill="#f2e2d1" stroke="#923f24" stroke-width="1.7"/><text x="20" y="153" font-size="15" font-weight="650" fill="#193940" text-anchor="start">観察した結果／次に直す手順</text></svg></div><figcaption><span class="label">図21　時点で仕分ける判断記録</span>。自作の記録用紙。事前の根拠と予測を固定し、結果と次回への学びは後から別の欄に書く。 <a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-19" aria-label="出典19">[19]</a> <a href="#src-20" aria-label="出典20">[20]</a></figcaption></figure>
+<div class="prose">
+<p data-edit-id="ledger-b0">事前欄：何と何を比べるか。今の証拠は何か。もう一つの説明なら何が違って見えるか。どんな結果をどの程度見込んでいるか。</p>
+
+<p data-edit-id="ledger-b1">事後欄：実際に何が起きたか。当時は知らなかったことは何か。次に同じ種類の判断をするとき、どの情報を先に集めるか。元の予測は書き換えません。</p>
+</div><div class="src">この頁の根拠　<a href="#src-1" aria-label="出典1">[1]</a> <a href="#src-19" aria-label="出典19">[19]</a> <a href="#src-20" aria-label="出典20">[20]</a></div>
+<aside class="test">
+<h3 data-edit-id="ledger-q">この用紙を毎回埋めれば、偏りはなくなる？</h3>
+
+<p data-edit-id="ledger-a">そこまでは言えません。これは証拠と時点を区別するための本書の提案です。一つの成功や失敗では効き目を判定できません。同じ種類の判断をため、比較相手や基準が妥当だったかも点検します。</p>
+</aside><nav class="pager" aria-label="ページ移動"><a href="#workshop-numbers">← 前へ</a><a href="#contents">目次</a><a href="#terms-a">次へ →</a></nav>
+</section>
+
+<section id="terms-a" data-slide-id="terms-a" class="c6">
+<header class="running"><span>実践と索引</span><span>26 / 31</span></header>
+<div class="eyebrow">語句一覧　1 / 2</div>
+<h2 data-edit-id="terms-a-title">証拠・人の評価・見積もりの言葉</h2>
+<div class="lead">
+<p data-edit-id="terms-a-lead">用語を選ぶと、条件や反例を説明したページに戻れます。</p>
+</div><dl class="terms"><dt><a href="#test-hypothesis">01　確証バイアス</a></dt><dd>信じている見方に合う証拠を選ぶ、または重く見る。</dd><dt><a href="#halo">02　ハロー効果</a></dt><dd>好印象が別の評価項目に広がる。</dd><dt><a href="#horns">03　ホーン効果</a></dt><dd>悪印象が別の評価項目に広がる。</dd><dt><a href="#recency">04　新近効果</a></dt><dd>最近の項目が思い出されやすく、判断で重く扱われることがある。</dd><dt><a href="#affinity">05　類似性バイアス</a></dt><dd>似ているという感覚を、別の評価の根拠に持ち込む。</dd><dt><a href="#contrast">06　対比効果</a></dt><dd>比較相手から離れる方向に評価が動く。</dd><dt><a href="#attribution">07　根本的帰属の誤り</a></dt><dd>他人の行動で、人の特徴を重く、状況を軽く見る。</dd><dt><a href="#self-serving">08　自己奉仕バイアス</a></dt><dd>自分の成功と失敗で、原因を説明する基準がずれる。</dd><dt><a href="#anchor">09　アンカリング効果</a></dt><dd>最初に示された数の側に見積もりが寄る。</dd><dt><a href="#availability">10　利用可能性バイアス</a></dt><dd>思い出しやすさと、実際の頻度を取り違える。</dd></dl><nav class="pager" aria-label="ページ移動"><a href="#ledger">← 前へ</a><a href="#contents">目次</a><a href="#terms-b">次へ →</a></nav>
+</section>
+
+<section id="terms-b" data-slide-id="terms-b" class="c6">
+<header class="running"><span>実践と索引</span><span>27 / 31</span></header>
+<div class="eyebrow">語句一覧　2 / 2</div>
+<h2 data-edit-id="terms-b-title">見積もり・選択・振り返りの言葉</h2>
+<div class="lead">
+<p data-edit-id="terms-b-lead">用語を選ぶと、条件や反例を説明したページに戻れます。</p>
+</div><dl class="terms"><dt><a href="#base-rate">11　ベースレート無視</a></dt><dd>個別の手掛かりに比べ、集団にもともとある割合を軽く扱う。</dd><dt><a href="#overconfidence">12　過信バイアス</a></dt><dd>実力・順位・見積もりの精度を過大に見る。</dd><dt><a href="#planning">13　計画錯誤</a></dt><dd>過去の実績に比べ、今回は早く終わると見込みやすい。</dd><dt><a href="#loss">14　損失回避</a></dt><dd>基準からの同額の得より損を重く扱う。</dd><dt><a href="#status-quo">15　現状維持バイアス</a></dt><dd>今の案に指定されたことが、選び方に影響する。</dd><dt><a href="#sunk-cost">16　サンクコスト効果</a></dt><dd>取り戻せない過去の支出を理由に続ける。</dd><dt><a href="#framing">17　フレーミング効果</a></dt><dd>同じ結果の選択でも、示し方で選び方が変わる。</dd><dt><a href="#conformity">18　同調バイアス</a></dt><dd>周囲との一致へ自分の答えが動く。</dd><dt><a href="#hindsight">19　後知恵バイアス</a></dt><dd>結果を知った後で、当時も予測しやすかったと見る。</dd><dt><a href="#outcome">20　結果バイアス</a></dt><dd>後から知った結果を使い、元の判断の質を評価する。</dd></dl><nav class="pager" aria-label="ページ移動"><a href="#terms-a">← 前へ</a><a href="#contents">目次</a><a href="#sources-1">次へ →</a></nav>
+</section>
+
+<section id="sources-1" data-slide-id="sources-1" class="c7">
+<header class="running"><span>出典</span><span>28 / 31</span></header>
+<div class="eyebrow">出典　1 / 4</div>
+<h2 data-edit-id="sources-1-title">仮説・印象・記憶の根拠</h2>
+<div class="lead">
+<p data-edit-id="sources-1-lead">本文の番号に対応します。資料の確認日はいずれも2026年12月31日（日本時間）。リンクは原著、著者公開版、発行元の要旨または学会・大学の資料を開きます。</p>
+</div><ol class="bibliography"><li id="src-1" class="entry"><a href="https://pages.ucsd.edu/~mckenzie/KlaymanHaPsychReview1987.pdf">[1] Confirmation, Disconfirmation, and Information in Hypothesis Testing</a><small>Klayman・Ha／Psychological Review（1987）</small><small>該当：2–4–6課題と positive test strategy、pp. 211–215</small></li><li id="src-2" class="entry"><a href="https://psych.or.jp/publication/world110/pw21">[2] バイアスの心理学─意思決定・信念編</a><small>森津太子／日本心理学会『心理学ワールド』110号（110号（公表日未確認））</small><small>該当：「確証バイアスと現代社会」</small></li><li id="src-3" class="entry"><a href="https://www.researchgate.net/profile/Timothy-Wilson-19/publication/232501672_The_Halo_Effect_Evidence_for_Unconscious_Alteration_of_Judgments/links/57d6bbb108ae6399a395950e/The-halo-effect-Evidence-for-Unconscious-Alteration-of-Judgments.pdf">[3] The Halo Effect: Evidence for Unconscious Alteration of Judgments</a><small>Nisbett・Wilson／Journal of Personality and Social Psychology（1977）</small><small>該当：教員の映像を用いた実験、結果と考察</small></li><li id="src-4" class="entry"><a href="https://www.slu.edu/human-resources/pdfs/forms-resources/how-to-guide-union-performance-evaluations.pdf">[4] Union Performance Evaluation: Performance Evaluation Manual for Supervisors</a><small>Saint Louis University 人事部門（2015年9月）</small><small>該当：Halo/Horns Effect（評価者のための実務手引き）</small></li><li id="src-5" class="entry"><a href="https://meghnaspsychportfolio.wordpress.com/wp-content/uploads/2016/01/glanzer-cunitz-1966-serial-position-memory.pdf">[5] Two Storage Mechanisms in Free Recall</a><small>Glanzer・Cunitz／Journal of Verbal Learning and Verbal Behavior（1966）</small><small>該当：Experiment II：再生までの遅延条件</small></li><li id="src-6" class="entry"><a href="https://journals.sagepub.com/doi/10.1177/0265407508096700">[6] Is actual similarity necessary for attraction? A meta-analysis of actual and perceived similarity</a><small>Montoyaほか／Journal of Social and Personal Relationships（2008）</small><small>該当：関係が続いている場合の実際の類似と知覚された類似</small></li></ol><nav class="pager" aria-label="ページ移動"><a href="#terms-b">← 前へ</a><a href="#contents">目次</a><a href="#sources-2">次へ →</a></nav>
+</section>
+
+<section id="sources-2" data-slide-id="sources-2" class="c7">
+<header class="running"><span>出典</span><span>29 / 31</span></header>
+<div class="eyebrow">出典　2 / 4</div>
+<h2 data-edit-id="sources-2-title">評価・推定・帰属の根拠</h2>
+<div class="lead">
+<p data-edit-id="sources-2-lead">本文の番号に対応します。資料の確認日はいずれも2026年12月31日（日本時間）。リンクは原著、著者公開版、発行元の要旨または学会・大学の資料を開きます。</p>
+</div><ol class="bibliography"><li id="src-7" class="entry"><a href="https://doi.org/10.1093/restud/rdae039">[7] Interview Sequences and the Formation of Subjective Assessments</a><small>Radbruch・Schiprowski／The Review of Economic Studies（2025年刊・第92巻第2号）</small><small>該当：要旨、第1節：面接の順番と比較対象</small></li><li id="src-8" class="entry"><a href="https://houdekpetr.cz/%21data/public_html/papers/economics_psychology/Tversky-Kahneman-1974.pdf">[8] Judgment under Uncertainty: Heuristics and Biases</a><small>Tversky・Kahneman／Science（1974）</small><small>該当：Representativeness、Availability、Adjustment and Anchoring</small></li><li id="src-9" class="entry"><a href="https://psychbehav.sjtu.edu.cn/static/app/ai-experiments/references/jones-harris-1967.pdf">[9] The Attribution of Attitudes</a><small>Jones・Harris／Journal of Experimental Social Psychology（1967）</small><small>該当：実験1：執筆者が立場を選べない条件</small></li><li id="src-10" class="entry"><a href="https://openstax.org/books/psychology-2e/pages/12-1-what-is-social-psychology">[10] Psychology 2e</a><small>OpenStax／Rice University（第2版）</small><small>該当：12.1 What Is Social Psychology?：帰属・状況・自己奉仕的な説明</small></li><li id="src-11" class="entry"><a href="https://healy.econ.ohio-state.edu/papers/Moore_Healy-TroubleWithOverconfidence.pdf">[11] The Trouble With Overconfidence</a><small>Moore・Healy／Psychological Review（2008）</small><small>該当：三つの定義、課題難度に応じた見積もりの違い</small></li></ol><nav class="pager" aria-label="ページ移動"><a href="#sources-1">← 前へ</a><a href="#contents">目次</a><a href="#sources-3">次へ →</a></nav>
+</section>
+
+<section id="sources-3" data-slide-id="sources-3" class="c7">
+<header class="running"><span>出典</span><span>30 / 31</span></header>
+<div class="eyebrow">出典　3 / 4</div>
+<h2 data-edit-id="sources-3-title">予定・損得・継続の根拠</h2>
+<div class="lead">
+<p data-edit-id="sources-3-lead">本文の番号に対応します。資料の確認日はいずれも2026年12月31日（日本時間）。リンクは原著、著者公開版、発行元の要旨または学会・大学の資料を開きます。</p>
+</div><ol class="bibliography"><li id="src-12" class="entry"><a href="https://web.mit.edu/curhan/www/docs/Articles/biases/67_J_Personality_and_Social_Psychology_366%2C_1994.pdf#page=4">[12] Exploring the “Planning Fallacy”: Why People Underestimate Their Task Completion Times</a><small>Buehler・Griffin・Ross／Journal of Personality and Social Psychology（1994）</small><small>該当：研究1・表1。論文完成までの予測と実測</small></li><li id="src-13" class="entry"><a href="https://authors.library.caltech.edu/records/stxh9-77874">[13] Meta-analysis of Empirical Estimates of Loss Aversion</a><small>Brownほか／Journal of Economic Literature（2024）</small><small>該当：要旨。損失回避の推定値を統合</small></li><li id="src-14" class="entry"><a href="https://ideas.repec.org/a/eee/joepsy/v107y2025ics0167487025000133.html">[14] Loss aversion is not robust: A re-meta-analysis</a><small>Yechiam・Zeif／Journal of Economic Psychology（2025）</small><small>該当：要旨。対称な得失と、利得・損失を順に並べない提示条件</small></li><li id="src-15" class="entry"><a href="https://web.mit.edu/curhan/www/docs/Articles/biases/1_J_Risk_Uncertainty_7_%28Samuelson%29.pdf">[15] Status Quo Bias in Decision Making</a><small>Samuelson・Zeckhauser／Journal of Risk and Uncertainty（1988）</small><small>該当：第1節：資産を相続する設問、現状指定の有無</small></li><li id="src-16" class="entry"><a href="https://www.sciencedirect.com/science/article/pii/0749597885900494">[16] The Psychology of Sunk Cost</a><small>Arkes・Blumer／Organizational Behavior and Human Decision Processes（1985）</small><small>該当：要旨・劇場の定期券購入者の実地研究</small></li></ol><nav class="pager" aria-label="ページ移動"><a href="#sources-2">← 前へ</a><a href="#contents">目次</a><a href="#sources-4">次へ →</a></nav>
+</section>
+
+<section id="sources-4" data-slide-id="sources-4" class="c7">
+<header class="running"><span>出典</span><span>31 / 31</span></header>
+<div class="eyebrow">出典　4 / 4</div>
+<h2 data-edit-id="sources-4-title">表現・社会・事後評価の根拠</h2>
+<div class="lead">
+<p data-edit-id="sources-4-lead">本文の番号に対応します。資料の確認日はいずれも2026年12月31日（日本時間）。リンクは原著、著者公開版、発行元の要旨または学会・大学の資料を開きます。</p>
+</div><ol class="bibliography"><li id="src-17" class="entry"><a href="https://houdekpetr.cz/%21data/public_html/papers/Tversky%20Kahneman%201981.pdf">[17] The Framing of Decisions and the Psychology of Choice</a><small>Tversky・Kahneman／Science（1981）</small><small>該当：Problems 1 and 2：生存・死亡による提示</small></li><li id="src-18" class="entry"><a href="https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Influence_Compliance/Asch_1955_Opinions_and_social_pressure.pdf">[18] Opinions and Social Pressure</a><small>Asch／Scientific American（1955年11月）</small><small>該当：線の長さの比較、多数派の一致が崩れる条件</small></li><li id="src-19" class="entry"><a href="https://mgto.org/wp-content/uploads/2021/07/Chen-et-al-hindsight-bias-replications-extensions-print.pdf">[19] Retrospective and prospective hindsight bias: Replications and extensions of Fischhoff (1975) and Slovic and Fischhoff (1977)</a><small>Chenほか／Journal of Experimental Social Psychology（2021）</small><small>該当：研究1：歴史的出来事について結果情報を操作した追試</small></li><li id="src-20" class="entry"><a href="https://bear.warrington.ufl.edu/brenner/mar7588/Papers/baron-hershey-jpsp1988.pdf">[20] Outcome Bias in Decision Evaluation</a><small>Baron・Hershey／Journal of Personality and Social Psychology（1988）</small><small>該当：実験1：医師の判断評価と患者の結果</small></li><li id="src-21" class="entry"><a href="https://pubmed.ncbi.nlm.nih.gov/40951810/">[21] Outcomes Affect Evaluations of Decision Quality: Replication and Extensions of Baron and Hershey’s (1988) Outcome Bias Experiment 1</a><small>Aiyerほか／International Review of Social Psychology（2023）</small><small>該当：要旨・研究設計：異なる人を各条件に割り当てた追試</small></li></ol><nav class="pager" aria-label="ページ移動"><a href="#sources-3">← 前へ</a><a href="#contents">目次</a><a href="#cover">表紙へ</a></nav>
+</section></main>
+<script>
+(() => {
+  'use strict';
+  const pages = [...document.querySelectorAll('main > section[data-slide-id]')];
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        (event.target instanceof Element && event.target.closest('a, summary, .diagram, button, input, textarea, select, [contenteditable]'))) return;
+    const movement = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!movement) return;
+    let current = 0;
+    for (let i = 1; i < pages.length && pages[i].getBoundingClientRect().top <= 24; i++) current = i;
+    const next = Math.max(0, Math.min(pages.length - 1, Math.max(0, current) + movement));
+    event.preventDefault();
+    pages[next].scrollIntoView({block:'start', behavior:'auto'});
+  });
+})();
+</script></body></html>
