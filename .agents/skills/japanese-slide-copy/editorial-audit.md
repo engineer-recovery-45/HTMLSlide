@@ -62,3 +62,17 @@
 | Walter Kintsch, [Comprehension: A Paradigm for Cognition](https://andymatuschak.org/files/papers/Kintsch%20-%201998%20-%20Comprehension.pdf#page=333)（1998、9.5節、pp.307–313。著者の研究解説） | 前提知識に乏しい読み手には、文や段落の間で推論するための必要情報を明示する。既知の読者には過剰な補足を強制しない。英語の学校・専門文書の研究であり、改善倍率を日本語教材に転用しない。 |
 
 見本の具体的な修正は [読み手の反証手順](reader-review.md) に整理する。今回の目的は、書き手のよく使う型を避けることより、読者が問いへの答えに至る途中で不足する関係を見つけ、説明を前に出すこと。情報を短くしても、判断に必要な主体・条件・数値・反例を削らない。
+
+## 2026-12-31：日本語の推敲と行の折り返しを別々に検査する
+
+利用者から、改行位置と文章自体が不自然であり、教科書型とキーワードが強調される紙面を使い分けたいとの指摘があった。旧見本（badadde）を390・320 CSS pxで開き、DOMの文字が置かれた行を実測した。例えば390pxで「どうし｜て」「家｜庭」「知ら｜せる」「10.0｜秒」「15.8｜秒」、320pxで「発｜表」「米｜国」などに分かれた。`word-break:auto-phrase` の試験では前者の一部が維持される一方、行が増える場合もあった。これらは同じブラウザー・フォントの表示位置であり、実読者が誤読したという測定結果ではない。通常の折返しを残し、文節を扱う機能は短い文から試す。長い文の語順、数値の意味、不要な断片を別途校閲する。
+
+| 実際に読んだ資料・該当箇所 | 採用・限界 |
+|---|---|
+| W3C [日本語組版処理の要件（JLReq）](https://www.w3.org/International/jlreq/?lang=ja)（行の組版処理、行頭・行末禁則・分割禁止） | 句読点・括弧・文字の組を実描画で点検する。組版要件の全項目を自動検査したとはしない。 |
+| W3C [CSS Text Module Level 4 Working Draft](https://www.w3.org/TR/css-text-4/)（折り返しとword-break、line-break、overflow-wrap。2026-06-08版も確認） | 普通の折返しを基準にし、短い語句の自然な境界を扱う機能を試す。Working Draftは確定仕様や全ブラウザー対応の証拠ではない。 |
+| Google [Chrome for Developers「CSS に4つの新しい国際化機能を導入」](https://developer.chrome.com/blog/css-i18n-features?hl=ja)（Chrome 119以降、lang=ja と auto-phraseの節） | 見出し等で文節を扱える機能を段階的に利用。すべての日本語文書を文節ごとに強制分割せず、未対応時の通常折返しを保つ。 |
+| デジタル庁 [タイポグラフィ](https://design.digital.go.jp/dads/foundations/typography/)・[アクセシビリティ](https://design.digital.go.jp/dads/foundations/typography/accessibility/)（現行本文、行高、テキストブロックの目安、文字200％変更） | 日本語本文の大きさ、行間、幅、変更時の表示を確認する。全角40字や行高は文脈により調整する目安であり、読みにくさの測定値ではない。 |
+| Google [Paragraph structure](https://developers.google.com/style/paragraph-structure)（段落の意味・改行と拡大）・法務省 [やさしい日本語で伝える](https://www.moj.go.jp/isa/content/930005564.pdf#page=13)（情報の優先順位・抽象的な名詞・文章表現） | 句点ごとでなく意味で段落を分け、不要な複合名詞を具体的な動詞へ戻す。日本語の能力と題材の知識を区別し、正式語・条件・説明の細部は保つ。 |
+
+具体的な書き換えの手順は [typesetting.md](typesetting.md) へ。教科書型の長い本文の説明量と、キーワード強調型の短い定義と対照の役割を分ける。参考画像から情報構造と余白・階層を学んだが、X投稿本文や他19枚を推測していない。

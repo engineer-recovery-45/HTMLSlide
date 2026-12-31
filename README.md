@@ -14,6 +14,13 @@
 
 **隔離表示と保存は別です。** 表示には許可した構造・インラインCSS・SVGの一部・埋め込み画像だけを使い、取り込んだスクリプト・フォーム・外部リンク遷移やネットワーク素材は動かしません。任意のHTMLを完全に再現するブラウザーではありません。ダウンロードには元のソース（読み込んだスクリプトなども含む）が残るため、出所不明の保存物を通常のブラウザータブで開かないでください。挿入機能で新しく作った埋め込みは静的な許可要素と隔離設定のみを保存します。
 
+## 2種類の紙面から選ぶ
+
+- [教科書型の見本（23頁）](examples/book-starter.html)：定義、仕組み、実記録、条件と例外をじっくり読む。
+- [キーワード強調型の見本（1頁）](examples/keyword-starter.html)：正式名と短い定義を示し、因果・関係図、同じ判断の誤解と確認、行動を一枚で復習する。
+
+両方は地震速報の題材です。一冊内で紙面を混ぜて使用できます。[紙面を選ぶ手引き](.agents/skills/html-slide-authoring/references/keyword-design.md)。
+
 ## Codexで作る
 
 リポジトリ内から `$html-slide-authoring` を指定します。日本語の推敲は `$japanese-slide-copy` を指定してください。[キーワード生成プロンプト](prompts/keyword-to-html-slides.md) はキーワードだけで利用でき、参考URLも指定できます。
@@ -40,7 +47,8 @@ python3 -m playwright install chromium
 python3 tests/editor_browser.py
 python3 tests/book_copy.py examples/book-starter.html --check-starter
 python3 tests/book_starter_browser.py
+python3 tests/japanese_layout_browser.py
 python3 tests/motion_starter_browser.py
 ```
 
-ブラウザーを実際に開いて編集、埋め込み、差分、保存、再読込、隔離と表示幅を確認します。縦長書籍型見本は図解の通常/静的編集室での表示、1280/390/320px・文字200%の収まり、目次、全ページ移動、JavaScriptなしでの閲覧、編集室での保存、A4縦実PDFの向き・ページ数も確認します。pypdfは試験だけに利用し、HTML自体は依存しません。書籍型見本では最初の画面の問い・答え・図、実例の測定区間と練習、静的・印刷表示を確認します。自然な日本語と説明の順は、見出し・段落の冒頭・図から読者が答えを説明できるかを [読者の確認手順](.agents/skills/japanese-slide-copy/reader-review.md) で確かめます。`book_copy.py` は本文の読み筋を抜き出す補助と見本の既知の説明箇所の退行検査で、文意や認知負荷を機械判定するものではありません。調査・根拠と認知負荷を減らす観点の確認は生成教材ごとに行います。実際の読者の理解度、認知負荷、スキルの読み込みや生成品質、実スマートフォン・Safari・Firefox・読み上げ支援は別の検証です。
+ブラウザーを実際に開いて編集、埋め込み、差分、保存、再読込、隔離と表示幅を確認します。縦長書籍型見本は図解の通常/静的編集室での表示、1280/390/320px・文字200%の収まり、目次、全ページ移動、JavaScriptなしでの閲覧、編集室での保存、A4縦実PDFの向き・ページ数も確認します。pypdfは試験だけに利用し、HTML自体は依存しません。書籍型見本では最初の画面の問い・答え・図、実例の測定区間と練習、静的・印刷表示を確認します。[日本語の組版手順](.agents/skills/japanese-slide-copy/typesetting.md)で意味を保つ改稿と画面の折返しを別々に確認します。 自然な日本語と説明の順は、見出し・段落の冒頭・図から読者が答えを説明できるかを [読者の確認手順](.agents/skills/japanese-slide-copy/reader-review.md) で確かめます。`book_copy.py` は本文の読み筋を抜き出す補助と見本の既知の説明箇所の退行検査で、文意や認知負荷を機械判定するものではありません。調査・根拠と認知負荷を減らす観点の確認は生成教材ごとに行います。実際の読者の理解度、認知負荷、スキルの読み込みや生成品質、実スマートフォン・Safari・Firefox・読み上げ支援は別の検証です。
