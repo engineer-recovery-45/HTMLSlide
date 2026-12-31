@@ -201,6 +201,22 @@ with TemporaryDirectory() as work, sync_playwright() as p:
         check("見本：実文字を持つSVG20点", page.locator("main figure svg").count()==20)
         check("見本：6秒を扱う実記録と問い", "6" in page.locator("#record").inner_text() and
               "受信" in page.locator("#practice").inner_text())
+        # 出典6（気象庁）の二つの表から独立に転記した対応。値だけ一致しても別の行なら不合格。
+        record = page.locator("#fig-record svg")
+        rows = record.locator("text").evaluate_all("""xs => {
+          const rows = new Map();
+          for (const t of xs){const y = t.getAttribute('y');
+            if(!rows.has(y)) rows.set(y,[]); rows.get(y).push(t.textContent);}
+          return [...rows.values()].filter(r=>r.length===2);
+        }""")
+        check("図10：各時刻が原表の地震・速報の種類と同じ行にある",
+              rows == [["9.5秒","M5.9の地震が発生"],["10.0秒","地震波を検知"],
+                       ["16.0秒","最初の警報を提供"],["22.5秒","M7.6の地震が発生"]])
+        note = page.locator("#record .end").inner_text()
+        check("図10：地図の計算基準と発生時刻の暫定値・抜粋を示す",
+              "基準" in note and "9.5秒に発生したM5.9" in note and
+              "暫定値" in page.locator("#fig-record figcaption").inner_text() and
+              "2件を抜粋" in page.locator("#fig-record figcaption").inner_text())
     check("語句一覧と出典・禁止語なし", "語句一覧" in page.locator("main").inner_text() and
           "出典" in page.locator("main").inner_text() and
           not any(s in page.locator("main").inner_text() for s in ("初学者","中学生")))
