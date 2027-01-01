@@ -50,3 +50,10 @@ AIやプロンプトが変わった回は、[OpenAI「Evaluation best practices�
 [気象庁の能登の原表](https://www.data.jma.go.jp/eew/data/nc/pub_hist/2024/01/20240101161010/reachtime/reachtime.html)では、地震の発生を載せる表と速報を記録する表が並ぶ。発生表の先頭行と警報の提供時刻だけを結ぶと、警報が地震の前に出たように見える。見本10頁では、同じ分の二つの発生時刻を速報の検知・提供と並べ、差を示す括弧は速報の二行に限定した。行間を時間に比例させないので、そのことも図内に書く。
 
 12月31日（2026年）に原表の対象、暫定値の表示、到達時間図の基準を照合した。[W3Cの行・列見出しの例](https://www.w3.org/WAI/tutorials/tables/two-headers/)は表の値を対応する見出しと一緒に読めるようにするもの。[複雑な図の説明](https://www.w3.org/WAI/tutorials/images/complex/)と合わせ、ここでは原表と照合できる直接ラベルと平文を選んだ。色の追加、新しいライブラリー、動画はこの取り違えを解決しない。これは編集上の判断で、理解度を測った結果ではない。
+
+
+### 編集結果が古くなったことを伝える（2027-01-01 JST確認）
+
+編集室では比較後に一文字直しても、前の「差分なし」と「更新0」が画面に残る場合があった。[W3Cの状態メッセージの解説（WCAG 2.2、Intent）](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)は、操作結果の短い通知と結果一覧自体を区別する。[デジタル庁のボタンの使い方](https://design.digital.go.jp/dads/components/button/usage/)を参考に、比較元を選ぶ操作では何を比較するのかをボタン名にした。[W3Cの認知アクセシビリティ補足「Provide Feedback」](https://www.w3.org/WAI/WCAG2/supplemental/patterns/o4p10-status-feedback/)は、いま終わった操作の結果を明確にする設計例を示す。実装では入力が変わった最初の一回だけ、一覧を消して再比較を案内する。毎回のキー入力で結果を読み上げたり、重い比較を自動実行したりする案は採らなかった。
+
+[OpenAIのスキル評価の実例](https://developers.openai.com/blog/eval-skills)に倣い、単にボタンの有無を見るのではなく、前後の状態を取り違える失敗を検査する。[yomiyasuの公開説明](https://github.com/nanaism/yomiyasu/blob/main/README.md)では、文を自然にしても動作・範囲を変えない点を参照した。外部のコードや文章は用いず、教材の比較練習を新しく書いた。これは操作と表示の整合を確かめる試験であり、実際の読者の理解や認知負荷の測定ではない。

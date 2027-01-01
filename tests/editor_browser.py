@@ -40,7 +40,7 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
     panel = page.frame_locator("#canvas")
     slot = panel.locator('[data-edit-id="opening-title"]')
     expect(slot).to_have_attribute("contenteditable", "plaintext-only")
-    check("初期表示・見たまま編集欄", slot.inner_text() == "結論から話す")
+    check("初期表示・見たまま編集欄", slot.inner_text() == "集合は午前です")
     page.locator("#slide").select_option("evidence")
     expect(panel.locator('section[data-slide-id="opening"]')).to_have_count(0)
     expect(panel.locator('section[data-slide-id="evidence"]')).to_be_visible()
@@ -50,9 +50,15 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
 
     src = page.locator("#source")
     base = src.input_value()
+    page.locator("#compare").click()
+    check("編集前は差分なし", "差分なし" in page.locator("#diff-status").inner_text())
     slot.fill("日本語 & <編集>")
+    check("差分なしの後に編集すると判定と古い件数が消える",
+          "もう一度比較" in page.locator("#diff-status").inner_text() and
+          "差分なし" not in page.locator("#diff-status").inner_text() and
+          page.locator("#slides-diff li").count()==0)
     changed = src.input_value()
-    check("文字修正をソースへ反映・他の行不変", changed == base.replace("結論から話す", "日本語 &amp; &lt;編集&gt;"))
+    check("文字修正をソースへ反映・他の行不変", changed == base.replace("集合は午前です", "日本語 &amp; &lt;編集&gt;"))
     page.locator("#format").select_option("strong")
     page.locator("#apply-format").click()
     expect(panel.locator('[data-edit-id="opening-title"] strong')).to_have_text("日本語 & <編集>")
@@ -61,10 +67,38 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
     check("行の差分", "削除 1行、追加 1行" in page.locator("#diff-status").inner_text())
     check("スライドIDの更新", "更新：opening" in page.locator("#slides-diff").inner_text())
 
-    upload(page, "#reference", base.replace("根拠をひとつ示す", "別の参考").encode(), "baseline.htm")
+    page.get_by_role("button", name="opening：このページを表示").click()
+    expect(panel.locator("section")).to_have_count(1)
+    check("差分から変更ページへ・原稿と比較結果は維持",
+          page.locator("#slide").input_value()=="opening" and
+          "日本語 &amp; &lt;編集&gt;" in src.input_value() and
+          page.locator("#slide").evaluate("e=>e===document.activeElement") and
+          "更新：opening" in page.locator("#slides-diff").inner_text())
+    revised = src.input_value()
+    edition = revised.replace('data-slide-id="opening"','data-slide-id="renamed"')
+    src.fill(edition)
+    check("ソース直編集で古い行差分とページ移動を一緒に消す",
+          not page.locator("#diff span, #slides-diff li").count())
+    page.locator("#compare").click()
+    page.get_by_role("button", name="renamed：このページを表示").press("Enter")
+    expect(panel.locator('section[data-slide-id="renamed"]')).to_be_visible()
+    check("ソースで追加したページへキーで移動・削除ページは移動不可",
+          page.locator("#slide").input_value()=="renamed" and
+          not page.get_by_role("button", name="opening：このページを表示").count())
+    src.fill(revised)
+    page.locator("#preview").click()
+    upload(page, "#reference", base.replace("直したページを開く", "別の参考").encode(), "baseline.htm")
     expect(page.locator("#diff-status")).to_contain_text("baseline.htm")
     check("別ファイル比較", "更新：evidence" in page.locator("#slides-diff").inner_text())
+    src.fill(src.input_value()+"\n")
+    check("外部比較後の編集は比較元名と再比較の案内だけを残す",
+          "baseline.htm" in page.locator("#diff-status").inner_text() and
+          "もう一度比較" in page.locator("#diff-status").inner_text() and
+          not page.locator("#diff span, #slides-diff li").count())
+    src.fill(revised)
+    source_before_reset = src.input_value()
     page.locator("#reset-ref").click()
+    check("比較元の切替は編集原稿を巻き戻さない",src.input_value()==source_before_reset)
     check("読込時比較へ復帰", "読込時の版" in page.locator("#diff-status").inner_text())
 
     with page.expect_download() as d:
@@ -122,6 +156,20 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
     check("390pxでページ横はみ出しなし", page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
     slot.fill("小画面でも編集")
     check("狭い画面で見たまま編集", "小画面でも編集" in src.input_value())
+    # 既定の短いIDでは現れない。長いファイル名と有効な64文字のIDを実際の差分に出す。
+    long_id="a"*64
+    src.fill(src.input_value().replace('data-slide-id="opening"',f'data-slide-id="{long_id}"'))
+    upload(page,"#reference",base.encode(),"b"*110+".html")
+    expect(page.get_by_role("button",name=long_id+"：このページを表示")).to_be_visible()
+    for width,scale in ((1280,100),(390,100),(320,100),(320,200)):
+        page.set_viewport_size({"width":width,"height":800})
+        page.evaluate("(n)=>document.documentElement.style.fontSize=n+'%'",scale)
+        check(f"差分の長いIDと比較元名：{width}px文字{scale}%で横切れなし",
+              page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+    page.get_by_role("button",name=long_id+"：このページを表示").click()
+    check("320px文字200%で長い移動先の通知も横切れなし",
+          page.locator("#slide").input_value()==long_id and
+          page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
     check("ブラウザーの未処理例外なし", not errors)
     check("全操作で外部応答なし・外部CSSと画像参照の試行はCSP拒否", not responses and set(remote) == set(blocked))
     print(f"{len(checks)}項目合格")

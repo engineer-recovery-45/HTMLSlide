@@ -18,7 +18,7 @@ input[type=file]{max-width:100%} textarea{display:block;width:100%;height:29rem;
 .layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem;margin:1rem 0}.panel{border:1px solid var(--line);background:#fff;border-radius:.65rem;padding:1rem;min-width:0}
 iframe{background:white;display:block;border:1px solid var(--line);border-radius:.4rem;width:100%;height:29rem}.results{margin:1rem 0}#status{min-height:1.55rem}#diff{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:22rem;overflow:auto;background:#f5f6f7;padding:.55rem;border-radius:.35rem}
 .add{background:#e0f4e8;color:#164a32}.del{background:#fce7e6;color:#752822}#diff span{display:block}summary{font-weight:700;cursor:pointer}#snippet{height:8rem;min-height:5rem}
-label{overflow-wrap:anywhere}#name{width:17rem}kbd{font-family:inherit;padding:.07em .25em;border:1px solid var(--line);border-radius:.22em}
+label,#status,#diff-status,#slides-diff{overflow-wrap:anywhere}#name{width:17rem}kbd{font-family:inherit;padding:.07em .25em;border:1px solid var(--line);border-radius:.22em}
 @media(max-width:55rem){.layout{grid-template-columns:minmax(0,1fr)}iframe,textarea{height:22rem}}
 </style>
 </head>
@@ -40,12 +40,12 @@ label{overflow-wrap:anywhere}#name{width:17rem}kbd{font-family:inherit;padding:.
   <div class="layout">
     <section class="panel" aria-labelledby="canvas-label">
       <h2 id="canvas-label">見たまま編集</h2>
-      <p class="note">点線内の文字を直接修正できます。修正は右のHTMLに反映します。欄を選ぶと太字・強調を適用できます。</p>
+      <p class="note">点線内の文字を直接修正できます。修正すると「HTMLソース」も変わります。欄を選ぶと太字・強調を適用できます。</p>
       <div class="bar"><label for="slide">表示</label><select id="slide"><option value="">すべてのスライド</option></select>
         <button id="preview" type="button">表示を更新</button></div>
       <div class="bar"><label for="format">選択した欄の文字</label><select id="format" disabled><option value="">標準</option><option value="strong">太字</option><option value="em">強調</option></select><button id="apply-format" type="button" disabled>書式を反映</button></div>
       <iframe id="canvas" title="スライドの隔離編集画面" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
-      <p class="note">元のスクリプト・外部素材・遷移はここでは動かしません。対応外のHTMLは右の欄で編集できます。</p>
+      <p class="note">元のスクリプト・外部素材・遷移はここでは動かしません。対応外のHTMLは「HTMLソース」で編集できます。</p>
     </section>
     <section class="panel" aria-labelledby="source-label">
       <h2 id="source-label"><label for="source">HTMLソース</label></h2>
@@ -67,7 +67,7 @@ label{overflow-wrap:anywhere}#name{width:17rem}kbd{font-family:inherit;padding:.
     <h2 id="diff-label">差分比較</h2>
     <div class="bar">
       <label for="reference">別の比較元（任意）</label><input id="reference" type="file" accept=".html,.htm,text/html">
-      <button id="reset-ref" type="button">読込時の版に戻す</button><button id="compare" type="button">差分を表示</button>
+      <button id="reset-ref" type="button">開いたときのHTMLと比較</button><button id="compare" type="button">差分を表示</button>
     </div>
     <p id="diff-status" class="note" role="status">比較元の初期値は編集するHTMLの読込時点です。保存しても比較元は変わりません。</p>
     <ul id="slides-diff"></ul><pre id="diff" aria-label="行単位の差分"></pre>
@@ -92,7 +92,7 @@ const deck = [
 '<head>',
 '<meta charset="utf-8">',
 '<meta name="viewport" content="width=device-width, initial-scale=1">',
-'<title>要点が伝わる2枚</title>',
+'<title>見出しの変更を確かめる</title>',
 '<style>',
 'body{margin:0;background:#eaf0ed;color:#152c2b;font:1rem/1.6 system-ui,sans-serif}',
 'main{max-width:66rem;margin:auto;padding:1rem}',
@@ -104,14 +104,14 @@ const deck = [
 '<body>',
 '<main>',
 '<section data-slide-id="opening">',
-'<p>01 / 準備</p>',
-'<h1 data-edit-id="opening-title">結論から話す</h1>',
-'<p data-edit-id="opening-body">最初の1枚で、相手に何を決めてほしいかを伝えます。</p>',
+'<p>01 / 編集の練習</p>',
+'<h1 data-edit-id="opening-title">集合は午前です</h1>',
+'<p data-edit-id="opening-body">上の見出しで「午前」を「午後」に直し、「差分を表示」を押してください。</p>',
 '</section>',
 '<section data-slide-id="evidence">',
-'<p>02 / 根拠</p>',
-'<h2 data-edit-id="evidence-title">根拠をひとつ示す</h2>',
-'<p data-edit-id="evidence-body">数字を載せるなら、比較対象・期間・出典をそろえます。</p>',
+'<p>02 / 変更の確認</p>',
+'<h2 data-edit-id="evidence-title">直したページを開く</h2>',
+'<p data-edit-id="evidence-body">「更新：opening」の「このページを表示」を押すと、最初のページが開きます。見出しが「午後」に変わったことを確かめてから保存します。</p>',
 '</section>',
 '</main>',
 '</body>',
@@ -122,6 +122,7 @@ const deck = [
 let original = deck;
 let initialValue = deck;
 let reference = null;
+let comparedText = null; // 空の差分も、有効な比較結果に含める。
 let expected = '';
 let activeId = '';
 let sourceRevision = 0;
@@ -255,20 +256,28 @@ function updateState(){
   const changed = current()!==initialValue;
   $('changed').textContent=changed?'変更あり（元のファイルは変更しません）':'読込時と同じ';
   $('save').disabled=!within(current());
-  if ($('diff').textContent) $('diff-status').textContent='編集中のため差分表示は前回のものです。「差分を表示」で更新します。';
+  if (comparedText!==null && comparedText!==current()) {
+    comparedText=null;
+    clearComparison('編集内容が変わりました。「差分を表示」で、もう一度比較してください。');
+  }
 }
-function draw(){
+function clearComparison(message) {
+  $('diff').replaceChildren();
+  $('slides-diff').replaceChildren();
+  $('diff-status').textContent='比較元：'+(reference?.name||'読込時の版')+'。'+message;
+}
+function draw(selectedId=$('slide').value){
   clearFormat();
   const s=current();
-  if (!within(s)) {status('1 MiBを超えるHTMLは扱えません。');return;}
+  if (!within(s)) {status('1 MiBを超えるHTMLは扱えません。');return null;}
   try {
-    const base=parse(s), slides=getSlides(base), old=$('slide').value;
+    const base=parse(s), slides=getSlides(base);
     $('slide').replaceChildren(new Option('すべてのスライド',''));
     if (slides) for(const [id,node] of slides) {
       const title=node.querySelector('h1,h2,h3')?.textContent.trim().slice(0,52);
       $('slide').add(new Option(title ? id+' · '+title : id,id));
     }
-    if (slides?.has(old)) $('slide').value=old;
+    if (slides?.has(selectedId)) $('slide').value=selectedId;
     const selected=$('slide').value;
     const allowed=editableMatches(s,base);
     if (selected) for(const [id,node] of slides) if(id!==selected) node.remove();
@@ -335,9 +344,8 @@ function setDocument(value,name) {
   initialValue=normalize(value);
   source.value=initialValue;
   $('name').value=name.replace(/\.(?:html?|HTML?)$/i,'')+'-edited.html';
-  $('diff').textContent='';
-  $('slides-diff').replaceChildren();
-  $('diff-status').textContent='比較元：'+(reference?.name||'読込時の版');
+  comparedText=null;
+  clearComparison('まだ比較していません。');
   updateState();
   const n=draw();
   if(n!==null) status('HTMLを開きました。画面から編集できる箇所：'+n+'。');
@@ -418,7 +426,12 @@ $('compare').onclick=compare;
 
 function compare(){
   const leftRaw=reference?.source??original,rightRaw=output();
-  if(!within(rightRaw)){status('比較するHTMLが1 MiBを超えています。');return;}
+  if(!within(rightRaw)){
+    comparedText=null;
+    clearComparison('比較できません。編集するHTMLを1 MiB以下にしてください。');
+    return;
+  }
+  comparedText=current();
   const left=normalize(leftRaw),right=normalize(rightRaw);
   const label='比較元：'+(reference?.name||'読込時の版');
   $('diff').replaceChildren();
@@ -436,6 +449,19 @@ function compare(){
       if(kind&&++shown<=60){
         const li=document.createElement('li');
         li.textContent=kind+'：'+id;
+        // 削除したページには移れない。追加と更新だけを、現在の原稿から開く。
+        if(bb.has(id)){
+          const go=document.createElement('button');
+          go.type='button';go.textContent='このページを表示';
+          go.setAttribute('aria-label',id+'：このページを表示');
+          go.onclick=()=>{
+            if(comparedText!==current())return;
+            if(draw(id)===null)return;
+            $('slide').focus();
+            status('「'+id+'」を見たまま編集に表示しました。');
+          };
+          li.append(' ',go);
+        }
         $('slides-diff').append(li);
       }
     }
