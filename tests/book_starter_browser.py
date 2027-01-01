@@ -26,6 +26,7 @@ RAW = BOOK.read_text(encoding="utf-8")
 CAPTURE = Path(os.environ["VERIFY_CAPTURE_DIR"]).resolve() if os.getenv("VERIFY_CAPTURE_DIR") else None
 OLD = Path(os.environ["VERIFY_OLD_BOOK"]).resolve() if os.getenv("VERIFY_OLD_BOOK") else None
 SAMPLE = not os.getenv("VERIFY_BOOK")
+CHECK_FIGURE_INK = SAMPLE or BOOK == ROOT / "examples/combined-starter.html"
 count = 0
 
 
@@ -308,7 +309,7 @@ with TemporaryDirectory() as work, sync_playwright() as p:
         check("図の拡大をSpaceで閉じる",not zoom.evaluate("(e)=>e.parentElement.open"))
     page.set_viewport_size({"width":1280,"height":900})
     page.goto(BOOK.as_uri())
-    if SAMPLE:
+    if CHECK_FIGURE_INK:
         check("見本：SVG代替名と説明の参照が同じ図の識別子を指す",page.locator("main figure svg").evaluate_all("(xs)=>xs.every(s=>{const ids=(s.getAttribute('aria-labelledby')||'').split(/\\s+/).filter(Boolean), title=s.querySelector('title'), desc=s.querySelector('desc');return ids.includes(title.id)&&ids.includes(desc.id)&&title.id&&desc.id&&title.textContent.trim()&&desc.textContent.trim()&&ids.every(id=>s.contains(document.getElementById(id)));})"))
         report["svg_label_color_normal"]=svg_label_contrast(page)
         print("SVG実文字色の観測・通常",json.dumps(report["svg_label_color_normal"],ensure_ascii=False),flush=True)
@@ -316,7 +317,7 @@ with TemporaryDirectory() as work, sync_playwright() as p:
     page.emulate_media(forced_colors="active",reduced_motion="reduce")
     check("強制色・低モーションでも見出し",sheets.nth(0).locator("h1").is_visible() and
           page.evaluate("matchMedia('(prefers-reduced-motion:reduce)').matches"))
-    if SAMPLE:
+    if CHECK_FIGURE_INK:
         report["svg_label_color_forced"]=svg_label_contrast(page)
         print("SVG実文字色の観測・強制色",json.dumps(report["svg_label_color_forced"],ensure_ascii=False),flush=True)
         for key in ("svg_label_color_normal","svg_label_color_forced"):

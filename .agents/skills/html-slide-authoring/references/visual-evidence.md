@@ -57,3 +57,13 @@ AIやプロンプトが変わった回は、[OpenAI「Evaluation best practices�
 編集室では比較後に一文字直しても、前の「差分なし」と「更新0」が画面に残る場合があった。[W3Cの状態メッセージの解説（WCAG 2.2、Intent）](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)は、操作結果の短い通知と結果一覧自体を区別する。[デジタル庁のボタンの使い方](https://design.digital.go.jp/dads/components/button/usage/)を参考に、比較元を選ぶ操作では何を比較するのかをボタン名にした。[W3Cの認知アクセシビリティ補足「Provide Feedback」](https://www.w3.org/WAI/WCAG2/supplemental/patterns/o4p10-status-feedback/)は、いま終わった操作の結果を明確にする設計例を示す。実装では入力が変わった最初の一回だけ、一覧を消して再比較を案内する。毎回のキー入力で結果を読み上げたり、重い比較を自動実行したりする案は採らなかった。
 
 [OpenAIのスキル評価の実例](https://developers.openai.com/blog/eval-skills)に倣い、単にボタンの有無を見るのではなく、前後の状態を取り違える失敗を検査する。[yomiyasuの公開説明](https://github.com/nanaism/yomiyasu/blob/main/README.md)では、文を自然にしても動作・範囲を変えない点を参照した。外部のコードや文章は用いず、教材の比較練習を新しく書いた。これは操作と表示の整合を確かめる試験であり、実際の読者の理解や認知負荷の測定ではない。
+
+## 図から先に読む人にも、同じ結論が伝わるか
+
+[名古屋大学高等教育研究センター『研究を視覚的に伝える―学術情報デザインの基礎』増補改訂版](https://web.cshe.nagoya-u.ac.jp/publication/handbook/img/design_fundation.pdf#page=22)（遠藤潤一・斎藤芳子執筆、第2版2016年10月11日。2027年1月1日確認）。冊子40–41頁は、項目名を番号だけにしたグラフと、比較した国・期間・出典を明示したグラフを対照している。[36–39頁](https://web.cshe.nagoya-u.ac.jp/publication/handbook/img/design_fundation.pdf#page=20)では、グラフの奥行きや画像の縦横比によって、元の量や形が別物に見える例を扱う。
+
+この手引きは研究ポスターと口頭発表の制作教材。デザインの良否を具体例で吟味するのに向くが、本教材での理解度を比較測定した研究ではない。[スライドの章の導入（冊子43頁）](https://web.cshe.nagoya-u.ac.jp/publication/handbook/img/design_fundation.pdf#page=23)は発表者の説明を前提にしている。自習用HTMLに、そのまま情報量の少なさを求めない。既存の余白・整列・役割色の規則も重ねて増やさない。
+
+**見本での使い方。** 本文を隠し、図と図注だけで「何と何を、どの条件で比べたか」を答える。次に図形を隠し、SVGの名前・説明と近くの文章から同じ答えを作る。数値の一致だけでなく、引く順序や単位、実測か仮定かも照合する。共通の時間軸では、同じ時刻の印は同じ位置に、時間差は同じ縮尺に置く。順序が入れ替わる二事象の間に、一方向の矢印を描かない。数値を表さない模式図には不要な目盛を足さない。
+
+[組合せ見本・図3](../../../../examples/combined-starter.html#worked)は、検知から提供までを気象庁の原表と突き合わせる実例。[図5](../../../../examples/combined-starter.html#transfer)では、受信時刻が同じでも揺れの到達順が逆になる。二つの町の値は実測ではない。速報の仕組みの出典と架空の条件を区別する。
