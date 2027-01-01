@@ -14,12 +14,14 @@
 
 **隔離表示と保存は別です。** 表示には許可した構造・インラインCSS・SVGの一部・埋め込み画像だけを使い、取り込んだスクリプト・フォーム・外部リンク遷移やネットワーク素材は動かしません。任意のHTMLを完全に再現するブラウザーではありません。ダウンロードには元のソース（読み込んだスクリプトなども含む）が残るため、出所不明の保存物を通常のブラウザータブで開かないでください。挿入機能で新しく作った埋め込みは静的な許可要素と隔離設定のみを保存します。
 
-## 2種類の紙面から選ぶ
+## 紙面を組み合わせて本を編む
 
-- [教科書型の見本（23頁）](examples/book-starter.html)：定義、仕組み、実記録、条件と例外をじっくり読む。
-- [キーワード強調型の見本（1頁）](examples/keyword-starter.html)：正式名と短い定義を示し、因果・関係図、同じ判断の誤解と確認、行動を一枚で復習する。
+- [教科書型の見本](examples/book-starter.html)：定義、仕組み、実記録、条件と例外をじっくり読む。
+- [キーワード強調型の見本](examples/keyword-starter.html)：正式名と短い定義を示し、因果・関係図、同じ判断の誤解と確認、行動を一枚で復習する。
 
-両方は地震速報の題材です。同じ生成りの紙面・書体・案内色・主経路と注意の色を保ち、一冊内で紙面を混ぜて使用できます。[共通の視覚ルールとAIslop校閲](.agents/skills/html-slide-authoring/references/editorial-design.md)。[紙面を選ぶ手引き](.agents/skills/html-slide-authoring/references/keyword-design.md)。
+- [組合せ見本](examples/combined-starter.html)：章の入口、仕組み、完成例、重要語句、条件を変えた自力問題、語句と出典の順に同じ学習目標へつなぐ。
+
+必要な章・頁・図・例題・注記のHTML部品を自由に組み合わせて構いません。すべての見本を一つの型へ揃える必要はありません。統合時は用語・前提順・役割色・図と出典・ID・移動リンクを一冊のものに揃えます。[共通の視覚ルールとAIslop校閲](.agents/skills/html-slide-authoring/references/editorial-design.md)。[紙面を選ぶ手引き](.agents/skills/html-slide-authoring/references/keyword-design.md)。
 
 ## Codexで作る
 
@@ -47,6 +49,8 @@ python3 -m playwright install chromium
 python3 tests/editor_browser.py
 python3 tests/book_copy.py examples/book-starter.html --check-starter
 python3 tests/book_starter_browser.py
+python3 tests/combined_starter.py
+VERIFY_BOOK=examples/combined-starter.html python3 tests/book_starter_browser.py
 python3 tests/japanese_layout_browser.py
 python3 tests/visual_design_browser.py
 python3 tests/motion_starter_browser.py

@@ -110,6 +110,10 @@ def reading_errors(page, mode):
       ("#transfer .lead","#fig-transfer"),
       ("#fig-transfer","#transfer .paired-reading"),
       ("#transfer .paired-reading","#transfer .reading-steps"),
+      ("#worked-time .lead","#fig-worked-time"),
+      ("#fig-worked-time","#worked-time .worked-reading"),
+      ("#transfer-time .lead","#fig-transfer-time"),
+      ("#fig-transfer-time","#transfer-time .worked-reading"),
     ) if mode=="book" else (
       (".title-block","figure"),("figure",".compare"),(".compare",".actions"),
       (".actions",".sources"),
@@ -172,9 +176,9 @@ with sync_playwright() as p:
         check(f"{mode} 主見出しの書体と色を統一",page.locator(main_heads).evaluate_all("(xs)=>xs.length>0&&new Set(xs.map(e=>getComputedStyle(e).fontFamily+'|'+getComputedStyle(e).color)).size===1"))
         if mode=="book":
             pdf=PdfReader(BytesIO(page.pdf(prefer_css_page_size=True,print_background=True)))
-            check("表紙と比較頁の重要な全文を実PDFに保持",len(pdf.pages)==23 and
+            check("表紙と比較頁の重要な全文を実PDFに保持",len(pdf.pages)==25 and
                   compact(page.locator('[data-edit-id="cover-condition"]').inner_text()) in compact(pdf.pages[0].extract_text())
-                  and compact(page.locator('[data-edit-id="transfer-answer"]').inner_text()) in compact(pdf.pages[17].extract_text()))
+                  and compact(page.locator('[data-edit-id="transfer-answer"]').inner_text()) in compact(pdf.pages[19].extract_text()))
     # 故意の改変で、意図的に解決した不具合の検査が有効かを確かめる。
     page.goto(KEY.as_uri())
     label=page.locator("figure svg").get_by_text("観測情報を伝える経路",exact=True)
@@ -186,6 +190,9 @@ with sync_playwright() as p:
     page.goto(BOOK.as_uri())
     page.locator("#fig-transfer").evaluate("e=>e.after(document.querySelector('#transfer .answer-line'))")
     check("反例：比較の答えを図の後へ追いやると検出",bool(reading_errors(page,"book")))
+    page.goto(BOOK.as_uri())
+    page.locator("#fig-worked-time").evaluate("e=>e.after(document.querySelector('#worked-time .lead'))")
+    check("反例：例題の対象・条件説明を図の後ろに移すと検出",bool(reading_errors(page,"book")))
     page.goto(BOOK.as_uri())
     page.locator("#cover h1").evaluate("(e,c)=>e.style.color=c",palette["paper"])
     check("反例：見出しを紙色にして判別不能にすると検出",bool(contrast(page)["errors"]))

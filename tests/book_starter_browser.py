@@ -138,8 +138,8 @@ with TemporaryDirectory() as work, sync_playwright() as p:
     check("全ページに見出し", sheets.evaluate_all("(xs)=>xs.every(x=>x.querySelector('h1,h2'))"))
     check("PCで縦長1列", sheets.evaluate_all("(xs)=>xs.every(x=>x.getBoundingClientRect().height/x.getBoundingClientRect().width>1)"))
     if SAMPLE:
-        check("見本：独立した23ページと必要な節", n==23 and
-              all(x in ids for x in ("cover","waves","record","practice","methods","terms","sources","sources-world")))
+        check("見本：独立した25ページと必要な節", n==25 and
+              all(x in ids for x in ("cover","waves","worked-time","record","practice","transfer-time","methods","terms","sources","sources-world")))
         check("見本：全ページ番号", [compact(s) for s in sheets.locator(".running span:last-child").all_inner_texts()]==[f"{i}/{n}" for i in range(1,n+1)])
     check("全図に図注", page.locator("main figure").evaluate_all("(xs)=>xs.every(f=>f.querySelector('figcaption'))"))
     if SAMPLE:
@@ -147,7 +147,7 @@ with TemporaryDirectory() as work, sync_playwright() as p:
     check("説明図に識別名・説明・実文字", page.locator("main figure svg").evaluate_all(
       "(xs)=>xs.length>0&&xs.every(s=>s.getAttribute('role')==='img'&&s.querySelector('title')&&s.querySelector('desc')&&s.querySelector('text'))"))
     if SAMPLE:
-        check("見本：実文字を持つSVG20点", page.locator("main figure svg").count()==20)
+        check("見本：実文字を持つSVG22点", page.locator("main figure svg").count()==22)
         check("見本：6秒を扱う実記録と問い", "6" in page.locator("#record").inner_text() and
               "受信" in page.locator("#practice").inner_text())
         # 出典6（気象庁）の二つの表から独立に転記した対応。値だけ一致しても別の行なら不合格。
@@ -166,6 +166,50 @@ with TemporaryDirectory() as work, sync_playwright() as p:
               "基準" in note and "9.5秒に発生したM5.9" in note and
               "暫定値" in page.locator("#fig-record figcaption").inner_text() and
               "2件を抜粋" in page.locator("#fig-record figcaption").inner_text())
+    if SAMPLE:
+        # 例題では数値を手順で結ぶ。別条件では異なる結論と受信・揺れの順を再現する。
+        worked=page.locator("#worked-time")
+        transfer=page.locator("#transfer-time")
+        check("例題の3手順と実例から区別された数値",worked.locator(".worked-steps li").count()==3 and "14－9＝5秒" in worked.inner_text() and "架空" in worked.inner_text())
+        check("別条件の町Bと町Cは異なる結論",all(x in transfer.inner_text() for x in ("町Bは8秒に揺れ","9秒に受信","12－9＝3秒","架空")))
+        check("例題→実記録→練習の学習順にリンク",ids.index("worked-time")<ids.index("record")<ids.index("transfer-time") and all("#"+x in page.locator("#contents a").evaluate_all("(as)=>as.map(a=>a.getAttribute('href'))") for x in ("worked-time","record","transfer-time")))
+        # SVGの形と位置が実際の架空時刻に対応するか。文字だけ正しくても不可。
+        def practice_time_labels():
+            timeline = page.locator("#fig-worked-time svg")
+            marks = timeline.evaluate("""svg=>{
+                const circle=svg.querySelector('circle');
+                const receive=svg.querySelector('rect[width="10"]');
+                const shake=svg.querySelector('path[fill="#913823"]');
+                return [+circle.getAttribute('cx'),
+                        +receive.getAttribute('x') + +receive.getAttribute('width')/2,
+                        +shake.getAttribute('d').match(/^M([0-9.]+)/)[1]];
+            }""")
+            expected=[24+(300-24)*sec/14 for sec in (7,9,14)]
+            return all(abs(a-b)<0.15 for a,b in zip(marks,expected))
+        check("例題：発表7・受信9・揺れ14が図の同一軸の位置と一致",practice_time_labels())
+        timeline=page.locator("#fig-worked-time svg")
+        receive=timeline.locator('rect[width="10"]')
+        orig=receive.get_attribute("x")
+        receive.evaluate("e=>e.setAttribute('x','140')")
+        check("反例：文字を変えず受信の記号だけ早い位置へ移すと検出",not practice_time_labels())
+        receive.evaluate("(e,x)=>e.setAttribute('x',x)",orig)
+        check("例題の記号を戻すと再び合格",practice_time_labels())
+        def exercise_order():
+            return page.locator("#fig-transfer-time svg").evaluate("""svg=>{
+                const squares=[...svg.querySelectorAll('rect[width="10"]')].map(e=>+e.getAttribute('x')+5);
+                const diamonds=[...svg.querySelectorAll('path[fill="#913823"]')].map(e=>+e.getAttribute('d').match(/^M([0-9.]+)/)[1]);
+                return squares.length===2&&diamonds.length===2&&
+                    Math.abs(squares[0]-244)<.1&&Math.abs(squares[1]-244)<.1&&
+                    Math.abs(diamonds[0]-(58+248*8/12))<.1&&Math.abs(diamonds[1]-306)<.1&&
+                    diamonds[0]<squares[0]&&diamonds[1]>squares[1];
+            }""")
+        check("練習：町Bでは揺れが先、町Cでは受信が先という異なる順序を図の実位置で確認",exercise_order())
+        first_shake=page.locator("#fig-transfer-time svg path[fill='#913823']").first
+        orig=first_shake.get_attribute("d")
+        first_shake.evaluate("e=>e.setAttribute('d','M260 59l7 7 -7 7 -7 -7z')")
+        check("反例：町Bの揺れの位置だけ後ろにずらすと検出",not exercise_order())
+        first_shake.evaluate("(e,d)=>e.setAttribute('d',d)",orig)
+        check("練習の位置を戻して再確認",exercise_order())
     check("語句一覧と出典・禁止語なし", "語句一覧" in page.locator("main").inner_text() and
           "出典" in page.locator("main").inner_text() and
           not any(s in page.locator("main").inner_text() for s in ("初学者","中学生")))

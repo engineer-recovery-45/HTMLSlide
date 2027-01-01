@@ -1,5 +1,26 @@
 # 調査から採用した設計
 
+## 教科書の内容編成を再設計する（2027-01-01 JST）
+
+読者から、章立て・図解が不足し、理解目的を達成できないという指摘があった。用語の定義と注意を読めることと、必要な前提を備えてその用語を場面に適用できることは別である。日英の公開情報から、学習順序・実例・非例・練習・図解について、以下の資料の本文と該当節を確認した。
+
+| 根拠・該当箇所 | 制作への反映 | 限界 |
+|---|---|---|
+| 豪州 AERO [At a glance: Explicit instruction](https://www.edresearch.edu.au/guides-resources/practice-guides/glance-explicit-instruction)（2026-07-03公表、2026-11-18更新、Explicit instruction is / In practice） | 複雑な学びを段階に分け、説明・見本・支援付き練習から自力適用へ。学ぶ理由と既習との関係、定義に当てはまる例と非例を示す。 | 教師が読者の反応を見て支援量を調整するのと、静的HTMLの支援は異なる。 |
+| 英国 Ofsted [Renewed inspection framework: overview of research](https://assets.publishing.service.gov.uk/media/69a065526457311dafbbcd8e/Renewed_inspection_framework_Overview_of_research.pdf#page=25)（2026-02、pp.24–27、Curriculum / Teaching） | 事実の集積ではなく、分野固有の知識・技能の選別と前提の積み上げが分かる順序にする。章の成果に実際の適用を含める。 | 英国の学校教育等を対象とする研究概要。個人の自習教材の効果量を示すものではない。 |
+| 豪州 NSW CESE [Cognitive load theory in practice](https://education.nsw.gov.au/about-us/education-data-and-research/cese/publications/practical-guides-for-educators/cognitive-load-theory-in-practice)（2018-11、Strategies 1–5, 7） | 既習事項に合わせ、完成例から徐々に支援を減らす。不要情報を削り、必要な条件と図の説明を近づける。 | 新しい内容を学ぶ場合と熟達した読者では必要な支援が違う。 |
+| 米国 IES [Organizing Instruction and Study to Improve Student Learning](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf#page=25)（2007-09、勧告2–4、特に図と説明の組合せ） | 完成した解法と問題を組み合わせ、図のラベル・説明を対象の近くに置く。具体と抽象の対応を示す。 | 図を無条件に追加する指針ではない。読者の理解には図の内容と説明の対応も必要。 |
+| 文科省公開 [中学校数学第1学年・編修趣意書](https://www.mext.go.jp/content/20240408-ope_dev03-000035241-46.pdf#page=4)（令和5年度検定、受理番号105-30、p.3） | 章の入口で既習確認、例題から類似問題、独力の問題、補充問題へ進む構成、既習の学習マップを参考にする。誤答例でつまずきを確かめる。 | 発行者による教科書の編修方針の説明で、学習効果の測定ではない。 |
+| 文科省公開 [改訂版 科学と人間生活・編修趣意書](https://www.mext.go.jp/a_menu/shotou/kyoukasho/kentei/000042810/20250528-app_dev04-233.pdf#page=5)（p.4、発行日の確認はできず） | 章の学習関係マップ、身近な体験から導入、必要な基礎の復習、節末確認、章末演習という本文設計。 | 公開教科書の構成例。読者に対する効果の証明ではない。 |
+| OpenStax [Introduction to Python Programming, Preface](https://openstax.org/books/introduction-python-programming/pages/preface)（About / Pedagogical Foundation / Learning questions、発行日の確認はできず） | 節の学習目標と実践課題を対応させる。段階的な説明、誤答の理由、初出語の強調を取り入れる。 | 実装や教材を転載しない。外部動画・実行環境を必要とする機能は今回の自己完結HTMLには持ち込まない。 |
+| 文化庁 [公用文作成の考え方](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93651301_01.pdf#page=18)（2022年、分かりやすく書く） | 読み手に必要な内容を先に置き、専門語・具体例・図を使い分ける。比喩や簡略化で正確さを失わない。 | 公用文の指針。教材の全ての説明を同じ短さ・同じ文型にする根拠ではない。 |
+
+[内容設計](../.agents/skills/html-slide-authoring/references/research-learning.md)を、知識の前提→具体的な完成例→仕組みの段階説明→例と非例の対照→支援付きの判断→別条件の独力判断へ改める。実例は資料に基づき、資料を読むための例題と実際の当事者の経過を区別する。分類表は索引とし、章は読者が必要な知識を積み上げる順序に設計する。本文用・重要語強調用など複数の見本は章内で組み合わせられる。学ぶために必要な関係を洗い出し、同じ箱と矢印で状態変化・比較・数量・条件分岐を代用しない。図解数のノルマやページ数による合否は設けない。20ページ以上は調査・編集上の目標とする。
+
+完成物は、初出語を知らない状態から入口の復習を見て進めるか、図の方向を逆に読んだり似た概念を取り違えたりしても誤りの理由が説明できるか、同じ例だけでなく条件を変えた判断に答えられるかを点検する。不具合を直して元の反例と別条件から再試験する。これらは設計と説明の検証である。実読者の理解時間・認知負荷・学習成績は測定していない。
+
+## 以前の調査記録
+
 2026年12月30日 JST に公開Webを検索し、以下の配布元・著者・標準化団体のページを確認。第三者のスキルをインストール・転載せず、必要な考え方をHTMLSlide向けに再設計した。
 
 | 確認した一次資料 | 参考にした点 | 今回の判断 |

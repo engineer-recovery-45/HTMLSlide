@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>緊急地震速報｜章と紙面を組み合わせる見本</title><style>
+/* 共通の紙面トークン。両見本は同じ値と意味を保つ。 */
+:root{
+  color-scheme:light;
+  --paper:#F8F4E9;--desk:#E3DFD5;--ink:#242722;--muted:#514C43;
+  --guide:#605345;--rule:#8A8071;--fine:#C8BEB0;
+  --signal:#145B53;--signal-wash:#E1EDE5;
+  --caution:#913823;--caution-wash:#F3E1D5;
+  --plate:#F0EBDF;--figure-paper:#FCF9F0;
+  --body-font:"Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif;
+  --heading-font:"Noto Serif CJK JP","Yu Mincho",serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto;line-break:strict;word-break:normal;overflow-wrap:anywhere}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--body-font);font-size:1rem;line-height:1.8}
+main{max-width:53rem;margin:auto;padding:1.3rem 1rem}
+section{position:relative;background:var(--paper);max-width:51rem;min-height:65rem;margin:0 auto 1.15rem;padding:clamp(1.25rem,5vw,3.7rem);display:flex;flex-direction:column;gap:.92rem;border:1px solid var(--fine)}
+h1,h2,h3,p,figure,ol,dl{margin:0}
+h1,h2,h3{word-break:normal;word-break:auto-phrase;text-wrap:pretty;letter-spacing:normal;line-height:1.36}
+h1,h2{font-family:var(--heading-font);font-weight:700;color:var(--ink)}
+h1{font-size:clamp(2.05rem,5.35vw,3.25rem)}
+h2{font-size:clamp(1.68rem,4.3vw,2.45rem)}
+h3{font-size:1.08rem;line-height:1.5}
+p,li,figcaption,dd{line-break:strict;word-break:normal;overflow-wrap:anywhere}
+p{max-width:40em}
+.lead p{font-size:1.08rem;line-height:1.8;max-width:36em;word-break:normal;word-break:auto-phrase}
+.running,.pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;font-size:.88rem;line-height:1.5;color:var(--guide)}
+.running{border-bottom:1px solid var(--rule);padding:0 0 .5rem}
+.running span:first-child{font-weight:650}
+.running span:last-child{font-variant-numeric:tabular-nums;font-weight:650}
+#cover{border-top:5px solid var(--guide)}
+#cover h1{font-weight:750}
+a{color:var(--signal);text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.17em}
+a:focus-visible,summary:focus-visible,.diagram:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.refs{font-size:.9rem;color:var(--muted)}.refs a{display:inline-block;padding:1px 4px}
+figure{margin:.18rem 0 .3rem;break-inside:avoid}
+.diagram{background:var(--plate);padding:clamp(.35rem,1.5vw,1rem);overflow:auto;color:var(--ink)}
+.diagram svg{width:100%;max-width:29rem;height:auto;display:block;margin:0 auto;font-family:var(--body-font)}
+figcaption{font-size:.98rem;margin-top:.4rem;line-height:1.65;color:var(--muted);max-width:40em}
+figcaption b{color:var(--ink);margin-right:.5em;white-space:nowrap;font-weight:750}
+.zoom{display:none}details[open]~.diagram svg{min-width:34rem;max-width:none}
+.pager{margin-top:auto;padding-top:.75rem;border-top:1px solid var(--rule)}
+.pager a,.toc a,summary{min-height:44px;display:inline-flex;align-items:center}
+.pager a{font-weight:600}
+.toc ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .85rem}
+.toc li{border-bottom:1px solid var(--fine)}
+.toc a{font-size:.96rem}.toc h3{margin-bottom:.15rem}
+.indexterm{display:grid;grid-template-columns:8.3rem 1fr;border-bottom:1px solid var(--fine);padding:.45rem .5rem;gap:.6rem}
+.indexterm dt{font-weight:bold;color:var(--ink)}.indexterm dd{margin:0}
+.bibliography{list-style:none;padding:0;display:grid;gap:.48rem}
+.bibliography b{display:block;font-size:.98rem}
+.bibliography small{display:block;font-size:.9rem;line-height:1.55;color:var(--muted)}
+.notice{font-size:.92rem;color:var(--muted)}.topic{margin-top:.6rem}.source-scope{margin:.3rem 0}
+.end{margin:.05rem 0 .65rem;padding-top:.5rem;border-top:1px solid var(--fine)}
+.end h3{border-left:3px solid var(--guide);padding-left:.55em;margin-bottom:.3rem;color:var(--ink)}
+#cover .end h3,#record .end h3,#california .end h3{border-color:var(--caution)}
+/* 判断・根拠を対照する紙面。色を消しても左右と名称で対応を追える。 */
+.judgment-sheet .end{display:grid;gap:.65rem;border:0;padding-top:0}
+.paired-reading{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--rule);gap:0;padding-block:.65rem}
+.paired-reading>div{padding:.05rem .85rem}
+.paired-reading>div:first-child{border-right:1px solid var(--fine);padding-left:0}
+.paired-reading>div:last-child{padding-right:0}
+.judgment-sheet .paired-reading h3{border:0;padding:0;margin:0 0 .35rem;color:var(--signal)}
+.judgment-sheet .paired-reading .risk h3{color:var(--caution)}
+.judgment-sheet .end>h3{border:0;padding:0;margin:0;color:var(--ink)}
+.reading-steps{padding:0;list-style:decimal inside;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.reading-steps li{border-top:1px solid var(--rule);padding:.4rem .2rem 0 0;word-break:normal;word-break:auto-phrase}
+.reading-steps li::marker{font-weight:750;color:var(--guide)}
+@media(min-width:46rem){.diagram svg{max-width:30rem}main{padding-inline:1.25rem}}
+@media(max-width:45rem){
+  main{padding:0;max-width:none}
+  section{padding:clamp(12px,4vw,22px);min-height:0;margin:0 auto .55rem;gap:.72rem;border:0}
+  #cover{border-top:3px solid var(--guide)}
+  .lead p{font-size:1.04rem}
+  .diagram{padding:6px;overflow:auto}.diagram svg{max-width:26rem}
+  .zoom{display:block;text-align:right;line-height:1.15}
+  .zoom summary{cursor:pointer;color:var(--signal);font-size:.9rem;text-decoration:underline;min-height:2.1rem}
+  .zoom summary::before{content:"＋ ";padding-right:.2em}.zoom[open] summary::before{content:"− "}
+  .pager{margin-top:.55rem}
+  .toc ol,.indexterm{grid-template-columns:1fr}.indexterm{gap:0;padding:.3rem .12rem}
+  .running{font-size:.85rem}
+  .paired-reading,.reading-steps{grid-template-columns:1fr}
+  .paired-reading>div{padding:.3rem 0}
+  .paired-reading>div:first-child{border-right:0;border-bottom:1px solid var(--fine);padding-bottom:.58rem}
+  .paired-reading>div:last-child{padding-top:.58rem}
+  .reading-steps{gap:.25rem}.reading-steps li{border:0;padding:0}.judgment-sheet .end{gap:.55rem}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media(forced-colors:active){
+  .running,.pager,.diagram,.end,.end h3,.paired-reading,.paired-reading>div,.reading-steps li,#cover{border-color:CanvasText}
+  .diagram svg,.diagram svg *{forced-color-adjust:none}.diagram svg{background:var(--figure-paper)}
+  .judgment-sheet .paired-reading h3,.judgment-sheet .paired-reading .risk h3,.judgment-sheet .end>h3,.reading-steps li::marker{color:CanvasText}
+  a:focus-visible,summary:focus-visible,.diagram:focus-visible{outline-color:Highlight}
+}
+@page{size:A4 portrait;margin:12mm 15mm}
+@media print{
+  html,body,main{background:#fff}body{font-size:12pt;line-height:1.65}
+  main{max-width:none;padding:0}
+  section{border:0;padding:4mm 5mm 2mm;margin:0;max-width:none;min-height:0;gap:3.1mm;break-after:page;background:white}
+  section:last-child{break-after:auto}#cover{border-top:1.2mm solid var(--guide)}
+  .running{font-size:10pt}h1{font-size:26pt}h2{font-size:22pt}.pager,.zoom{display:none}
+  .diagram{overflow:visible;padding:2.5mm}.diagram svg,details[open]~.diagram svg{max-width:92mm;min-width:0}
+  #cover .diagram svg{max-width:102mm}.diagram,.running{print-color-adjust:exact}
+  .toc a{min-height:5mm}.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bibliography{gap:2.8mm}.bibliography small{font-size:10pt}.lead p{font-size:12.5pt}
+  figure{margin:1mm 0}figcaption{font-size:11pt}.end{margin-bottom:0;padding-top:1.2mm}
+  .judgment-sheet .end{gap:2.2mm}
+  .paired-reading{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding-block:1.8mm}
+  .paired-reading>div:first-child{border-right:1px solid var(--fine);border-bottom:0;padding:0 3mm 0 0}
+  .paired-reading>div:last-child{padding:0 0 0 3mm}
+  .reading-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.8mm}
+  .reading-steps li{border-top:1px solid var(--rule);padding-top:1mm}
+}
+/* 重要条件と比較の結論は散らさず、読む場所に一つの手掛かりを置く。 */
+.answer-line,.condition-line{border-inline-start:3px solid var(--signal);padding-inline-start:.7rem;line-height:1.65}.condition-line{border-color:var(--caution)}.answer-line p,.condition-line p{font-weight:650;font-size:1rem}.condition-line{margin-top:-.15rem}
+@media print{.answer-line,.condition-line{padding-inline-start:2mm}.answer-line p,.condition-line p{font-size:12pt}}
+@media(forced-colors:active){.answer-line,.condition-line{border-color:CanvasText}}
+
+/* 本文型とキーワード型を同じ紙面トークンで組み合わせる。 */
+.keyword-sheet .key-heading{display:flex;gap:1rem;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:.55rem}
+.keyword-sheet .key-no{font-family:var(--heading-font);font-size:2.4rem;color:var(--guide);font-weight:bold}
+.keyword-sheet .en{font:1.12rem Georgia,serif;color:var(--signal)}
+.worked-steps{list-style:decimal;margin-left:1.6em;padding:0;display:grid;gap:.35rem}
+.example-form{padding:.55rem .75rem;border:1px solid var(--fine);background:var(--figure-paper)}
+.example-form>p{font-size:1.07em;color:var(--ink)}
+.chapter-route{padding:.7rem .85rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chapter-route ol{padding-inline-start:1.25rem}
+.chapter-route li{margin:.28rem 0}
+@media print{.keyword-sheet .key-no{font-size:24pt}.keyword-sheet .en{font-size:12pt}.example-form{padding:2mm 3mm}.chapter-route{padding:2mm 3mm}}
+</style></head><body><main>
+<section id="cover" data-slide-id="cover" class="" tabindex="-1"><header class="running"><span>章の入口｜読めるようになること</span><span>1 / 6</span></header>
+
+<h1 data-edit-id="combined-6">緊急地震速報の「6秒」は何を測ったのか</h1>
+<div class="lead">
+<p data-edit-id="combined-1">能登の記録の6秒は、地震波の検知から最初の警報の提供までの時間です。自分が何秒前に知らせを受けたかとは限りません。</p>
+</div><figure><div class="diagram"><svg viewBox="0 0 320 160" role="img" aria-labelledby="cover-fig-title cover-fig-desc"><title id="cover-fig-title">測った二つの時刻と別の記録</title><desc id="cover-fig-desc">実際に公表された検知と提供の時刻の差は6秒。受信した人の余裕には別の時刻が必要。</desc><rect x="8" y="10" width="304" height="52" fill="#FCF9F0" stroke="#145B53" rx="5"/><text x="20" y="26" fill="#242722" font-size="17" text-anchor="start">発表機関の記録</text><text x="20" y="52" fill="#242722" font-size="17" text-anchor="start">検知 10.0秒　提供 16.0秒</text><path d="M24 62L24 86" stroke="#145B53" stroke-width="2" fill="none"/><text x="37" y="82" fill="#145B53" font-size="17" text-anchor="start">差：6.0秒</text><rect x="8" y="89" width="304" height="61" fill="#F3E1D5" stroke="#913823" rx="5"/><text x="20" y="112" fill="#242722" font-size="17" text-anchor="start">受け手で必要な記録</text><text x="20" y="134" fill="#242722" font-size="17" text-anchor="start">受信時刻・揺れの到達時刻</text></svg></div><figcaption><b>図</b> 気象庁の2024年1月1日の記録から、時刻の分と時を省略して示す。 <a href="#src-record">根拠</a></figcaption></figure><div class="chapter-route">
+<h3 data-edit-id="combined-2">この章でできること</h3>
+<ol>
+<li data-edit-id="combined-3">地震波を検知して知らせるまでの道筋を説明する。</li>
+
+<li data-edit-id="combined-4">原表の始まりと終わりを選んで時間を計算する。</li>
+
+<li data-edit-id="combined-5">条件が違うとき、比較できるかを判断する。</li>
+</ol></div><nav id="contents" class="toc" aria-label="目次"><h3>目次</h3><ol><li><a href="#mechanism">前提と仕組み</a></li><li><a href="#worked">完成例</a></li><li><a href="#keyword">重要語句</a></li><li><a href="#transfer">自力問題</a></li><li><a href="#terms">語句一覧・出典</a></li></ol></nav><nav class="pager" aria-label="ページ移動"><a href="#contents">目次</a><a href="#mechanism">次へ →</a></nav></section>
+<section id="mechanism" data-slide-id="mechanism" class="" tabindex="-1"><header class="running"><span>前提｜仕組みを学ぶ</span><span>2 / 6</span></header>
+
+<h2 data-edit-id="combined-9">知らせと揺れは別々に到達する</h2>
+<div class="lead">
+<p data-edit-id="combined-7">地震が起きると、地面に揺れが広がります。地震計で揺れを捉えることを検知と呼びます。気象庁が観測データを使って各地の揺れを予測し、発表基準を満たせば緊急地震速報を出します。</p>
+</div><figure><div class="diagram"><svg viewBox="0 0 320 186" role="img" aria-labelledby="mechanism-fig-title mechanism-fig-desc"><title id="mechanism-fig-title">情報と揺れの経路</title><desc id="mechanism-fig-desc">地下の震源から地震計へ波が到達する。観測後に情報を端末へ送る。別経路で強い揺れが地面を伝わる。位置と道の長さは模式。</desc><path d="M10 95H310V180H10Z" fill="#EFE0C7" stroke="#8A8071"/><text x="16" y="32" fill="#145B53" font-size="17" text-anchor="start">観測してから通信</text><path d="M75 72L260 72" stroke="#145B53" stroke-width="2" fill="none"/><path d="M252 66l8 6-8 6" fill="none" stroke="#145B53" stroke-width="2"/><rect x="22" y="54" width="65" height="40" fill="#FCF9F0" stroke="#145B53" rx="5"/><text x="55" y="79" fill="#242722" font-size="15" text-anchor="middle">地震計</text><rect x="258" y="54" width="53" height="40" fill="#FCF9F0" stroke="#145B53" rx="5"/><text x="284" y="79" fill="#242722" font-size="16" text-anchor="middle">端末</text><circle cx="36" cy="143" r="8" fill="#913823"/><path d="M36 143L55 94" stroke="#145B53" stroke-width="2" fill="none"/><path d="M43 145L285 145" stroke="#913823" stroke-width="3" fill="none"/><path d="M276 139l9 6-9 6" fill="none" stroke="#913823" stroke-width="2"/><text x="15" y="171" fill="#242722" font-size="17" text-anchor="start">震源</text><text x="112" y="171" fill="#913823" font-size="17" text-anchor="start">揺れは地面を伝わる</text></svg></div><figcaption><b>図</b> 二つの経路の模式図。地震計が検知し、端末に知らせが届く間にも揺れは進む。 <a href="#src-mechanism">根拠</a></figcaption></figure><div class="condition-line">
+<p data-edit-id="combined-8">地震が発生した後の仕組みです。震源に近い場所では揺れの方が早い場合があり、事前の予知ではありません。</p>
+</div><nav class="pager" aria-label="ページ移動"><a href="#cover">← 前へ</a><a href="#contents">目次</a><a href="#worked">次へ →</a></nav></section>
+<section id="worked" data-slide-id="worked" class="" tabindex="-1"><header class="running"><span>基本｜完成例を読む</span><span>3 / 6</span></header>
+
+<h2 data-edit-id="combined-15">原表の二つの行を選んで引く</h2>
+<div class="lead">
+<p data-edit-id="combined-10">気象庁の「緊急地震速報の詳細」から、検知した16時10分10.0秒と、最初の警報を提供した16時10分16.0秒を選びます。時と分が同じなので、秒の差を求められます。</p>
+</div><figure><div class="diagram"><svg viewBox="0 0 320 172" role="img" aria-labelledby="worked-fig-title worked-fig-desc"><title id="worked-fig-title">原表から差を求める</title><desc id="worked-fig-desc">検知10.0秒から提供16.0秒を引き算して6秒を求める。時と分は同じ。地震発生時刻や家庭の受信時刻ではない。</desc><rect x="8" y="6" width="304" height="43" fill="#FCF9F0" stroke="#145B53" rx="5"/><text x="17" y="24" fill="#242722" font-size="17" text-anchor="start">地震波の検知</text><text x="300" y="35" fill="#242722" font-size="19" text-anchor="end">10.0秒</text><rect x="8" y="58" width="304" height="43" fill="#FCF9F0" stroke="#145B53" rx="5"/><text x="17" y="77" fill="#242722" font-size="17" text-anchor="start">最初の警報の提供</text><text x="300" y="89" fill="#242722" font-size="19" text-anchor="end">16.0秒</text><path d="M48 101L48 119" stroke="#145B53" stroke-width="2" fill="none"/><rect x="8" y="119" width="304" height="45" fill="#E1EDE5" stroke="#145B53" rx="5"/><text x="160" y="147" fill="#145B53" font-size="23" text-anchor="middle">16.0 − 10.0 = 6.0秒</text></svg></div><figcaption><b>図</b> 選んだ2行と計算。2024年1月1日の公表記録。 <a href="#src-record">根拠</a></figcaption></figure><ol class="worked-steps">
+<li data-edit-id="combined-11">始まりは「地震波の検知時刻」。</li>
+
+<li data-edit-id="combined-12">終わりは「最初の警報提供時刻」。</li>
+
+<li data-edit-id="combined-13">同じ時と分なので、16.0 − 10.0 = 6.0秒。</li>
+</ol><div class="condition-line">
+<p data-edit-id="combined-14">この計算から、家庭で受信してから揺れまでの時間は分かりません。</p>
+</div><nav class="pager" aria-label="ページ移動"><a href="#mechanism">← 前へ</a><a href="#contents">目次</a><a href="#keyword">次へ →</a></nav></section>
+<section id="keyword" data-slide-id="keyword" class="keyword-sheet" tabindex="-1"><header class="running"><span>復習｜キーワード型</span><span>4 / 6</span></header>
+
+<h2 data-edit-id="combined-22">緊急地震速報</h2>
+<div class="key-heading"><span class="key-no">01</span><span class="en" lang="en">Earthquake Early Warning (EEW)</span></div><div class="lead">
+<p data-edit-id="combined-16">地震が起きた後、各地の揺れを予測して速やかに伝える情報。</p>
+</div><figure><div class="diagram"><svg viewBox="0 0 320 112" role="img" aria-labelledby="key-fig-title key-fig-desc"><title id="key-fig-title">測る時間の区間は違う</title><desc id="key-fig-desc">検知から提供は発表機関。受信から揺れは受け手の区間。同じとは限らない。</desc><rect x="10" y="10" width="300" height="38" fill="#E1EDE5" stroke="#145B53" rx="5"/><text x="160" y="35" fill="#145B53" font-size="17" text-anchor="middle">地震波を検知 → 警報を提供</text><rect x="10" y="64" width="300" height="40" fill="#FCF9F0" stroke="#145B53" rx="5"/><text x="160" y="90" fill="#242722" font-size="18" text-anchor="middle">家庭で受信 → 強い揺れ</text></svg></div><figcaption><b>図</b> 発表機関と受け手では、時間を測る両端が異なる。二本は模式図。 <a href="#src-mechanism">根拠</a></figcaption></figure><div class="paired-reading"><div class="risk">
+<h3 data-edit-id="combined-17">誤った読み方</h3>
+
+<p data-edit-id="combined-18">速報が6秒で出たので、自分には6秒あった。</p>
+</div><div>
+<h3 data-edit-id="combined-19">確かめること</h3>
+
+<p data-edit-id="combined-20">受け取った時刻と、同じ場所に揺れが到達した時刻を調べる。</p>
+</div></div><div class="condition-line">
+<p data-edit-id="combined-21">揺れを感じたら、速報を待たずに身を守ります。</p>
+<small class="refs"><a href="#src-action">根拠：気象庁の行動指針</a></small></div><nav class="pager" aria-label="ページ移動"><a href="#worked">← 前へ</a><a href="#contents">目次</a><a href="#transfer">次へ →</a></nav></section>
+<section id="transfer" data-slide-id="transfer" class="" tabindex="-1"><header class="running"><span>応用｜自力で判断する</span><span>5 / 6</span></header>
+
+<h2 data-edit-id="combined-28">順序が逆なら、警報を待たない</h2>
+<div class="lead">
+<p data-edit-id="combined-23">練習用の架空条件です。共通の時計の開始から、町Aは8秒に受信して13秒に揺れ、町Bは7秒に揺れて8秒に受信しました。</p>
+</div><figure><div class="diagram"><svg viewBox="0 0 320 142" role="img" aria-labelledby="transfer-fig-title transfer-fig-desc"><title id="transfer-fig-title">町Aと町Bの到達順</title><desc id="transfer-fig-desc">町Aは受信が先で余裕5秒。町Bは揺れが先で受信を待つことはできない。練習用の架空の値。</desc><rect x="8" y="6" width="304" height="57" fill="#E1EDE5" stroke="#145B53" rx="5"/><text x="18" y="29" fill="#242722" font-size="17" text-anchor="start">町A　受信 8秒　揺れ 13秒</text><path d="M120 47L245 47" stroke="#145B53" stroke-width="2" fill="none"/><text x="105" y="56" fill="#145B53" font-size="16" text-anchor="start">○</text><rect x="8" y="76" width="304" height="57" fill="#F3E1D5" stroke="#913823" rx="5"/><text x="18" y="99" fill="#242722" font-size="17" text-anchor="start">町B　揺れ 7秒　受信 8秒</text><path d="M95 117L120 117" stroke="#913823" stroke-width="2" fill="none"/><text x="80" y="126" fill="#913823" font-size="16" text-anchor="start">！</text></svg></div><figcaption><b>図</b> 練習用模式図。数の差だけでなく順序を確認する。 <a href="#src-mechanism">根拠</a></figcaption></figure><div class="example-form">
+<h3 data-edit-id="combined-24">問</h3>
+
+<p data-edit-id="combined-25">町Aの余裕は何秒ですか。町Bでは、速報を受け取るまで待ってよいでしょうか。</p>
+</div><div class="end">
+<h3 data-edit-id="combined-26">答えと理由</h3>
+
+<p data-edit-id="combined-27">町Aは13 − 8 = 5秒です。町Bは揺れの方が先なので、受信前から安全行動が必要です。受信8秒という値が同じでも結論は変わります。</p>
+</div><nav class="pager" aria-label="ページ移動"><a href="#keyword">← 前へ</a><a href="#contents">目次</a><a href="#terms">次へ →</a></nav></section>
+<section id="terms" data-slide-id="terms" class="" tabindex="-1"><header class="running"><span>補足｜用語と出典</span><span>6 / 6</span></header>
+
+<h2 data-edit-id="combined-30">語句一覧・出典</h2>
+<dl><div class="indexterm"><dt>検知</dt><dd>地震計が地震波を捉えること。</dd></div><div class="indexterm"><dt>提供</dt><dd>発表機関が情報を出すこと。</dd></div><div class="indexterm"><dt>受信</dt><dd>端末などが情報を受け取ること。</dd></div></dl>
+<h3 data-edit-id="combined-29">出典</h3>
+<ul class="bibliography"><li id="src-mechanism"><b><a href="https://www.jma.go.jp/jma/kishou/know/jishin/eew/shikumi/shikumi.html">気象庁「緊急地震速報のしくみ」</a></b><small>「緊急地震速報のしくみ」「検知した地震波や発表した緊急地震速報を素早く伝える情報通信技術」。公表日未確認、2027年1月1日確認。</small></li><li id="src-record"><b><a href="https://www.data.jma.go.jp/eew/data/nc/pub_hist/2024/01/20240101161010/reachtime/reachtime.html">気象庁「緊急地震速報提供から主要動到達までの時間」</a></b><small>2024年1月1日、緊急地震速報の詳細、地震波検知時刻欄と予報の第1報の行。2027年1月1日確認。</small></li><li id="src-action"><b><a href="https://www.jma.go.jp/jma/kishou/know/jishin/eew/koudou/koudou.html">気象庁「緊急地震速報を見聞きしたときは」</a></b><small>「はじめに」身の安全を確保する行動の説明。公表日未確認、2027年1月1日確認。</small></li></ul><nav class="pager" aria-label="ページ移動"><a href="#transfer">← 前へ</a><a href="#contents">目次</a></nav></section>
+</main><script>
+(() => {
+  'use strict';
+  const pages = [...document.querySelectorAll('main > section[data-slide-id]')];
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        (event.target instanceof Element && event.target.closest('a, summary, .diagram, button, input, textarea, select, [contenteditable]'))) return;
+    const movement = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!movement) return;
+    let current = 0;
+    for (let i = 1; i < pages.length && pages[i].getBoundingClientRect().top <= 24; i++) current = i;
+    const next = Math.max(0, Math.min(pages.length - 1, Math.max(0, current) + movement));
+    event.preventDefault();
+    pages[next].scrollIntoView({block:'start', behavior:'auto'});
+  });
+})();
+</script></body></html>

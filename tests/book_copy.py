@@ -1,8 +1,9 @@
-"""目次と本文の読み筋を抽出し、既知の見本の説明箇所を守る補助検査。
+"""目次・本文・表・図の読み筋を抽出し、既知の見本の説明箇所を守る補助検査。
 
 一般教材の読みやすさ、因果関係、根拠の正否は判定しない。
 python tests/book_copy.py examples/book-starter.html --check-starter
-python tests/book_copy.py slide/example.html
+python tests/book_copy.py slide/example.html --full
+python tests/book_copy.py slide/example.html --full --page record
 """
 from collections import Counter
 from html.parser import HTMLParser
@@ -18,7 +19,7 @@ class Book(HTMLParser):
     def __init__(self, html):
         super().__init__(convert_charrefs=True)
         self.main = False
-        self.current = None
+        self.stack = []
         self.page = None
         self.pages = []
         self.fields = {}
@@ -33,25 +34,27 @@ class Book(HTMLParser):
         if tag == "section" and "data-slide-id" in a:
             self.page = {"id": a["data-slide-id"], "entries": []}
             self.pages.append(self.page)
-        if self.page is not None and self.current is None and tag in (
-            "h1", "h2", "h3", "h4", "h5", "h6", "p", "figcaption", "text", "li"
+        if self.page is not None and tag in (
+            "h1", "h2", "h3", "h4", "h5", "h6", "p", "figcaption", "text", "li",
+            "dt", "dd", "th", "td", "summary", "caption"
         ):
-            self.current = {"tag": tag, "edit": a.get("data-edit-id"), "parts": []}
+            entry = {"tag": tag, "edit": a.get("data-edit-id"), "parts": []}
+            self.page["entries"].append(entry)
+            self.stack.append(entry)
 
     def handle_data(self, data):
-        if self.current is not None:
-            self.current["parts"].append(data)
+        # 表セルに置かれた編集可能段落も、セルと別の編集欄の両方に残す。
+        for entry in self.stack:
+            entry["parts"].append(data)
 
     def handle_endtag(self, tag):
-        if self.current is not None and self.current["tag"] == tag:
-            entry = self.current
+        if self.stack and self.stack[-1]["tag"] == tag:
+            entry = self.stack.pop()
             entry["text"] = re.sub(r"\s+", " ", "".join(entry.pop("parts"))).strip()
-            self.page["entries"].append(entry)
             if entry["edit"]:
                 if entry["edit"] in self.fields:
                     raise ValueError("編集IDが重複: " + entry["edit"])
                 self.fields[entry["edit"]] = entry["text"]
-            self.current = None
         if tag == "section":
             self.page = None
         if tag == "main":
@@ -109,10 +112,12 @@ def mutation_checks(fields):
     return count
 
 
-def outline(book):
+def outline(book, *, full=False, page_ids=()):
     """長文や抽象表現を校閲候補として示す。警告は失敗/点数ではない。"""
     heads = Counter()
     for page in book.pages:
+        if page_ids and page["id"] not in page_ids:
+            continue
         print("\n[" + page["id"] + "]")
         for entry in page["entries"]:
             text, tag = entry["text"], entry["tag"]
@@ -127,8 +132,8 @@ def outline(book):
                 print("図注:", text)
                 continue
             sentences = [s for s in re.split(r"(?<=[。！？])", text) if s]
-            if tag in ("p", "li"):
-                print(tag, entry["edit"] or "-", sentences[0])
+            if tag in ("p", "li", "dt", "dd", "th", "td", "summary", "caption"):
+                print(tag, entry["edit"] or "-", text if full else sentences[0])
                 for sentence in sentences:
                     if len(sentence) >= 65:
                         print("  文の関係を点検:", sentence)
@@ -145,12 +150,17 @@ def main():
     parser.add_argument("--check-starter", action="store_true")
     parser.add_argument("--compare", type=Path, help="旧見本の同じ説明箇所との比較")
     parser.add_argument("--quiet", action="store_true", help="読み筋の抽出を省略する")
+    parser.add_argument("--full", action="store_true", help="段落・表・語句の全文を抽出する。読みやすさの判定ではない")
+    parser.add_argument("--page", action="append", default=[], help="指定したdata-slide-idだけを抽出する。複数指定可")
     args = parser.parse_args()
     book = Book(args.book.read_text(encoding="utf-8"))
     if not book.pages:
         parser.error("main/section[data-slide-id] がありません")
+    absent_pages = set(args.page) - {page["id"] for page in book.pages}
+    if absent_pages:
+        parser.error("指定頁が存在しません: " + ", ".join(sorted(absent_pages)))
     if not args.quiet:
-        outline(book)
+        outline(book, full=args.full, page_ids=args.page)
     if args.compare:
         old = Book(args.compare.read_text(encoding="utf-8"))
         for key, absent in starter_results(old.fields):
