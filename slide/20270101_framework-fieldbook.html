@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>考え方の道具箱</title><style>
+:root{--paper:#f8f4e9;--ink:#242722;--muted:#514c43;--guide:#605345;--fine:#bfb5a7;--signal:#145b53;--wash:#e1ede5;--caution:#913823;color-scheme:light}
+*{box-sizing:border-box}html{font-family:"Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:#e3dfd5;line-break:strict;word-break:normal;overflow-wrap:break-word}body{margin:0}main{max-width:51rem;margin:auto;padding:1rem}section[data-slide-id]{position:relative;background:var(--paper);margin:0 0 1.2rem;padding:2.2rem 3.5rem 1.25rem;min-height:59rem;display:flex;flex-direction:column;scroll-margin-top:.5rem}header{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--guide);padding-bottom:.55rem;font-size:.82rem;letter-spacing:.07em;font-weight:650;color:var(--guide)}h1,h2,h3,p{margin:0}h1,h2{font-family:"Noto Serif CJK JP","Yu Mincho",serif;line-height:1.45;font-feature-settings:"palt";font-weight:750;letter-spacing:.01em;margin:1rem 0 .6rem}h1{font-size:2.4rem}h2{font-size:1.85rem}h3{font-size:1.06rem;line-height:1.6;margin:1.05rem 0 .24rem}p,dd,li{font-size:1rem;line-height:1.82}p+p{margin-top:.45rem}.lead{border-left:.26rem solid var(--signal);padding:.05rem 0 .05rem 1rem;margin:.58rem 0 .9rem}.lead p{font-size:1.12rem;font-weight:640;line-height:1.65}.plain{margin:.4rem 0}.term{border-top:1px solid var(--fine);margin:.6rem 0 0;padding-top:.36rem}.term h3{margin:.1rem 0 .2rem;color:var(--signal)}.practice{border-left:.18rem solid var(--guide);margin:1rem 0 .2rem;padding:.18rem .15rem .2rem .9rem}.practice b,.eyebrow,.fighead{font-size:.82rem;letter-spacing:.05em;color:var(--guide);font-weight:700}.practice p{margin:.15rem 0 .35rem}.plain b{color:var(--signal)}.cite{font-size:.78rem;color:var(--guide);display:block;line-height:1.6}.cite a{margin-right:.5em}a{color:var(--signal);text-underline-offset:.16em}:focus-visible{outline:3px solid var(--caution);outline-offset:2px}figure{margin:1rem 0 .55rem;padding:.65rem .8rem .55rem;border-top:1px solid var(--guide);border-bottom:1px solid var(--fine)}figure svg{width:100%;max-width:28rem;display:block;margin:.35rem auto;height:auto}figcaption{font-size:.88rem;line-height:1.75;color:var(--muted)}nav.paging{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.55rem 1rem;margin-top:auto;padding-top:1.45rem}.paging a{min-height:2.4rem;display:inline-flex;align-items:center;font-size:.88rem}.pageend{font-size:.72rem;color:var(--muted);text-align:right}.toc{padding:0;list-style:none}.toc li{border-bottom:1px solid var(--fine);padding:.28rem 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}.pair>div{border-top:1px solid var(--guide);padding-top:.44rem}.src{border-top:1px solid var(--fine);padding:.5rem 0;line-height:1.65}.src strong{font-size:1rem}.src small{display:block;color:var(--muted);font-size:.86rem}.src a{overflow-wrap:anywhere}.gloss{margin:.4rem 0}.gloss dt{font-size:1rem;font-weight:680}.gloss dd{margin:0 0 .5rem;font-size:.92rem}.badge{color:var(--signal);font-weight:700}.big{font-size:1.15rem;color:var(--signal)}
+@media screen{h2{text-wrap:balance}}
+@media(max-width:46rem){main{padding:0}section[data-slide-id]{min-height:0;padding:1.15rem clamp(.8rem,4vw,2rem);margin:0 0 .6rem}h1{font-size:1.85rem}h2{font-size:1.45rem}header{letter-spacing:0}.pair{display:block}.pair>div+div{margin-top:.65rem}figure{padding:.48rem 0}nav.paging{padding-top:.9rem}}
+@media(forced-colors:active){*{border-color:CanvasText!important}svg{forced-color-adjust:none}svg text{fill:CanvasText}svg rect,svg circle{fill:Canvas;stroke:CanvasText}svg path{stroke:CanvasText}figure{background:Canvas}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@page{size:A4 portrait;margin:13mm 15mm}
+@media print{html,body,main{background:white;padding:0;max-width:none}section[data-slide-id]{background:white;margin:0;padding:0;min-height:0;display:block;break-after:page}section[data-slide-id]:last-child{break-after:auto}header{font-size:9pt}h1{font-size:25pt}h2{font-size:19pt;margin:4mm 0 2mm}h3{font-size:12pt}p,li,dd{font-size:11pt;line-height:1.58}.lead p{font-size:13pt}.lead{margin:2mm 0 3mm}.term{margin:2mm 0 0;padding-top:1mm}.term h3{font-size:12pt;line-height:1.3}.practice{margin:3mm 0}.src{padding:2mm 0}.src strong{font-size:11pt}.src small{font-size:9.5pt}nav.paging{display:none}figure{margin:3mm 0;padding:1.5mm 0;break-inside:avoid}figure svg{max-width:100mm;max-height:56mm}figcaption,.fighead,.cite,.pageend{font-size:9pt}.pair{display:grid}.pageend{margin-top:2mm}}
+</style></head><body><main>
+<section id="cover" data-slide-id="cover" tabindex="-1"><header><span>実践ガイド　9分野・103の方法</span><span>01 / 84</span></header>
+<h1 data-edit-id="t3">考え方の道具箱</h1>
+<div class="lead">
+<p data-edit-id="t4">次の一手が決まらないとき、どの方法を使えばよいか。決める前に、詰まっている場所を見つけよう。</p>
+</div><figure><div class="fighead">図01　どこで止まったか</div><svg viewBox="0 0 334 157" role="img" aria-labelledby="f-cover"><title id="f-cover">どこで止まったか</title><desc>選択肢が足りなければ次の案を探す。選べないなら条件を比べ、選んだ後に手が止まるなら始める合図を決める。本書で使う選び方の模式図。</desc><path d="M21 21V130" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="21" cy="28" r="12" fill="#FCF9F0" stroke="#605345" stroke-width="2"/><text x="16" y="34" font-size="16" fill="#242722" font-weight="550">1</text><text x="46" y="34" font-size="15" fill="#242722" font-weight="550">案が一つしかない</text><path d="M177 28L199 28M191.8 31.5L199 28L191.8 24.5" fill="none" stroke="#145B53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="207" y="34" font-size="15" fill="#145B53" font-weight="700">別の案を出す</text><circle cx="21" cy="77" r="12" fill="#FCF9F0" stroke="#605345" stroke-width="2"/><text x="16" y="83" font-size="16" fill="#242722" font-weight="550">2</text><text x="46" y="83" font-size="15" fill="#242722" font-weight="550">案を絞れない</text><path d="M177 77L199 77M191.8 80.5L199 77L191.8 73.5" fill="none" stroke="#145B53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="207" y="83" font-size="15" fill="#145B53" font-weight="700">判断条件を比べる</text><circle cx="21" cy="126" r="12" fill="#FCF9F0" stroke="#605345" stroke-width="2"/><text x="16" y="132" font-size="16" fill="#242722" font-weight="550">3</text><text x="46" y="132" font-size="15" fill="#242722" font-weight="550">決めても動けない</text><path d="M177 126L199 126M191.8 129.5L199 126L191.8 122.5" fill="none" stroke="#145B53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="207" y="132" font-size="15" fill="#145B53" font-weight="700">始める合図を置く</text></svg><figcaption>選択肢が足りなければ次の案を探す。選べないなら条件を比べ、選んだ後に手が止まるなら始める合図を決める。本書で使う選び方の模式図。</figcaption></figure><div class="plain">
+<p data-edit-id="t1">たとえば「会議を短くしたい」とき、いきなり予定を削ると、必要な相談まで消えてしまう。そもそも何を決める会議かが曖昧なら、先にその目的を言葉にする。開催の目的は明確なのに準備が間に合わないなら、変えるのは予定のほうだ。</p>
+</div><div class="plain">
+<p data-edit-id="t2">この本では、研究で測った結果、提唱者が示した使い方、本書の練習を区別する。手法の名前に詳しくなることより、いま使わない手法に理由をつけられることを目指そう。</p>
+</div><nav class="paging" aria-label="ページ移動"><a href="#contents">目次</a><a href="#contents">次の頁 →</a></nav><div class="pageend">考え方の道具箱　01</div></section>
+<section id="contents" data-slide-id="contents" tabindex="-1"><header><span>道案内</span><span>02 / 84</span></header>
+<h2 data-edit-id="t5">いま困っているところから読む</h2>
+<div class="lead">
+<p data-edit-id="t6">時間を確保する話は第3章、覚えたことを後で使う話は第6章にある。同じ「勉強が進まない」でも、原因に近い章を選ぶ。</p>
+</div><ol class="toc"><li><a href="#g1-1">第1章　目標・習慣</a></li><li><a href="#g2-1">第2章　意思決定・改善</a></li><li><a href="#g3-1">第3章　時間・人生配分</a></li><li><a href="#g4-1">第4章　思考・整理</a></li><li><a href="#g5-1">第5章　自己理解・メンタル</a></li><li><a href="#g6-1">第6章　対人・学習</a></li><li><a href="#g7-1">第7章　キャリア・支援</a></li><li><a href="#g8-1">第8章　習慣・生き方</a></li><li><a href="#g9-1">第9章　思考モデル</a></li><li><a href="#bayes">計算の例題：警報が出た荷物</a></li><li><a href="#compare-study">実際の研究を読む：再読と想起</a></li><li><a href="#action">実践用の記入欄</a> ／ <a href="#gloss-1">語句一覧</a> ／ <a href="#refs-1">出典</a></li></ol><nav class="paging" aria-label="ページ移動"><a href="#cover">← 前の頁</a><a href="#contents">目次</a><a href="#g1-1">次の頁 →</a></nav><div class="pageend">考え方の道具箱　02</div></section>
+<section id="g1-1" data-slide-id="g1-1" tabindex="-1"><header><span>第1章　目標・習慣</span><span>03 / 84</span></header>
+<h2 data-edit-id="t15">目標の形と達成の証拠を分ける</h2>
+<div class="lead">
+<p data-edit-id="t16">目標を明確にするSMARTと、達成の証拠を合わせて管理するOKRを組み合わせる。</p>
+</div><div class="plain">
+<p data-edit-id="t7">例えば、問い合わせを早く解決できるチームを目指す。回答までの時間を減らすだけでは、再問い合わせが増えても達成に見えてしまう。そこで時間と再問い合わせ率の両方を測る。手順書の作成は手段であり、それだけで顧客の問題が解決したとは言えない。</p>
+</div><div class="plain">
+<p data-edit-id="t8">What Mattersの比較では、SMARTの文字の展開には異なる版があり、OKRでは成果の測定が中心に置かれる。目標の管理法の説明であり、どちらが常に優れるかの比較試験ではない。</p>
+</div><small class="cite">根拠 <a href="#source-3">［3］</a></small><div class="term" id="term-1">
+<h3 data-edit-id="t9">SMART</h3>
+
+<p data-edit-id="t10">目標を具体性・測定可能性・実現可能性・目的との関連・期限の観点で点検する指針。ここでは一般的な展開を採用し、版により語の違いがある。</p>
+<small class="cite">根拠 <a href="#source-3">［3］</a></small></div><div class="term" id="term-2">
+<h3 data-edit-id="t11">OKR</h3>
+
+<p data-edit-id="t12">Objectives and Key Results。到達したい状態と、達成を測る結果を組み合わせる。例えば回答時間の短縮と再問い合わせ率の維持を両方確認する。</p>
+<small class="cite">根拠 <a href="#source-3">［3］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t13">回答時間が短縮しても再問い合わせ率が悪化したら、成功と判断できるか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t14">片方しか改善していないため、両方を条件とした目標なら達成とは言えない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#contents">← 前の頁</a><a href="#contents">目次</a><a href="#g1-2">次の頁 →</a></nav><div class="pageend">考え方の道具箱　03</div></section>
+<section id="g1-2" data-slide-id="g1-2" tabindex="-1"><header><span>第1章　目標・習慣</span><span>04 / 84</span></header>
+<h2 data-edit-id="t25">必要な要素と順序は別々に整理する</h2>
+<div class="lead">
+<p data-edit-id="t26">マンダラチャートは要素への分解、バックキャスティングは将来から条件の逆算に向く。</p>
+</div><div class="plain">
+<p data-edit-id="t17">東芝の解説によると、大谷翔平選手は高校時代にドラフトでの指名を目標として、必要な要素を分けていた。シートが成功の原因だったという検証ではない。</p>
+</div><div class="plain">
+<p data-edit-id="t18">架空の例：年度末に担当者が交代しても業務を止めない。そのために現担当者がいる間に引継ぎを試す。試す前に権限を用意し、例外時の対応を決める。</p>
+</div><small class="cite">根拠 <a href="#source-4">［4］</a><a href="#source-5">［5］</a></small><div class="term" id="term-3">
+<h3 data-edit-id="t19">マンダラチャート</h3>
+
+<p data-edit-id="t20">3×3の中心に目標、その周囲8枠に必要要素を置く。各要素を中心に展開すると81枠になる。枠を埋めても優先順や因果が確定するわけではない。</p>
+<small class="cite">根拠 <a href="#source-4">［4］</a></small></div><div class="term" id="term-4">
+<h3 data-edit-id="t21">バックキャスティング</h3>
+
+<p data-edit-id="t22">Backcasting。望む将来の状態を先に定め、その実現条件を現在に向け逆算する。現状の延長から予測するフォアキャスティングと異なる。</p>
+<small class="cite">根拠 <a href="#source-5">［5］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t23">権限が届かないまま引継ぎ試行の日が迫る。空欄を埋めるべきか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t24">権限申請の期限を先に調整する。要素の列挙より成立条件と順序が重要だから。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g1-1">← 前の頁</a><a href="#contents">目次</a><a href="#focus-goal">次の頁 →</a></nav><div class="pageend">考え方の道具箱　04</div></section>
+<section id="focus-goal" data-slide-id="focus-goal" tabindex="-1"><header><span>実践図解　目標・習慣</span><span>05 / 84</span></header>
+<h2 data-edit-id="t31">バックキャスティング</h2>
+<div class="lead">
+<p data-edit-id="t32">未来の日付より、そこで実際にできていることを先に書く。逆算するのは予定の長さではなく、次の状態に進める条件である。</p>
+</div><div class="eyebrow">判断の見取り図　Backcasting</div><figure><div class="fighead">図02　成果から必要な準備へ</div><svg viewBox="0 0 334 139" role="img" aria-labelledby="f-goal"><title id="f-goal">成果から必要な準備へ</title><desc>バックキャスティングでは、予定を未来から逆にたどる。先に決めるのは日付ではなく、その日までに何ができていればよいか。模式図。</desc><text x="8" y="27" font-size="16" fill="#242722" font-weight="550">いま</text><text x="130" y="27" font-size="16" fill="#242722" font-weight="550">中間の状態</text><text x="246" y="27" font-size="17" fill="#145B53" font-weight="700">望む状態</text><path d="M22 61H302" fill="none" stroke="#605345" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><circle cx="25" cy="61" r="7" fill="#FCF9F0" stroke="#145B53" stroke-width="2"/><circle cx="168" cy="61" r="7" fill="#FCF9F0" stroke="#145B53" stroke-width="2"/><circle cx="297" cy="61" r="9" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><path d="M288 86L177 86M184.2 82.5L177 86L184.2 89.5" fill="none" stroke="#145B53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M159 86L33 86M40.2 82.5L33 86L40.2 89.5" fill="none" stroke="#145B53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="54" y="122" font-size="15" fill="#242722" font-weight="550">右から左へ、必要な条件をたどる</text></svg><figcaption>バックキャスティングでは、予定を未来から逆にたどる。先に決めるのは日付ではなく、その日までに何ができていればよいか。模式図。</figcaption></figure><small class="cite">根拠 <a href="#source-5">［5］</a></small><div class="pair"><div><b>取り違え</b>
+<p data-edit-id="t27">「来年に引き継ぐ」と決め、月ごとに説明会を並べる。</p>
+</div><div><b>確かめ方</b>
+<p data-edit-id="t28">受け手が一人で通常処理を終えられることをゴールにし、実地練習には権限の準備が必要だと逆にたどる。</p>
+</div></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t29">先に決めた未来像が本人の希望と違っていたら？</p>
+<b>答えと理由</b>
+<p data-edit-id="t30">予定を守ることを優先せず、未来像を確かめ直す。条件が変われば、逆算した準備も変わる。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g1-2">← 前の頁</a><a href="#contents">目次</a><a href="#g1-3">次の頁 →</a></nav><div class="pageend">考え方の道具箱　05</div></section>
+<section id="g1-3" data-slide-id="g1-3" tabindex="-1"><header><span>第1章　目標・習慣</span><span>06 / 84</span></header>
+<h2 data-edit-id="t43">続かない時は行動の起点を変える</h2>
+<div class="lead">
+<p data-edit-id="t44">望みを妨げるものを見つけ、既存習慣に結び、行動を小さくする。</p>
+</div><div class="plain">
+<p data-edit-id="t33">架空の例：夕食後に疲れて学習を止める。食器を片付けた後に問題を1問だけ開くと決める。疲れた場合は答えを一つ想起して終える、と代替行動も決める。</p>
+</div><div class="plain">
+<p data-edit-id="t34">動機だけを増やしても時間や環境が合わなければ実行できない。いずれも個人の条件に合わせる方法であり、効果を保証するものではない。</p>
+</div><small class="cite">根拠 <a href="#source-6">［6］</a><a href="#source-7">［7］</a><a href="#source-8">［8］</a></small><div class="term" id="term-5">
+<h3 data-edit-id="t35">WOOP（MCII）</h3>
+
+<p data-edit-id="t36">Wish（望み）、Outcome（望む結果）、Obstacle（内的障害）、Plan（障害時の行動計画）。研究上のMCIIはMental Contrasting with Implementation Intentions。環境の障害や実現可能性も確認し、難しければ願いを調整する。</p>
+<small class="cite">根拠 <a href="#source-6">［6］</a></small></div><div class="term" id="term-6">
+<h3 data-edit-id="t37">習慣スタッキング</h3>
+
+<p data-edit-id="t38">Habit Stacking。既存の習慣の直後などに、新しい行動を結びつける。起点は望む頻度で起き、実行できる場面を選ぶ。</p>
+<small class="cite">根拠 <a href="#source-7">［7］</a></small></div><div class="term" id="term-7">
+<h3 data-edit-id="t39">Fogg行動モデル</h3>
+
+<p data-edit-id="t40">Fogg Behavior Model。動機・行動のしやすさ・きっかけが同時に揃うことで行動が起きるという説明モデル。B=MAPは数値で掛け算する式ではない。</p>
+<small class="cite">根拠 <a href="#source-8">［8］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t41">夕食の時刻が不規則なときは何を変えるか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t42">時刻ではなく、実際に繰り返す行動を起点にする。それでも実行できない場合は負担や条件を調整する。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#focus-goal">← 前の頁</a><a href="#contents">目次</a><a href="#focus-cue">次の頁 →</a></nav><div class="pageend">考え方の道具箱　06</div></section>
+<section id="focus-cue" data-slide-id="focus-cue" tabindex="-1"><header><span>実践図解　目標・習慣</span><span>07 / 84</span></header>
+<h2 data-edit-id="t49">習慣スタッキング</h2>
+<div class="lead">
+<p data-edit-id="t50">新しい行動を、時刻ではなく、すでに起きている行動につなぐ。既存の習慣は本人にとってはっきりした合図でなければならない。</p>
+</div><div class="eyebrow">判断の見取り図　Habit stacking</div><figure><div class="fighead">図03　行動の始まる地点</div><svg viewBox="0 0 334 130" role="img" aria-labelledby="f-cue"><title id="f-cue">行動の始まる地点</title><desc>習慣スタッキングでは、すでに繰り返す行動の直後に小さな行動をつなぐ。これは例で、時刻や意欲の高さを保証する仕組みではない。</desc><text x="10" y="25" font-size="16" fill="#242722" font-weight="550">毎日の合図</text><text x="200" y="25" font-size="16" fill="#242722" font-weight="550">次の小さな行動</text><path d="M22 62H308" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="51" cy="62" r="10" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><path d="M63 62L212 62M204.8 65.5L212 62L204.8 58.5" fill="none" stroke="#145B53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="225" cy="62" r="10" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="12" y="109" font-size="16" fill="#242722" font-weight="550">歯をみがく</text><text x="183" y="109" font-size="16" fill="#145B53" font-weight="550">本を1行読む</text></svg><figcaption>習慣スタッキングでは、すでに繰り返す行動の直後に小さな行動をつなぐ。これは例で、時刻や意欲の高さを保証する仕組みではない。</figcaption></figure><small class="cite">根拠 <a href="#source-7">［7］</a></small><div class="pair"><div><b>取り違え</b>
+<p data-edit-id="t45">「毎朝、余裕ができたら読む」と決める。余裕はいつ訪れたのか判断できない。</p>
+</div><div><b>確かめ方</b>
+<p data-edit-id="t46">「歯をみがき終えたら、机に開いておいた本を1行読む」と決める。開始地点が見える。</p>
+</div></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t47">旅先では机に本を置けない。意欲不足と決めてよいか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t48">いいえ。合図は残っても本を取る条件がなくなった。持参する本に替えるなど、動ける条件を作り直す。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g1-3">← 前の頁</a><a href="#contents">目次</a><a href="#g2-1">次の頁 →</a></nav><div class="pageend">考え方の道具箱　07</div></section>
+<section id="g2-1" data-slide-id="g2-1" tabindex="-1"><header><span>第2章　意思決定・改善</span><span>08 / 84</span></header>
+<h2 data-edit-id="t59">緊急度と案の評価を混ぜない</h2>
+<div class="lead">
+<p data-edit-id="t60">仕事の順番を決める軸と、候補案を選ぶ評価基準は異なる。</p>
+</div><div class="plain">
+<p data-edit-id="t51">ASQはレストランの待ち時間問題を例に、改善する対象を評価表で決める手順を紹介している。点数を集める目的は、単なる好みではなく理由を比較できるようにすること。</p>
+</div><div class="plain">
+<p data-edit-id="t52">架空の例：明日の申請締切を守る仕事と、来月の引継ぎ試行を準備する仕事を緊急度・重要度で分ける。引継ぎ方法そのものは費用、正確さ、負荷の比較表で選ぶ。安全上の必須条件は加点で相殺しない。</p>
+</div><small class="cite">根拠 <a href="#source-9">［9］</a><a href="#source-10">［10］</a></small><div class="term" id="term-8">
+<h3 data-edit-id="t53">アイゼンハワーマトリクス</h3>
+
+<p data-edit-id="t54">緊急性と重要性の2軸で仕事を4区分する。重要だがまだ急がない仕事も確保する。緊急性と重要性は関係者の条件で変わり、委任・廃止が常に可能なわけではない。FranklinCoveyの実用説明に基づき、名称の歴史的由来は未確認。</p>
+<small class="cite">根拠 <a href="#source-9">［9］</a></small></div><div class="term" id="term-9">
+<h3 data-edit-id="t55">意思決定マトリクス</h3>
+
+<p data-edit-id="t56">候補を複数基準で比べ、必要に応じて重みを掛けて総合点を計算する。点数・重み・元データ・必須条件を明示する。安全や法令など満たさなければならない条件は総合点で相殺しない。</p>
+<small class="cite">根拠 <a href="#source-10">［10］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t57">点数最高の案が必須の個人情報保護要件を満たさない場合は？</p>
+<b>答えと理由</b>
+<p data-edit-id="t58">採用候補から除外する。重み付き合計の大小で必須条件を免除しない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#focus-cue">← 前の頁</a><a href="#contents">目次</a><a href="#focus-matrix">次の頁 →</a></nav><div class="pageend">考え方の道具箱　08</div></section>
+<section id="focus-matrix" data-slide-id="focus-matrix" tabindex="-1"><header><span>実践図解　意思決定・改善</span><span>09 / 84</span></header>
+<h2 data-edit-id="t65">意思決定マトリクス</h2>
+<div class="lead">
+<p data-edit-id="t66">採点表に書く前に、何点取っても埋め合わせられない条件を決める。点数が役に立つのは、選んでもよい候補の間である。</p>
+</div><div class="eyebrow">判断の見取り図　Decision matrix</div><figure><div class="fighead">図04　候補を落とす線と、比べる軸</div><svg viewBox="0 0 334 158" role="img" aria-labelledby="f-matrix"><title id="f-matrix">候補を落とす線と、比べる軸</title><desc>必須条件を満たさない候補は、他の強みで穴埋めしない。残った候補で、重みを変えたときも選択が同じかを確かめる。架空の選択例。</desc><text x="10" y="24" font-size="16" fill="#242722" font-weight="550">候補</text><text x="90" y="24" font-size="15" fill="#242722" font-weight="550">必須：段差なし</text><text x="238" y="24" font-size="15" fill="#242722" font-weight="550">移動時間</text><path d="M9 35H325" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="12" y="65" font-size="16" fill="#242722" font-weight="550">会場Ａ</text><text x="97" y="65" font-size="16" fill="#145B53" font-weight="550">満たす</text><text x="244" y="65" font-size="16" fill="#242722" font-weight="550">20分</text><text x="12" y="101" font-size="16" fill="#242722" font-weight="550">会場Ｂ</text><text x="97" y="101" font-size="15" fill="#913823" font-weight="550">満たさない</text><text x="244" y="101" font-size="16" fill="#242722" font-weight="550">10分</text><path d="M9 113H325" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="12" y="144" font-size="15" fill="#145B53" font-weight="550">近くても、会場Ｂは候補に残らない。</text></svg><figcaption>必須条件を満たさない候補は、他の強みで穴埋めしない。残った候補で、重みを変えたときも選択が同じかを確かめる。架空の選択例。</figcaption></figure><small class="cite">根拠 <a href="#source-10">［10］</a></small><div class="pair"><div><b>取り違え</b>
+<p data-edit-id="t61">近さに高い点を付け、段差を越えられない人がいることまで相殺してしまう。</p>
+</div><div><b>確かめ方</b>
+<p data-edit-id="t62">利用者に必須設備を確認する。条件を満たす会場だけについて、費用と移動時間を比べる。</p>
+</div></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t63">会場Ｂが工事で段差を解消したら結論は変わるか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t64">変わり得る。必須条件を満たしたと確認したうえで、所要時間や費用を含む比較に戻せる。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g2-1">← 前の頁</a><a href="#contents">目次</a><a href="#g2-2">次の頁 →</a></nav><div class="pageend">考え方の道具箱　09</div></section>
+<section id="g2-2" data-slide-id="g2-2" tabindex="-1"><header><span>第2章　意思決定・改善</span><span>10 / 84</span></header>
+<h2 data-edit-id="t75">意思決定は選ぶ前と後にも続く</h2>
+<div class="lead">
+<p data-edit-id="t76">DECIDEは判断の全工程を、WRAPは判断を歪める落とし穴への守りを整理する。</p>
+</div><div class="plain">
+<p data-edit-id="t67">Guoの医療管理者向けモデルは問題の定義から解決策の評価までを含む。一般の仕事への転用は応用例で、医療判断の代替ではない。</p>
+</div><div class="plain">
+<p data-edit-id="t68">架空の例：紙の申請を廃止したい。電子化の可否だけでなく、部分電子化、現状改善も比較する。利用者が迷うという反証も試し、戻す条件を決めてから試行する。</p>
+</div><small class="cite">根拠 <a href="#source-11">［11］</a><a href="#source-12">［12］</a></small><div class="term" id="term-10">
+<h3 data-edit-id="t69">DECIDEモデル</h3>
+
+<p data-edit-id="t70">ここではGuo（2008）の6段階。問題定義→基準設定→代替案検討→案選択→計画と実施→評価と監視。別分野で同名のモデルがある。</p>
+<small class="cite">根拠 <a href="#source-11">［11］</a></small></div><div class="term" id="term-11">
+<h3 data-edit-id="t71">WRAP</h3>
+
+<p data-edit-id="t72">Heath兄弟の判断手順。選択肢を広げる、仮定を現実で試す、短期感情から距離を取る、誤った場合に備える。小さな試行や再検討の条件と結びつく。</p>
+<small class="cite">根拠 <a href="#source-12">［12］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t73">都合のよい資料だけ集めて候補案を高得点にしてしまった。どう戻すか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t74">評価基準を決め直さず、反対証拠と別案を探し、小規模試行で仮定を検証する。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#focus-matrix">← 前の頁</a><a href="#contents">目次</a><a href="#g2-3">次の頁 →</a></nav><div class="pageend">考え方の道具箱　10</div></section>
+<section id="g2-3" data-slide-id="g2-3" tabindex="-1"><header><span>第2章　意思決定・改善</span><span>11 / 84</span></header>
+<h2 data-edit-id="t86">同じ循環でも状況によって始め方を変える</h2>
+<div class="lead">
+<p data-edit-id="t87">既知の工程改善にはPDCA、変化する状況への対応にはOODA、状況選別にはCynefinを使う。</p>
+</div><div class="plain">
+<p data-edit-id="t77">ASQの教育課程の改善例では、PDCAで試行結果を点検する。一方、突然の障害で申請が止まったときは、既定の計画より現状の観察が先になる。OODAとPDCAの違いを、速いか遅いかだけで覚えない。</p>
+</div><small class="cite">根拠 <a href="#source-13">［13］</a><a href="#source-14">［14］</a><a href="#source-15">［15］</a></small><figure><div class="fighead">図05　安定化が先か、小さな試行が先か</div><svg viewBox="0 0 334 162" role="img" aria-labelledby="f-options"><title id="f-options">安定化が先か、小さな試行が先か</title><desc>Cynefinでいう複雑な状況では、影響を限定した試行で反応を確かめる。混沌のもとで被害が続くときはまず安定化する。状況の全分類ではなく、二つの違いを抜き出した模式図。</desc><text x="8" y="25" font-size="16" fill="#242722" font-weight="550">同じ「先を読めない」でも…</text><path d="M17 39V115M17 60H37M17 113H37" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="42" y="64" font-size="17" fill="#145B53" font-weight="710">複雑</text><path d="M90 59L119 59M111.8 62.5L119 59L111.8 55.5" fill="none" stroke="#145B53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="130" y="64" font-size="15" fill="#242722" font-weight="550">小さく試し、反応を見る</text><text x="42" y="117" font-size="17" fill="#913823" font-weight="710">混沌</text><path d="M90 112L119 112M111.8 115.5L119 112L111.8 108.5" fill="none" stroke="#145B53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="130" y="117" font-size="15" fill="#242722" font-weight="550">被害をまず食い止める</text><text x="9" y="148" font-size="16" fill="#242722" font-weight="550">落ち着いたら、状況を分類し直す。</text></svg><figcaption>Cynefinでいう複雑な状況では、影響を限定した試行で反応を確かめる。混沌のもとで被害が続くときはまず安定化する。状況の全分類ではなく、二つの違いを抜き出した模式図。</figcaption></figure><div class="term" id="term-12">
+<h3 data-edit-id="t78">OODAループ</h3>
+
+<p data-edit-id="t79">Observe（観察）、Orient（情勢判断）、Decide（決定）、Act（行動）。新情報で認識や選択を更新する。単なる早いPDCAではない。</p>
+<small class="cite">根拠 <a href="#source-13">［13］</a></small></div><div class="term" id="term-13">
+<h3 data-edit-id="t80">PDCA</h3>
+
+<p data-edit-id="t81">Plan（計画）、Do（試行）、Check（評価）、Act（次の改善）の反復。試行結果を学びにする。効果がなければ計画を変える。</p>
+<small class="cite">根拠 <a href="#source-14">［14］</a></small></div><div class="term" id="term-14">
+<h3 data-edit-id="t82">Cynefin</h3>
+
+<p data-edit-id="t83">状況を明瞭・専門分析可能・複雑・混沌・領域不明等に分けて適切な対応を選ぶ枠組み。複雑なら安全に試して反応を見る。混沌ならまず安定化を図る。</p>
+<small class="cite">根拠 <a href="#source-15">［15］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t84">利用者同士の反応が絡み合い、結果を事前に予測できない。計画を細かくすればよいか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t85">Cynefinの複雑な状況に当たるなら、影響を限定して試し、起きたことを次の判断に使う。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g2-2">← 前の頁</a><a href="#contents">目次</a><a href="#focus-loop">次の頁 →</a></nav><div class="pageend">考え方の道具箱　11</div></section>
+<section id="focus-loop" data-slide-id="focus-loop" tabindex="-1"><header><span>実践図解　意思決定・改善</span><span>12 / 84</span></header>
+<h2 data-edit-id="t92">PDCA</h2>
+<div class="lead">
+<p data-edit-id="t93">改善を繰り返すときは「やったか」だけでなく、「予想した方向に動いたか」を確認する。動かなければ前提を見直せる。</p>
+</div><div class="eyebrow">判断の見取り図　Plan–Do–Check–Act</div><figure><div class="fighead">図06　予測と観察の食い違いから次へ</div><svg viewBox="0 0 334 146" role="img" aria-labelledby="f-loop"><title id="f-loop">予測と観察の食い違いから次へ</title><desc>試す前に予測を書き、実際の結果と並べる。違いが出たら、手順や前提を見直す。改善の往復を示す模式図。</desc><text x="10" y="26" font-size="16" fill="#242722" font-weight="550">予測</text><text x="232" y="26" font-size="16" fill="#242722" font-weight="550">観察</text><path d="M70 20L219 20M211.8 23.5L219 20L211.8 16.5" fill="none" stroke="#145B53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="88" y="55" font-size="16" fill="#145B53" font-weight="550">一つ試す</text><path d="M260 40V85H55V45" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 52L55 44L61 52" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="68" y="112" font-size="16" fill="#242722" font-weight="550">予測との差を言葉にする</text><text x="70" y="135" font-size="15" fill="#145B53" font-weight="550">次に変える条件を選ぶ</text></svg><figcaption>試す前に予測を書き、実際の結果と並べる。違いが出たら、手順や前提を見直す。改善の往復を示す模式図。</figcaption></figure><small class="cite">根拠 <a href="#source-14">［14］</a></small><div class="pair"><div><b>取り違え</b>
+<p data-edit-id="t88">受付票を新しくしたので、問い合わせの待ち時間は改善したとみなす。</p>
+</div><div><b>確かめ方</b>
+<p data-edit-id="t89">待ち時間の定義と観察期間を先にそろえ、新しい受付票で変わったかを確かめる。</p>
+</div></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t90">待ち時間は減ったが、同じ期間に担当者も増えた。この結果だけで受付票の効果といえるか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t91">いえない。人員増という別の説明が残る。担当者数が同じときの記録を比べるなど、切り分ける方法を考える。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g2-3">← 前の頁</a><a href="#contents">目次</a><a href="#g2-4">次の頁 →</a></nav><div class="pageend">考え方の道具箱　12</div></section>
+<section id="g2-4" data-slide-id="g2-4" tabindex="-1"><header><span>第2章　意思決定・改善</span><span>13 / 84</span></header>
+<h2 data-edit-id="t102">追い風と失敗原因を別の視点で洗う</h2>
+<div class="lead">
+<p data-edit-id="t103">SWOTは現状の戦略条件を整理し、プレモータムは将来の失敗を起点に対策を探す。</p>
+</div><div class="plain">
+<p data-edit-id="t94">豪州政府の事業者向け解説は、内部の強み・弱み、外部の機会・脅威を分けて、優先順位と戦略へつなげる。分類が目的ではない。</p>
+</div><div class="plain">
+<p data-edit-id="t95">Kleinは調査プロジェクトの例で、失敗を想定すると意思決定材料を用意する時間不足が指摘されたことを紹介した。提案の欠陥を表明しやすくする手法であり、失敗原因が実証されたわけではない。</p>
+</div><small class="cite">根拠 <a href="#source-16">［16］</a><a href="#source-17">［17］</a></small><div class="term" id="term-15">
+<h3 data-edit-id="t96">SWOT分析</h3>
+
+<p data-edit-id="t97">Strengths（強み）、Weaknesses（弱み）、Opportunities（機会）、Threats（脅威）を内外の条件に分ける。根拠を確かめ、組合せから行動を考える。</p>
+<small class="cite">根拠 <a href="#source-16">［16］</a></small></div><div class="term" id="term-16">
+<h3 data-edit-id="t98">プレモータム</h3>
+
+<p data-edit-id="t99">Premortem。計画が失敗したと仮定し、原因候補を各自で考えて対策する。起きた事実の事後分析ではなく、事前のリスク発見である。</p>
+<small class="cite">根拠 <a href="#source-17">［17］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t100">市場に新しい需要があるが利用者の試験時間が確保できない。どこに着目するか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t101">需要は機会、試験時間の不足は弱みまたは計画失敗の候補。対策は採用前に試験枠を確保すること。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#focus-loop">← 前の頁</a><a href="#contents">目次</a><a href="#g2-5">次の頁 →</a></nav><div class="pageend">考え方の道具箱　13</div></section>
+<section id="g2-5" data-slide-id="g2-5" tabindex="-1"><header><span>第2章　意思決定・改善</span><span>14 / 84</span></header>
+<h2 data-edit-id="t114">後から戻せるか、時間軸を変えるとどう見えるか</h2>
+<div class="lead">
+<p data-edit-id="t115">短期の感情と長期価値を比べ、撤回の費用や不可逆の影響を別に確認する。</p>
+</div><div class="plain">
+<p data-edit-id="t104">Bezosは2010年のPrinceton大学講演で、安定した仕事を辞め起業する際、挑戦しなかった場合への後悔を考えた経験を述べる。結果が成功した一例で、転職判断の一般的な効果の証明ではない。</p>
+</div><div class="plain">
+<p data-edit-id="t105">AWSの説明ではアプリのA/B試験を可逆性のある判断例としている。ただし試験でも費用、情報流出、顧客への影響は取り消せない場合がある。</p>
+</div><small class="cite">根拠 <a href="#source-18">［18］</a><a href="#source-19">［19］</a><a href="#source-20">［20］</a></small><div class="term" id="term-17">
+<h3 data-edit-id="t106">10-10-10</h3>
+
+<p data-edit-id="t107">Suzy Welchの方法。各案を選んだ結果を10分後・10か月後・10年後の視点から比較する。時間の数字は固定ルールではなく、近・中・長期の目安。</p>
+<small class="cite">根拠 <a href="#source-18">［18］</a></small></div><div class="term" id="term-18">
+<h3 data-edit-id="t108">後悔最小化</h3>
+
+<p data-edit-id="t109">将来から振り返ったときの後悔を考えて行動を選ぶ見方。Bezosの経験談に基づく。数理的な最大後悔最小化とは区別する。</p>
+<small class="cite">根拠 <a href="#source-19">［19］</a></small></div><div class="term" id="term-19">
+<h3 data-edit-id="t110">可逆・不可逆</h3>
+
+<p data-edit-id="t111">Reversible / Irreversible decisions。結果を取り消すことが容易な選択か、困難な選択かを分ける。容易なら小規模試行が候補となる。</p>
+<small class="cite">根拠 <a href="#source-20">［20］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t112">本人の同意なく公開した資料を削除すれば、完全に元に戻せるか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t113">戻せない可能性がある。複製や閲覧の影響が残るため、不可逆側の扱いで事前確認が必要。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g2-4">← 前の頁</a><a href="#contents">目次</a><a href="#g2-6">次の頁 →</a></nav><div class="pageend">考え方の道具箱　14</div></section>
+<section id="g2-6" data-slide-id="g2-6" tabindex="-1"><header><span>第2章　意思決定・改善</span><span>15 / 84</span></header>
+<h2 data-edit-id="t124">平均の利益と見送った価値を分ける</h2>
+<div class="lead">
+<p data-edit-id="t125">期待値は確率で重み付けした平均、機会費用は選ばなかった次善の選択肢の価値。</p>
+</div><div class="plain">
+<p data-edit-id="t116">架空の例：作業Aは60%で10時間節約、40%で0時間だから期待節約は6時間。Bは確実に5時間節約すると仮定する。Aの期待値は大きいが、どうしても5時間を確保したいならBに理由がある。</p>
+</div><div class="plain">
+<p data-edit-id="t117">期待値は一度の結果の保証ではない。選択肢Bを見送る価値（5時間）も比較する。確率自体が推測なら、確率60%を確定した実績として扱わない。</p>
+</div><small class="cite">根拠 <a href="#source-21">［21］</a><a href="#source-22">［22］</a></small><figure><div class="fighead">図07　節約できる時間は、確率で変わる</div><svg viewBox="0 0 334 171" role="img" aria-labelledby="f-ev"><title id="f-ev">節約できる時間は、確率で変わる</title><desc>架空の例。Ａは成功時だけ10時間節約、Ｂは必ず5時間節約。確率が60％ならＡの期待値は6時間、40％なら4時間。境目は50％。Ａが毎回その時間を節約する意味ではない。</desc><text x="6" y="19" font-size="15" fill="#242722" font-weight="550">期待する節約時間</text><path d="M48 31V105H302" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 75H300" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 105L300 44" fill="none" stroke="#145B53" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><text x="6" y="79" font-size="16" fill="#242722" font-weight="550">5</text><text x="6" y="109" font-size="15" fill="#242722" font-weight="550">0</text><text x="6" y="49" font-size="15" fill="#242722" font-weight="550">10</text><text x="58" y="68" font-size="15" fill="#242722" font-weight="550">Ｂ：一定</text><text x="168" y="43" font-size="15" fill="#145B53" font-weight="550">Ａ：成功率で動く</text><circle cx="174" cy="75" r="4" fill="#FCF9F0" stroke="#145B53" stroke-width="2"/><text x="130" y="127" font-size="16" fill="#242722" font-weight="550">50％</text><text x="47" y="127" font-size="16" fill="#242722" font-weight="550">0</text><text x="258" y="127" font-size="16" fill="#242722" font-weight="550">100％</text><text x="254" y="158" font-size="16" fill="#242722" font-weight="550">成功率</text></svg><figcaption>架空の例。Ａは成功時だけ10時間節約、Ｂは必ず5時間節約。確率が60％ならＡの期待値は6時間、40％なら4時間。境目は50％。Ａが毎回その時間を節約する意味ではない。</figcaption></figure><div class="term" id="term-20">
+<h3 data-edit-id="t118">期待値</h3>
+
+<p data-edit-id="t119">Expected Value。各結果の値に確率を掛け、その総和を求める。単位と期間をそろえ、確率・損失・分布を別に確認する。</p>
+<small class="cite">根拠 <a href="#source-21">［21］</a></small></div><div class="term" id="term-21">
+<h3 data-edit-id="t120">機会費用</h3>
+
+<p data-edit-id="t121">Opportunity Cost。ある選択をしたために失われる、利用可能だった次善の選択肢の価値。選ばなかった全案の合計ではない。</p>
+<small class="cite">根拠 <a href="#source-22">［22］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t122">Aが40%で10時間、60%で0時間なら、期待値に限ればどちらが大きいか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t123">Aは4時間、Bは5時間となるのでB。確率が変わると結論も変わる。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g2-5">← 前の頁</a><a href="#contents">目次</a><a href="#g3-1">次の頁 →</a></nav><div class="pageend">考え方の道具箱　15</div></section>
+<section id="g3-1" data-slide-id="g3-1" tabindex="-1"><header><span>第3章　時間・人生配分</span><span>16 / 84</span></header>
+<h2 data-edit-id="t134">一週間の行動と人生の配分を接続する</h2>
+<div class="lead">
+<p data-edit-id="t135">役割ごとの具体的な予定を置き、長期の生活条件に合わせて時間配分を考える。</p>
+</div><div class="plain">
+<p data-edit-id="t126">厚労省掲載のライフデザイン講座では、仕事・家庭・自分・社会活動に時間をどう配分するかをライフステージと関連づける。一定の理想割合があるわけではない。</p>
+</div><div class="plain">
+<p data-edit-id="t127">架空の例：家族の予定と健康維持を優先する週なら、そのための時間を最初から予定に入れ、仕事の中でも必要な課題を選ぶ。休息は空いた時だけ行うものとしない。</p>
+</div><small class="cite">根拠 <a href="#source-23">［23］</a><a href="#source-24">［24］</a></small><div class="term" id="term-22">
+<h3 data-edit-id="t128">1週間コンパス</h3>
+
+<p data-edit-id="t129">Weekly Compass。役割や関係性を確認し、一週間にその役割を支える重要な行動を選んで予定に入れる。</p>
+<small class="cite">根拠 <a href="#source-23">［23］</a></small></div><div class="term" id="term-23">
+<h3 data-edit-id="t130">ライフポートフォリオ</h3>
+
+<p data-edit-id="t131">生活の各分野への時間配分を見直す人生設計の方法。ここでは厚労省掲載講座の意味で使用し、金融投資の分散効果と同一視しない。</p>
+<small class="cite">根拠 <a href="#source-24">［24］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t132">介護などの事情で自由時間が減った場合、仕事の時間以外を以前と同じ割合にすべきか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t133">本人が使える時間と必要な休息を確認して配分を更新する。一律に同じ比率を守る必要はない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g2-6">← 前の頁</a><a href="#contents">目次</a><a href="#g3-2">次の頁 →</a></nav><div class="pageend">考え方の道具箱　16</div></section>
+<section id="g3-2" data-slide-id="g3-2" tabindex="-1"><header><span>第3章　時間・人生配分</span><span>17 / 84</span></header>
+<h2 data-edit-id="t148">集中する長さは仕事と環境に合わせる</h2>
+<div class="lead">
+<p data-edit-id="t149">時間を予約すること、注意を守ること、休憩を設けることは異なる課題を解く。</p>
+</div><div class="plain">
+<p data-edit-id="t136">Newportは予定に仕事を割り付ける例として、メール確認と報告書作成を別区画にしている。注意を管理する方法では、通知や割り込みにも対処する。</p>
+</div><div class="plain">
+<p data-edit-id="t137">90分が全員に最適という証拠は確認できない。Hayashiら1994年の研究の公開抄録では10人の男子大学生を対象に複数の周期を観測しており、90分連続作業の優越性を検証した研究ではない。</p>
+</div><small class="cite">根拠 <a href="#source-25">［25］</a><a href="#source-26">［26］</a><a href="#source-27">［27］</a><a href="#source-28">［28］</a></small><div class="term" id="term-24">
+<h3 data-edit-id="t138">アテンション・マネジメント</h3>
+
+<p data-edit-id="t139">Attention Management。どこに意識を向けるかを選び、通知や自らの気散じを管理する実践。時間を確保するだけでなく、その時間の使い方に着目する。</p>
+<small class="cite">根拠 <a href="#source-25">［25］</a></small></div><div class="term" id="term-25">
+<h3 data-edit-id="t140">90分サイクル法</h3>
+
+<p data-edit-id="t141">約90分を作業と休息の目安にする運用例。周期の観察研究と固定90分作業の最適性は別の主張。疲れや業務条件に応じて短縮する。</p>
+<small class="cite">根拠 <a href="#source-26">［26］</a></small></div><div class="term" id="term-26">
+<h3 data-edit-id="t142">ポモドーロ</h3>
+
+<p data-edit-id="t143">Pomodoro Technique。一般的に25分を一区画として作業し、休憩と実績記録、割り込みへの対処、見積り改善を組み合わせる。</p>
+<small class="cite">根拠 <a href="#source-27">［27］</a></small></div><div class="term" id="term-27">
+<h3 data-edit-id="t144">タイムブロッキング</h3>
+
+<p data-edit-id="t145">Time Blocking。カレンダーや手帳に作業の時間帯を割り当てる。割り込み・予定変更を想定し、必要なら計画を組み直す。</p>
+<small class="cite">根拠 <a href="#source-28">［28］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t146">短い割り込みが不可避な仕事で90分の連続作業を確保できない場合は？</p>
+<b>答えと理由</b>
+<p data-edit-id="t147">短い集中区画と連絡対応用の区画を設け、実績を見て時間を調整する。90分固定にはしない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g3-1">← 前の頁</a><a href="#contents">目次</a><a href="#focus-time">次の頁 →</a></nav><div class="pageend">考え方の道具箱　17</div></section>
+<section id="focus-time" data-slide-id="focus-time" tabindex="-1"><header><span>実践図解　時間・人生配分</span><span>18 / 84</span></header>
+<h2 data-edit-id="t154">タイムブロッキング</h2>
+<div class="lead">
+<p data-edit-id="t155">予定表の枠は約束できる成果ではなく、その仕事に使うつもりの時間である。中断を失敗扱いせず、次回の配分を変える情報にする。</p>
+</div><div class="eyebrow">判断の見取り図　Time blocking</div><figure><div class="fighead">図08　予定と実績を分けて書く</div><svg viewBox="0 0 334 135" role="img" aria-labelledby="f-time"><title id="f-time">予定と実績を分けて書く</title><desc>枠を決めることと、その通りに終わることは別。中断を実績に残して、次の予定を組み直す。架空の配分で、幅は時間に比例する。</desc><text x="8" y="20" font-size="16" fill="#242722" font-weight="550">9時</text><text x="139" y="20" font-size="16" fill="#242722" font-weight="550">9時30分</text><text x="266" y="20" font-size="16" fill="#242722" font-weight="550">10時</text><rect x="10" y="32" width="302" height="32" rx="2" fill="#E1EDE5" stroke="#145B53" stroke-width="1.6"/><text x="18" y="54" font-size="16" fill="#242722" font-weight="550">予定：原稿を直す</text><rect x="10" y="76" width="151" height="32" rx="2" fill="#E1EDE5" stroke="#145B53" stroke-width="1.6"/><rect x="161" y="76" width="151" height="32" rx="2" fill="#F0EBDF" stroke="#605345" stroke-width="1.6"/><text x="18" y="98" font-size="16" fill="#242722" font-weight="550">実績：原稿</text><text x="171" y="98" font-size="16" fill="#242722" font-weight="550">問い合わせ</text><text x="10" y="129" font-size="15" fill="#242722" font-weight="550">同じ1時間でも、使い道は違う。</text></svg><figcaption>枠を決めることと、その通りに終わることは別。中断を実績に残して、次の予定を組み直す。架空の配分で、幅は時間に比例する。</figcaption></figure><small class="cite">根拠 <a href="#source-28">［28］</a></small><div class="pair"><div><b>取り違え</b>
+<p data-edit-id="t150">1時間を原稿に割り当てたので、その1時間はすべて執筆に使ったとして振り返る。</p>
+</div><div><b>確かめ方</b>
+<p data-edit-id="t151">何をしたかを予定とは別に記録する。30分を問い合わせに使ったなら、その仕事も予定に入る余地を作る。</p>
+</div></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t152">問い合わせを担当する当番の日と、そうでない日で、同じ枠を使うか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t153">担当日には割り込みを見込む。どちらも1時間の枠でも、自由に使える条件は同じではない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g3-2">← 前の頁</a><a href="#contents">目次</a><a href="#g3-3">次の頁 →</a></nav><div class="pageend">考え方の道具箱　18</div></section>
+<section id="g3-3" data-slide-id="g3-3" tabindex="-1"><header><span>第3章　時間・人生配分</span><span>19 / 84</span></header>
+<h2 data-edit-id="t166">タスクを集めて選び、短い処理は適切な時に済ませる</h2>
+<div class="lead">
+<p data-edit-id="t167">GTDで管理し、2分ルールは処理する時点で使い、パレートで改善対象を絞る。</p>
+</div><div class="plain">
+<p data-edit-id="t156">ASQの例は顧客苦情を種類ごとに集計し、頻度の大きな文書関連問題をさらに分けている。頻度が多いものが最重要になるのは、苦情一件あたりの苦痛が同程度という条件のとき。</p>
+</div><div class="plain">
+<p data-edit-id="t157">2分の用事が次々発生すると重要な作業が中断されるため、集中時間の途中で何でも即処理する必要はない。まとめて整理する時間を用意する。</p>
+</div><small class="cite">根拠 <a href="#source-29">［29］</a><a href="#source-30">［30］</a><a href="#source-31">［31］</a></small><div class="term" id="term-28">
+<h3 data-edit-id="t158">GTD</h3>
+
+<p data-edit-id="t159">Getting Things Done。気になる事柄を収集し、次の行動を明確化して整理、見直し、実行する管理法。リストは実行条件を明確にして更新する。</p>
+<small class="cite">根拠 <a href="#source-29">［29］</a></small></div><div class="term" id="term-29">
+<h3 data-edit-id="t160">2分ルール</h3>
+
+<p data-edit-id="t161">David AllenのGTDでは、整理中に明確になった行動が2分程度で終わり、今実行できるならその場で処理する。集中中のすべての通知や、別の習慣化手法の2分ルールと区別する。</p>
+<small class="cite">根拠 <a href="#source-30">［30］</a></small></div><div class="term" id="term-30">
+<h3 data-edit-id="t162">パレートの法則</h3>
+
+<p data-edit-id="t163">Pareto Principle。少数の要因に結果が偏る場合があるという見方。80対20を普遍的な比率としない。パレート図では頻度や費用の大きい順に並べ実際の偏りを確かめる。</p>
+<small class="cite">根拠 <a href="#source-31">［31］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t164">軽微な誤記が100件あり、重大事故が1件あった。件数だけで対策順序を決めるか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t165">重大性を別の指標で評価する。頻度だけが大きくても、失敗時の影響が異なるため最優先とは限らない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#focus-time">← 前の頁</a><a href="#contents">目次</a><a href="#g4-1">次の頁 →</a></nav><div class="pageend">考え方の道具箱　19</div></section>
+<section id="g4-1" data-slide-id="g4-1" tabindex="-1"><header><span>第4章　思考・整理</span><span>20 / 84</span></header>
+<h2 data-edit-id="t175">散らばる気づきを分類する</h2>
+<div class="lead">
+<p data-edit-id="t176">思いつきを集める段階と、規則に従って分類する段階を分ける。</p>
+</div><div class="plain">
+<p data-edit-id="t168">アンケートの自由記述では、最初から分類名を決めると、予想外の不満を見落としやすい。RMITの学習教材では中心の話題から連想を広げ、後にグループ化する。ASQは親和図の活用例として、薬の投与遅れを取り上げている。どちらも関連を見つけるための手順であり、因果を証明する手順ではない。</p>
+</div><small class="cite">根拠 <a href="#source-32">［32］</a><a href="#source-33">［33］</a></small><figure><div class="fighead">図09　似た声を束ねても、原因はまだ分からない</div><svg viewBox="0 0 334 139" role="img" aria-labelledby="f-affinity"><title id="f-affinity">似た声を束ねても、原因はまだ分からない</title><desc>架空の自由記述。「ボタン名が難しい」と「手順が読めない」は案内の束へ。「返信が遅い」は待ち時間の束へ。まとまりは調査の入口で、原因の判定ではない。</desc><text x="8" y="22" font-size="16" fill="#242722" font-weight="550">記述</text><text x="224" y="22" font-size="16" fill="#242722" font-weight="550">仮の見出し</text><path d="M8 31H325" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="8" y="57" font-size="15" fill="#242722" font-weight="550">ボタン名が難しい</text><text x="8" y="84" font-size="15" fill="#242722" font-weight="550">手順が読めない</text><path d="M141 51H155V79H141M155 64H207" fill="none" stroke="#145B53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="214" y="71" font-size="17" fill="#145B53" font-weight="700">案内</text><text x="8" y="119" font-size="15" fill="#242722" font-weight="550">返信が遅い</text><path d="M136 114L201 114M193.8 117.5L201 114L193.8 110.5" fill="none" stroke="#145B53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="210" y="120" font-size="17" fill="#145B53" font-weight="550">待ち時間</text></svg><figcaption>架空の自由記述。「ボタン名が難しい」と「手順が読めない」は案内の束へ。「返信が遅い」は待ち時間の束へ。まとまりは調査の入口で、原因の判定ではない。</figcaption></figure><div class="term" id="term-31">
+<h3 data-edit-id="t169">マインドマップ（Mind Map）</h3>
+
+<p data-edit-id="t170">中心テーマの周囲に関連語を枝で広げて、連想や学習内容を外に出す。枝同士の関係は仮の関連として扱う。</p>
+<small class="cite">根拠 <a href="#source-32">［32］</a></small></div><div class="term" id="term-32">
+<h3 data-edit-id="t171">KJ法</h3>
+
+<p data-edit-id="t172">川喜田二郎の考え方を源流とし、断片的な情報をカードに書いて意味の近さで集め、見出しを付ける。ここではASQの親和図（Affinity Diagram）としての簡略手順を扱う。</p>
+<small class="cite">根拠 <a href="#source-33">［33］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t173">自由記述に「画面が遅い」「手順が分からない」「項目が多い」が混在する。最初から通信障害と決めるべきか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t174">いいえ。まず情報を集めて意味の近さで分ける。原因は別の検証で確かめる。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g3-3">← 前の頁</a><a href="#contents">目次</a><a href="#g4-2">次の頁 →</a></nav><div class="pageend">考え方の道具箱　20</div></section>
+<section id="g4-2" data-slide-id="g4-2" tabindex="-1"><header><span>第4章　思考・整理</span><span>21 / 84</span></header>
+<h2 data-edit-id="t186">問題を漏れなく分け、原因を追う</h2>
+<div class="lead">
+<p data-edit-id="t187">分解と原因追跡は別の操作である。分解で候補を広げ、追跡で説明を深める。</p>
+</div><div class="plain">
+<p data-edit-id="t177">ASQの5 Whysは原因を深掘りする品質管理の手法である。Mintoが説明するMECEは同じ分類水準で重なりや漏れをなくす条件である。例えば納期遅延なら、工程別の時間を測ってから長い工程を調べる。この例は模式であり、遅延原因の実測結果ではない。</p>
+</div><small class="cite">根拠 <a href="#source-34">［34］</a><a href="#source-35">［35］</a></small><div class="term" id="term-33">
+<h3 data-edit-id="t178">ロジックツリー（Logic Tree）</h3>
+
+<p data-edit-id="t179">問いから下位の問いへ枝分かれさせる整理法。本教材では原因候補の分解と対策の分解を別の木として描く。</p>
+<small class="cite">根拠 <a href="#source-35">［35］</a></small></div><div class="term" id="term-34">
+<h3 data-edit-id="t180">MECE（Mutually Exclusive, Collectively Exhaustive）</h3>
+
+<p data-edit-id="t181">集合の境界を決め、同じ水準の分類を重複なし・漏れなしにする。分類が整っても原因が正しいとは限らない。</p>
+<small class="cite">根拠 <a href="#source-35">［35］</a></small></div><div class="term" id="term-35">
+<h3 data-edit-id="t182">5Why（Five Whys）</h3>
+
+<p data-edit-id="t183">なぜ起きたのかを繰り返し問い、調査すべき原因に近づく。5回は目安。証拠がない原因を断定せず、複数の枝も調べる。</p>
+<small class="cite">根拠 <a href="#source-34">［34］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t184">工程ごとの合計時間が全体時間より長い。工程の重なりを無視して原因を一つにしてよいか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t185">いけない。同時進行を区別して分解後、待ち時間などの原因候補を実測する。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g4-1">← 前の頁</a><a href="#contents">目次</a><a href="#focus-cause">次の頁 →</a></nav><div class="pageend">考え方の道具箱　21</div></section>
+<section id="focus-cause" data-slide-id="focus-cause" tabindex="-1"><header><span>実践図解　思考・整理</span><span>22 / 84</span></header>
+<h2 data-edit-id="t192">5Why</h2>
+<div class="lead">
+<p data-edit-id="t193">「なぜ」を重ねるのは、人を問い詰めるためではない。事実で確かめられる理由に近づくためだ。一つの出来事に複数の経路があり得る。</p>
+</div><div class="eyebrow">判断の見取り図　Five Whys</div><figure><div class="fighead">図10　理由を一つに決めつけない</div><svg viewBox="0 0 334 151" role="img" aria-labelledby="f-cause"><title id="f-cause">理由を一つに決めつけない</title><desc>遅れの理由として、受付の滞留と作業のやり直しは両立する。待ち時刻と差し戻し記録を別々に確かめる。架空の原因候補を示す図。</desc><text x="9" y="28" font-size="18" fill="#242722" font-weight="550">納品が遅れた</text><path d="M25 40V125M25 68H50M25 124H50" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="56" y="73" font-size="16" fill="#242722" font-weight="550">受付で待った</text><text x="206" y="73" font-size="15" fill="#145B53" font-weight="550">→ 受付時刻</text><text x="55" y="130" font-size="16" fill="#242722" font-weight="550">やり直した</text><text x="205" y="130" font-size="15" fill="#145B53" font-weight="550">→ 差し戻し</text></svg><figcaption>遅れの理由として、受付の滞留と作業のやり直しは両立する。待ち時刻と差し戻し記録を別々に確かめる。架空の原因候補を示す図。</figcaption></figure><small class="cite">根拠 <a href="#source-34">［34］</a></small><div class="pair"><div><b>取り違え</b>
+<p data-edit-id="t188">最初に思いついた理由を五回言い換え、五番目を根本原因と呼ぶ。</p>
+</div><div><b>確かめ方</b>
+<p data-edit-id="t189">理由ごとに「何を見れば区別できるか」を添える。待ち時間の記録と、やり直しの履歴は違う資料である。</p>
+</div></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t190">受付時刻を調べたところ、待ちはなかった。次に何をするか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t191">待ち時間の仮説を弱め、差し戻しなど別の候補を確かめる。見たい理由に合うまで質問を続ける方法ではない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g4-2">← 前の頁</a><a href="#contents">目次</a><a href="#g4-3">次の頁 →</a></nav><div class="pageend">考え方の道具箱　22</div></section>
+<section id="g4-3" data-slide-id="g4-3" tabindex="-1"><header><span>第4章　思考・整理</span><span>23 / 84</span></header>
+<h2 data-edit-id="t205">推測を判断に変える前に確かめる</h2>
+<div class="lead">
+<p data-edit-id="t206">観察から説明を作る場合、説明が間違っていると分かる条件も用意する。</p>
+</div><div class="plain">
+<p data-edit-id="t194">事象・説明・行動を一つの文に混ぜると、推測が事実のように見える。科学的方法に関する哲学の議論でも、観測・推論・代替説明を分けることは重要である。MITのメタ認知教材は、自分の理解を計画・観察・評価する方法を示す。</p>
+</div><small class="cite">根拠 <a href="#source-49">［49］</a><a href="#source-51">［51］</a><a href="#source-56">［56］</a></small><div class="term" id="term-36">
+<h3 data-edit-id="t195">仮説思考（Hypothesis-driven Thinking）</h3>
+
+<p data-edit-id="t196">観察を説明できそうな仮の答えを置き、外れる場合を想定して確かめる。早く答えを固定するためではない。</p>
+<small class="cite">根拠 <a href="#source-38">［38］</a><a href="#source-51">［51］</a></small></div><div class="term" id="term-37">
+<h3 data-edit-id="t197">クリティカルシンキング（Critical Thinking）</h3>
+
+<p data-edit-id="t198">前提・証拠・推論・代替説明を吟味し、根拠に合わせて判断を修正する。単に批判する態度ではない。</p>
+<small class="cite">根拠 <a href="#source-51">［51］</a></small></div><div class="term" id="term-38">
+<h3 data-edit-id="t199">メタ認知（Metacognition）</h3>
+
+<p data-edit-id="t200">自分の理解や考え方を把握し、学び方を計画し、途中で点検して調整し、結果を評価する。</p>
+<small class="cite">根拠 <a href="#source-49">［49］</a></small></div><div class="term" id="term-39">
+<h3 data-edit-id="t201">空・雨・傘</h3>
+
+<p data-edit-id="t202">観察した事実（空）、そこからの解釈（雨の可能性）、取る行動（傘）を分ける。企業の解説でも使われる実務上の比喩。原因や対応は複数あり得る。単一起源は未確認。</p>
+<small class="cite">根拠 <a href="#source-56">［56］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t203">受付件数が増えたため処理遅延が増えたと思ったが、件数一定の日も遅い。</p>
+<b>答えと理由</b>
+<p data-edit-id="t204">件数だけの仮説を見直す。処理時間、同時実行、障害などを別に測り、外れる証拠を探す。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#focus-cause">← 前の頁</a><a href="#contents">目次</a><a href="#g4-4">次の頁 →</a></nav><div class="pageend">考え方の道具箱　23</div></section>
+<section id="g4-4" data-slide-id="g4-4" tabindex="-1"><header><span>第4章　思考・整理</span><span>24 / 84</span></header>
+<h2 data-edit-id="t216">根拠を組み上げて説明する</h2>
+<div class="lead">
+<p data-edit-id="t217">結論を先に伝え、その結論が根拠で支えられているか上下から検査する。</p>
+</div><div class="plain">
+<p data-edit-id="t207">Mintoのインタビューでは考えを論理的なグループに組み直す発想が紹介されている。本教材は実務での説明を例に、上下の対応を確認する。結論に都合の良い例だけ並べない。</p>
+</div><small class="cite">根拠 <a href="#source-35">［35］</a><a href="#source-57">［57］</a><a href="#source-58">［58］</a></small><div class="term" id="term-40">
+<h3 data-edit-id="t208">ピラミッド構造（Pyramid Principle）</h3>
+
+<p data-edit-id="t209">主張の下にそれを支える要点と根拠を置き、読者が結論と理由を順に追えるようにする。</p>
+<small class="cite">根拠 <a href="#source-35">［35］</a></small></div><div class="term" id="term-41">
+<h3 data-edit-id="t210">So What / Why So</h3>
+
+<p data-edit-id="t211">So Whatは事実から何が言えるかを問い、Why Soはその主張がなぜ成立するかを問い返す。グロービスの解説で両方向の用法を確認できる。呼称の単一起源・効果研究は未確認。</p>
+<small class="cite">根拠 <a href="#source-57">［57］</a></small></div><div class="term" id="term-42">
+<h3 data-edit-id="t212">ファーストプリンシプル思考（First-principles Thinking）</h3>
+
+<p data-edit-id="t213">既存の慣習や類推を当然視せず、成立条件や基本原理まで分解して再構成する。工学教育では基礎数学・基礎科学にさかのぼる用法がある。万能手順や起源の単一説は未確認。</p>
+<small class="cite">根拠 <a href="#source-58">［58］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t214">安い装置を選ぶ結論に価格データだけを示している。ランニングコストが逆転するならどうするか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t215">総費用と利用期間を根拠に加え、結論を条件付きに直す。価格だけから総費用は導けない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g4-3">← 前の頁</a><a href="#contents">目次</a><a href="#g4-5">次の頁 →</a></nav><div class="pageend">考え方の道具箱　24</div></section>
+<section id="g4-5" data-slide-id="g4-5" tabindex="-1"><header><span>第4章　思考・整理</span><span>25 / 84</span></header>
+<h2 data-edit-id="t227">構造と確率で判断を更新する</h2>
+<div class="lead">
+<p data-edit-id="t228">時間による影響の循環と、証拠を得た後の確率の変化を区別する。</p>
+</div><div class="plain">
+<p data-edit-id="t218">MITのシステム力学教材は構造と動的な挙動のモデル化を学習対象にしている。例えば作業の滞留→焦り→修正漏れ→手戻り→さらなる滞留という循環を仮置きする。測定前には因果は未確認である。ベイズの定理は別の手段で、事前の見込みを新しい情報で更新する。</p>
+</div><small class="cite">根拠 <a href="#source-38">［38］</a><a href="#source-51">［51］</a><a href="#source-59">［59］</a></small><div class="term" id="term-43">
+<h3 data-edit-id="t219">システム思考（Systems Thinking）</h3>
+
+<p data-edit-id="t220">部品だけでなく関係、循環、遅れから全体の挙動を考える。部分だけの改善が全体の負荷を増やす場合を調べる。</p>
+<small class="cite">根拠 <a href="#source-38">［38］</a></small></div><div class="term" id="term-44">
+<h3 data-edit-id="t221">ベイズ思考（Bayesian Thinking）</h3>
+
+<p data-edit-id="t222">事前の見込みと、ある結果が各仮説のもとでどれほど起こりやすいかから、事後の見込みを更新する。事前確率と尤度が仮定なら結果も仮定。</p>
+<small class="cite">根拠 <a href="#source-51">［51］</a></small></div><div class="term" id="term-45">
+<h3 data-edit-id="t223">マトリクス思考</h3>
+
+<p data-edit-id="t224">対象を二軸（例：必要な作業量と利用者への効果）で格子に配置し、案の違いを見つける。グロービスの2025年の著書紹介も二軸分類を説明する。軸の重複や相関の因果解釈に注意。書籍本文は未確認。</p>
+<small class="cite">根拠 <a href="#source-59">［59］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t225">練習（架空）：100件中10件が不良。不良10件のうち8件を検出、良品90件のうち9件も誤検出した。陽性なら不良の割合は何か。</p>
+<b>答えと理由</b>
+<p data-edit-id="t226">陽性17件中8件、約47%。検出率80%をそのまま不良の事後確率とはできない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g4-4">← 前の頁</a><a href="#contents">目次</a><a href="#g4-6">次の頁 →</a></nav><div class="pageend">考え方の道具箱　25</div></section>
+<section id="g4-6" data-slide-id="g4-6" tabindex="-1"><header><span>第4章　思考・整理</span><span>26 / 84</span></header>
+<h2 data-edit-id="t238">見慣れた解決策以外を考える</h2>
+<div class="lead">
+<p data-edit-id="t239">発想の幅を広げる段階と、利用者に役立つか確かめる段階を往復する。</p>
+</div><div class="plain">
+<p data-edit-id="t229">Design CouncilのDouble Diamondは問題理解から解決策の探索へ進み、発散と収束を二度行う。必要なら前の段階に戻れる。SCAMPERは既存案を異なる操作で変形する。発想数が増えたことと役に立つことは別である。</p>
+</div><small class="cite">根拠 <a href="#source-36">［36］</a><a href="#source-39">［39］</a><a href="#source-60">［60］</a></small><div class="term" id="term-46">
+<h3 data-edit-id="t230">デザイン思考（Design Thinking）</h3>
+
+<p data-edit-id="t231">利用する人の困り事を観察し、問題を定め、複数案を試作品で検証して修正する。図ではDouble Diamondの発散・収束として示す。</p>
+<small class="cite">根拠 <a href="#source-36">［36］</a></small></div><div class="term" id="term-47">
+<h3 data-edit-id="t232">SCAMPER</h3>
+
+<p data-edit-id="t233">置換S、結合C、適応A、変更M、別用途P、除去E、並べ替え・反転Rという問いで既存案を変形する発想法。</p>
+<small class="cite">根拠 <a href="#source-39">［39］</a></small></div><div class="term" id="term-48">
+<h3 data-edit-id="t234">逆転思考（Inversion）</h3>
+
+<p data-edit-id="t235">成功条件の代わりに失敗を起こす条件を考え、回避策を探す。Mungerの1996年講演記録に、正面と逆方向から考え、初めの仮定を反証する用法がある。実際の失敗原因と予想を区別する。</p>
+<small class="cite">根拠 <a href="#source-60">［60］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t236">入力フォームを短くした。利用者にとって必要な情報まで消えた可能性がある。次はどうするか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t237">利用者が実際に入力できるか試す。必要な情報の欠落があれば、分割表示など別案を検証する。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g4-5">← 前の頁</a><a href="#contents">目次</a><a href="#g4-7">次の頁 →</a></nav><div class="pageend">考え方の道具箱　26</div></section>
+<section id="g4-7" data-slide-id="g4-7" tabindex="-1"><header><span>第4章　思考・整理</span><span>27 / 84</span></header>
+<h2 data-edit-id="t245">会議で検討する観点を切り替える</h2>
+<div class="lead">
+<p data-edit-id="t246">6つの帽子は、参加者の性格を6タイプに分ける検査ではなく、全員の検討モードを切り替える手順である。</p>
+</div><div class="plain">
+<p data-edit-id="t240">De Bonoの提供元は、白・赤・黒・黄・緑・青の6つを情報、感情、懸念、利点、創造、進行として説明している。例えば新しい手続の検討で、事実の確認と不満を出す時間を分ける。これは発言機会を整理する方法であり、決定の真偽を保証しない。</p>
+</div><small class="cite">根拠 <a href="#source-37">［37］</a></small><div class="term" id="term-49">
+<h3 data-edit-id="t241">6つの帽子（Six Thinking Hats）</h3>
+
+<p data-edit-id="t242">情報（白）、感情（赤）、リスク（黒）、利点（黄）、代替案（緑）、進行（青）を切り替え、同じ課題を検討する。特定の人を一つの帽子に固定しない。順序は課題に合わせる。</p>
+<small class="cite">根拠 <a href="#source-37">［37］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t243">利点を考えている時間に、確実な安全上の欠陥に気づいた。次の帽子まで黙るべきか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t244">安全上の必要な停止を優先する。会議の段取りは実際の制約を無視する理由にならない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g4-6">← 前の頁</a><a href="#contents">目次</a><a href="#g5-1">次の頁 →</a></nav><div class="pageend">考え方の道具箱　27</div></section>
+<section id="g5-1" data-slide-id="g5-1" tabindex="-1"><header><span>第5章　自己理解・メンタル</span><span>28 / 84</span></header>
+<h2 data-edit-id="t254">仕事と自分の価値観を照らし合わせる</h2>
+<div class="lead">
+<p data-edit-id="t255">今できること、したいこと、求められていることは別々に書く。</p>
+</div><div class="plain">
+<p data-edit-id="t247">文部科学省掲載のキャリア教材はWill・Can・Mustを個人と社会の接点を整理する方法として扱っている。MITのキャリア教材にも四つの領域から考えるikigaiの演習がある。ただし生きがい研究は仕事と収益の交点だけを意味しない。日本の介護者への聞き取り研究でも、生活経験や感情から得る生きがいを扱っている。</p>
+</div><small class="cite">根拠 <a href="#source-52">［52］</a><a href="#source-55">［55］</a><a href="#source-43">［43］</a></small><div class="term" id="term-50">
+<h3 data-edit-id="t248">Will・Can・Must</h3>
+
+<p data-edit-id="t249">望むこと（Will）、現在発揮できる能力（Can）、組織や社会から期待される役割（Must）を比べる。合致しない項目は育成、役割変更、調整の候補。組織の期待を本人の希望に優先する決まりではない。</p>
+<small class="cite">根拠 <a href="#source-52">［52］</a></small></div><div class="term" id="term-51">
+<h3 data-edit-id="t250">ikigai図</h3>
+
+<p data-edit-id="t251">好き、得意、社会の必要、報酬の四領域を重ねて考えるキャリア演習。日本語の生きがい全体を定義する科学的モデルではなく、図の成立史は未確認。</p>
+<small class="cite">根拠 <a href="#source-55">［55］</a><a href="#source-43">［43］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t252">好きで得意な活動はあるが収益化できない。それには生きがいがないと言えるか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t253">言えない。四円図は一つの職業選択の見方に過ぎず、生活の意味は報酬以外にもあり得る。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g4-7">← 前の頁</a><a href="#contents">目次</a><a href="#g5-2">次の頁 →</a></nav><div class="pageend">考え方の道具箱　28</div></section>
+<section id="g5-2" data-slide-id="g5-2" tabindex="-1"><header><span>第5章　自己理解・メンタル</span><span>29 / 84</span></header>
+<h2 data-edit-id="t265">過去から価値観の手掛かりを探す</h2>
+<div class="lead">
+<p data-edit-id="t266">出来事と、その時点の評価を分けて、何に価値を感じたか振り返る。</p>
+</div><div class="plain">
+<p data-edit-id="t256">厚生労働省掲載の教材では、ライフラインチャートなどで過去の経験を振り返り、動機や価値観の共通点を検討する。思い出した満足度は今の気持ちにも影響され得るので、数値を客観的測定結果とみなさない。</p>
+</div><small class="cite">根拠 <a href="#source-53">［53］</a><a href="#source-61">［61］</a></small><div class="term" id="term-52">
+<h3 data-edit-id="t257">自分史</h3>
+
+<p data-edit-id="t258">自分の出来事や役割、学びを時系列で記録する。本教材では出来事・その時の行動・今の解釈を分ける簡易方法。</p>
+<small class="cite">根拠 <a href="#source-53">［53］</a></small></div><div class="term" id="term-53">
+<h3 data-edit-id="t259">ライフラインチャート（Life Line Chart）</h3>
+
+<p data-edit-id="t260">横軸を時期、縦軸を本人が感じた充実度などにして変化を描き、転機の条件を振り返る。</p>
+<small class="cite">根拠 <a href="#source-53">［53］</a></small></div><div class="term" id="term-54">
+<h3 data-edit-id="t261">モチベーショングラフ</h3>
+
+<p data-edit-id="t262">横軸の時期と縦軸の意欲を自己評価して記録する。京都ジョブナビの教材は出来事を添えて、上がった理由・下がった理由を振り返る方法を紹介する。他者比較・診断・人事評価の標準尺度ではない。</p>
+<small class="cite">根拠 <a href="#source-61">［61］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t263">転職直後の意欲が低かったが、当時の記録がない。低下が転職の悪影響と断定できるか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t264">できない。体調や生活環境など別説明を検討し、記憶と記録を区別する。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g5-1">← 前の頁</a><a href="#contents">目次</a><a href="#g5-3">次の頁 →</a></nav><div class="pageend">考え方の道具箱　29</div></section>
+<section id="g5-3" data-slide-id="g5-3" tabindex="-1"><header><span>第5章　自己理解・メンタル</span><span>30 / 84</span></header>
+<h2 data-edit-id="t274">自分と他者が知っていることを分ける</h2>
+<div class="lead">
+<p data-edit-id="t275">他者の評価は自分を知る手掛かりだが、無条件で事実とは限らない。</p>
+</div><div class="plain">
+<p data-edit-id="t267">Luft本人によるジョハリの窓の解説では、自分と他者に知られているかで四つの領域を分ける。FranklinCoveyの影響の輪は別の区分であり、自分が働きかけられることに注目する。</p>
+</div><small class="cite">根拠 <a href="#source-40">［40］</a><a href="#source-46">［46］</a></small><div class="term" id="term-55">
+<h3 data-edit-id="t268">ジョハリの窓（Johari Window）</h3>
+
+<p data-edit-id="t269">自分も他者も知る領域、他者だけ知る領域、自分だけ知る領域、双方が知らない領域を区別する。安全で同意のある対話で具体例を確認する。</p>
+<small class="cite">根拠 <a href="#source-40">［40］</a></small></div><div class="term" id="term-56">
+<h3 data-edit-id="t270">影響の輪（Circle of Influence）</h3>
+
+<p data-edit-id="t271">関心がある事柄のうち、自分が働きかけられるものに行動を配分する考え方。影響できることと完全に制御できることは異なる。</p>
+<small class="cite">根拠 <a href="#source-46">［46］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t272">同僚から「話が長い」と言われた。直ちに全ての発言を短くするべきか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t273">具体的場面や必要な説明の長さを尋ねる。変えられる説明方法を試し、他者の評価に自分の価値を委ねない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g5-2">← 前の頁</a><a href="#contents">目次</a><a href="#focus-johari">次の頁 →</a></nav><div class="pageend">考え方の道具箱　30</div></section>
+<section id="focus-johari" data-slide-id="focus-johari" tabindex="-1"><header><span>実践図解　自己理解・メンタル</span><span>31 / 84</span></header>
+<h2 data-edit-id="t280">ジョハリの窓</h2>
+<div class="lead">
+<p data-edit-id="t281">誰が何を知っているかを分けて考える道具。相手が観察した振る舞いと、自分しか知らない事情を混ぜない。</p>
+</div><div class="eyebrow">判断の見取り図　Johari Window</div><figure><div class="fighead">図11　自分と相手で、知っている範囲は異なる</div><svg viewBox="0 0 334 152" role="img" aria-labelledby="f-johari"><title id="f-johari">自分と相手で、知っている範囲は異なる</title><desc>自分が気づかず相手には見えている行動は、具体的な観察を聞く手がかりになる。自分から話すかどうかは本人が選ぶ。模式図。</desc><text x="90" y="24" font-size="15" fill="#242722" font-weight="550">自分は知る</text><text x="214" y="24" font-size="16" fill="#242722" font-weight="550">自分は知らない</text><rect x="83" y="35" width="114" height="51" rx="2" fill="#FCF9F0" stroke="#605345" stroke-width="1.6"/><rect x="197" y="35" width="128" height="51" rx="2" fill="#E1EDE5" stroke="#145B53" stroke-width="1.6"/><rect x="83" y="86" width="114" height="51" rx="2" fill="#FCF9F0" stroke="#605345" stroke-width="1.6"/><rect x="197" y="86" width="128" height="51" rx="2" fill="#FCF9F0" stroke="#605345" stroke-width="1.6"/><text x="3" y="66" font-size="16" fill="#242722" font-weight="550">相手は知る</text><text x="3" y="115" font-size="16" fill="#242722" font-weight="550">知らない</text><text x="103" y="65" font-size="16" fill="#242722" font-weight="550">共有済み</text><text x="211" y="65" font-size="16" fill="#145B53" font-weight="550">自分の盲点</text><text x="99" y="116" font-size="16" fill="#242722" font-weight="550">未開示</text><text x="209" y="116" font-size="16" fill="#242722" font-weight="550">互いに未知</text></svg><figcaption>自分が気づかず相手には見えている行動は、具体的な観察を聞く手がかりになる。自分から話すかどうかは本人が選ぶ。模式図。</figcaption></figure><small class="cite">根拠 <a href="#source-40">［40］</a></small><div class="pair"><div><b>取り違え</b>
+<p data-edit-id="t276">相手に「自分では気づいていない性格を教えて」と頼み、その一言で自分を決めつける。</p>
+</div><div><b>確かめ方</b>
+<p data-edit-id="t277">「昨日の説明で、どこから速くなりましたか」と尋ねる。相手が見聞きした行動を手掛かりにする。</p>
+</div></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t278">自分のことを話すほどよい、というルールか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t279">違う。四つの範囲を示した図であり、開示の義務や人格の診断ではない。話す内容は自分で選べる。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g5-3">← 前の頁</a><a href="#contents">目次</a><a href="#g5-4">次の頁 →</a></nav><div class="pageend">考え方の道具箱　31</div></section>
+<section id="g5-4" data-slide-id="g5-4" tabindex="-1"><header><span>第5章　自己理解・メンタル</span><span>32 / 84</span></header>
+<h2 data-edit-id="t291">未来の可能性を増やす</h2>
+<div class="lead">
+<p data-edit-id="t292">人生の計画は正解を当てる予言ではなく、複数の可能性を小さく試すために使う。</p>
+</div><div class="plain">
+<p data-edit-id="t282">Stanfordの2024年ワークブックでは、異なる三つの人生案を描き、各案の節目や疑問を考え、試作品や対話で仮定を検証する。人生の輪の手順では各領域を自己評価する。満点に近づける必要はなく、人によって優先順位が異なる。</p>
+</div><small class="cite">根拠 <a href="#source-42">［42］</a><a href="#source-54">［54］</a><a href="#source-62">［62］</a></small><div class="term" id="term-57">
+<h3 data-edit-id="t283">オデッセイ・プラン（Odyssey Plan）</h3>
+
+<p data-edit-id="t284">大きく異なる三つの未来を描いて、それぞれの魅力、条件、不明点を比べる。小さな体験や聞き取りから次の判断へつなぐ。</p>
+<small class="cite">根拠 <a href="#source-42">［42］</a></small></div><div class="term" id="term-58">
+<h3 data-edit-id="t285">人生の輪（Wheel of Life）</h3>
+
+<p data-edit-id="t286">生活領域の満足度を自己評価し、今どこを見直したいかを検討する。尺度は自分用であり、他者との順位比較や診断には使わない。</p>
+<small class="cite">根拠 <a href="#source-54">［54］</a></small></div><div class="term" id="term-59">
+<h3 data-edit-id="t287">やりたいリスト100</h3>
+
+<p data-edit-id="t288">やりたい活動を広く列挙し、価値、制約、最初の一歩を抽出する。原晋氏へのインタビューでは大学授業に100件の自由な列挙を用いる。本教材では100を目安とし、無理に埋めない。最適な件数・効果は未確認。</p>
+<small class="cite">根拠 <a href="#source-62">［62］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t289">別職種の案が魅力的だが、仕事内容が不明。いきなり退職して確かめる必要はあるか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t290">ない。実務経験者の話を聞く、短時間の試行を行うなど、損失の小さい検証から始める。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#focus-johari">← 前の頁</a><a href="#contents">目次</a><a href="#g5-5">次の頁 →</a></nav><div class="pageend">考え方の道具箱　32</div></section>
+<section id="g5-5" data-slide-id="g5-5" tabindex="-1"><header><span>第5章　自己理解・メンタル</span><span>33 / 84</span></header>
+<h2 data-edit-id="t302">物語や解釈を振り返るときの境界</h2>
+<div class="lead">
+<p data-edit-id="t303">物語の型と心理療法のモデルは、その用途を混ぜずに使う。</p>
+</div><div class="plain">
+<p data-edit-id="t293">Joseph Campbell Foundationは英雄の旅を神話の出発、試練、帰還という観点から解説する。これは物語解釈の型であり、全員が同じ人生をたどる法則ではない。EllisのREBT（論理情動行動療法）では、出来事だけでなく信念と結果の関係にも着目する。</p>
+</div><small class="cite">根拠 <a href="#source-48">［48］</a><a href="#source-41">［41］</a><a href="#source-63">［63］</a></small><div class="term" id="term-60">
+<h3 data-edit-id="t294">お葬式ワーク</h3>
+
+<p data-edit-id="t295">自分の葬儀などを想像し、大切にしたい役割や行動を振り返る。7つの習慣アカデミー協会の実践資料にも弔辞の演習がある。不快なら今後どうありたいかを書く演習で代替し、参加・開示を強制しない。</p>
+<small class="cite">根拠 <a href="#source-63">［63］</a></small></div><div class="term" id="term-61">
+<h3 data-edit-id="t296">ヒーローズジャーニー（Hero’s Journey）</h3>
+
+<p data-edit-id="t297">神話や物語の旅立ち・試練・帰還を整理する枠組み。人生の経験を考える比喩として利用可能だが、苦痛が必ず成長を生むという意味ではない。</p>
+<small class="cite">根拠 <a href="#source-48">［48］</a></small></div><div class="term" id="term-62">
+<h3 data-edit-id="t298">ABC理論</h3>
+
+<p data-edit-id="t299">REBTにおける出来事A（Activating Event）、信念B（Belief）、感情・行動の結果C（Consequence）の関係。出来事や社会環境も影響する。自己診断・治療の代替ではない。</p>
+<small class="cite">根拠 <a href="#source-41">［41］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t300">批判されたときに落ち込んだ。ABC理論によって落ち込みが全て本人の信念のせいだと言ってよいか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t301">いいえ。批判の事実と環境も検討し、信念は一つの見直し可能な要因として扱う。必要な支援は別に確保する。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g5-4">← 前の頁</a><a href="#contents">目次</a><a href="#g6-1">次の頁 →</a></nav><div class="pageend">考え方の道具箱　33</div></section>
+<section id="g6-1" data-slide-id="g6-1" tabindex="-1"><header><span>第6章　対人・学習</span><span>34 / 84</span></header>
+<h2 data-edit-id="t312">結論を説明するか、行動を伝えるか</h2>
+<div class="lead">
+<p data-edit-id="t313">提案にはPREP、行動の振り返りにはSBIが向く。伝えたい情報が異なるためだ。</p>
+</div><div class="plain">
+<p data-edit-id="t304">富山大学の就職の手引きではPREPを履歴書にも使う。CCLはSBIで観察した行動と影響を伝えた後、相手の意図を尋ねる方法を示す。</p>
+</div><div class="plain">
+<p data-edit-id="t305">模式例：会議で決定事項が残らなかった。次回は決定事項を記録する、という提案と、昨日の会議で記録がなく担当を確定できなかった、という観察は別の発言である。</p>
+</div><small class="cite">根拠 <a href="#source-64">［64］</a><a href="#source-65">［65］</a></small><div class="term" id="term-63">
+<h3 data-edit-id="t306">PREP</h3>
+
+<p data-edit-id="t307">Point（結論）→Reason（理由）→Example（具体例）→Point（結論）。提案の理由を伝えるときに使う。例は理由を支える根拠か確かめる。</p>
+<small class="cite">根拠 <a href="#source-64">［64］</a></small></div><div class="term" id="term-64">
+<h3 data-edit-id="t308">SBI</h3>
+
+<p data-edit-id="t309">Situation（場面）・Behavior（観察した行動）・Impact（影響）。相手の人格や意図を決めつけない。</p>
+<small class="cite">根拠 <a href="#source-65">［65］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t310">遅刻の理由が不明な相手に、まず仕事への影響を伝えるなら？</p>
+<b>答えと理由</b>
+<p data-edit-id="t311">SBI。日時・行動・影響を言い、理由は尋ねる。PREPなら改善提案の説明には使えるが、意図の確認を代替しない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g5-5">← 前の頁</a><a href="#contents">目次</a><a href="#g6-2">次の頁 →</a></nav><div class="pageend">考え方の道具箱　34</div></section>
+<section id="g6-2" data-slide-id="g6-2" tabindex="-1"><header><span>第6章　対人・学習</span><span>35 / 84</span></header>
+<h2 data-edit-id="t324">対立時は要望と合意を分ける</h2>
+<div class="lead">
+<p data-edit-id="t325">DESCとNVCは対話を組み立てる型。BATNAは合意できなかったときの選択肢を評価する方法である。</p>
+</div><div class="plain">
+<p data-edit-id="t314">AHRQは医療チームの対立場面を想定し、個別の場で具体的な懸念と代替行動を話すDESCを紹介している。CNVCは感情とニーズを通じた非強制の依頼を重視する。</p>
+</div><div class="plain">
+<p data-edit-id="t315">Harvardの2026年の解説では、保険の比較で補償の違いを同じ条件に直すと代替案への評価が変わる例を扱う。価格だけで比較しない。</p>
+</div><small class="cite">根拠 <a href="#source-66">［66］</a><a href="#source-67">［67］</a><a href="#source-68">［68］</a><a href="#source-89">［89］</a></small><div class="term" id="term-65">
+<h3 data-edit-id="t316">DESC</h3>
+
+<p data-edit-id="t317">Describe（状況）・Express（懸念）・Suggest（代替提案）・Consequences（共通目標への影響）。脅しではなく合意を探る。</p>
+<small class="cite">根拠 <a href="#source-66">［66］</a></small></div><div class="term" id="term-66">
+<h3 data-edit-id="t318">NVC</h3>
+
+<p data-edit-id="t319">Nonviolent Communication。観察、感情、ニーズ、依頼を区別し、相手が断る自由も尊重する。</p>
+<small class="cite">根拠 <a href="#source-67">［67］</a><a href="#source-89">［89］</a></small></div><div class="term" id="term-67">
+<h3 data-edit-id="t320">BATNA</h3>
+
+<p data-edit-id="t321">Best Alternative to a Negotiated Agreement。合意なしで実行可能な最善の代替手段。希望額や最低許容額そのものではない。</p>
+<small class="cite">根拠 <a href="#source-68">［68］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t322">相手が改善提案を拒んだ。代替の契約も存在しないが、強いBATNAがあると主張してよいか？</p>
+<b>答えと理由</b>
+<p data-edit-id="t323">いいえ。実行可能な代替案を探し、契約条件や安全上の制約を確認する。対話の型だけでは権力差や危険を解消できない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g6-1">← 前の頁</a><a href="#contents">目次</a><a href="#focus-negotiate">次の頁 →</a></nav><div class="pageend">考え方の道具箱　35</div></section>
+<section id="focus-negotiate" data-slide-id="focus-negotiate" tabindex="-1"><header><span>実践図解　対人・学習</span><span>36 / 84</span></header>
+<h2 data-edit-id="t330">BATNA</h2>
+<div class="lead">
+<p data-edit-id="t331">提示条件を評価するには、合意できなかった場合の、実行可能な別の手が要る。理想的な希望と比べるだけでは判断できない。</p>
+</div><div class="eyebrow">判断の見取り図　Best alternative to a negotiated agreement</div><figure><div class="fighead">図12　合意しない場合に何が残るか</div><svg viewBox="0 0 334 128" role="img" aria-labelledby="f-negotiate"><title id="f-negotiate">合意しない場合に何が残るか</title><desc>BATNAは希望額でも相手への脅しでもなく、今回合意しなかった場合に実行できる代替策。両方の条件を同じ物差しで比べる。</desc><text x="9" y="29" font-size="17" fill="#242722" font-weight="550">提案を前にした現在</text><path d="M22 41V100M22 62H61M22 100H61" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="67" y="66" font-size="15" fill="#242722" font-weight="550">合意する：提示条件を受ける</text><text x="67" y="107" font-size="15" fill="#145B53" font-weight="720">合意しない：別の手を実行</text></svg><figcaption>BATNAは希望額でも相手への脅しでもなく、今回合意しなかった場合に実行できる代替策。両方の条件を同じ物差しで比べる。</figcaption></figure><small class="cite">根拠 <a href="#source-68">［68］</a></small><div class="pair"><div><b>取り違え</b>
+<p data-edit-id="t326">「別会場をもっと安く借りたい」という願いを、確保済みの代替策とみなす。</p>
+</div><div><b>確かめ方</b>
+<p data-edit-id="t327">別会場の空きと総額を確かめる。提示案と比べるときには移動時間や取消条件も含める。</p>
+</div></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t328">返事を待つ間に別会場が満室になったら？</p>
+<b>答えと理由</b>
+<p data-edit-id="t329">その会場は選べなくなる。前の比較を使い回さず、いまも実行できる代替策を探し直す。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g6-2">← 前の頁</a><a href="#contents">目次</a><a href="#g6-3">次の頁 →</a></nav><div class="pageend">考え方の道具箱　36</div></section>
+<section id="g6-3" data-slide-id="g6-3" tabindex="-1"><header><span>第6章　対人・学習</span><span>37 / 84</span></header>
+<h2 data-edit-id="t340">振り返りから次の行動を一つ決める</h2>
+<div class="lead">
+<p data-edit-id="t341">問題を直すKPTと、経験から学びを抽出するYWTを使い分ける。記入自体を成果としない。</p>
+</div><div class="plain">
+<p data-edit-id="t332">サイバー大学の研修運営資料は、KPTを継続項目・課題・今後の改善、YWTを実施内容・学び・次の行動に分けている。</p>
+</div><div class="plain">
+<p data-edit-id="t333">模式例：問い合わせの回答を共有した。KPTなら記録を残す、検索に時間がかかる、タグを一つ統一する。YWTなら検索に時間がかかった事実、表記の揺れに気づいたこと、タグ統一の試行を分ける。</p>
+</div><small class="cite">根拠 <a href="#source-69">［69］</a></small><div class="term" id="term-68">
+<h3 data-edit-id="t334">KPT</h3>
+
+<p data-edit-id="t335">Keep（継続）・Problem（問題）・Try（次に試すこと）。良かった点を残しながら、問題に対応する試行を選ぶ。</p>
+<small class="cite">根拠 <a href="#source-69">［69］</a></small></div><div class="term" id="term-69">
+<h3 data-edit-id="t336">YWT</h3>
+
+<p data-edit-id="t337">やったこと・分かったこと・次にやること。出来事と解釈を区別し、次の実験につなぐ。</p>
+<small class="cite">根拠 <a href="#source-69">［69］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t338">タグを改めた後、検索時間が短くなったか不明なら？</p>
+<b>答えと理由</b>
+<p data-edit-id="t339">次回、同じ検索課題で時間を比べる。振り返りをしたというだけで改善済みとはしない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#focus-negotiate">← 前の頁</a><a href="#contents">目次</a><a href="#g6-4">次の頁 →</a></nav><div class="pageend">考え方の道具箱　37</div></section>
+<section id="g6-4" data-slide-id="g6-4" tabindex="-1"><header><span>第6章　対人・学習</span><span>38 / 84</span></header>
+<h2 data-edit-id="t352">読めることと説明できることを区別する</h2>
+<div class="lead">
+<p data-edit-id="t353">教えるつもりで説明し、資料を閉じて答え、日をまたいで再び答える。</p>
+</div><div class="plain">
+<p data-edit-id="t342">Caltechの学習支援資料は、専門用語をごまかさず説明して理解が止まる箇所を再学習する方法を紹介する。命名の由来や手順の優越性までは保証しない。</p>
+</div><div class="plain">
+<p data-edit-id="t343">2021年の学習法のメタ分析では、分散した学習と練習テストの効果が比較された。対象、測定課題、間隔によって結果は異なるので、全員に最適な固定日数とはしない。</p>
+</div><small class="cite">根拠 <a href="#source-70">［70］</a><a href="#source-71">［71］</a></small><figure><div class="fighead">図13　何をするかと、いつするかは別の軸</div><svg viewBox="0 0 334 137" role="img" aria-labelledby="f-spacing"><title id="f-spacing">何をするかと、いつするかは別の軸</title><desc>想起練習は記憶から取り出す操作、分散学習は学ぶ機会を分ける配置。後日もう一度答えれば二つを組み合わせられる。間隔は模式で、特定の日数を推奨していない。</desc><text x="8" y="23" font-size="15" fill="#242722" font-weight="550">今日</text><text x="217" y="23" font-size="15" fill="#242722" font-weight="550">別の日</text><path d="M22 50H306" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="50" r="8" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><circle cx="236" cy="50" r="8" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="8" y="81" font-size="16" fill="#242722" font-weight="550">閉じて答える</text><text x="188" y="81" font-size="16" fill="#242722" font-weight="550">再び答える</text><path d="M41 98V108H226V98" fill="none" stroke="#145B53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="63" y="131" font-size="15" fill="#145B53" font-weight="550">学ぶ機会を離して置く</text></svg><figcaption>想起練習は記憶から取り出す操作、分散学習は学ぶ機会を分ける配置。後日もう一度答えれば二つを組み合わせられる。間隔は模式で、特定の日数を推奨していない。</figcaption></figure><div class="term" id="term-70">
+<h3 data-edit-id="t344">ファインマン・テクニック</h3>
+
+<p data-edit-id="t345">理解したい概念を選び、平易に説明し、説明できない箇所を調べ直し、別の例でも説明する。</p>
+<small class="cite">根拠 <a href="#source-70">［70］</a></small></div><div class="term" id="term-71">
+<h3 data-edit-id="t346">想起練習</h3>
+
+<p data-edit-id="t347">資料を閉じ、覚えたことを記憶から取り出す。正誤を確認し、間違いは修正する。</p>
+<small class="cite">根拠 <a href="#source-71">［71］</a></small></div><div class="term" id="term-72">
+<h3 data-edit-id="t348">分散学習</h3>
+
+<p data-edit-id="t349">同じ内容を別の時間・日に配分して学ぶ。想起練習と組み合わせられる。</p>
+<small class="cite">根拠 <a href="#source-71">［71］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t350">資料を見ながら同じ文を言えるようになった。理解を確認するには？</p>
+<b>答えと理由</b>
+<p data-edit-id="t351">閉じて理由を説明し、条件の異なる問題を解く。後日も再度答えられるか確かめる。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g6-3">← 前の頁</a><a href="#contents">目次</a><a href="#g6-5">次の頁 →</a></nav><div class="pageend">考え方の道具箱　38</div></section>
+<section id="g6-5" data-slide-id="g6-5" tabindex="-1"><header><span>第6章　対人・学習</span><span>39 / 84</span></header>
+<h2 data-edit-id="t360">型は守り、理由を調べ、条件に合わせる</h2>
+<div class="lead">
+<p data-edit-id="t361">守破離は習熟の進め方を表す比喩で、経験年数だけで判断しない。</p>
+</div><div class="plain">
+<p data-edit-id="t354">最初は既定の操作を正確に再現し、その理由と限界を比較し、最後に新しい条件で自分の判断を説明する。安全上の規則は熟練しても勝手に外さない。</p>
+</div><div class="plain">
+<p data-edit-id="t355">Yale School of Medicineの2024年の講話は守破離を組織の学びにたとえている。全技能に共通する実証済み三段階ではない。</p>
+</div><small class="cite">根拠 <a href="#source-72">［72］</a></small><div class="term" id="term-73">
+<h3 data-edit-id="t356">守破離</h3>
+
+<p data-edit-id="t357">守＝型を学ぶ、破＝原理を理解して応用、離＝必要な新しい方法を生み出す。順序は目安。</p>
+<small class="cite">根拠 <a href="#source-72">［72］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t358">型通りの作業に慣れたが、別条件で失敗した。どの段階の行動が必要か？</p>
+<b>答えと理由</b>
+<p data-edit-id="t359">破に相当する比較と理由の理解。独立した方法を作る前に、型が成立する条件を確かめる。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g6-4">← 前の頁</a><a href="#contents">目次</a><a href="#g7-1">次の頁 →</a></nav><div class="pageend">考え方の道具箱　39</div></section>
+<section id="g7-1" data-slide-id="g7-1" tabindex="-1"><header><span>第7章　キャリア・支援</span><span>40 / 84</span></header>
+<h2 data-edit-id="t372">自分の得意と譲れない条件を分ける</h2>
+<div class="lead">
+<p data-edit-id="t373">適性の手掛かり、働く価値観、生活上の役割を別々に考える。</p>
+</div><div class="plain">
+<p data-edit-id="t362">厚労省委託のジョブ・カード教材は仕事を続ける上で大切な価値観を相談する手掛かりにキャリア・アンカーを紹介する。LSE CareersはSuperの役割に注目する枠組みとScheinを比較している。</p>
+</div><div class="plain">
+<p data-edit-id="t363">GallupはCliftonStrengthsの資質テーマを使う自己理解サービスを提供する。診断結果ひとつで職業を決めたり、能力を固定したりしない。</p>
+</div><small class="cite">根拠 <a href="#source-73">［73］</a><a href="#source-74">［74］</a><a href="#source-75">［75］</a></small><figure><div class="fighead">図14　能力と役割を二つの問いで照らす</div><svg viewBox="0 0 334 134" role="img" aria-labelledby="f-roles"><title id="f-roles">能力と役割を二つの問いで照らす</title><desc>架空の選択。管理職として働けることと、家庭の予定と勤務条件が両立することは別である。後者が変わると、同じ役職でも選択は変わり得る。</desc><text x="7" y="22" font-size="16" fill="#242722" font-weight="550">仕事の条件</text><text x="177" y="22" font-size="16" fill="#242722" font-weight="550">生活の役割</text><path d="M166 13V88" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="7" y="53" font-size="16" fill="#145B53" font-weight="550">管理を担えるか</text><text x="179" y="53" font-size="16" fill="#145B53" font-weight="550">支援する時間は</text><text x="7" y="79" font-size="16" fill="#242722" font-weight="550">力・興味・価値観</text><text x="179" y="79" font-size="16" fill="#242722" font-weight="550">確保できるか</text><path d="M8 91H323" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="9" y="119" font-size="15" fill="#145B53" font-weight="700">両方を満たす働き方を相談する</text></svg><figcaption>架空の選択。管理職として働けることと、家庭の予定と勤務条件が両立することは別である。後者が変わると、同じ役職でも選択は変わり得る。</figcaption></figure><div class="term" id="term-74">
+<h3 data-edit-id="t364">キャリアアンカー</h3>
+
+<p data-edit-id="t365">Scheinの、仕事の選択で譲りたくない価値や動機・能力の自己認識を整理する枠組み。</p>
+<small class="cite">根拠 <a href="#source-73">［73］</a></small></div><div class="term" id="term-75">
+<h3 data-edit-id="t366">ストレングスファインダー</h3>
+
+<p data-edit-id="t367">StrengthsFinder、現在のCliftonStrengths。34の資質テーマを用いるGallupの評価サービス。結果は対話の手掛かりであり、職務能力の実績や適職を証明しない。設問の再現・無断検査・採用の足切りには使わない。</p>
+<small class="cite">根拠 <a href="#source-75">［75］</a></small></div><div class="term" id="term-76">
+<h3 data-edit-id="t368">ライフキャリアレインボー</h3>
+
+<p data-edit-id="t369">Superの生涯の発達段階と、仕事・家庭・学習など複数の生活役割を考える枠組み。</p>
+<small class="cite">根拠 <a href="#source-74">［74］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t370">得意な管理職でも、家族の支援時間が必要なときは？</p>
+<b>答えと理由</b>
+<p data-edit-id="t371">得意だけでなく譲れない時間条件と生活役割を見直す。昇進が唯一の正解ではない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g6-5">← 前の頁</a><a href="#contents">目次</a><a href="#g7-2">次の頁 →</a></nav><div class="pageend">考え方の道具箱　40</div></section>
+<section id="g7-2" data-slide-id="g7-2" tabindex="-1"><header><span>第7章　キャリア・支援</span><span>41 / 84</span></header>
+<h2 data-edit-id="t384">目的と経験を他者に説明できる形にする</h2>
+<div class="lead">
+<p data-edit-id="t385">目的から行動を選ぶときはパーパスツリー、経験の根拠を話すときはSTAR、事実の取りこぼしを防ぐには5W1H。</p>
+</div><div class="plain">
+<p data-edit-id="t374">英国National Careers Serviceは面接でSTARを使う例を示す。面接での成果は自分の実際の経験を根拠にし、資料の例文を実績に転用しない。</p>
+</div><div class="plain">
+<p data-edit-id="t375">模式例：地域で学ぶ機会を増やすという目的から、参加する時間・場所・支援の三条件を分け、取り組みを記録する。</p>
+</div><small class="cite">根拠 <a href="#source-77">［77］</a><a href="#source-78">［78］</a><a href="#source-91">［91］</a></small><div class="term" id="term-77">
+<h3 data-edit-id="t376">パーパスツリー</h3>
+
+<p data-edit-id="t377">上位の目的から必要な成果・活動を枝分かれさせる図。本教材は英国公的資料のロジックモデルを関連する実践として参照するが、この名称の単一の標準定義・原典は未確認。枝がつながっていても因果は仮説である。</p>
+<small class="cite">根拠 <a href="#source-91">［91］</a></small></div><div class="term" id="term-78">
+<h3 data-edit-id="t378">STAR法</h3>
+
+<p data-edit-id="t379">Situation（状況）、Task（課題）、Action（自分の行動）、Result（結果）を順に説明する。</p>
+<small class="cite">根拠 <a href="#source-77">［77］</a></small></div><div class="term" id="term-79">
+<h3 data-edit-id="t380">5W1H</h3>
+
+<p data-edit-id="t381">Who（誰が）、What（何を）、When（いつ）、Where（どこで）、Why（なぜ）、How（どうやって）。報告や依頼の情報を確認する観点。分からない情報を埋めない。</p>
+<small class="cite">根拠 <a href="#source-78">［78］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t382">チームで成功したが自分の担当が曖昧なとき、どこを補う？</p>
+<b>答えと理由</b>
+<p data-edit-id="t383">STARのTaskとActionを具体的にする。チーム全体の成果と自分の寄与を混同しない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g7-1">← 前の頁</a><a href="#contents">目次</a><a href="#g7-3">次の頁 →</a></nav><div class="pageend">考え方の道具箱　41</div></section>
+<section id="g7-3" data-slide-id="g7-3" tabindex="-1"><header><span>第7章　キャリア・支援</span><span>42 / 84</span></header>
+<h2 data-edit-id="t392">経験を四つの観点で振り返る</h2>
+<div class="lead">
+<p data-edit-id="t393">4Lは好き嫌いだけでなく、学んだことと欲しかった資源を整理する。</p>
+</div><div class="plain">
+<p data-edit-id="t386">Atlassianの実践ガイドはLoved・Loathed・Longed for・Learnedを挙げ、改善行動を絞る。Liked・Learned・Lacked・Longed forという別版もあり、Lの名称を事前にそろえる。KPTやYWTとの併用は必須ではない。</p>
+</div><div class="plain">
+<p data-edit-id="t387">実装後の振り返りより先に、誰もが安全に意見を言える条件を作る。評価面談で不利益を与える素材にしない。</p>
+</div><small class="cite">根拠 <a href="#source-76">［76］</a><a href="#source-90">［90］</a></small><div class="term" id="term-80">
+<h3 data-edit-id="t388">4L</h3>
+
+<p data-edit-id="t389">振り返りの四観点。ここではAtlassian版を採用し、良かったこと、嫌だったこと、欲しかったこと、学んだことを分ける。</p>
+<small class="cite">根拠 <a href="#source-76">［76］</a><a href="#source-90">［90］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t390">意見が30個出たら全部を一度に変更すべきか？</p>
+<b>答えと理由</b>
+<p data-edit-id="t391">いいえ。重要なものから少数の試行を選び、担当・期限・次の確認方法を決める。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g7-2">← 前の頁</a><a href="#contents">目次</a><a href="#g7-4">次の頁 →</a></nav><div class="pageend">考え方の道具箱　42</div></section>
+<section id="g7-4" data-slide-id="g7-4" tabindex="-1"><header><span>第7章　キャリア・支援</span><span>43 / 84</span></header>
+<h2 data-edit-id="t406">生活上の困難と支援のつながりを捉える</h2>
+<div class="lead">
+<p data-edit-id="t407">本人の身体機能だけでなく、活動・参加・環境との関係を見て支援を考える。</p>
+</div><div class="plain">
+<p data-edit-id="t394">WHOのICFは生活機能と障害を共通の用語で記録する枠組み。OpenStaxの看護教材では退院後の支援資源を確認する例としてエコマップが解説される。</p>
+</div><div class="plain">
+<p data-edit-id="t395">Kansas大学で発展したストレングスモデルは、本人の選択・能力・周囲の資源を支援に生かす。困りごとを否認する考えではない。</p>
+</div><small class="cite">根拠 <a href="#source-79">［79］</a><a href="#source-80">［80］</a><a href="#source-81">［81］</a></small><div class="term" id="term-81">
+<h3 data-edit-id="t396">ICF</h3>
+
+<p data-edit-id="t397">International Classification of Functioning, Disability and Health（国際生活機能分類）。心身機能・身体構造、活動、参加、環境因子を扱う。個人因子は分類コードにしない。本人の能力や生活の価値を単一の点数で評価する診断ではない。</p>
+<small class="cite">根拠 <a href="#source-79">［79］</a></small></div><div class="term" id="term-82">
+<h3 data-edit-id="t398">エコマップ</h3>
+
+<p data-edit-id="t399">本人・家族と外部の組織や支援者のつながりを図示する。関係の強弱や負担を確認する。本人の同意なく第三者の健康・家庭情報を収集・共有しない。</p>
+<small class="cite">根拠 <a href="#source-80">［80］</a></small></div><div class="term" id="term-83">
+<h3 data-edit-id="t400">ジェノグラム</h3>
+
+<p data-edit-id="t401">家族構成・世代間の関係などを整理する図。家族外の資源を表すエコマップと異なる。図だけから本人の状態や家族の因果を推定しない。</p>
+<small class="cite">根拠 <a href="#source-80">［80］</a></small></div><div class="term" id="term-84">
+<h3 data-edit-id="t402">ストレングスモデル</h3>
+
+<p data-edit-id="t403">本人が望む生活の目標に向け、能力や資源を支援と結び付けるケースマネジメントの考え方。</p>
+<small class="cite">根拠 <a href="#source-81">［81］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t404">家族がいても送迎できない場合、何を調べる？</p>
+<b>答えと理由</b>
+<p data-edit-id="t405">家族の存在だけでは支援可能性は分からない。本人が希望する参加と、使える交通・地域資源を確認する。個人情報は同意と必要範囲を守る。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g7-3">← 前の頁</a><a href="#contents">目次</a><a href="#focus-support">次の頁 →</a></nav><div class="pageend">考え方の道具箱　43</div></section>
+<section id="focus-support" data-slide-id="focus-support" tabindex="-1"><header><span>実践図解　キャリア・支援</span><span>44 / 84</span></header>
+<h2 data-edit-id="t412">ICF</h2>
+<div class="lead">
+<p data-edit-id="t413">ICF（国際生活機能分類）では、身体の機能・活動・参加とそれらを取り巻く環境との関係を整理する。参加できない理由を人だけに帰さない。</p>
+</div><div class="eyebrow">判断の見取り図　International Classification of Functioning, Disability and Health</div><figure><div class="fighead">図15　人と環境の間の条件を見に行く</div><svg viewBox="0 0 334 140" role="img" aria-labelledby="f-support"><title id="f-support">人と環境の間の条件を見に行く</title><desc>同じ人でも、設備や周囲の協力で活動への参加条件が変わる。図は説明用で、個人の状態や支援の効果を診断しない。</desc><text x="12" y="27" font-size="16" fill="#242722" font-weight="550">本人の希望：会議に参加したい</text><rect x="8" y="44" width="312" height="35" rx="2" fill="#E1EDE5" stroke="#145B53" stroke-width="1.6"/><text x="18" y="68" font-size="16" fill="#145B53" font-weight="700">設備・距離・周囲の協力</text><path d="M163 84L163 103M159.5 95.8L163 103L166.5 95.8" fill="none" stroke="#145B53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="29" y="129" font-size="16" fill="#242722" font-weight="550">変えられる環境と支援を相談する</text></svg><figcaption>同じ人でも、設備や周囲の協力で活動への参加条件が変わる。図は説明用で、個人の状態や支援の効果を診断しない。</figcaption></figure><small class="cite">根拠 <a href="#source-79">［79］</a></small><div class="pair"><div><b>取り違え</b>
+<p data-edit-id="t408">会場に来られなかったことを、本人の能力や参加意欲の尺度にする。</p>
+</div><div><b>確かめ方</b>
+<p data-edit-id="t409">本人の希望を聞き、入口の段差、移動手段、参加方法など、調整できる環境も並べる。</p>
+</div></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t410">会場を変えても本人が参加を希望しないなら、参加人数を成功の目標としてよいか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t411">本人の希望を先に確かめる。選択できる条件を整えることと、特定の参加を求めることは別である。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g7-4">← 前の頁</a><a href="#contents">目次</a><a href="#g8-1">次の頁 →</a></nav><div class="pageend">考え方の道具箱　44</div></section>
+<section id="g8-1" data-slide-id="g8-1" tabindex="-1"><header><span>第8章　習慣・生き方</span><span>45 / 84</span></header>
+<h2 data-edit-id="t421">習慣の障害を減らし、選択を絞る</h2>
+<div class="lead">
+<p data-edit-id="t422">行動が続かないときに、意志の弱さだけで説明しない。実行しやすい環境を用意する。</p>
+</div><div class="plain">
+<p data-edit-id="t414">James Clearの習慣の4法則は行動を始めやすくする工夫を、Greg McKeownのエッセンシャル思考は大切な活動に資源を集中させる選択を説明する。どちらも著者の実務フレームで、あらゆる人への効果や改善率を保証するものではない。</p>
+</div><small class="cite">根拠 <a href="#source-44">［44］</a><a href="#source-50">［50］</a></small><div class="term" id="term-85">
+<h3 data-edit-id="t415">習慣の4法則（Four Laws of Behavior Change）</h3>
+
+<p data-edit-id="t416">きっかけを明確にする、魅力を持たせる、簡単にする、満足感を得られるようにする。実行の摩擦と報酬に働きかける著者の枠組み。</p>
+<small class="cite">根拠 <a href="#source-44">［44］</a></small></div><div class="term" id="term-86">
+<h3 data-edit-id="t417">エッセンシャル思考（Essentialism）</h3>
+
+<p data-edit-id="t418">大切な活動を選び、それ以外の負担を減らし、選んだ活動が実行できる仕組みを作る。必須の責務や他者への影響を無視しない。</p>
+<small class="cite">根拠 <a href="#source-50">［50］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t419">勉強時間を増やすために睡眠や必須の通院を削るのはよいか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t420">よくない。変えられない必要条件を先に保ち、任意の作業や摩擦を減らす。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#focus-support">← 前の頁</a><a href="#contents">目次</a><a href="#g8-2">次の頁 →</a></nav><div class="pageend">考え方の道具箱　45</div></section>
+<section id="g8-2" data-slide-id="g8-2" tabindex="-1"><header><span>第8章　習慣・生き方</span><span>46 / 84</span></header>
+<h2 data-edit-id="t430">大切な活動に時間と注意を配分する</h2>
+<div class="lead">
+<p data-edit-id="t431">集中して進める作業と、人との関係・回復を含む生活の設計を両立させる。</p>
+</div><div class="plain">
+<p data-edit-id="t423">Coveyの7つの習慣は個人の主体性から協力、継続的な自己更新までを含む。Cal Newportのディープワークは注意を切らさず認知的に難しい仕事に取り組む活動を指す。一日中連続で集中する指示ではなく、休憩や連絡対応の時間も必要である。</p>
+</div><small class="cite">根拠 <a href="#source-47">［47］</a><a href="#source-45">［45］</a></small><div class="term" id="term-87">
+<h3 data-edit-id="t424">7つの習慣（The 7 Habits）</h3>
+
+<p data-edit-id="t425">主体性、目標からの逆算、重要なことの優先、相互利益、相手理解、協力による価値創造、継続的な自己更新を組み合わせる実践体系。</p>
+<small class="cite">根拠 <a href="#source-47">［47］</a></small></div><div class="term" id="term-88">
+<h3 data-edit-id="t426">ディープワーク（Deep Work）</h3>
+
+<p data-edit-id="t427">注意をそらす刺激を避け、知的に難しい課題に集中して取り組む。能力や環境に応じて時間を調整する。</p>
+<small class="cite">根拠 <a href="#source-45">［45］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t428">緊急で利用者の対応が必要なのに、集中枠が終わるまで連絡を無視してよいか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t429">いいえ。緊急時の連絡経路と例外を先に決め、対応後に集中枠へ戻る。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g8-1">← 前の頁</a><a href="#contents">目次</a><a href="#g9-1">次の頁 →</a></nav><div class="pageend">考え方の道具箱　46</div></section>
+<section id="g9-1" data-slide-id="g9-1" tabindex="-1"><header><span>第9章　思考モデル</span><span>47 / 84</span></header>
+<h2 data-edit-id="t442">説明の仮定と責任の推測を切り分ける</h2>
+<div class="lead">
+<p data-edit-id="t443">少ない仮定から調べ始めても、証拠が反すれば複雑な説明を採用する。</p>
+</div><div class="plain">
+<p data-edit-id="t432">Stanford Encyclopedia of Philosophyは理論の単純さを、原理の数や想定する実体の種類などに分けて論じる。単純さは真実性そのものではない。</p>
+</div><div class="plain">
+<p data-edit-id="t433">模式例：連絡が届かないとき、まず宛先や通知設定の確認をする。原因が分かった後の対処と、悪意の有無の評価は別の判断にする。</p>
+</div><small class="cite">根拠 <a href="#source-82">［82］</a><a href="#source-95">［95］</a><a href="#source-96">［96］</a></small><div class="term" id="term-89">
+<h3 data-edit-id="t434">オッカムの剃刀</h3>
+
+<p data-edit-id="t435">同等に説明できる候補なら不要な仮定を増やさないという考え。短い説明が必ず正しいわけではない。</p>
+<small class="cite">根拠 <a href="#source-82">［82］</a></small></div><div class="term" id="term-90">
+<h3 data-edit-id="t436">ハンロンの剃刀</h3>
+
+<p data-edit-id="t437">過失で十分説明できる事象を直ちに悪意と判断しない経験則。The Jargon Fileにこの用法が記録されるが提唱者は不詳。悪意や危険の証拠が出れば対応を改める。</p>
+<small class="cite">根拠 <a href="#source-95">［95］</a></small></div><div class="term" id="term-91">
+<h3 data-edit-id="t438">地図は領土ではない</h3>
+
+<p data-edit-id="t439">図・指標・モデルは現実の一部分を抽象化したもの。現実と食い違えばモデルを見直す。Duke Kunshan Universityの会議資料はKorzybskiの1931年講演を由来として挙げる（原典全文は未確認）。</p>
+<small class="cite">根拠 <a href="#source-96">［96］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t440">単純な原因仮説と整合しないログが届いた。捨ててよいか？</p>
+<b>答えと理由</b>
+<p data-edit-id="t441">いいえ。説明力が同じという条件が崩れたため、仮説を改めて証拠を比べる。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g8-2">← 前の頁</a><a href="#contents">目次</a><a href="#g9-2">次の頁 →</a></nav><div class="pageend">考え方の道具箱　47</div></section>
+<section id="g9-2" data-slide-id="g9-2" tabindex="-1"><header><span>第9章　思考モデル</span><span>48 / 84</span></header>
+<h2 data-edit-id="t452">直接の効果から、その先の反応を追う</h2>
+<div class="lead">
+<p data-edit-id="t453">行動が次の状態を変え、その状態が再び行動を変える場合は循環を調べる。</p>
+</div><div class="plain">
+<p data-edit-id="t444">System Dynamics Glossaryは因果ループに増減の方向や遅れを区別する。模式例：問い合わせが増える→返信作業が増える→改善時間が減る→問い合わせがさらに増える。負担の循環である。</p>
+</div><div class="plain">
+<p data-edit-id="t445">逆に、FAQの増加が問い合わせを減らす関係が成立すれば負担を抑える可能性がある。実際の因果は変更前後や他の原因を確かめる。</p>
+</div><small class="cite">根拠 <a href="#source-84">［84］</a><a href="#source-97">［97］</a></small><div class="term" id="term-92">
+<h3 data-edit-id="t446">二次的思考</h3>
+
+<p data-edit-id="t447">直接の結果だけでなく、その結果に対する反応とさらに次の結果まで考える。本教材ではLondonの政策実務資料にある意図しない結果の検討と関連づける。名称の単一原典は未確認。</p>
+<small class="cite">根拠 <a href="#source-97">［97］</a></small></div><div class="term" id="term-93">
+<h3 data-edit-id="t448">フィードバックループ</h3>
+
+<p data-edit-id="t449">因果が巡って元の変数に戻る関係。増幅する強化型と変化を抑える均衡型を区別する。</p>
+<small class="cite">根拠 <a href="#source-84">［84］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t450">担当を増やした直後に問い合わせが減った。増員効果は確定したか？</p>
+<b>答えと理由</b>
+<p data-edit-id="t451">いいえ。季節や案件数、報告窓口の変更など別原因、さらに遅れて起こる効果を確認する。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g9-1">← 前の頁</a><a href="#contents">目次</a><a href="#g9-3">次の頁 →</a></nav><div class="pageend">考え方の道具箱　48</div></section>
+<section id="g9-3" data-slide-id="g9-3" tabindex="-1"><header><span>第9章　思考モデル</span><span>49 / 84</span></header>
+<h2 data-edit-id="t462">説明できる範囲を知り、余裕を確保する</h2>
+<div class="lead">
+<p data-edit-id="t463">予想が外れたときの損失を減らす余裕と、そもそも評価できない対象を分ける。</p>
+</div><div class="plain">
+<p data-edit-id="t454">Berkshire Hathawayの1996年度書簡では、投資対象全体に詳しいことより、評価できる範囲の境界を知る重要性が述べられている。投資以外にも応用するのは本教材の解釈。</p>
+</div><div class="plain">
+<p data-edit-id="t455">模式例：容量を100と見込む設備に対し、変動幅を検討して余裕を残す。余裕があるから未評価の危険を容認してよいとは限らない。</p>
+</div><small class="cite">根拠 <a href="#source-83">［83］</a><a href="#source-98">［98］</a></small><div class="term" id="term-94">
+<h3 data-edit-id="t456">能力の輪</h3>
+
+<p data-edit-id="t457">自分が妥当な判断を下せる領域と、まだ評価できない領域の境界を意識する考え。</p>
+<small class="cite">根拠 <a href="#source-83">［83］</a></small></div><div class="term" id="term-95">
+<h3 data-edit-id="t458">安全余裕</h3>
+
+<p data-edit-id="t459">見積りが外れたときに備え、限度と運用値の間に余裕を設ける。Berkshire Hathawayの1992年度書簡は価値の推定値と購入価格の差を投資の安全余裕とする。設備などへの応用は一般化であり、個別の安全規格ではない。</p>
+<small class="cite">根拠 <a href="#source-98">［98］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t460">未知の設備に十分な余裕があるという説明を信じて利用してよいか？</p>
+<b>答えと理由</b>
+<p data-edit-id="t461">まず余裕の計算根拠と設計条件を確認する。未知のリスクを数値の余裕だけで解決できない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g9-2">← 前の頁</a><a href="#contents">目次</a><a href="#focus-known">次の頁 →</a></nav><div class="pageend">考え方の道具箱　49</div></section>
+<section id="focus-known" data-slide-id="focus-known" tabindex="-1"><header><span>実践図解　思考モデル</span><span>50 / 84</span></header>
+<h2 data-edit-id="t468">能力の輪</h2>
+<div class="lead">
+<p data-edit-id="t469">知っている領域を増やすことより、自分の判断がどこから推測になるかを見極める。輪の内側も、個々の主張は確かめる必要がある。</p>
+</div><div class="eyebrow">判断の見取り図　Circle of competence</div><figure><div class="fighead">図16　外では推測、内側でも確かめる</div><svg viewBox="0 0 334 153" role="img" aria-labelledby="f-known"><title id="f-known">外では推測、内側でも確かめる</title><desc>能力の輪は知識の境界を意識する比喩。経験がないだけで不可能とは決まらず、経験があるだけで正しさも保証されない。</desc><circle cx="97" cy="74" r="63" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="65" y="66" font-size="17" fill="#145B53" font-weight="710">根拠を</text><text x="55" y="92" font-size="16" fill="#145B53" font-weight="710">説明できる</text><text x="176" y="58" font-size="16" fill="#242722" font-weight="550">外側：知らない点</text><text x="176" y="87" font-size="15" fill="#145B53" font-weight="550">調べる・尋ねる</text><path d="M156 94L174 103" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="141" y="139" font-size="16" fill="#242722" font-weight="550">境界は固定ではない</text></svg><figcaption>能力の輪は知識の境界を意識する比喩。経験がないだけで不可能とは決まらず、経験があるだけで正しさも保証されない。</figcaption></figure><small class="cite">根拠 <a href="#source-83">［83］</a></small><div class="pair"><div><b>取り違え</b>
+<p data-edit-id="t464">長年扱った製品だから、新しい使い方の問題点もすべて知っていると考える。</p>
+</div><div><b>確かめ方</b>
+<p data-edit-id="t465">確認済みの条件と、新しい用途で未確認の条件を分ける。境界に来たら経験者に聞くか、小さく検証する。</p>
+</div></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t466">以前と同じ道具なら、利用者が変わっても同じ結論か。</p>
+<b>答えと理由</b>
+<p data-edit-id="t467">必ずしも同じではない。使う場所や制約が変わった点については、経験をそのまま当てはめない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g9-3">← 前の頁</a><a href="#contents">目次</a><a href="#g9-4">次の頁 →</a></nav><div class="pageend">考え方の道具箱　50</div></section>
+<section id="g9-4" data-slide-id="g9-4" tabindex="-1"><header><span>第9章　思考モデル</span><span>51 / 84</span></header>
+<h2 data-edit-id="t478">積み重なりと長寿命を混同しない</h2>
+<div class="lead">
+<p data-edit-id="t479">複利は増加分が次の計算基礎に含まれる仕組み。長く残ったことだけで同じ成長率は保証されない。</p>
+</div><div class="plain">
+<p data-edit-id="t470">米国Investor.govの教材では100ドルを年5%で複利運用すると1年後105ドル、2年後110.25ドルという計算例を示す。金利一定、追加・引出しなしの仮定である。</p>
+</div><div class="plain">
+<p data-edit-id="t471">Talebは2021年の技術ブログで、経過時間に応じて残存期間の期待値が増える場合を、別の寿命分布と区別している。古い書籍・技術が今後も残る可能性を考える目安にはなるが、環境の変化に弱いものには適用できない。</p>
+</div><small class="cite">根拠 <a href="#source-85">［85］</a><a href="#source-93">［93］</a></small><div class="term" id="term-96">
+<h3 data-edit-id="t472">複利</h3>
+
+<p data-edit-id="t473">元本に加わった利息も翌期の利息計算の基礎になる。負の利回りや費用でも結果は変わる。</p>
+<small class="cite">根拠 <a href="#source-85">［85］</a></small></div><div class="term" id="term-97">
+<h3 data-edit-id="t474">リンディ効果</h3>
+
+<p data-edit-id="t475">対象の生存期間が長いほど残存期間の予測が長くなることがあるという考え。Talebの解説はこれが成立する確率分布を区別する。技術の寿命や安全が保証されるわけではない。</p>
+<small class="cite">根拠 <a href="#source-93">［93］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t476">100ドルが年マイナス5%で2年間推移すると？</p>
+<b>答えと理由</b>
+<p data-edit-id="t477">100×0.95×0.95＝90.25ドル。複利は増える方向だけに働く仕組みではない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#focus-known">← 前の頁</a><a href="#contents">目次</a><a href="#g9-5">次の頁 →</a></nav><div class="pageend">考え方の道具箱　51</div></section>
+<section id="g9-5" data-slide-id="g9-5" tabindex="-1"><header><span>第9章　思考モデル</span><span>52 / 84</span></header>
+<h2 data-edit-id="t490">成功例は分母に戻して判断する</h2>
+<div class="lead">
+<p data-edit-id="t491">目立つ記録や残った事例だけでは、全体の確率は分からない。</p>
+</div><div class="plain">
+<p data-edit-id="t480">TverskyとKahnemanの1974年研究では、技術者と弁護士の比率が異なる設定を与え、個人の説明から所属を推定する判断を調べた。元の比率を考慮せず推定する危険がある。</p>
+</div><div class="plain">
+<p data-edit-id="t481">模式例：成功した10件だけを読んでも全開始100件なら成功率10%、12件なら約83%と違う。分母・観測期間・除外条件が必要だ。</p>
+</div><small class="cite">根拠 <a href="#source-86">［86］</a><a href="#source-92">［92］</a></small><div class="term" id="term-98">
+<h3 data-edit-id="t482">生存者バイアス</h3>
+
+<p data-edit-id="t483">観測できた生存例だけを分析し、消えた失敗例や脱落例を除外する選択の偏り。投資信託の成績研究でも、観測対象を存続例に限ることで見かけの持続性が生じ得ることが検討されている。</p>
+<small class="cite">根拠 <a href="#source-92">［92］</a></small></div><div class="term" id="term-99">
+<h3 data-edit-id="t484">基準率</h3>
+
+<p data-edit-id="t485">Base rate。新しい個別情報を得る前に、対象集団で事象がどの程度発生するかという比率。</p>
+<small class="cite">根拠 <a href="#source-86">［86］</a></small></div><div class="term" id="term-100">
+<h3 data-edit-id="t486">利用可能性ヒューリスティック</h3>
+
+<p data-edit-id="t487">思い出しやすさを頻度や確率の判断に使う近道。印象の強さと実際の頻度は一致しないことがある。</p>
+<small class="cite">根拠 <a href="#source-86">［86］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t488">成功談が同じ10件でも全参加者の人数が違うときは？</p>
+<b>答えと理由</b>
+<p data-edit-id="t489">観測範囲と分母を確かめる。成功者だけから全体の成功率を推定しない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g9-4">← 前の頁</a><a href="#contents">目次</a><a href="#g9-6">次の頁 →</a></nav><div class="pageend">考え方の道具箱　52</div></section>
+<section id="g9-6" data-slide-id="g9-6" tabindex="-1"><header><span>第9章　思考モデル</span><span>53 / 84</span></header>
+<h2 data-edit-id="t500">変動を見分け、失う重みを意識する</h2>
+<div class="lead">
+<p data-edit-id="t501">判断に必要な変化と無関係な揺れを区別し、損失への反応が選択を変えることを意識する。</p>
+</div><div class="plain">
+<p data-edit-id="t492">1979年のProspect Theoryは参照点からの利得・損失を使ってリスク下の選択を説明する。損失回避の程度は条件や個人で異なり、一定倍率という規則ではない。</p>
+</div><div class="plain">
+<p data-edit-id="t493">模式例：測定が80→82→79と動くとき、通常の変動幅か真の変化かを見分けるには複数回の記録、測定精度、目的に合う基準が必要だ。</p>
+</div><small class="cite">根拠 <a href="#source-87">［87］</a><a href="#source-94">［94］</a></small><div class="term" id="term-101">
+<h3 data-edit-id="t494">シグナルとノイズ</h3>
+
+<p data-edit-id="t495">判断したい現象に対応する変化と、偶然や測定誤差など区別すべき揺れ。何がノイズかは目的に依存する。管理図はこれを調べる一手段であり、異常値が原因を確定するわけではない。</p>
+<small class="cite">根拠 <a href="#source-94">［94］</a></small></div><div class="term" id="term-102">
+<h3 data-edit-id="t496">損失回避</h3>
+
+<p data-edit-id="t497">同じ規模の利得より損失を重く扱う傾向。参照点や状況で変わる。</p>
+<small class="cite">根拠 <a href="#source-87">［87］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t498">前週だけ売上が減った。変更を元に戻すべきか？</p>
+<b>答えと理由</b>
+<p data-edit-id="t499">一週間の値だけでは決めず、観測誤差・季節性・比較対象と損失許容条件を確認する。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g9-5">← 前の頁</a><a href="#contents">目次</a><a href="#g9-7">次の頁 →</a></nav><div class="pageend">考え方の道具箱　53</div></section>
+<section id="g9-7" data-slide-id="g9-7" tabindex="-1"><header><span>第9章　思考モデル</span><span>54 / 84</span></header>
+<h2 data-edit-id="t508">得意な人にすべて任せない</h2>
+<div class="lead">
+<p data-edit-id="t509">比較優位は絶対的に速いかではなく、他の仕事を諦める費用が小さいかで判断する。</p>
+</div><div class="plain">
+<p data-edit-id="t502">OpenStax 3e 33.1の仮定例は、石油1単位にサウジアラビア1時間、米国2時間、穀物1単位にそれぞれ4時間、1時間を要する。石油1単位の機会費用はそれぞれ穀物0.25単位、2単位である。国の実測値ではない。</p>
+</div><div class="plain">
+<p data-edit-id="t503">模式例：一人が両方の仕事で速くても、別の人に一部を任せることで、より大きな成果を生む仕事に集中できる場合がある。移動や調整費用も考える。</p>
+</div><small class="cite">根拠 <a href="#source-88">［88］</a></small><figure><div class="fighead">図17　失う量を同じ単位で比べる</div><svg viewBox="0 0 334 153" role="img" aria-labelledby="f-trade"><title id="f-trade">失う量を同じ単位で比べる</title><desc>OpenStaxの仮定例。石油1単位を作る時間で、サウジアラビアは穀物0.25単位、米国は穀物2単位を作れる。国の生産実績ではない。石油生産の機会費用として列を横に比べる。</desc><text x="8" y="26" font-size="16" fill="#242722" font-weight="550">石油1単位を作る間に、諦める穀物</text><path d="M13 40H320" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="8" y="70" font-size="15" fill="#242722" font-weight="550">サウジアラビア</text><rect x="153" y="55" width="16" height="16" rx="2" fill="#E1EDE5" stroke="#145B53" stroke-width="1.6"/><text x="180" y="69" font-size="15" fill="#145B53" font-weight="550">0.25単位</text><text x="8" y="105" font-size="15" fill="#242722" font-weight="550">米国</text><rect x="153" y="89" width="128" height="16" rx="2" fill="#E1EDE5" stroke="#145B53" stroke-width="1.6"/><text x="289" y="103" font-size="16" fill="#145B53" font-weight="550">2</text><path d="M153 119H281M153 117V123M217 117V123M281 117V123" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="149" y="138" font-size="16" fill="#242722" font-weight="550">0</text><text x="214" y="138" font-size="16" fill="#242722" font-weight="550">1</text><text x="278" y="138" font-size="16" fill="#242722" font-weight="550">2</text></svg><figcaption>OpenStaxの仮定例。石油1単位を作る時間で、サウジアラビアは穀物0.25単位、米国は穀物2単位を作れる。国の生産実績ではない。石油生産の機会費用として列を横に比べる。</figcaption></figure><div class="term" id="term-103">
+<h3 data-edit-id="t504">比較優位</h3>
+
+<p data-edit-id="t505">ある仕事1単位を行うために失う別の仕事の量（機会費用）が、他者より小さいこと。</p>
+<small class="cite">根拠 <a href="#source-88">［88］</a></small></div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t506">同じ仕事を速く行える人が二人分を担当すべきか？</p>
+<b>答えと理由</b>
+<p data-edit-id="t507">速度だけでは決まらない。他の仕事を犠牲にする量と分担・教育の費用まで比較する。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g9-6">← 前の頁</a><a href="#contents">目次</a><a href="#bayes">次の頁 →</a></nav><div class="pageend">考え方の道具箱　54</div></section>
+<section id="bayes" data-slide-id="bayes" tabindex="-1"><header><span>発展　条件を入れ替える</span><span>55 / 84</span></header>
+<h2 data-edit-id="t513">警報が出た荷物のうち、不良は何個か</h2>
+<div class="lead">
+<p data-edit-id="t514">警報が出た荷物だけを集め直す。全荷物を分母にするのでも、不良品だけを分母にするのでもない。個数は計算練習のための架空の値である。</p>
+</div><figure><div class="fighead">図18　警報67個の内訳</div><svg viewBox="0 0 334 168" role="img" aria-labelledby="f-bayes"><title id="f-bayes">警報67個の内訳</title><desc>架空の荷物1,000個。不良20個のうち警報は18個、正常980個のうち警報は49個。警報が出たものだけに絞ると、不良は67個中18個。</desc><text x="10" y="22" font-size="15" fill="#242722" font-weight="550">内訳</text><text x="122" y="22" font-size="15" fill="#242722" font-weight="550">検査前</text><text x="217" y="22" font-size="15" fill="#242722" font-weight="550">警報あり</text><path d="M9 32H326" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="10" y="62" font-size="16" fill="#242722" font-weight="550">不良品</text><text x="128" y="62" font-size="16" fill="#242722" font-weight="550">20個</text><text x="217" y="62" font-size="19" fill="#145B53" font-weight="750">18個</text><text x="10" y="97" font-size="16" fill="#242722" font-weight="550">正常品</text><text x="125" y="97" font-size="16" fill="#242722" font-weight="550">980個</text><text x="217" y="97" font-size="19" fill="#145B53" font-weight="750">49個</text><path d="M9 109H325" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="6" y="116" width="322" height="43" rx="2" fill="#E1EDE5" stroke="none" stroke-width="1.6"/><text x="16" y="143" font-size="19" fill="#145B53" font-weight="700">警報の内訳：18 ÷ (18＋49)</text></svg><figcaption>架空の荷物1,000個。不良20個のうち警報は18個、正常980個のうち警報は49個。警報が出たものだけに絞ると、不良は67個中18個。</figcaption></figure><small class="cite">根拠 <a href="#source-1">［1］</a></small><div class="plain">
+<p data-edit-id="t510">「不良品に警報が出る割合」は18÷20で90％だ。ところが、警報を受け取った人が知りたいのは「警報が出た中で不良なのはどれか」。見ている集合が違う。正常でも警報が出た49個を足すと、答えは18÷67、約27％になる。</p>
+</div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t511">架空の別便では1,000個のうち200個が不良。同じく不良の90％、正常の5％に警報が出る。先ほどの約27％を使ってよいか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t512">使えない。不良200個から180個、正常800個から40個に警報が出る。したがって180÷220で約82％だ。警報装置の性質が同じでも、便の内訳が違えば答えは変わる。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#g9-7">← 前の頁</a><a href="#contents">目次</a><a href="#compare-study">次の頁 →</a></nav><div class="pageend">考え方の道具箱　55</div></section>
+<section id="compare-study" data-slide-id="compare-study" tabindex="-1"><header><span>資料を読む　実験の記録</span><span>56 / 84</span></header>
+<h2 data-edit-id="t518">読み直しと想起は、いつ比べたかで順位が変わる</h2>
+<div class="lead">
+<p data-edit-id="t519">研究の「よかった」だけを覚えず、誰が、何を、いつできたのかを読む。ここで測ったのは文章の要点を思い出せた割合である。</p>
+</div><figure><div class="fighead">図19　同じ文章、異なる測定時点</div><svg viewBox="0 0 334 242" role="img" aria-labelledby="f-experiment"><title id="f-experiment">同じ文章、異なる測定時点</title><desc>実験1で再現できた文章の要点の割合。5分後は再読81％・想起75％、2日後は再読54％・想起68％、1週間後は再読42％・想起56％。長さの単位は％。</desc><text x="7" y="19" font-size="16" fill="#242722" font-weight="550">平均再現率（％）　実験1</text><text x="7" y="57" font-size="15" fill="#242722" font-weight="550">5分後</text><rect x="80" y="31" width="115.83" height="10" rx="2" fill="#DFD7C9" stroke="#605345" stroke-width="1.6"/><text x="201.82999999999998" y="41" font-size="16" fill="#242722" font-weight="550">再読 81</text><rect x="80" y="56" width="107.25" height="10" rx="2" fill="#E1EDE5" stroke="#145B53" stroke-width="1.6"/><text x="193.25" y="70" font-size="16" fill="#145B53" font-weight="700">想起 75</text><text x="7" y="115" font-size="15" fill="#242722" font-weight="550">2日後</text><rect x="80" y="89" width="77.22" height="10" rx="2" fill="#DFD7C9" stroke="#605345" stroke-width="1.6"/><text x="163.22" y="99" font-size="16" fill="#242722" font-weight="550">再読 54</text><rect x="80" y="114" width="97.24" height="10" rx="2" fill="#E1EDE5" stroke="#145B53" stroke-width="1.6"/><text x="183.24" y="128" font-size="16" fill="#145B53" font-weight="700">想起 68</text><text x="7" y="173" font-size="15" fill="#242722" font-weight="550">1週間後</text><rect x="80" y="147" width="60.059999999999995" height="10" rx="2" fill="#DFD7C9" stroke="#605345" stroke-width="1.6"/><text x="146.06" y="157" font-size="16" fill="#242722" font-weight="550">再読 42</text><rect x="80" y="172" width="80.08" height="10" rx="2" fill="#E1EDE5" stroke="#145B53" stroke-width="1.6"/><text x="166.07999999999998" y="186" font-size="16" fill="#145B53" font-weight="700">想起 56</text><path d="M80 204H223M80 201V207M151.5 201V207M223 201V207" fill="none" stroke="#605345" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="77" y="229" font-size="16" fill="#242722" font-weight="550">0</text><text x="143" y="229" font-size="16" fill="#242722" font-weight="550">50</text><text x="211" y="229" font-size="16" fill="#242722" font-weight="550">100</text></svg><figcaption>実験1で再現できた文章の要点の割合。5分後は再読81％・想起75％、2日後は再読54％・想起68％、1週間後は再読42％・想起56％。長さの単位は％。</figcaption></figure><small class="cite">根拠 <a href="#source-2">［2］</a></small><div class="plain">
+<p data-edit-id="t515">大学生が文章を読んだ後、もう一度読む条件と、文章を閉じて要点を書き出す条件を比べた。実験1の5分後は再読のほうが高かったが、2日後と1週間後は想起が上回った。同じ研究でも、測った時点を落とすと逆の説明になる。</p>
+</div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t516">「1週間後に使いたい。再読81％、想起75％だから再読を選ぶ」という読み方のどこが違うか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t517">二つの値は5分後の結果だ。1週間後に対応する組は再読42％と想起56％。文章の要点を思い出す課題の結果で、実技・全員・どんな間隔にもそのまま広げられるわけではない。</p>
+</aside><nav class="paging" aria-label="ページ移動"><a href="#bayes">← 前の頁</a><a href="#contents">目次</a><a href="#action">次の頁 →</a></nav><div class="pageend">考え方の道具箱　56</div></section>
+<section id="action" data-slide-id="action" tabindex="-1"><header><span>実践　持ち帰る</span><span>57 / 84</span></header>
+<h2 data-edit-id="t524">方法を一つだけ選び、やめる条件も書く</h2>
+<div class="lead">
+<p data-edit-id="t525">うまくいかなかったとき、選んだ方法を替えるべきか、それとも前提を確かめ直すべきか。両者を区別できる記録を残そう。</p>
+</div><div class="plain">
+<p data-edit-id="t520">次の四つを手帳に書く。①止まっている場面を、観察できる一文で書く。②変えたいものに合う手法を一つ選ぶ。③その方法では分からないことを一つ書く。④いつ、何を見て、続けるか別の方法に替えるかを決める。</p>
+</div><aside class="practice"><b>条件を変えて考える</b>
+<p data-edit-id="t521">練習：会議の候補会場を比較したいが、参加者が必要とする設備が分からない。先に採点表を埋めてよいか。</p>
+<b>答えと理由</b>
+<p data-edit-id="t522">点より先に、外せない条件を本人に確かめる。段差なく入れることが必須なら、それを満たす会場だけを残す。そのうえで、移動時間や費用を比較する。希望が食い違えば、重みを誰が決めるかも話し合う。</p>
+</aside><div class="plain">
+<p data-edit-id="t523">試した記録には「手法が効いた」とだけ書かない。「次の会議では候補を三つから二つに絞れた。残る二会場の移動時間はまだ調べていない」のように、確かめたことと残ったことを分ける。</p>
+</div><nav class="paging" aria-label="ページ移動"><a href="#compare-study">← 前の頁</a><a href="#contents">目次</a><a href="#gloss-1">次の頁 →</a></nav><div class="pageend">考え方の道具箱　57</div></section>
+<section id="gloss-1" data-slide-id="gloss-1" tabindex="-1"><header><span>巻末　語句一覧</span><span>58 / 84</span></header>
+<h2 data-edit-id="t526">語句一覧｜SMART から</h2>
+<dl class="gloss"><dt><a href="#term-1">SMART</a></dt><dd>目標を具体性・測定可能性・実現可能性・目的との関連・期限の観点で点検する指針。</dd><dt><a href="#term-2">OKR</a></dt><dd>到達したい状態と、達成を測る結果を組み合わせる。</dd><dt><a href="#term-3">マンダラチャート</a></dt><dd>3×3の中心に目標、その周囲8枠に必要要素を置く。</dd><dt><a href="#term-4">バックキャスティング</a></dt><dd>望む将来の状態を先に定め、その実現条件を現在に向け逆算する。</dd><dt><a href="#term-5">WOOP（MCII）</a></dt><dd>Wish（望み）、Outcome（望む結果）、Obstacle（内的障害）、Plan（障害時の行動計画）。</dd><dt><a href="#term-6">習慣スタッキング</a></dt><dd>既存の習慣の直後などに、新しい行動を結びつける。</dd><dt><a href="#term-7">Fogg行動モデル</a></dt><dd>動機・行動のしやすさ・きっかけが同時に揃うことで行動が起きるという説明モデル。</dd><dt><a href="#term-8">アイゼンハワーマトリクス</a></dt><dd>緊急性と重要性の2軸で仕事を4区分する。</dd></dl><nav class="paging" aria-label="ページ移動"><a href="#action">← 前の頁</a><a href="#contents">目次</a><a href="#gloss-2">次の頁 →</a></nav><div class="pageend">考え方の道具箱　58</div></section>
+<section id="gloss-2" data-slide-id="gloss-2" tabindex="-1"><header><span>巻末　語句一覧</span><span>59 / 84</span></header>
+<h2 data-edit-id="t527">語句一覧｜意思決定マトリクス から</h2>
+<dl class="gloss"><dt><a href="#term-9">意思決定マトリクス</a></dt><dd>候補を複数基準で比べ、必要に応じて重みを掛けて総合点を計算する。</dd><dt><a href="#term-10">DECIDEモデル</a></dt><dd>問題定義→基準設定→代替案検討→案選択→計画と実施→評価と監視。</dd><dt><a href="#term-11">WRAP</a></dt><dd>選択肢を広げる、仮定を現実で試す、短期感情から距離を取る、誤った場合に備える。</dd><dt><a href="#term-12">OODAループ</a></dt><dd>Observe（観察）、Orient（情勢判断）、Decide（決定）、Act（行動）。</dd><dt><a href="#term-13">PDCA</a></dt><dd>Plan（計画）、Do（試行）、Check（評価）、Act（次の改善）の反復。</dd><dt><a href="#term-14">Cynefin</a></dt><dd>状況を明瞭・専門分析可能・複雑・混沌・領域不明等に分けて適切な対応を選ぶ枠組み。</dd><dt><a href="#term-15">SWOT分析</a></dt><dd>Strengths（強み）、Weaknesses（弱み）、Opportunities（機会）、Threats（脅威）を内外の条件に分ける。</dd><dt><a href="#term-16">プレモータム</a></dt><dd>計画が失敗したと仮定し、原因候補を各自で考えて対策する。</dd></dl><nav class="paging" aria-label="ページ移動"><a href="#gloss-1">← 前の頁</a><a href="#contents">目次</a><a href="#gloss-3">次の頁 →</a></nav><div class="pageend">考え方の道具箱　59</div></section>
+<section id="gloss-3" data-slide-id="gloss-3" tabindex="-1"><header><span>巻末　語句一覧</span><span>60 / 84</span></header>
+<h2 data-edit-id="t528">語句一覧｜10-10-10 から</h2>
+<dl class="gloss"><dt><a href="#term-17">10-10-10</a></dt><dd>各案を選んだ結果を10分後・10か月後・10年後の視点から比較する。</dd><dt><a href="#term-18">後悔最小化</a></dt><dd>将来から振り返ったときの後悔を考えて行動を選ぶ見方。</dd><dt><a href="#term-19">可逆・不可逆</a></dt><dd>結果を取り消すことが容易な選択か、困難な選択かを分ける。</dd><dt><a href="#term-20">期待値</a></dt><dd>各結果の値に確率を掛け、その総和を求める。</dd><dt><a href="#term-21">機会費用</a></dt><dd>ある選択をしたために失われる、利用可能だった次善の選択肢の価値。</dd><dt><a href="#term-22">1週間コンパス</a></dt><dd>役割や関係性を確認し、一週間にその役割を支える重要な行動を選んで予定に入れる。</dd><dt><a href="#term-23">ライフポートフォリオ</a></dt><dd>生活の各分野への時間配分を見直す人生設計の方法。</dd><dt><a href="#term-24">アテンション・マネジメント</a></dt><dd>どこに意識を向けるかを選び、通知や自らの気散じを管理する実践。</dd></dl><nav class="paging" aria-label="ページ移動"><a href="#gloss-2">← 前の頁</a><a href="#contents">目次</a><a href="#gloss-4">次の頁 →</a></nav><div class="pageend">考え方の道具箱　60</div></section>
+<section id="gloss-4" data-slide-id="gloss-4" tabindex="-1"><header><span>巻末　語句一覧</span><span>61 / 84</span></header>
+<h2 data-edit-id="t529">語句一覧｜90分サイクル法 から</h2>
+<dl class="gloss"><dt><a href="#term-25">90分サイクル法</a></dt><dd>約90分を作業と休息の目安にする運用例。</dd><dt><a href="#term-26">ポモドーロ</a></dt><dd>一般的に25分を一区画として作業し、休憩と実績記録、割り込みへの対処、見積り改善を組み合わせる。</dd><dt><a href="#term-27">タイムブロッキング</a></dt><dd>カレンダーや手帳に作業の時間帯を割り当てる。</dd><dt><a href="#term-28">GTD</a></dt><dd>気になる事柄を収集し、次の行動を明確化して整理、見直し、実行する管理法。</dd><dt><a href="#term-29">2分ルール</a></dt><dd>David AllenのGTDでは、整理中に明確になった行動が2分程度で終わり、今実行できるならその場で処理する。</dd><dt><a href="#term-30">パレートの法則</a></dt><dd>少数の要因に結果が偏る場合があるという見方。</dd><dt><a href="#term-31">マインドマップ（Mind Map）</a></dt><dd>中心テーマの周囲に関連語を枝で広げて、連想や学習内容を外に出す。</dd><dt><a href="#term-32">KJ法</a></dt><dd>川喜田二郎の考え方を源流とし、断片的な情報をカードに書いて意味の近さで集め、見出しを付ける。</dd></dl><nav class="paging" aria-label="ページ移動"><a href="#gloss-3">← 前の頁</a><a href="#contents">目次</a><a href="#gloss-5">次の頁 →</a></nav><div class="pageend">考え方の道具箱　61</div></section>
+<section id="gloss-5" data-slide-id="gloss-5" tabindex="-1"><header><span>巻末　語句一覧</span><span>62 / 84</span></header>
+<h2 data-edit-id="t530">語句一覧｜ロジックツリー（Logic Tree） から</h2>
+<dl class="gloss"><dt><a href="#term-33">ロジックツリー（Logic Tree）</a></dt><dd>問いから下位の問いへ枝分かれさせる整理法。</dd><dt><a href="#term-34">MECE（Mutually Exclusive, Collectively Exhaustive）</a></dt><dd>集合の境界を決め、同じ水準の分類を重複なし・漏れなしにする。</dd><dt><a href="#term-35">5Why（Five Whys）</a></dt><dd>なぜ起きたのかを繰り返し問い、調査すべき原因に近づく。</dd><dt><a href="#term-36">仮説思考（Hypothesis-driven Thinking）</a></dt><dd>観察を説明できそうな仮の答えを置き、外れる場合を想定して確かめる。</dd><dt><a href="#term-37">クリティカルシンキング（Critical Thinking）</a></dt><dd>前提・証拠・推論・代替説明を吟味し、根拠に合わせて判断を修正する。</dd><dt><a href="#term-38">メタ認知（Metacognition）</a></dt><dd>自分の理解や考え方を把握し、学び方を計画し、途中で点検して調整し、結果を評価する。</dd><dt><a href="#term-39">空・雨・傘</a></dt><dd>観察した事実（空）、そこからの解釈（雨の可能性）、取る行動（傘）を分ける。</dd><dt><a href="#term-40">ピラミッド構造（Pyramid Principle）</a></dt><dd>主張の下にそれを支える要点と根拠を置き、読者が結論と理由を順に追えるようにする。</dd></dl><nav class="paging" aria-label="ページ移動"><a href="#gloss-4">← 前の頁</a><a href="#contents">目次</a><a href="#gloss-6">次の頁 →</a></nav><div class="pageend">考え方の道具箱　62</div></section>
+<section id="gloss-6" data-slide-id="gloss-6" tabindex="-1"><header><span>巻末　語句一覧</span><span>63 / 84</span></header>
+<h2 data-edit-id="t531">語句一覧｜So What / Why So から</h2>
+<dl class="gloss"><dt><a href="#term-41">So What / Why So</a></dt><dd>So Whatは事実から何が言えるかを問い、Why Soはその主張がなぜ成立するかを問い返す。</dd><dt><a href="#term-42">ファーストプリンシプル思考（First-principles Thinking）</a></dt><dd>既存の慣習や類推を当然視せず、成立条件や基本原理まで分解して再構成する。</dd><dt><a href="#term-43">システム思考（Systems Thinking）</a></dt><dd>部品だけでなく関係、循環、遅れから全体の挙動を考える。</dd><dt><a href="#term-44">ベイズ思考（Bayesian Thinking）</a></dt><dd>事前の見込みと、ある結果が各仮説のもとでどれほど起こりやすいかから、事後の見込みを更新する。</dd><dt><a href="#term-45">マトリクス思考</a></dt><dd>対象を二軸（例：必要な作業量と利用者への効果）で格子に配置し、案の違いを見つける。</dd><dt><a href="#term-46">デザイン思考（Design Thinking）</a></dt><dd>利用する人の困り事を観察し、問題を定め、複数案を試作品で検証して修正する。</dd><dt><a href="#term-47">SCAMPER</a></dt><dd>置換S、結合C、適応A、変更M、別用途P、除去E、並べ替え・反転Rという問いで既存案を変形する発想法。</dd><dt><a href="#term-48">逆転思考（Inversion）</a></dt><dd>成功条件の代わりに失敗を起こす条件を考え、回避策を探す。</dd></dl><nav class="paging" aria-label="ページ移動"><a href="#gloss-5">← 前の頁</a><a href="#contents">目次</a><a href="#gloss-7">次の頁 →</a></nav><div class="pageend">考え方の道具箱　63</div></section>
+<section id="gloss-7" data-slide-id="gloss-7" tabindex="-1"><header><span>巻末　語句一覧</span><span>64 / 84</span></header>
+<h2 data-edit-id="t532">語句一覧｜6つの帽子（Six Thinking Hats） から</h2>
+<dl class="gloss"><dt><a href="#term-49">6つの帽子（Six Thinking Hats）</a></dt><dd>情報（白）、感情（赤）、リスク（黒）、利点（黄）、代替案（緑）、進行（青）を切り替え、同じ課題を検討する。</dd><dt><a href="#term-50">Will・Can・Must</a></dt><dd>望むこと（Will）、現在発揮できる能力（Can）、組織や社会から期待される役割（Must）を比べる。</dd><dt><a href="#term-51">ikigai図</a></dt><dd>好き、得意、社会の必要、報酬の四領域を重ねて考えるキャリア演習。</dd><dt><a href="#term-52">自分史</a></dt><dd>自分の出来事や役割、学びを時系列で記録する。</dd><dt><a href="#term-53">ライフラインチャート（Life Line Chart）</a></dt><dd>横軸を時期、縦軸を本人が感じた充実度などにして変化を描き、転機の条件を振り返る。</dd><dt><a href="#term-54">モチベーショングラフ</a></dt><dd>横軸の時期と縦軸の意欲を自己評価して記録する。</dd><dt><a href="#term-55">ジョハリの窓（Johari Window）</a></dt><dd>自分も他者も知る領域、他者だけ知る領域、自分だけ知る領域、双方が知らない領域を区別する。</dd><dt><a href="#term-56">影響の輪（Circle of Influence）</a></dt><dd>関心がある事柄のうち、自分が働きかけられるものに行動を配分する考え方。</dd></dl><nav class="paging" aria-label="ページ移動"><a href="#gloss-6">← 前の頁</a><a href="#contents">目次</a><a href="#gloss-8">次の頁 →</a></nav><div class="pageend">考え方の道具箱　64</div></section>
+<section id="gloss-8" data-slide-id="gloss-8" tabindex="-1"><header><span>巻末　語句一覧</span><span>65 / 84</span></header>
+<h2 data-edit-id="t533">語句一覧｜オデッセイ・プラン（Odyssey Plan） から</h2>
+<dl class="gloss"><dt><a href="#term-57">オデッセイ・プラン（Odyssey Plan）</a></dt><dd>大きく異なる三つの未来を描いて、それぞれの魅力、条件、不明点を比べる。</dd><dt><a href="#term-58">人生の輪（Wheel of Life）</a></dt><dd>生活領域の満足度を自己評価し、今どこを見直したいかを検討する。</dd><dt><a href="#term-59">やりたいリスト100</a></dt><dd>やりたい活動を広く列挙し、価値、制約、最初の一歩を抽出する。</dd><dt><a href="#term-60">お葬式ワーク</a></dt><dd>自分の葬儀などを想像し、大切にしたい役割や行動を振り返る。</dd><dt><a href="#term-61">ヒーローズジャーニー（Hero’s Journey）</a></dt><dd>神話や物語の旅立ち・試練・帰還を整理する枠組み。</dd><dt><a href="#term-62">ABC理論</a></dt><dd>REBTにおける出来事A（Activating Event）、信念B（Belief）、感情・行動の結果C（Consequence）の関係。</dd><dt><a href="#term-63">PREP</a></dt><dd>提案の理由を伝えるときに使う。</dd><dt><a href="#term-64">SBI</a></dt><dd>Situation（場面）・Behavior（観察した行動）・Impact（影響）。</dd></dl><nav class="paging" aria-label="ページ移動"><a href="#gloss-7">← 前の頁</a><a href="#contents">目次</a><a href="#gloss-9">次の頁 →</a></nav><div class="pageend">考え方の道具箱　65</div></section>
+<section id="gloss-9" data-slide-id="gloss-9" tabindex="-1"><header><span>巻末　語句一覧</span><span>66 / 84</span></header>
+<h2 data-edit-id="t534">語句一覧｜DESC から</h2>
+<dl class="gloss"><dt><a href="#term-65">DESC</a></dt><dd>Describe（状況）・Express（懸念）・Suggest（代替提案）・Consequences（共通目標への影響）。</dd><dt><a href="#term-66">NVC</a></dt><dd>観察、感情、ニーズ、依頼を区別し、相手が断る自由も尊重する。</dd><dt><a href="#term-67">BATNA</a></dt><dd>合意なしで実行可能な最善の代替手段。</dd><dt><a href="#term-68">KPT</a></dt><dd>Keep（継続）・Problem（問題）・Try（次に試すこと）。</dd><dt><a href="#term-69">YWT</a></dt><dd>やったこと・分かったこと・次にやること。</dd><dt><a href="#term-70">ファインマン・テクニック</a></dt><dd>理解したい概念を選び、平易に説明し、説明できない箇所を調べ直し、別の例でも説明する。</dd><dt><a href="#term-71">想起練習</a></dt><dd>資料を閉じ、覚えたことを記憶から取り出す。</dd><dt><a href="#term-72">分散学習</a></dt><dd>同じ内容を別の時間・日に配分して学ぶ。</dd></dl><nav class="paging" aria-label="ページ移動"><a href="#gloss-8">← 前の頁</a><a href="#contents">目次</a><a href="#gloss-10">次の頁 →</a></nav><div class="pageend">考え方の道具箱　66</div></section>
+<section id="gloss-10" data-slide-id="gloss-10" tabindex="-1"><header><span>巻末　語句一覧</span><span>67 / 84</span></header>
+<h2 data-edit-id="t535">語句一覧｜守破離 から</h2>
+<dl class="gloss"><dt><a href="#term-73">守破離</a></dt><dd>守＝型を学ぶ、破＝原理を理解して応用、離＝必要な新しい方法を生み出す。</dd><dt><a href="#term-74">キャリアアンカー</a></dt><dd>Scheinの、仕事の選択で譲りたくない価値や動機・能力の自己認識を整理する枠組み。</dd><dt><a href="#term-75">ストレングスファインダー</a></dt><dd>34の資質テーマを用いるGallupの評価サービス。</dd><dt><a href="#term-76">ライフキャリアレインボー</a></dt><dd>Superの生涯の発達段階と、仕事・家庭・学習など複数の生活役割を考える枠組み。</dd><dt><a href="#term-77">パーパスツリー</a></dt><dd>上位の目的から必要な成果・活動を枝分かれさせる図。</dd><dt><a href="#term-78">STAR法</a></dt><dd>Situation（状況）、Task（課題）、Action（自分の行動）、Result（結果）を順に説明する。</dd><dt><a href="#term-79">5W1H</a></dt><dd>Who（誰が）、What（何を）、When（いつ）、Where（どこで）、Why（なぜ）、How（どうやって）。</dd><dt><a href="#term-80">4L</a></dt><dd>ここではAtlassian版を採用し、良かったこと、嫌だったこと、欲しかったこと、学んだことを分ける。</dd></dl><nav class="paging" aria-label="ページ移動"><a href="#gloss-9">← 前の頁</a><a href="#contents">目次</a><a href="#gloss-11">次の頁 →</a></nav><div class="pageend">考え方の道具箱　67</div></section>
+<section id="gloss-11" data-slide-id="gloss-11" tabindex="-1"><header><span>巻末　語句一覧</span><span>68 / 84</span></header>
+<h2 data-edit-id="t536">語句一覧｜ICF から</h2>
+<dl class="gloss"><dt><a href="#term-81">ICF</a></dt><dd>心身機能・身体構造、活動、参加、環境因子を扱う。</dd><dt><a href="#term-82">エコマップ</a></dt><dd>本人・家族と外部の組織や支援者のつながりを図示する。</dd><dt><a href="#term-83">ジェノグラム</a></dt><dd>家族構成・世代間の関係などを整理する図。</dd><dt><a href="#term-84">ストレングスモデル</a></dt><dd>本人が望む生活の目標に向け、能力や資源を支援と結び付けるケースマネジメントの考え方。</dd><dt><a href="#term-85">習慣の4法則（Four Laws of Behavior Change）</a></dt><dd>きっかけを明確にする、魅力を持たせる、簡単にする、満足感を得られるようにする。</dd><dt><a href="#term-86">エッセンシャル思考（Essentialism）</a></dt><dd>大切な活動を選び、それ以外の負担を減らし、選んだ活動が実行できる仕組みを作る。</dd><dt><a href="#term-87">7つの習慣（The 7 Habits）</a></dt><dd>主体性、目標からの逆算、重要なことの優先、相互利益、相手理解、協力による価値創造、継続的な自己更新を組み合わせる実践体系。</dd><dt><a href="#term-88">ディープワーク（Deep Work）</a></dt><dd>注意をそらす刺激を避け、知的に難しい課題に集中して取り組む。</dd></dl><nav class="paging" aria-label="ページ移動"><a href="#gloss-10">← 前の頁</a><a href="#contents">目次</a><a href="#gloss-12">次の頁 →</a></nav><div class="pageend">考え方の道具箱　68</div></section>
+<section id="gloss-12" data-slide-id="gloss-12" tabindex="-1"><header><span>巻末　語句一覧</span><span>69 / 84</span></header>
+<h2 data-edit-id="t537">語句一覧｜オッカムの剃刀 から</h2>
+<dl class="gloss"><dt><a href="#term-89">オッカムの剃刀</a></dt><dd>同等に説明できる候補なら不要な仮定を増やさないという考え。</dd><dt><a href="#term-90">ハンロンの剃刀</a></dt><dd>過失で十分説明できる事象を直ちに悪意と判断しない経験則。</dd><dt><a href="#term-91">地図は領土ではない</a></dt><dd>図・指標・モデルは現実の一部分を抽象化したもの。</dd><dt><a href="#term-92">二次的思考</a></dt><dd>直接の結果だけでなく、その結果に対する反応とさらに次の結果まで考える。</dd><dt><a href="#term-93">フィードバックループ</a></dt><dd>因果が巡って元の変数に戻る関係。</dd><dt><a href="#term-94">能力の輪</a></dt><dd>自分が妥当な判断を下せる領域と、まだ評価できない領域の境界を意識する考え。</dd><dt><a href="#term-95">安全余裕</a></dt><dd>見積りが外れたときに備え、限度と運用値の間に余裕を設ける。</dd><dt><a href="#term-96">複利</a></dt><dd>元本に加わった利息も翌期の利息計算の基礎になる。</dd></dl><nav class="paging" aria-label="ページ移動"><a href="#gloss-11">← 前の頁</a><a href="#contents">目次</a><a href="#gloss-13">次の頁 →</a></nav><div class="pageend">考え方の道具箱　69</div></section>
+<section id="gloss-13" data-slide-id="gloss-13" tabindex="-1"><header><span>巻末　語句一覧</span><span>70 / 84</span></header>
+<h2 data-edit-id="t538">語句一覧｜リンディ効果 から</h2>
+<dl class="gloss"><dt><a href="#term-97">リンディ効果</a></dt><dd>対象の生存期間が長いほど残存期間の予測が長くなることがあるという考え。</dd><dt><a href="#term-98">生存者バイアス</a></dt><dd>観測できた生存例だけを分析し、消えた失敗例や脱落例を除外する選択の偏り。</dd><dt><a href="#term-99">基準率</a></dt><dd>新しい個別情報を得る前に、対象集団で事象がどの程度発生するかという比率。</dd><dt><a href="#term-100">利用可能性ヒューリスティック</a></dt><dd>思い出しやすさを頻度や確率の判断に使う近道。</dd><dt><a href="#term-101">シグナルとノイズ</a></dt><dd>判断したい現象に対応する変化と、偶然や測定誤差など区別すべき揺れ。</dd><dt><a href="#term-102">損失回避</a></dt><dd>同じ規模の利得より損失を重く扱う傾向。</dd><dt><a href="#term-103">比較優位</a></dt><dd>ある仕事1単位を行うために失う別の仕事の量（機会費用）が、他者より小さいこと。</dd></dl><nav class="paging" aria-label="ページ移動"><a href="#gloss-12">← 前の頁</a><a href="#contents">目次</a><a href="#refs-1">次の頁 →</a></nav><div class="pageend">考え方の道具箱　70</div></section>
+<section id="refs-1" data-slide-id="refs-1" tabindex="-1"><header><span>巻末　出典</span><span>71 / 84</span></header>
+<h2 data-edit-id="t539">出典｜1–7</h2>
+<div class="src" id="source-1"><b>［1］</b> <strong><a href="https://pure.mpg.de/rest/items/item_2543495_7/component/file_2562163/content">How to Improve Bayesian Reasoning Without Instruction: Frequency Formats</a></strong><small>G. Gigerenzer・U. Hoffrage／Psychological Review ／ 公表・版：1995 ／ 確認：2027-01-01 JST</small><small>参照箇所：pp.686–688・Figure 1、式（2）。頻度の枝から条件付き確率の分母を作る。荷物の数は本書作成。</small></div><div class="src" id="source-2"><b>［2］</b> <strong><a href="https://www.weber.edu/wsuimages/psychology/Testing%20Improves%20Memory.pdf">Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention</a></strong><small>H. L. Roediger III・J. D. Karpicke／Psychological Science ／ 公表・版：2006年3月 ／ 確認：2027-01-01 JST</small><small>参照箇所：実験1・Results and Discussion、Fig. 1。測定時点別に文章の要点の平均再現率を比較。</small></div><div class="src" id="source-3"><b>［3］</b> <strong><a href="https://www.whatmatters.com/resources/okrs-smart-goals-difference-between">OKR vs. SMART goals: What&#x27;s the difference?</a></strong><small>What Matters ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：SMARTとOKRの比較</small></div><div class="src" id="source-4"><b>［4］</b> <strong><a href="https://www.global.toshiba/jp/products-solutions/business-ict/gene/generalist/topics/hrpr26a_056.html">目標達成シート（マンダラチャート）とは？</a></strong><small>東芝 ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：構成・大谷選手の事例</small></div><div class="src" id="source-5"><b>［5］</b> <strong><a href="https://www.jpc-net.jp/column/detail/post_11.html">バックキャスティングとは</a></strong><small>日本生産性本部 ／ 公表・版：2022-03-04 ／ 確認：2027-01-01 JST</small><small>参照箇所：定義</small></div><div class="src" id="source-6"><b>［6］</b> <strong><a href="https://woopmylife.org/en/practice">Practice</a></strong><small>WOOP my life ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：Wish / Outcome / Obstacle / Plan</small></div><div class="src" id="source-7"><b>［7］</b> <strong><a href="https://jamesclear.com/habit-stacking">Habit Stacking</a></strong><small>James Clear ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：Finding the Right Trigger</small></div><nav class="paging" aria-label="ページ移動"><a href="#gloss-13">← 前の頁</a><a href="#contents">目次</a><a href="#refs-2">次の頁 →</a></nav><div class="pageend">考え方の道具箱　71</div></section>
+<section id="refs-2" data-slide-id="refs-2" tabindex="-1"><header><span>巻末　出典</span><span>72 / 84</span></header>
+<h2 data-edit-id="t540">出典｜8–14</h2>
+<div class="src" id="source-8"><b>［8］</b> <strong><a href="https://www.behaviormodel.org/">Fogg Behavior Model</a></strong><small>BJ Fogg ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：How Behavior Works</small></div><div class="src" id="source-9"><b>［9］</b> <strong><a href="https://www.franklincovey.com/courses/the-7-habits/habit-3/">Habit 3: Put First Things First</a></strong><small>FranklinCovey ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：Four Quadrants of Time Management</small></div><div class="src" id="source-10"><b>［10］</b> <strong><a href="https://asq.org/quality-resources/decision-matrix">What is a Decision Matrix?</a></strong><small>ASQ ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：手順・レストラン例</small></div><div class="src" id="source-11"><b>［11］</b> <strong><a href="https://pubmed.ncbi.nlm.nih.gov/18475113/">DECIDE: A Decision-Making Model for More Effective Decision Making by Health Care Managers</a></strong><small>Kristina L. Guo / The Health Care Manager ／ 公表・版：2008 ／ 確認：2027-01-01 JST</small><small>参照箇所：公開抄録（本文未確認）</small></div><div class="src" id="source-12"><b>［12］</b> <strong><a href="https://heathbrothers.com/wp-content/uploads/resources/The_WRAP_Process_one_pager.pdf">The WRAP Process</a></strong><small>Chip and Dan Heath ／ 公表・版：2013 ／ 確認：2027-01-01 JST</small><small>参照箇所：4段階</small></div><div class="src" id="source-13"><b>［13］</b> <strong><a href="https://www.mhlw.go.jp/content/001591418.pdf#page=27">業務改善資料・コラム PDCAサイクルとOODAループ</a></strong><small>厚生労働省 ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：PDF 27頁</small></div><div class="src" id="source-14"><b>［14］</b> <strong><a href="https://asq.org/quality-resources/pdca-cycle/">PDCA Cycle</a></strong><small>ASQ ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：手順・A+ Approach例</small></div><nav class="paging" aria-label="ページ移動"><a href="#refs-1">← 前の頁</a><a href="#contents">目次</a><a href="#refs-3">次の頁 →</a></nav><div class="pageend">考え方の道具箱　72</div></section>
+<section id="refs-3" data-slide-id="refs-3" tabindex="-1"><header><span>巻末　出典</span><span>73 / 84</span></header>
+<h2 data-edit-id="t541">出典｜15–21</h2>
+<div class="src" id="source-15"><b>［15］</b> <strong><a href="https://thecynefin.co/strategic-frameworks-for-an-era-of-competition/">Cynefin Framework and Estuarine Mapping: Strategic Frameworks for an Era of Competition</a></strong><small>The Cynefin Co ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：領域とMITの活用例</small></div><div class="src" id="source-16"><b>［16］</b> <strong><a href="https://business.gov.au/planning/business-plans/do-a-swot-analysis">Do a SWOT analysis</a></strong><small>Australian Government / business.gov.au ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：4要素</small></div><div class="src" id="source-17"><b>［17］</b> <strong><a href="https://hbr.org/2007/09/performing-a-project-premortem">Performing a Project Premortem</a></strong><small>Gary Klein / Harvard Business Review ／ 公表・版：2007-09 ／ 確認：2027-01-01 JST</small><small>参照箇所：実施手順</small></div><div class="src" id="source-18"><b>［18］</b> <strong><a href="https://www.goodmorningamerica.com/news/story/suzy-welch-10-10-10-decision-making-process-10270041">Excerpt: Suzy Welch&#x27;s 10-10-10</a></strong><small>Suzy Welch / Good Morning America ／ 公表・版：2009（掲載ページに2010日付併記） ／ 確認：2027-01-01 JST</small><small>参照箇所：The How of 10-10-10</small></div><div class="src" id="source-19"><b>［19］</b> <strong><a href="https://www.princeton.edu/news/2010/05/30/2010-baccalaureate-remarks">2010 Baccalaureate Remarks</a></strong><small>Jeff Bezos / Princeton University ／ 公表・版：2010-05-30 ／ 確認：2027-01-01 JST</small><small>参照箇所：起業の意思決定</small></div><div class="src" id="source-20"><b>［20］</b> <strong><a href="https://aws.amazon.com/it/executive-insights/content/how-amazon-defines-and-operationalizes-a-day-1-culture/">Elements of Amazon&#x27;s Day 1 Culture</a></strong><small>AWS Executive Insights ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：可逆・不可逆</small></div><div class="src" id="source-21"><b>［21］</b> <strong><a href="https://openstax.org/books/introductory-statistics/pages/4-2-mean-or-expected-value-and-standard-deviation">Mean or Expected Value and Standard Deviation</a></strong><small>OpenStax / Introductory Statistics ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：4.2</small></div><nav class="paging" aria-label="ページ移動"><a href="#refs-2">← 前の頁</a><a href="#contents">目次</a><a href="#refs-4">次の頁 →</a></nav><div class="pageend">考え方の道具箱　73</div></section>
+<section id="refs-4" data-slide-id="refs-4" tabindex="-1"><header><span>巻末　出典</span><span>74 / 84</span></header>
+<h2 data-edit-id="t542">出典｜22–28</h2>
+<div class="src" id="source-22"><b>［22］</b> <strong><a href="https://openstax.org/books/principles-microeconomics-3e/pages/2-1-how-individuals-make-choices-based-on-their-budget-constraint">How Individuals Make Choices Based on Their Budget Constraint</a></strong><small>OpenStax / Principles of Microeconomics 3e ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：2.1</small></div><div class="src" id="source-23"><b>［23］</b> <strong><a href="https://www.franklinplanner.com/certifications/planner.html">FranklinPlanner Training</a></strong><small>FranklinPlanner ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：Complete Your Weekly Compass Card</small></div><div class="src" id="source-24"><b>［24］</b> <strong><a href="https://www.mhlw.go.jp/content/11800000/000700982.pdf#page=3">ライフデザイン講座Ⅲ DAY1</a></strong><small>株式会社ライフ・ポートフォリオ／厚生労働省掲載 ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：PDF 3頁</small></div><div class="src" id="source-25"><b>［25］</b> <strong><a href="https://www.maurathomas.com/what-is-attention-management/">What is Attention Management and How Can It Help You?</a></strong><small>Maura Thomas ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：注意の管理</small></div><div class="src" id="source-26"><b>［26］</b> <strong><a href="https://pubmed.ncbi.nlm.nih.gov/7870505/">Ultradian rhythms in task performance, self-evaluation, and EEG activity</a></strong><small>Hayashi, Sato, Hori / Perceptual and Motor Skills ／ 公表・版：1994-10 ／ 確認：2027-01-01 JST</small><small>参照箇所：公開抄録（本文未確認）</small></div><div class="src" id="source-27"><b>［27］</b> <strong><a href="https://www.pomodorotechnique.com/what-is-the-pomodoro-technique/">What is the Pomodoro Technique?</a></strong><small>Francesco Cirillo ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：Core Process、Six Objectives</small></div><div class="src" id="source-28"><b>［28］</b> <strong><a href="https://calnewport.com/focus-week-take-control-of-your-time/">Focus Week: Take Control of Your Time</a></strong><small>Cal Newport ／ 公表・版：2020-08-28（掲載文脈） ／ 確認：2027-01-01 JST</small><small>参照箇所：時間区画の例</small></div><nav class="paging" aria-label="ページ移動"><a href="#refs-3">← 前の頁</a><a href="#contents">目次</a><a href="#refs-5">次の頁 →</a></nav><div class="pageend">考え方の道具箱　74</div></section>
+<section id="refs-5" data-slide-id="refs-5" tabindex="-1"><header><span>巻末　出典</span><span>75 / 84</span></header>
+<h2 data-edit-id="t543">出典｜29–35</h2>
+<div class="src" id="source-29"><b>［29］</b> <strong><a href="https://gettingthingsdone.com/2017/04/10-tips-for-success-with-gtd/">10 Tips for Success with GTD</a></strong><small>David Allen Company ／ 公表・版：2017-04 ／ 確認：2027-01-01 JST</small><small>参照箇所：5ステップ・2分</small></div><div class="src" id="source-30"><b>［30］</b> <strong><a href="https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/">The Two-minute Rule</a></strong><small>David Allen Company ／ 公表・版：2020-05 ／ 確認：2027-01-01 JST</small><small>参照箇所：Episode 79</small></div><div class="src" id="source-31"><b>［31］</b> <strong><a href="https://asq.org/quality-resources/pareto">What is a Pareto Chart?</a></strong><small>ASQ ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：手順・顧客苦情例</small></div><div class="src" id="source-32"><b>［32］</b> <strong><a href="https://learninglab.rmit.edu.au/university-essentials/study-essentials/mind-mapping/how-create-mind-map/">How to create a mind map</a></strong><small>RMIT University Learning Lab ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：3 steps / Brainstorm and organise</small></div><div class="src" id="source-33"><b>［33］</b> <strong><a href="https://asq.org/quality-resources/affinity">What is an Affinity Diagram? K-J Method</a></strong><small>ASQ ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：Late medications example / procedure</small></div><div class="src" id="source-34"><b>［34］</b> <strong><a href="https://asq.org/quality-resources/five-whys">Five Whys and Five Hows</a></strong><small>ASQ ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：When to use / procedure</small></div><div class="src" id="source-35"><b>［35］</b> <strong><a href="https://www.mckinsey.com/alumni/news-and-events/global-news/alumni-news/barbara-minto-mece-i-invented-it-so-i-get-to-say-how-to-pronounce-it">Barbara Minto: MECE</a></strong><small>McKinsey &amp; Company（考案者インタビュー） ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：MECE and pyramid structure</small></div><nav class="paging" aria-label="ページ移動"><a href="#refs-4">← 前の頁</a><a href="#contents">目次</a><a href="#refs-6">次の頁 →</a></nav><div class="pageend">考え方の道具箱　75</div></section>
+<section id="refs-6" data-slide-id="refs-6" tabindex="-1"><header><span>巻末　出典</span><span>76 / 84</span></header>
+<h2 data-edit-id="t544">出典｜36–42</h2>
+<div class="src" id="source-36"><b>［36］</b> <strong><a href="https://www.designcouncil.org.uk/resources/framework-for-innovation/">Framework for Innovation</a></strong><small>Design Council ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：Double Diamond / Discover, Define, Develop, Deliver</small></div><div class="src" id="source-37"><b>［37］</b> <strong><a href="https://www.debonogroup.com/services/core-programs/six-thinking-hats/">Six Thinking Hats</a></strong><small>De Bono Group ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：Six modes of thinking</small></div><div class="src" id="source-38"><b>［38］</b> <strong><a href="https://ocw.mit.edu/courses/15-871-introduction-to-system-dynamics-fall-2013/">Introduction to System Dynamics</a></strong><small>MIT OpenCourseWare ／ 公表・版：2013 ／ 確認：2027-01-01 JST</small><small>参照箇所：Course description / system dynamics modeling</small></div><div class="src" id="source-39"><b>［39］</b> <strong><a href="https://oklahoma.gov/content/dam/ok/en/careertech/educators/resource-center/tools-for-teachers-and-trainers/designing-for-agility.pdf">Designing for Agility</a></strong><small>Oklahoma CareerTech ／ 公表・版：2026（公開日の詳細未確認） ／ 確認：2027-01-01 JST</small><small>参照箇所：SCAMPER / Six Thinking Hats</small></div><div class="src" id="source-40"><b>［40］</b> <strong><a href="https://ombuds.columbia.edu/sites/ombuds.columbia.edu/files/content/pics/30%20Anniv/The%20Johari%20window_A%20graphic%20model%20of%20awareness%20in%20interpersonal%20relations.pdf">The Johari Window: A Graphic Model of Awareness in Interpersonal Relations</a></strong><small>Joseph Luft（Columbia University Ombuds掲載） ／ 公表・版：1961（原掲載） ／ 確認：2027-01-01 JST</small><small>参照箇所：Four quadrants</small></div><div class="src" id="source-41"><b>［41］</b> <strong><a href="https://albertellis.org/what-is-rebt/">What is REBT</a></strong><small>Albert Ellis Institute ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：ABC model</small></div><div class="src" id="source-42"><b>［42］</b> <strong><a href="https://lifedesignlab.stanford.edu/s/June-2024-Virtual-Studio-Workbook.pdf">Life Design Studio Workbook</a></strong><small>Stanford Life Design Lab ／ 公表・版：2024-06 ／ 確認：2027-01-01 JST</small><small>参照箇所：Odyssey assignment / prototype</small></div><nav class="paging" aria-label="ページ移動"><a href="#refs-5">← 前の頁</a><a href="#contents">目次</a><a href="#refs-7">次の頁 →</a></nav><div class="pageend">考え方の道具箱　76</div></section>
+<section id="refs-7" data-slide-id="refs-7" tabindex="-1"><header><span>巻末　出典</span><span>77 / 84</span></header>
+<h2 data-edit-id="t545">出典｜43–49</h2>
+<div class="src" id="source-43"><b>［43］</b> <strong><a href="https://pubmed.ncbi.nlm.nih.gov/12572767/">Pursuit of psychological well-being (ikigai) and the evolution of self-understanding in the context of caregiving in Japan</a></strong><small>PubMed掲載原著研究（抄録） ／ 公表・版：2003 ／ 確認：2027-01-01 JST</small><small>参照箇所：Abstract</small></div><div class="src" id="source-44"><b>［44］</b> <strong><a href="https://jamesclear.com/three-steps-habit-change">How To Start New Habits That Actually Stick</a></strong><small>James Clear ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：Four Laws of Behavior Change</small></div><div class="src" id="source-45"><b>［45］</b> <strong><a href="https://calnewport.com/deep-work-rules-for-focused-success-in-a-distracted-world/">Deep Work: Rules for Focused Success in a Distracted World</a></strong><small>Cal Newport ／ 公表・版：2015（年のみ） ／ 確認：2027-01-01 JST</small><small>参照箇所：Definition of deep work / time blocking</small></div><div class="src" id="source-46"><b>［46］</b> <strong><a href="https://www.franklincovey.com/courses/the-7-habits/habit-1/">Habit 1: Be Proactive</a></strong><small>FranklinCovey ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：Circle of Influence / Circle of Concern</small></div><div class="src" id="source-47"><b>［47］</b> <strong><a href="https://ir.franklincovey.com/news-releases/news-release-details/7-habits-highly-effective-people-25th-anniversary-edition/">The 7 Habits of Highly Effective People 25th Anniversary Edition</a></strong><small>FranklinCovey ／ 公表・版：2013 ／ 確認：2027-01-01 JST</small><small>参照箇所：Descriptions of habits</small></div><div class="src" id="source-48"><b>［48］</b> <strong><a href="https://www.jcf.org/learn/joseph-campbell-heros-journey">Joseph Campbell and the Hero’s Journey</a></strong><small>Joseph Campbell Foundation ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：Separation, initiation, return</small></div><div class="src" id="source-49"><b>［49］</b> <strong><a href="https://tll.mit.edu/teaching-resources/how-people-learn/metacognition/">Metacognition</a></strong><small>MIT Teaching + Learning Lab ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：Planning, monitoring, evaluating</small></div><nav class="paging" aria-label="ページ移動"><a href="#refs-6">← 前の頁</a><a href="#contents">目次</a><a href="#refs-8">次の頁 →</a></nav><div class="pageend">考え方の道具箱　77</div></section>
+<section id="refs-8" data-slide-id="refs-8" tabindex="-1"><header><span>巻末　出典</span><span>78 / 84</span></header>
+<h2 data-edit-id="t546">出典｜50–56</h2>
+<div class="src" id="source-50"><b>［50］</b> <strong><a href="https://gregmckeown.com/books/essentialism/">Essentialism</a></strong><small>Greg McKeown ／ 公表・版：2024年版 ／ 確認：2027-01-01 JST</small><small>参照箇所：Book description / selective criteria</small></div><div class="src" id="source-51"><b>［51］</b> <strong><a href="https://plato.stanford.edu/entries/bayes-theorem/">Bayes’ Theorem</a></strong><small>Stanford Encyclopedia of Philosophy ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：Bayes&#x27; theorem / incremental evidence</small></div><div class="src" id="source-52"><b>［52］</b> <strong><a href="https://www.mext.go.jp/content/20260702-mxt_syogai01-000046146_2.pdf#page=85">キャリア形成科目カリキュラムⅠ キャリアオーナーシップ</a></strong><small>文部科学省掲載教材 ／ 公表・版：2026（ファイル名日付） ／ 確認：2027-01-01 JST</small><small>参照箇所：Will-Can-Must p.85</small></div><div class="src" id="source-53"><b>［53］</b> <strong><a href="https://www.mhlw.go.jp/file/05-Shingikai-11801000-Shokugyounouryokukaihatsukyoku-Soumuka/0000168658.pdf#page=53">職業能力開発に関する審議会資料</a></strong><small>厚生労働省掲載資料 ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：真のWillを探察する p.53</small></div><div class="src" id="source-54"><b>［54］</b> <strong><a href="https://www.erickson.edu/resources/how-to-use-a-life-wheel-in-coaching">How To Use a Life Wheel In Coaching</a></strong><small>Erickson Coaching International ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：Life Wheel categories and ratings</small></div><div class="src" id="source-55"><b>［55］</b> <strong><a href="https://capd.mit.edu/resources/career-toy-chest/">Career toy chest</a></strong><small>MIT Career Advising &amp; Professional Development ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：Ikigai exercise</small></div><div class="src" id="source-56"><b>［56］</b> <strong><a href="https://zpx.co.jp/article/logicalthinking/">ロジカルシンキングの基本</a></strong><small>ゼンリンプリンテックス ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：空・雨・傘で考えるロジカルシンキング</small></div><nav class="paging" aria-label="ページ移動"><a href="#refs-7">← 前の頁</a><a href="#contents">目次</a><a href="#refs-9">次の頁 →</a></nav><div class="pageend">考え方の道具箱　78</div></section>
+<section id="refs-9" data-slide-id="refs-9" tabindex="-1"><header><span>巻末　出典</span><span>79 / 84</span></header>
+<h2 data-edit-id="t547">出典｜57–63</h2>
+<div class="src" id="source-57"><b>［57］</b> <strong><a href="https://info.nano.globis.ac.jp/r/digital-glossary/article/928">仮説思考トレーニングの方法と仕事で使える鍛え方</a></strong><small>グロービス経営大学院 ナノ単科 ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：「だから何」と「なぜそう言える」を往復する</small></div><div class="src" id="source-58"><b>［58］</b> <strong><a href="https://peer.asee.org/conceptualizing-first-principles-thinking-in-engineering-education.pdf#page=7">Conceptualizing First Principles Thinking in Engineering Education</a></strong><small>American Society for Engineering Education ／ 公表・版：2022年 ／ 確認：2027-01-01 JST</small><small>参照箇所：Literature review; program focus on underlying math and science</small></div><div class="src" id="source-59"><b>［59］</b> <strong><a href="https://books.globis.co.jp/2025/04/07/4342/">マトリクス思考</a></strong><small>グロービス経営大学院 著・嶋田毅監修（著者側の書籍紹介） ／ 公表・版：2025年3月発行 ／ 確認：2027-01-01 JST</small><small>参照箇所：書籍紹介、本文未確認</small></div><div class="src" id="source-60"><b>［60］</b> <strong><a href="https://worldlypartners.com/wp-content/uploads/2024/01/1996-lecture-by-charlie-munger-at-stanford-law-school-worldly-wisdom-revisited-business-what-lawyers-should-know.pdf#page=2">Worldly Wisdom Revisited: What Lawyers Should Know</a></strong><small>Charlie Munger（1996年講演の記録、Worldly Partners掲載） ／ 公表・版：1996年講演 ／ 確認：2027-01-01 JST</small><small>参照箇所：Think things through forward and backward</small></div><div class="src" id="source-61"><b>［61］</b> <strong><a href="https://kigyo.city.kyoto.lg.jp/kyomachi/job-hunting/column/6804.php">自己分析のやり方４通り</a></strong><small>京都ジョブナビ ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：モチベーショングラフの書き方</small></div><div class="src" id="source-62"><b>［62］</b> <strong><a href="https://thinkcampus.jp/?p=12313">青山学院大・原晋監督が教える人生の未来年表</a></strong><small>朝日新聞Thinkキャンパス（担当教員へのインタビュー） ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：やりたいこと100個を自由な発想で書く</small></div><div class="src" id="source-63"><b>［63］</b> <strong><a href="https://7habits.ac/the7habits/habit2/">第2の習慣 終わりを思い描くことから始める</a></strong><small>7つの習慣アカデミー協会 ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：弔辞の演習、中身を評価しない</small></div><nav class="paging" aria-label="ページ移動"><a href="#refs-8">← 前の頁</a><a href="#contents">目次</a><a href="#refs-10">次の頁 →</a></nav><div class="pageend">考え方の道具箱　79</div></section>
+<section id="refs-10" data-slide-id="refs-10" tabindex="-1"><header><span>巻末　出典</span><span>80 / 84</span></header>
+<h2 data-edit-id="t548">出典｜64–70</h2>
+<div class="src" id="source-64"><b>［64］</b> <strong><a href="https://www.u-toyama.ac.jp/e-book/career-guide2026/pageindices/index23.html">就職の手引き2026</a></strong><small>富山大学 ／ 公表・版：2026年版 ／ 確認：2027-01-01 JST</small><small>参照箇所：履歴書・エントリーシート</small></div><div class="src" id="source-65"><b>［65］</b> <strong><a href="https://www.ccl.org/articles/leading-effectively-articles/closing-the-gap-between-intent-vs-impact-sbii/">Use the SBI Method To Give Feedback &amp; Explore Intent vs. Impact</a></strong><small>Center for Creative Leadership ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：SBI と意図・影響の確認</small></div><div class="src" id="source-66"><b>［66］</b> <strong><a href="https://www.ahrq.gov/teamstepps-program/curriculum/mutual/tools/desc.html">Tool: DESC</a></strong><small>AHRQ ／ 公表・版：2023年7月確認版 ／ 確認：2027-01-01 JST</small><small>参照箇所：手順と医療チームの例</small></div><div class="src" id="source-67"><b>［67］</b> <strong><a href="https://www.cnvc.org/about/purpose-of-nvc/">The Purpose of Nonviolent Communication</a></strong><small>CNVC ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：Purpose, Means of Influence</small></div><div class="src" id="source-68"><b>［68］</b> <strong><a href="https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/">What is BATNA?</a></strong><small>Harvard Law School Program on Negotiation ／ 公表・版：2026-09-30 ／ 確認：2027-01-01 JST</small><small>参照箇所：比較可能な条件・代替案</small></div><div class="src" id="source-69"><b>［69］</b> <strong><a href="https://cc.cyber-u.ac.jp/column/10194/index.html">研修の効果的な振り返り方</a></strong><small>サイバー大学 Cloud Campus ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：KPT・YWT</small></div><div class="src" id="source-70"><b>［70］</b> <strong><a href="https://ctlo.caltech.edu/aboutctlo/whoweserve/undergraduates/learning-resources/learning/power-of-teaching">The Power of Teaching</a></strong><small>Caltech CTLO ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：説明、理解の穴、例</small></div><nav class="paging" aria-label="ページ移動"><a href="#refs-9">← 前の頁</a><a href="#contents">目次</a><a href="#refs-11">次の頁 →</a></nav><div class="pageend">考え方の道具箱　80</div></section>
+<section id="refs-11" data-slide-id="refs-11" tabindex="-1"><header><span>巻末　出典</span><span>81 / 84</span></header>
+<h2 data-edit-id="t549">出典｜71–77</h2>
+<div class="src" id="source-71"><b>［71］</b> <strong><a href="https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full">A Meta-Analysis of Ten Learning Techniques</a></strong><small>Donoghue &amp; Hattie, Frontiers in Education ／ 公表・版：2021-03-31 ／ 確認：2027-01-01 JST</small><small>参照箇所：Abstract・学習手法比較</small></div><div class="src" id="source-72"><b>［72］</b> <strong><a href="https://medicine.yale.edu/news-article/state-of-the-department-2024-shuhari-mastery-in-motion/">State of the Department 2024: Shuhari Mastery in Motion</a></strong><small>Yale School of Medicine ／ 公表・版：2024 ／ 確認：2027-01-01 JST</small><small>参照箇所：三段階</small></div><div class="src" id="source-73"><b>［73］</b> <strong><a href="https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/jobcard_system/jobcard_koshu/pdf/text_seido-H3010-all.pdf#page=45">ジョブ・カード講習テキスト</a></strong><small>厚生労働省委託事業 ／ 公表・版：平成30年10月版 ／ 確認：2027-01-01 JST</small><small>参照箇所：キャリア・アンカー</small></div><div class="src" id="source-74"><b>［74］</b> <strong><a href="https://blogs.lse.ac.uk/careers/2024/09/04/harnessing-your-self-image-and-self-understanding-the-role-of-career-anchors/">Harnessing your self-image and self-understanding</a></strong><small>LSE Careers ／ 公表・版：2024-09-04 ／ 確認：2027-01-01 JST</small><small>参照箇所：Super / Scheinの比較</small></div><div class="src" id="source-75"><b>［75］</b> <strong><a href="https://www.gallup.com/cliftonstrengths/en/253676/cliftonstrengths-how-works.aspx">How the CliftonStrengths Assessment Works</a></strong><small>Gallup ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：測定サービスの説明</small></div><div class="src" id="source-76"><b>［76］</b> <strong><a href="https://www.atlassian.com/team-playbook/plays/4-ls-retrospective-technique">The 4 Ls Retrospective Technique</a></strong><small>Atlassian ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：4Lと行動の選定</small></div><div class="src" id="source-77"><b>［77］</b> <strong><a href="https://nationalcareers.service.gov.uk/careers-advice/interview-advice/the-star-method">The STAR method</a></strong><small>National Careers Service, UK ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：How to use STAR・例</small></div><nav class="paging" aria-label="ページ移動"><a href="#refs-10">← 前の頁</a><a href="#contents">目次</a><a href="#refs-12">次の頁 →</a></nav><div class="pageend">考え方の道具箱　81</div></section>
+<section id="refs-12" data-slide-id="refs-12" tabindex="-1"><header><span>巻末　出典</span><span>82 / 84</span></header>
+<h2 data-edit-id="t550">出典｜78–84</h2>
+<div class="src" id="source-78"><b>［78］</b> <strong><a href="https://www.shibaura-it.ac.jp/albums/abm.php?d=3893&amp;f=abm00016780.pdf&amp;n=20210728_%E5%85%B1%E6%9C%89%E7%94%A8%E8%B3%87%E6%96%99.pdf#page=32">履歴書―文章構成</a></strong><small>芝浦工業大学 ／ 公表・版：2021年資料 ／ 確認：2027-01-01 JST</small><small>参照箇所：5W1H</small></div><div class="src" id="source-79"><b>［79］</b> <strong><a href="https://www.who.int/standards/classifications/international-classification-of-functioning-disability-and-health">International Classification of Functioning, Disability and Health</a></strong><small>WHO ／ 公表・版：2001年承認 ／ 確認：2027-01-01 JST</small><small>参照箇所：分類の目的と環境要因</small></div><div class="src" id="source-80"><b>［80］</b> <strong><a href="https://openstax.org/books/fundamentals-nursing/pages/37-2-family-framework">Fundamentals of Nursing</a></strong><small>OpenStax ／ 公表・版：2024年（公開年） ／ 確認：2027-01-01 JST</small><small>参照箇所：37.2 Family Framework</small></div><div class="src" id="source-81"><b>［81］</b> <strong><a href="https://socwel.ku.edu/history-strengths-perspective">History Strengths Perspective</a></strong><small>University of Kansas School of Social Welfare ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：地域精神保健の実践モデル</small></div><div class="src" id="source-82"><b>［82］</b> <strong><a href="https://plato.stanford.edu/entries/simplicity/">Simplicity</a></strong><small>Stanford Encyclopedia of Philosophy ／ 公表・版：2022-05-16改訂 ／ 確認：2027-01-01 JST</small><small>参照箇所：1. Introduction</small></div><div class="src" id="source-83"><b>［83］</b> <strong><a href="https://www.berkshirehathaway.com/1996ar/1996.html">Chairman&#x27;s Letter 1996</a></strong><small>Berkshire Hathaway ／ 公表・版：1996年度 ／ 確認：2027-01-01 JST</small><small>参照箇所：投資家の評価範囲</small></div><div class="src" id="source-84"><b>［84］</b> <strong><a href="https://web.mit.edu/blossoms/sites/default/files/video/download/Ford-2019-System_Dynamics_Review.pdf">A System Dynamics Glossary</a></strong><small>System Dynamics Review, MIT掲載 ／ 公表・版：2019年 ／ 確認：2027-01-01 JST</small><small>参照箇所：feedback loop・causal link</small></div><nav class="paging" aria-label="ページ移動"><a href="#refs-11">← 前の頁</a><a href="#contents">目次</a><a href="#refs-13">次の頁 →</a></nav><div class="pageend">考え方の道具箱　82</div></section>
+<section id="refs-13" data-slide-id="refs-13" tabindex="-1"><header><span>巻末　出典</span><span>83 / 84</span></header>
+<h2 data-edit-id="t551">出典｜85–91</h2>
+<div class="src" id="source-85"><b>［85］</b> <strong><a href="https://www.investor.gov/additional-resources/information/youth/teachers-classroom-resources/what-compound-interest">What is compound interest?</a></strong><small>Investor.gov (SEC) ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：100ドルの例</small></div><div class="src" id="source-86"><b>［86］</b> <strong><a href="https://cebma.org/assets/Uploads/Tversky_Kahneman_1974.pdf">Judgment under Uncertainty: Heuristics and Biases</a></strong><small>Tversky &amp; Kahneman, Science ／ 公表・版：1974-09-27 ／ 確認：2027-01-01 JST</small><small>参照箇所：base-rate・availability</small></div><div class="src" id="source-87"><b>［87］</b> <strong><a href="https://hassler-j.iies.su.se/COURSES/NewPrefs/Papers/KahnemanTversky%20Ec%2079.pdf">Prospect Theory: An Analysis of Decision under Risk</a></strong><small>Kahneman &amp; Tversky, Econometrica ／ 公表・版：1979-03 ／ 確認：2027-01-01 JST</small><small>参照箇所：価値関数</small></div><div class="src" id="source-88"><b>［88］</b> <strong><a href="https://openstax.org/books/principles-economics-3e/pages/33-1-absolute-and-comparative-advantage">Principles of Economics 3e</a></strong><small>OpenStax ／ 公表・版：第3版 ／ 確認：2027-01-01 JST</small><small>参照箇所：33.1 Absolute and Comparative Advantage</small></div><div class="src" id="source-89"><b>［89］</b> <strong><a href="https://www.cnvc.org/store/the-4-focuses-of-nvc">Los 4 Focos en la CNV</a></strong><small>Center for Nonviolent Communication ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：四つの構成要素</small></div><div class="src" id="source-90"><b>［90］</b> <strong><a href="https://support.retrium.com/articles/4ls/">4Ls</a></strong><small>Retrium Help Center ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：別版の四観点</small></div><div class="src" id="source-91"><b>［91］</b> <strong><a href="https://www.gov.uk/government/publications/making-every-contact-count-mecc-practical-resources/mecc-evaluation-guide-2020">Making Every Contact Count: evaluation guide for MECC programmes</a></strong><small>Public Health England / HEE / London South Bank University ／ 公表・版：2020-03-04 ／ 確認：2027-01-01 JST</small><small>参照箇所：Step 4: Use a logic model to plan delivery</small></div><nav class="paging" aria-label="ページ移動"><a href="#refs-12">← 前の頁</a><a href="#contents">目次</a><a href="#refs-14">次の頁 →</a></nav><div class="pageend">考え方の道具箱　83</div></section>
+<section id="refs-14" data-slide-id="refs-14" tabindex="-1"><header><span>巻末　出典</span><span>84 / 84</span></header>
+<h2 data-edit-id="t552">出典｜92–98</h2>
+<div class="src" id="source-92"><b>［92］</b> <strong><a href="https://terpconnect.umd.edu/~wermers/ftpsite/FAME/Brown_Goetzmann_Ibbotson_Ross.pdf">Survivorship Bias in Performance Studies</a></strong><small>Brown, Goetzmann, Ibbotson &amp; Ross, Review of Financial Studies ／ 公表・版：1992 ／ 確認：2027-01-01 JST</small><small>参照箇所：Introduction, pp.553–554; conclusion</small></div><div class="src" id="source-93"><b>［93］</b> <strong><a href="https://fooledbyrandomness.com/blog/index.php/category/probability/">Probability — Lindy and NonLindy</a></strong><small>Nassim Nicholas Taleb ／ 公表・版：2021-01-09 ／ 確認：2027-01-01 JST</small><small>参照箇所：Lindy and NonLindy</small></div><div class="src" id="source-94"><b>［94］</b> <strong><a href="https://emtoolbox.nist.gov/Publications/NBSSpecialPublication676-II.pdf#page=94">Control Charts</a></strong><small>National Bureau of Standards, Special Publication 676-II ／ 公表・版：刊行日未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：5.1 Introduction, p.93</small></div><div class="src" id="source-95"><b>［95］</b> <strong><a href="https://www.jargon.net/jargonfile/h/HanlonsRazor.html">Hanlon&#x27;s Razor</a></strong><small>The Jargon File（用法の記録） ／ 公表・版：未確認 ／ 確認：2027-01-01 JST</small><small>参照箇所：由来は不詳との説明</small></div><div class="src" id="source-96"><b>［96］</b> <strong><a href="https://sites.duke.edu/dkuhumanities/entangled-cartographies-conference/">Entangled Cartographies Conference</a></strong><small>Duke Kunshan University Humanities Research Center ／ 公表・版：2025年 ／ 確認：2027-01-01 JST</small><small>参照箇所：Korzybskiの表現に言及</small></div><div class="src" id="source-97"><b>［97］</b> <strong><a href="https://intranet.london.gov.uk/system/files/2022-06/policy_engagement_guide_final%20April%202022%200.1.pdf#page=44">Policy engagement and delivery guide</a></strong><small>Greater London Authority ／ 公表・版：2022年版 ／ 確認：2027-01-01 JST</small><small>参照箇所：7. Systems thinking, pp.42–44</small></div><div class="src" id="source-98"><b>［98］</b> <strong><a href="https://www.berkshirehathaway.com/letters/1992.html">Chairman&#x27;s Letter 1992</a></strong><small>Berkshire Hathaway ／ 公表・版：1992年度 ／ 確認：2027-01-01 JST</small><small>参照箇所：購入価格のmargin of safety</small></div><nav class="paging" aria-label="ページ移動"><a href="#refs-13">← 前の頁</a><a href="#contents">目次</a></nav><div class="pageend">考え方の道具箱　84</div></section></main><script>addEventListener('keydown',e=>{if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target.tagName)||e.target.isContentEditable)return;let s=[...document.querySelectorAll('section[data-slide-id]')],i=s.findIndex(x=>x.getBoundingClientRect().bottom>Math.min(innerHeight*.35,210));let n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(n!==null&&s[n]){e.preventDefault();location.hash=s[n].id;s[n].focus({preventScroll:true})}});</script></body></html>
