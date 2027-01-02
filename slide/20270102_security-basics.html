@@ -1,0 +1,448 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>セキュリティの基礎の基礎</title><style>
+/* 共通の紙面トークン。両見本は同じ値と意味を保つ。 */
+:root{
+  color-scheme:light;
+  --paper:#F8F4E9;--desk:#E3DFD5;--ink:#242722;--muted:#514C43;
+  --guide:#605345;--rule:#8A8071;--fine:#C8BEB0;
+  --signal:#145B53;--signal-wash:#E1EDE5;
+  --caution:#913823;--caution-wash:#F3E1D5;
+  --plate:#F0EBDF;--figure-paper:#FCF9F0;
+  --body-font:"Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif;
+  --heading-font:"Noto Serif CJK JP","Yu Mincho",serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto;line-break:strict;word-break:normal;overflow-wrap:anywhere}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--body-font);font-size:1rem;line-height:1.8}
+main{max-width:53rem;margin:auto;padding:1.3rem 1rem}
+section{position:relative;background:var(--paper);max-width:51rem;min-height:65rem;margin:0 auto 1.15rem;padding:clamp(1.25rem,5vw,3.7rem);display:flex;flex-direction:column;gap:.92rem;border:1px solid var(--fine)}
+h1,h2,h3,p,figure,ol,dl{margin:0}
+h1,h2,h3{word-break:normal;word-break:auto-phrase;text-wrap:pretty;letter-spacing:normal;line-height:1.36}
+h1,h2{font-family:var(--heading-font);font-weight:700;color:var(--ink)}
+h1{font-size:clamp(2.05rem,5.35vw,3.25rem)}
+h2{font-size:clamp(1.68rem,4.3vw,2.45rem)}
+h3{font-size:1.08rem;line-height:1.5}
+p,li,figcaption,dd{line-break:strict;word-break:normal;overflow-wrap:anywhere}
+p{max-width:40em}
+.lead p{font-size:1.08rem;line-height:1.8;max-width:36em;word-break:normal;word-break:auto-phrase}
+.running,.pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;font-size:.88rem;line-height:1.5;color:var(--guide)}
+.running{border-bottom:1px solid var(--rule);padding:0 0 .5rem}
+.running span:first-child{font-weight:650}
+.running span:last-child{font-variant-numeric:tabular-nums;font-weight:650}
+#cover{border-top:5px solid var(--guide)}
+#cover h1{font-weight:750}
+a{color:var(--signal);text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.17em}
+a:focus-visible,summary:focus-visible,.diagram:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.refs{font-size:.9rem;color:var(--muted)}.refs a{display:inline-block;padding:1px 4px}
+figure{margin:.18rem 0 .3rem;break-inside:avoid}
+.diagram{background:var(--plate);padding:clamp(.35rem,1.5vw,1rem);overflow:auto;color:var(--ink)}
+.diagram svg{width:100%;max-width:29rem;height:auto;display:block;margin:0 auto;font-family:var(--body-font)}
+figcaption{font-size:.98rem;margin-top:.4rem;line-height:1.65;color:var(--muted);max-width:40em}
+figcaption b{color:var(--ink);margin-right:.5em;white-space:nowrap;font-weight:750}
+.zoom{display:none}details[open]~.diagram svg{min-width:34rem;max-width:none}
+.pager{margin-top:auto;padding-top:.75rem;border-top:1px solid var(--rule)}
+.pager a,.toc a,summary{min-height:44px;display:inline-flex;align-items:center}
+.pager a{font-weight:600}
+.toc ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .85rem}
+.toc li{border-bottom:1px solid var(--fine)}
+.toc a{font-size:.96rem}.toc h3{margin-bottom:.15rem}
+.indexterm{display:grid;grid-template-columns:8.3rem 1fr;border-bottom:1px solid var(--fine);padding:.45rem .5rem;gap:.6rem}
+.indexterm dt{font-weight:bold;color:var(--ink)}.indexterm dd{margin:0}
+.bibliography{list-style:none;padding:0;display:grid;gap:.48rem}
+.bibliography b{display:block;font-size:.98rem}
+.bibliography small{display:block;font-size:.9rem;line-height:1.55;color:var(--muted)}
+.notice{font-size:.92rem;color:var(--muted)}.topic{margin-top:.6rem}.source-scope{margin:.3rem 0}
+.end{margin:.05rem 0 .65rem;padding-top:.5rem;border-top:1px solid var(--fine)}
+.end h3{border-left:3px solid var(--guide);padding-left:.55em;margin-bottom:.3rem;color:var(--ink)}
+#cover .end h3,#record .end h3,#california .end h3{border-color:var(--caution)}
+/* 判断・根拠を対照する紙面。色を消しても左右と名称で対応を追える。 */
+.judgment-sheet .end{display:grid;gap:.65rem;border:0;padding-top:0}
+.paired-reading{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--rule);gap:0;padding-block:.65rem}
+.paired-reading>div{padding:.05rem .85rem}
+.paired-reading>div:first-child{border-right:1px solid var(--fine);padding-left:0}
+.paired-reading>div:last-child{padding-right:0}
+.judgment-sheet .paired-reading h3{border:0;padding:0;margin:0 0 .35rem;color:var(--signal)}
+.judgment-sheet .paired-reading .risk h3{color:var(--caution)}
+.judgment-sheet .end>h3{border:0;padding:0;margin:0;color:var(--ink)}
+.reading-steps{padding:0;list-style:decimal inside;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.reading-steps li{border-top:1px solid var(--rule);padding:.4rem .2rem 0 0;word-break:normal;word-break:auto-phrase}
+.reading-steps li::marker{font-weight:750;color:var(--guide)}
+@media(min-width:46rem){.diagram svg{max-width:30rem}main{padding-inline:1.25rem}}
+@media(max-width:45rem){
+  main{padding:0;max-width:none}
+  section{padding:clamp(12px,4vw,22px);min-height:0;margin:0 auto .55rem;gap:.72rem;border:0}
+  #cover{border-top:3px solid var(--guide)}
+  .lead p{font-size:1.04rem}
+  .diagram{padding:6px;overflow:auto}.diagram svg{max-width:26rem}
+  .zoom{display:block;text-align:right;line-height:1.15}
+  .zoom summary{cursor:pointer;color:var(--signal);font-size:.9rem;text-decoration:underline;min-height:2.1rem}
+  .zoom summary::before{content:"＋ ";padding-right:.2em}.zoom[open] summary::before{content:"− "}
+  .pager{margin-top:.55rem}
+  .toc ol,.indexterm{grid-template-columns:1fr}.indexterm{gap:0;padding:.3rem .12rem}
+  .running{font-size:.85rem}
+  .paired-reading,.reading-steps{grid-template-columns:1fr}
+  .paired-reading>div{padding:.3rem 0}
+  .paired-reading>div:first-child{border-right:0;border-bottom:1px solid var(--fine);padding-bottom:.58rem}
+  .paired-reading>div:last-child{padding-top:.58rem}
+  .reading-steps{gap:.25rem}.reading-steps li{border:0;padding:0}.judgment-sheet .end{gap:.55rem}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media(forced-colors:active){
+  .running,.pager,.diagram,.end,.end h3,.paired-reading,.paired-reading>div,.reading-steps li,#cover{border-color:CanvasText}
+  .diagram svg,.diagram svg *{forced-color-adjust:none}.diagram svg{background:var(--figure-paper)}
+  .judgment-sheet .paired-reading h3,.judgment-sheet .paired-reading .risk h3,.judgment-sheet .end>h3,.reading-steps li::marker{color:CanvasText}
+  a:focus-visible,summary:focus-visible,.diagram:focus-visible{outline-color:Highlight}
+}
+@page{size:A4 portrait;margin:12mm 15mm}
+@media print{
+  html,body,main{background:#fff}body{font-size:12pt;line-height:1.65}
+  main{max-width:none;padding:0}
+  section{border:0;padding:4mm 5mm 2mm;margin:0;max-width:none;min-height:0;gap:3.1mm;break-after:page;background:white}
+  section:last-child{break-after:auto}#cover{border-top:1.2mm solid var(--guide)}
+  .running{font-size:10pt}h1{font-size:26pt}h2{font-size:22pt}.pager,.zoom{display:none}
+  .diagram{overflow:visible;padding:2.5mm}.diagram svg,details[open]~.diagram svg{max-width:92mm;min-width:0}
+  #cover .diagram svg{max-width:102mm}.diagram,.running{print-color-adjust:exact}
+  .toc a{min-height:5mm}.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bibliography{gap:2.8mm}.bibliography small{font-size:10pt}.lead p{font-size:12.5pt}
+  figure{margin:1mm 0}figcaption{font-size:11pt}.end{margin-bottom:0;padding-top:1.2mm}
+  .judgment-sheet .end{gap:2.2mm}
+  .paired-reading{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding-block:1.8mm}
+  .paired-reading>div:first-child{border-right:1px solid var(--fine);border-bottom:0;padding:0 3mm 0 0}
+  .paired-reading>div:last-child{padding:0 0 0 3mm}
+  .reading-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.8mm}
+  .reading-steps li{border-top:1px solid var(--rule);padding-top:1mm}
+}
+/* 重要条件と比較の結論は散らさず、読む場所に一つの手掛かりを置く。 */
+.answer-line,.condition-line{border-inline-start:3px solid var(--signal);padding-inline-start:.7rem;line-height:1.65}.condition-line{border-color:var(--caution)}.answer-line p,.condition-line p{font-weight:650;font-size:1rem}.condition-line{margin-top:-.15rem}
+@media print{.answer-line,.condition-line{padding-inline-start:2mm}.answer-line p,.condition-line p{font-size:12pt}}
+@media(forced-colors:active){.answer-line,.condition-line{border-color:CanvasText}}
+
+/* 本文型とキーワード型を同じ紙面トークンで組み合わせる。 */
+.keyword-sheet .key-heading{display:flex;gap:1rem;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:.55rem}
+.keyword-sheet .key-no{font-family:var(--heading-font);font-size:2.4rem;color:var(--guide);font-weight:bold}
+.keyword-sheet .en{font:1.12rem Georgia,serif;color:var(--signal)}
+.worked-steps{list-style:decimal;margin-left:1.6em;padding:0;display:grid;gap:.35rem}
+.example-form{padding:.55rem .75rem;border:1px solid var(--fine);background:var(--figure-paper)}
+.example-form>p{font-size:1.07em;color:var(--ink)}
+.chapter-route{padding:.7rem .85rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chapter-route ol{padding-inline-start:1.25rem}
+.chapter-route li{margin:.28rem 0}
+@media print{.keyword-sheet .key-no{font-size:24pt}.keyword-sheet .en{font-size:12pt}.example-form{padding:2mm 3mm}.chapter-route{padding:2mm 3mm}}
+
+.diagram svg{max-width:30rem}.chapter-guide{border-left:3px solid var(--signal);padding-left:.75rem;color:var(--muted);font-size:.95rem} .prompt{border-top:1px solid var(--rule);padding-top:.55rem}.prompt h3{color:var(--signal)}.refs{line-height:1.55}.mobile-label{display:none}.matrix{border-collapse:collapse;width:100%;text-align:left;line-height:1.6}.matrix caption{text-align:left;font-weight:700;margin-bottom:.4rem}.matrix th,.matrix td{border-bottom:1px solid var(--fine);padding:.4rem;vertical-align:top}.matrix th{color:var(--signal)}.srcs{padding-left:1.4rem}.srcs li{margin:.65rem 0}.srcs small{display:block;color:var(--muted)}.toc ol{list-style:none;padding:0}.toc li{padding:.25rem 0}.topline{font-weight:700}.diagram{background:var(--figure-paper);border:1px solid var(--fine)}section{min-height:54rem;gap:.95rem}.running{letter-spacing:.04em}.chapter-guide+p{margin-top:.4rem}@media(max-width:45rem){section{min-height:0}.diagram{padding:2px}.matrix{display:block}.matrix caption{display:block;width:100%}.matrix thead{display:none}.matrix tbody,.matrix tr,.matrix td{display:block}.matrix tr{border-block-start:1px solid var(--rule);padding:.42rem 0}.matrix td{border:0;padding:.15rem}.matrix .mobile-label{display:inline;font-weight:700;color:var(--guide)}}@media print{.matrix caption{display:table-caption;width:auto}section{min-height:0;gap:3.1mm}.diagram svg{max-width:99mm} .matrix{display:table}.matrix thead{display:table-header-group}.matrix tbody{display:table-row-group}.matrix tr{display:table-row}.matrix td{display:table-cell}.matrix .mobile-label{display:none}.srcs li{margin:.45rem 0}}</style></head><body><main>
+<section id="cover" data-slide-id="cover"><div class="running"><span>実践入門</span><span>01 / 29</span></div>
+<h1 data-edit-id="cover-title">セキュリティの基礎の基礎</h1>
+<div class="lead">
+<p data-edit-id="cover-lead">「支払いを確認してください」という通知が届いたら、その中のボタンを押さず、いつものアプリや窓口から確かめます。すでに情報を渡したなら、確かめるだけで終えず、被害を広げない対応に移ります。</p>
+</div>
+<figure><div class="diagram"><svg viewBox="0 0 310 160" role="img" aria-labelledby="choice-ft choice-ds"><title id="choice-ft">通知に出会った時の分かれ道</title><desc id="choice-ds">通知内の入口はいったん閉じる。普段の窓口で内容を確かめ、情報を渡した後なら対応へ進む。</desc><rect x="6" y="54" width="89" height="40" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="50" y="79" text-anchor="middle" font-size="13.5" font-weight="700" fill="#145B53">届いた通知</text><line x1="95" y1="74" x2="120" y2="29" stroke="#145B53" stroke-width="2"/><polygon points="120,29 120.37,35.99 113.87,32.38" fill="#145B53"/><text x="127" y="34" text-anchor="start" font-size="14" font-weight="700" fill="#242722">本文内の入口 → 使わない</text><line x1="95" y1="74" x2="120" y2="77" stroke="#145B53" stroke-width="2"/><polygon points="120,77 113.67,79.99 114.55,72.60" fill="#145B53"/><text x="127" y="82" text-anchor="start" font-size="14" font-weight="700" fill="#242722">普段の窓口 → 確かめる</text><line x1="95" y1="74" x2="120" y2="125" stroke="#145B53" stroke-width="2"/><polygon points="120,125 114.05,121.31 120.73,118.04" fill="#145B53"/><text x="127" y="130" text-anchor="start" font-size="14" font-weight="700" fill="#242722">入力済み → 正規の窓口へ</text></svg></div><figcaption><b>図01</b>模式図。入口を選ぶ判断と、すでに操作した後の判断を分けた。</figcaption></figure>
+<p data-edit-id="cover-item1">なぜ入口を変えるのでしょう。通知の送り主が不明な間は、その人が用意した確認先も信用できないからです。連絡の真偽を当てるより、間違っていても困りにくい手順を選びます。</p>
+<p class="refs">根拠：入口の選び方 <a href="#src-3" aria-label="出典3">［3］</a><a href="#src-7" aria-label="出典7">［7］</a></p>
+<div class="prompt">
+<h3 data-edit-id="cover-item3-head">この本でできること</h3>
+<p data-edit-id="cover-item3">守るもの・使ってよい人・すでに起きたことを区別し、次の一手とその限界を説明できます。</p>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#contents">目次</a> <a href="#contents">次へ</a></nav></section>
+<section id="contents" data-slide-id="contents"><div class="running"><span>読書案内</span><span>02 / 29</span></div>
+<h2 data-edit-id="contents-title">守るものを決めてから、対策を選ぶ</h2>
+<div class="lead">
+<p data-edit-id="contents-lead">身近な通知や共有ファイルを入り口にします。第1章で「何が損なわれるか」を区別すると、後の章で、対策が効く場面と効かない場面を説明できます。</p>
+</div>
+<nav class="toc" aria-label="章目次"><ol><li><a href="#asset">第1章　守るものを見分ける</a></li><li><a href="#message">第2章　入口と権限を確かめる</a></li><li><a href="#password">第3章　手元の端末とアカウントを守る</a></li><li><a href="#restore-story">第4章　どの時点まで戻せるか読む</a></li><li><a href="#report">第5章　起きたことを伝えて動く</a></li><li><a href="#terms">語句一覧</a></li><li><a href="#sources">出典と読み方</a></li></ol></nav>
+<div class="prompt">
+<h3 data-edit-id="contents-item1-head">今、困っているとき</h3>
+<p data-edit-id="contents-item1">不審な連絡に情報を入力した後なら、第5章を先に読めます。職場や学校の端末では、所属先が指定する窓口・手順を優先してください。</p>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#cover">前へ</a> <a href="#asset">次へ</a></nav></section>
+<section id="asset" data-slide-id="asset"><div class="running"><span>第1章｜守るもの</span><span>03 / 29</span></div>
+<h2 data-edit-id="asset-title">同じ予約表でも、困り方は三通りある</h2>
+<div class="lead">
+<p data-edit-id="asset-lead">予約表が外に漏れる、予約時刻が書き換わる、当日に表を開けない。ファイルは同じでも、守るべきものが違います。それぞれ、誰がどんな不利益を受けるかを考えます。</p>
+</div>
+<div class="chapter-guide">
+<p data-edit-id="asset-item0">この章の目標：事故の影響を言い分ける。予備知識はいりません。表の中身、使う人、必要な時刻の順に見ます。</p>
+</div>
+<figure><div class="diagram"><svg viewBox="0 0 310 160" role="img" aria-labelledby="cia-ft cia-ds"><title id="cia-ft">一枚の予約表を三つの問いで読む</title><desc id="cia-ds">予約表を見られる人はだれか、時刻が勝手に変わっていないか、受付に間に合って開けるかの三つを別々に確かめる。</desc><rect x="5" y="5" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">だれに</text><line x1="85" y1="24" x2="96" y2="24" stroke="#145B53" stroke-width="2"/><text x="103" y="29" text-anchor="start" font-size="14" font-weight="500" fill="#242722">関係者以外に見られていないか</text><rect x="5" y="53" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">なにが</text><line x1="85" y1="72" x2="96" y2="72" stroke="#145B53" stroke-width="2"/><text x="103" y="77" text-anchor="start" font-size="14" font-weight="500" fill="#242722">予約時刻は正しい内容のままか</text><rect x="5" y="101" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">いつ</text><line x1="85" y1="120" x2="96" y2="120" stroke="#145B53" stroke-width="2"/><text x="103" y="125" text-anchor="start" font-size="14" font-weight="500" fill="#242722">受付の時刻に開いて使えるか</text></svg></div><figcaption><b>図02</b>予約表で三つの目的を示す教材の模式図。<a href="#src-1" aria-label="出典1">［1］</a><a href="#src-5" aria-label="出典5">［5］</a></figcaption></figure>
+<p data-edit-id="asset-item2">情報セキュリティとは、情報や、それを扱う仕組みを守ることです。秘密を守ることだけでなく、情報の正しさと、必要なときに使えることも含みます。</p>
+<p class="refs">根拠：MIXI研修9–13頁 <a href="#src-1" aria-label="出典1">［1］</a>、米国の分類基準FIPS 199の目的 <a href="#src-5" aria-label="出典5">［5］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#contents">前へ</a> <a href="#contents">目次</a> <a href="#three-goals">次へ</a></nav></section>
+<section id="three-goals" data-slide-id="three-goals"><div class="running"><span>第1章｜守るもの</span><span>04 / 29</span></div>
+<h2 data-edit-id="three-goals-title">消えたのか、読めないだけなのか</h2>
+<div class="lead">
+<p data-edit-id="three-goals-lead">見てよい人だけが見られる性質が機密性、情報を不適切に変えられたり壊されたりしない性質が完全性、必要なときに使える性質が可用性です。被害が一種類に収まるとは限りません。</p>
+</div>
+<table class="matrix"><caption>同じ表の三つの観察（模式例）</caption><thead><tr><th scope="col">観察したこと</th><th scope="col">主に損なわれたもの</th><th scope="col">まだ分からないこと</th></tr></thead><tbody><tr><td><span class="mobile-label">観察したこと：</span>非公開の予約表が外部に届いた</td><td><span class="mobile-label">主に損なわれたもの：</span>機密性</td><td><span class="mobile-label">まだ分からないこと：</span>元の表が書き換わったか</td></tr><tr><td><span class="mobile-label">観察したこと：</span>予定の時刻が無断で変更された</td><td><span class="mobile-label">主に損なわれたもの：</span>完全性</td><td><span class="mobile-label">まだ分からないこと：</span>外部に漏れたか</td></tr><tr><td><span class="mobile-label">観察したこと：</span>当日、受付係が表を開けない</td><td><span class="mobile-label">主に損なわれたもの：</span>可用性</td><td><span class="mobile-label">まだ分からないこと：</span>表そのものが失われたか</td></tr></tbody></table>
+<div class="prompt">
+<h3 data-edit-id="three-goals-item1-head">判断を変える追加情報</h3>
+<p data-edit-id="three-goals-item1">開けなかった表の内容が無断で消去されたと後で分かったなら、可用性だけでなく完全性も問題になります。最初の観察だけで消去と決めつけません。</p>
+</div>
+<p class="refs">根拠：3つの目的 <a href="#src-1" aria-label="出典1">［1］</a><a href="#src-5" aria-label="出典5">［5］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#asset">前へ</a> <a href="#contents">目次</a> <a href="#risk">次へ</a></nav></section>
+<section id="risk" data-slide-id="risk"><div class="running"><span>第1章｜守るもの</span><span>05 / 29</span></div>
+<h2 data-edit-id="risk-title">対策の順番は、自分の仕事で決める</h2>
+<div class="lead">
+<p data-edit-id="risk-lead">出欠表の管理者なら、まず「受付係が当日の名簿を読めなくなると誰が困るか」を考えます。機器を守ること自体が目的なのではなく、その機器で人が何をしているかが出発点です。</p>
+</div>
+<figure><div class="diagram"><svg viewBox="0 0 310 160" role="img" aria-labelledby="riskline-ft riskline-ds"><title id="riskline-ft">対策を選ぶ三つの手掛かり</title><desc id="riskline-ds">守る対象は当日の出欠表。想定する出来事は端末の故障。影響は受付が止まること。これに合う備えとして別の端末で読める写しを用意する。</desc><rect x="5" y="5" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">対象</text><line x1="85" y1="24" x2="96" y2="24" stroke="#145B53" stroke-width="2"/><text x="103" y="29" text-anchor="start" font-size="14" font-weight="500" fill="#242722">受付に必要な出欠表</text><rect x="5" y="53" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">出来事</text><line x1="85" y1="72" x2="96" y2="72" stroke="#145B53" stroke-width="2"/><text x="103" y="77" text-anchor="start" font-size="14" font-weight="500" fill="#242722">端末が故障して開けない</text><rect x="5" y="101" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">備え</text><line x1="85" y1="120" x2="96" y2="120" stroke="#145B53" stroke-width="2"/><text x="103" y="125" text-anchor="start" font-size="14" font-weight="500" fill="#242722">別の端末でも読める写し</text></svg></div><figcaption><b>図03</b>教材で設定した場面。線は対策を選ぶための関係で、被害の確率ではない。<a href="#src-2" aria-label="出典2">［2］</a><a href="#src-4" aria-label="出典4">［4］</a></figcaption></figure>
+<p data-edit-id="risk-item1">脅威は困った事態を起こし得る原因、弱点はその影響を受けやすくする条件です。起こりやすさと起きたときの影響を考えるのがリスクの見積もりです。出欠表が一台にしかないなら、故障後に替えの端末だけ用意しても記録は戻りません。</p>
+<div class="prompt">
+<h3 data-edit-id="risk-item2-head">対策を選び直す</h3>
+<p data-edit-id="risk-item2">困り事が「配布先の間違い」なら、写しを増やすだけでは直りません。配布相手と、渡す項目を確かめる方が先です。</p>
+</div>
+<p class="refs">根拠：資産管理・対策の決定 <a href="#src-2" aria-label="出典2">［2］</a>、Identify <a href="#src-4" aria-label="出典4">［4］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#three-goals">前へ</a> <a href="#contents">目次</a> <a href="#list-reading">次へ</a></nav></section>
+<section id="list-reading" data-slide-id="list-reading"><div class="running"><span>第1章｜守るもの</span><span>06 / 29</span></div>
+<h2 data-edit-id="list-reading-title">「10大脅威」は自分の被害確率ではない</h2>
+<div class="lead">
+<p data-edit-id="list-reading-lead">情報処理推進機構（IPA）の2026年版は、2025年の状況をもとに候補を選び、選考会で審議・投票したものです。二つの表に載る順番は、同じ意味ではありません。</p>
+</div>
+<table class="matrix"><caption>原典の列名と掲載例を照合する <a href="#src-6" aria-label="出典6">［6］</a></caption><thead><tr><th scope="col">対象</th><th scope="col">並び方</th><th scope="col">例から言えること</th></tr></thead><tbody><tr><td><span class="mobile-label">対象：</span>組織</td><td><span class="mobile-label">並び方：</span>選考による順位</td><td><span class="mobile-label">例から言えること：</span>ランサム攻撃による被害は1位</td></tr><tr><td><span class="mobile-label">対象：</span>個人</td><td><span class="mobile-label">並び方：</span>脅威名の五十音順</td><td><span class="mobile-label">例から言えること：</span>フィッシングによる個人情報等の詐取は掲載項目。順位はない</td></tr></tbody></table>
+<p data-edit-id="list-reading-item1">ランサム攻撃はデータなどを使えなくしたり、漏えいを持ち出したりして金銭を要求する攻撃です。個人向けの表で、ある項目が下にあるから「自分には起こりにくい」とは言えません。組織向けの順位も、自分の職場での発生率ではありません。</p>
+<div class="prompt">
+<h3 data-edit-id="list-reading-item2-head">出典の読み方</h3>
+<p data-edit-id="list-reading-item2">MIXIの研修で二つの対象が並ぶ表を見たら、原典の見出しに戻ります。同じ行にあることと、同じ順位であることは別です。</p>
+</div>
+<p class="refs">根拠：MIXI研修18–19頁 <a href="#src-1" aria-label="出典1">［1］</a>、IPAの選定方法と原表 <a href="#src-6" aria-label="出典6">［6］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#risk">前へ</a> <a href="#contents">目次</a> <a href="#message">次へ</a></nav></section>
+<section id="message" data-slide-id="message"><div class="running"><span>第2章｜入口と権限</span><span>07 / 29</span></div>
+<h2 data-edit-id="message-title">ロゴより、どこから確かめるかを見る</h2>
+<div class="lead">
+<p data-edit-id="message-lead">米国の連邦取引委員会（FTC）は、実際の偽メールを例にしています。企業のロゴがあり、請求に問題があるとして支払い情報の更新を促すメールです。ロゴは、その会社が送った証明ではありません。</p>
+</div>
+<div class="chapter-guide">
+<p data-edit-id="message-item0">この章の目標：確認先を選び、本人確認と権限を分ける。前章の「だれに見せてよいか」を使います。</p>
+</div>
+<figure><div class="diagram"><svg viewBox="0 0 310 107" role="img" aria-labelledby="two-routes-ft two-routes-ds"><title id="two-routes-ft">不審な連絡と確認先</title><desc id="two-routes-ds">メール本文にあるリンクと電話番号は同じ送り主が示した経路。自分で開く公式アプリや以前から知っている連絡先は、メールから独立した経路。</desc><rect x="5" y="5" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">同じ経路</text><line x1="85" y1="24" x2="96" y2="24" stroke="#145B53" stroke-width="2"/><text x="103" y="29" text-anchor="start" font-size="14" font-weight="500" fill="#242722">本文のリンク・記載の番号</text><rect x="5" y="53" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">別の経路</text><line x1="85" y1="72" x2="96" y2="72" stroke="#145B53" stroke-width="2"/><text x="103" y="77" text-anchor="start" font-size="14" font-weight="500" fill="#242722">いつものアプリ・既知の窓口</text></svg></div><figcaption><b>図04</b>FTCの実例を手掛かりに経路を模式化した。原文画像は転載していない。<a href="#src-3" aria-label="出典3">［3］</a></figcaption></figure>
+<p data-edit-id="message-item2">本物を装う連絡で秘密や金銭を渡すよう誘う手口をフィッシングと呼びます。あやしい文言を探し尽くす必要はありません。確認が必要なら連絡を閉じ、自分がもともと知っている入口から相手に確かめます。</p>
+<p class="refs">根拠：FTC「How To Recognize」「What To Do if You Suspect」<a href="#src-3" aria-label="出典3">［3］</a>、IPAの消費者向け対策 <a href="#src-7" aria-label="出典7">［7］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#list-reading">前へ</a> <a href="#contents">目次</a> <a href="#trusted-route">次へ</a></nav></section>
+<section id="trusted-route" data-slide-id="trusted-route"><div class="running"><span>第2章｜入口と権限</span><span>08 / 29</span></div>
+<h2 data-edit-id="trusted-route-title">本当に請求があっても、元のリンクは使わない</h2>
+<div class="lead">
+<p data-edit-id="trusted-route-lead">完成例です。身に覚えのあるサービスから「支払い失敗」という通知が届きました。利用した記憶があることは、似た名前のメールが本物だという証拠にはなりません。</p>
+</div>
+<table class="matrix"><caption>途中で確かめること（練習用の仮定）</caption><thead><tr><th scope="col">段階</th><th scope="col">確認できたこと</th><th scope="col">次にすること</th></tr></thead><tbody><tr><td><span class="mobile-label">段階：</span>受信</td><td><span class="mobile-label">確認できたこと：</span>請求を名乗るメールがある</td><td><span class="mobile-label">次にすること：</span>本文のリンク・電話番号は使わない</td></tr><tr><td><span class="mobile-label">段階：</span>独立した確認</td><td><span class="mobile-label">確認できたこと：</span>普段のアプリにも未払いがある</td><td><span class="mobile-label">次にすること：</span>アプリ内の案内で請求の内容を確認</td></tr><tr><td><span class="mobile-label">段階：</span>別条件</td><td><span class="mobile-label">確認できたこと：</span>普段のアプリに記録がない</td><td><span class="mobile-label">次にすること：</span>元のメールに戻らず、必要なら既知の窓口に問い合わせる</td></tr></tbody></table>
+<p data-edit-id="trusted-route-item1">アプリに未払いがあれば、本物の請求には対応できます。それでもメール内の入口が安全だったとは確定しません。記録がなければ放置できるとも限らないので、確認先を変えずに問い合わせます。</p>
+<p class="refs">根拠：経路を独立させる原則 <a href="#src-3" aria-label="出典3">［3］</a><a href="#src-7" aria-label="出典7">［7］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#message">前へ</a> <a href="#contents">目次</a> <a href="#channel">次へ</a></nav></section>
+<section id="channel" data-slide-id="channel"><div class="running"><span>第2章｜入口と権限</span><span>09 / 29</span></div>
+<h2 data-edit-id="channel-title">通信を守ることと、正しい相手を選ぶことは別</h2>
+<div class="lead">
+<p data-edit-id="channel-lead">住所を間違えて手紙を送れば、封をしても宛先の相手には読めます。ウェブでも、通信中の情報を第三者に読まれにくくするだけでは、こちらが支払いを頼みたい相手を選んだことにはなりません。</p>
+</div>
+<figure><div class="diagram"><svg viewBox="0 0 310 141" role="img" aria-labelledby="endpoints-ft endpoints-ds"><title id="endpoints-ft">保護される区間と宛先</title><desc id="endpoints-ds">二つの例とも端末から宛先までの通信は保護されるが、一方の宛先は利用者が意図した店、もう一方は別の相手。通信の保護から相手の信用は推定できない。</desc><rect x="5" y="48" width="59" height="43" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="34" y="75" text-anchor="middle" font-size="16" font-weight="700" fill="#242722">端末</text><line x1="64" y1="70" x2="89" y2="70" stroke="#145B53" stroke-width="2"/><line x1="89" y1="31" x2="89" y2="107" stroke="#145B53" stroke-width="2"/><line x1="89" y1="31" x2="183" y2="31" stroke="#145B53" stroke-width="2"/><line x1="89" y1="107" x2="183" y2="107" stroke="#145B53" stroke-width="2"/><text x="136" y="23" text-anchor="middle" font-size="13.5" font-weight="700" fill="#145B53">保護あり</text><text x="136" y="98" text-anchor="middle" font-size="13.5" font-weight="700" fill="#145B53">保護あり</text><rect x="183" y="11" width="122" height="40" rx="3" fill="#FCF9F0" stroke="#242722" stroke-width="2"/><text x="244" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="#242722">予定した店</text><rect x="183" y="88" width="122" height="40" rx="3" fill="#FCF9F0" stroke="#242722" stroke-width="2"/><text x="244" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#242722">別の相手</text></svg></div><figcaption><b>図05</b>教材の模式図。二本とも通信の状態は同じ。違うのは線の右端の宛先。<a href="#src-10" aria-label="出典10">［10］</a></figcaption></figure>
+<p data-edit-id="channel-item1">HTTPSは、ブラウザーと接続先との通信を保護する仕組みです。ブラウザーが安全な接続を示していても、住所欄に出たサイトが用のある相手かどうかは別に確かめます。請求メールなら、前の頁と同じく、ふだん使うアプリや確認済みの窓口に戻ります。</p>
+<p class="refs">根拠：ブラウザーの表示が示す範囲 <a href="#src-10" aria-label="出典10">［10］</a>、確認先の選び方 <a href="#src-3" aria-label="出典3">［3］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#trusted-route">前へ</a> <a href="#contents">目次</a> <a href="#identity">次へ</a></nav></section>
+<section id="identity" data-slide-id="identity"><div class="running"><span>第2章｜入口と権限</span><span>10 / 29</span></div>
+<h2 data-edit-id="identity-title">本人かどうかと、何をしてよいかは別問題</h2>
+<div class="lead">
+<p data-edit-id="identity-lead">共有ファイルに自分のアカウントで入れても、全員の給与表を読む権利があるわけではありません。本人だと確かめることを認証、対象ごとに操作を許すか決めることを認可と呼びます。</p>
+</div>
+<figure><div class="diagram"><svg viewBox="0 0 310 160" role="img" aria-labelledby="two-gates-ft two-gates-ds"><title id="two-gates-ft">二つの判断を混ぜない</title><desc id="two-gates-ds">認証はアカウントを使う本人かを確認する。認可はこの人がこの資料でこの操作をしてよいかを判断する。認証が済んでいても編集は拒否され得る。</desc><rect x="5" y="5" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">本人確認</text><line x1="85" y1="24" x2="96" y2="24" stroke="#145B53" stroke-width="2"/><text x="103" y="29" text-anchor="start" font-size="14" font-weight="500" fill="#242722">このアカウントを使う人か</text><rect x="5" y="53" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">許可判定</text><line x1="85" y1="72" x2="96" y2="72" stroke="#145B53" stroke-width="2"/><text x="103" y="77" text-anchor="start" font-size="14" font-weight="500" fill="#242722">この資料を編集してよいか</text><rect x="5" y="101" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">具体例</text><line x1="85" y1="120" x2="96" y2="120" stroke="#145B53" stroke-width="2"/><text x="103" y="125" text-anchor="start" font-size="14" font-weight="500" fill="#242722">本人でも閲覧のみなら編集不可</text></svg></div><figcaption><b>図06</b>二つの判断を取り出した模式図。一度通れば以後ずっと許可されるという意味ではない。<a href="#src-1" aria-label="出典1">［1］</a><a href="#src-4" aria-label="出典4">［4］</a></figcaption></figure>
+<p data-edit-id="identity-item1">資料を配るときは、「だれに」だけでなく「どの資料を、読むだけか、書き換えるのか」まで指定します。本人確認を強くしても、全員が編集できる設定のままでは配り分けはできません。</p>
+<p class="refs">根拠：MIXI研修88–89頁のアクセス制御 <a href="#src-1" aria-label="出典1">［1］</a>、NIST Protect <a href="#src-4" aria-label="出典4">［4］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#channel">前へ</a> <a href="#contents">目次</a> <a href="#location">次へ</a></nav></section>
+<section id="location" data-slide-id="location"><div class="running"><span>第2章｜入口と権限</span><span>11 / 29</span></div>
+<h2 data-edit-id="location-title">同じ建物にいるだけでは、名簿を開く根拠にならない</h2>
+<div class="lead">
+<p data-edit-id="location-lead">同じ会場で働いていても、受付係と取材者が読んでよい資料は違います。ネットワークの内側にいるという理由だけで、本人や端末を信用しない考え方をゼロトラストと呼びます。</p>
+</div>
+<table class="matrix"><caption>練習用の条件：受付係は許可された端末を利用。遠隔での受付も認める。取材者には名簿の権限がない。</caption><thead><tr><th scope="col">本人と場所</th><th scope="col">名簿を開けるか</th><th scope="col">理由</th></tr></thead><tbody><tr><td><span class="mobile-label">本人と場所：</span>受付係・会場</td><td><span class="mobile-label">名簿を開けるか：</span>可</td><td><span class="mobile-label">理由：</span>許可された仕事・端末</td></tr><tr><td><span class="mobile-label">本人と場所：</span>受付係・自宅</td><td><span class="mobile-label">名簿を開けるか：</span>可</td><td><span class="mobile-label">理由：</span>この例では遠隔利用も許可</td></tr><tr><td><span class="mobile-label">本人と場所：</span>取材者・会場</td><td><span class="mobile-label">名簿を開けるか：</span>不可</td><td><span class="mobile-label">理由：</span>建物が同じでも担当外</td></tr><tr><td><span class="mobile-label">本人と場所：</span>取材者・自宅</td><td><span class="mobile-label">名簿を開けるか：</span>不可</td><td><span class="mobile-label">理由：</span>場所を移しても担当外</td></tr></tbody></table>
+<p data-edit-id="location-item1">自宅なら必ず許す、場所は考えなくてよい、という意味ではありません。規程が遠隔利用を禁じていれば、受付係の自宅からの利用も不可になります。変えたのは人ではなく、許可の条件です。</p>
+<p class="refs">根拠：原典「Zero Trust Architecture」要旨 <a href="#src-11" aria-label="出典11">［11］</a>。表は考え方を別の現場へ適用した仮定であり、実組織の設定ではない。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#identity">前へ</a> <a href="#contents">目次</a> <a href="#permission">次へ</a></nav></section>
+<section id="permission" data-slide-id="permission"><div class="running"><span>第2章｜入口と権限</span><span>12 / 29</span></div>
+<h2 data-edit-id="permission-title">必要な人に、必要な操作だけを渡す</h2>
+<div class="lead">
+<p data-edit-id="permission-lead">名簿を読むことと、行を削除することは別の仕事です。担当の仕事に要る範囲に権限を絞る考え方を、最小権限と呼びます。</p>
+</div>
+<table class="matrix"><caption>当日の担当表（練習用の仮定）</caption><thead><tr><th scope="col">役割</th><th scope="col">必要な情報と操作</th><th scope="col">渡さなくてよいもの</th></tr></thead><tbody><tr><td><span class="mobile-label">役割：</span>案内係</td><td><span class="mobile-label">必要な情報と操作：</span>会場と受付時間を見る</td><td><span class="mobile-label">渡さなくてよいもの：</span>参加者の電話番号</td></tr><tr><td><span class="mobile-label">役割：</span>受付係</td><td><span class="mobile-label">必要な情報と操作：</span>到着した人に受付済みを記入</td><td><span class="mobile-label">渡さなくてよいもの：</span>名簿全体を削除する権限</td></tr><tr><td><span class="mobile-label">役割：</span>名簿の管理者</td><td><span class="mobile-label">必要な情報と操作：</span>依頼を確認して氏名を訂正</td><td><span class="mobile-label">渡さなくてよいもの：</span>無関係な過去行事の名簿</td></tr></tbody></table>
+<p data-edit-id="permission-item1">受付係に記入を頼むなら、閲覧だけでは仕事が止まります。反対に、広い編集権を渡すと、受付には不要な行まで消せるかもしれません。使うサービスで細かく設定できないときは、受付用の別表に必要項目だけ載せる方法があります。</p>
+<div class="prompt">
+<h3 data-edit-id="permission-item2-head">期限を加える</h3>
+<p data-edit-id="permission-item2">行事が終わり担当を外れたら、権限も見直します。参加者が自分の端末に保存した写しまで消えたとは言えません。</p>
+</div>
+<p class="refs">根拠：アクセスを業務に必要な人に限定し、不要時に外す <a href="#src-4" aria-label="出典4">［4］</a>／登録情報の最小化 <a href="#src-7" aria-label="出典7">［7］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#location">前へ</a> <a href="#contents">目次</a> <a href="#access-exercise">次へ</a></nav></section>
+<section id="access-exercise" data-slide-id="access-exercise"><div class="running"><span>第2章｜入口と権限</span><span>13 / 29</span></div>
+<h2 data-edit-id="access-exercise-title">広すぎる共有は、本人確認を強めても直らない</h2>
+<div class="lead">
+<p data-edit-id="access-exercise-lead">練習用の仮定です。行事の名簿は「リンクを知っている全員が閲覧可」で、案内係にだけ渡す予定でした。パスワードを長くする、共有相手を指定し直す、どちらが今の問題に直接効きますか。</p>
+</div>
+<figure><div class="diagram"><svg viewBox="0 0 310 160" role="img" aria-labelledby="boundary-ft boundary-ds"><title id="boundary-ft">名簿を渡す範囲</title><desc id="boundary-ds">リンク所持者全体と、案内係だけでは範囲が異なる。見つかった問題はアカウントの秘密の長さではなく、資料を開ける人の広さ。</desc><rect x="8" y="9" width="292" height="128" rx="3" fill="#FCF9F0" stroke="#242722" stroke-width="2"/><text x="19" y="33" text-anchor="start" font-size="15" font-weight="700" fill="#242722">リンクを知っている全員</text><rect x="29" y="49" width="240" height="66" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="43" y="76" text-anchor="start" font-size="16" font-weight="700" fill="#145B53">指定した案内係</text><text x="43" y="98" text-anchor="start" font-size="13.5" font-weight="500" fill="#242722">必要な資料だけ閲覧</text></svg></div><figcaption><b>図07</b>二つの共有設定の範囲を模式化した。枠の面積は人数ではない。<a href="#src-4" aria-label="出典4">［4］</a></figcaption></figure>
+<p data-edit-id="access-exercise-item1">共有を止めるか、正しい相手だけに絞り直します。必要なら管理者に連絡して、意図しない相手がすでに見た可能性も調べます。設定変更で将来の閲覧は制限できても、過去に誰も見なかったとは証明できません。</p>
+<div class="prompt">
+<h3 data-edit-id="access-exercise-item2-head">条件が変わると</h3>
+<p data-edit-id="access-exercise-item2">共有相手はすでに正しく、本人が偽画面にパスワードを入力した場合は別です。共有設定だけで終えず、正規の窓口からアカウントを守る対応に移ります。</p>
+</div>
+<p class="refs">根拠：Protect・Detect・Respond <a href="#src-4" aria-label="出典4">［4］</a>、IPAの漏えい時の対処 <a href="#src-7" aria-label="出典7">［7］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#permission">前へ</a> <a href="#contents">目次</a> <a href="#password">次へ</a></nav></section>
+<section id="password" data-slide-id="password"><div class="running"><span>第3章｜手元の備え</span><span>14 / 29</span></div>
+<h2 data-edit-id="password-title">同じパスワードは、別のサービスでも通じてしまう</h2>
+<div class="lead">
+<p data-edit-id="password-lead">別々のサービスに同じパスワードを使うと、片方から漏れた秘密がもう片方の入口でも通用します。長いパスワードでも、使い回せばこの問題は残ります。</p>
+</div>
+<div class="chapter-guide">
+<p data-edit-id="password-item0">この章の目標：ログインと端末に対策を割り当てる。前章の本人確認を踏まえ、対策が届く範囲を比べます。</p>
+</div>
+<figure><div class="diagram"><svg viewBox="0 0 310 106" role="img" aria-labelledby="reuse-ft reuse-ds"><title id="reuse-ft">秘密を共有する場合と分ける場合</title><desc id="reuse-ds">サービス甲と乙で秘密が同じなら甲で漏れた秘密が乙でも一致する。異なる秘密なら、甲の秘密だけでは乙のパスワードとは一致しない。</desc><rect x="5" y="5" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">同じ秘密</text><line x1="85" y1="24" x2="96" y2="24" stroke="#145B53" stroke-width="2"/><text x="103" y="29" text-anchor="start" font-size="14" font-weight="500" fill="#242722">甲で漏れた値 ＝ 乙の値</text><rect x="5" y="53" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">別の秘密</text><line x1="85" y1="72" x2="96" y2="72" stroke="#145B53" stroke-width="2"/><text x="103" y="77" text-anchor="start" font-size="14" font-weight="500" fill="#242722">甲で漏れた値 ≠ 乙の値</text></svg></div><figcaption><b>図08</b>秘密の一致だけを比べた模式図。被害の確率や安全の保証ではない。<a href="#src-4" aria-label="出典4">［4］</a><a href="#src-7" aria-label="出典7">［7］</a></figcaption></figure>
+<p data-edit-id="password-item2">サービスごとに別のパスワードを用意します。数が増えたら、パスワードを生成・保管するパスワードマネージャーが選択肢です。その保管庫に入るためのアカウントと、入れなくなったときの回復方法も大切に扱います。</p>
+<p class="refs">根拠：Protect <a href="#src-4" aria-label="出典4">［4］</a>、日頃の対策と使い回し時の対処 <a href="#src-7" aria-label="出典7">［7］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#access-exercise">前へ</a> <a href="#contents">目次</a> <a href="#factors">次へ</a></nav></section>
+<section id="factors" data-slide-id="factors"><div class="running"><span>第3章｜手元の備え</span><span>15 / 29</span></div>
+<h2 data-edit-id="factors-title">二回入力しても、同じ種類の確認かもしれない</h2>
+<div class="lead">
+<p data-edit-id="factors-lead">パスワードと、別の暗記した番号。入力は二回でも、どちらも「知っていること」です。多要素認証では、知識・持ち物・身体の特徴といった、異なる種類の手掛かりを組み合わせます。</p>
+</div>
+<figure><div class="diagram"><svg viewBox="0 0 310 106" role="img" aria-labelledby="factor-fig-ft factor-fig-ds"><title id="factor-fig-ft">回数と種類は同じではない</title><desc id="factor-fig-ds">二つの暗証情報はどちらも知識で一種類。パスワードと登録済み端末にある認証器なら知識と所持で二種類。</desc><rect x="5" y="5" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">知識＋知識</text><line x1="85" y1="24" x2="96" y2="24" stroke="#145B53" stroke-width="2"/><text x="103" y="29" text-anchor="start" font-size="14" font-weight="500" fill="#242722">別々の暗記情報でも一種類</text><rect x="5" y="53" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">知識＋所持</text><line x1="85" y1="72" x2="96" y2="72" stroke="#145B53" stroke-width="2"/><text x="103" y="77" text-anchor="start" font-size="14" font-weight="500" fill="#242722">秘密と登録済み認証器を確認</text></svg></div><figcaption><b>図09</b>入力欄の数ではなく、何を確かめたかを比べる。端末の欄は登録済みの認証器の所持を確かめる方式を仮定。<a href="#src-3" aria-label="出典3">［3］</a><a href="#src-9" aria-label="出典9">［9］</a></figcaption></figure>
+<p data-edit-id="factors-item1">たとえばパスワードに加えて、登録した端末の認証アプリが作るコードを求める方式なら、パスワードだけが漏れた場合にもう一つの確認が残ります。ただし、コードを他人に教えたり、心当たりのない承認通知を許可したりしないことが前提です。</p>
+<div class="prompt">
+<h3 data-edit-id="factors-item2-head">もう一歩</h3>
+<p data-edit-id="factors-item2">フィッシングへの強さは方式で違います。手で入力するコードは、入力先が正規の相手だと自動で確かめる仕組みではありません。サービスが対応するなら、正規のサービスに結び付いたパスキーなども検討します。</p>
+</div>
+<p class="refs">根拠：NIST SP 800-63B-4：異なる要素、フィッシング耐性 <a href="#src-9" aria-label="出典9">［9］</a>、IPAの案内 <a href="#src-7" aria-label="出典7">［7］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#password">前へ</a> <a href="#contents">目次</a> <a href="#device">次へ</a></nav></section>
+<section id="device" data-slide-id="device"><div class="running"><span>第3章｜手元の備え</span><span>16 / 29</span></div>
+<h2 data-edit-id="device-title">画面を閉じることと、データを守ること</h2>
+<div class="lead">
+<p data-edit-id="device-lead">離席した机に、開いたままの顧客一覧があれば、パスワードの長さに関係なく画面が見えます。端末を持ち去られる場合と、目の前で読まれる場合では、役に立つ備えが違います。</p>
+</div>
+<table class="matrix"><caption>端末が置かれた条件から選ぶ <a href="#src-2" aria-label="出典2">［2］</a><a href="#src-4" aria-label="出典4">［4］</a></caption><thead><tr><th scope="col">条件</th><th scope="col">役立つ備え</th><th scope="col">その備えだけでは足りないこと</th></tr></thead><tbody><tr><td><span class="mobile-label">条件：</span>席を離れる</td><td><span class="mobile-label">役立つ備え：</span>画面をロックし、他人が続けて操作できないようにする</td><td><span class="mobile-label">その備えだけでは足りないこと：</span>離れる前に見られた内容は戻らない</td></tr><tr><td><span class="mobile-label">条件：</span>端末の保存装置を紛失</td><td><span class="mobile-label">役立つ備え：</span>事前に端末内のデータを暗号化しておく</td><td><span class="mobile-label">その備えだけでは足りないこと：</span>開いたままの画面ののぞき見は防げない</td></tr><tr><td><span class="mobile-label">条件：</span>ソフトの不具合が修正された</td><td><span class="mobile-label">役立つ備え：</span>提供元が配る更新を適用する</td><td><span class="mobile-label">その備えだけでは足りないこと：</span>すでに外に出た情報は取り戻せない</td></tr></tbody></table>
+<p data-edit-id="device-item1">暗号化は、正しい鍵がない人にデータの内容を読みにくくする仕組みです。更新は、ソフトの問題を直した版に替えることです。組織の管理端末なら、更新の再起動時期や紛失時の連絡は管理者の案内に従います。</p>
+<p class="refs">根拠：IPA実践編の基本対策・点検 <a href="#src-2" aria-label="出典2">［2］</a>、Protect <a href="#src-4" aria-label="出典4">［4］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#factors">前へ</a> <a href="#contents">目次</a> <a href="#device-choice">次へ</a></nav></section>
+<section id="device-choice" data-slide-id="device-choice"><div class="running"><span>第3章｜手元の備え</span><span>17 / 29</span></div>
+<h2 data-edit-id="device-choice-title">知らない端末の通知には、まず心当たりを照らす</h2>
+<div class="lead">
+<p data-edit-id="device-choice-lead">練習用の仮定です。自分でログインしていないのに、承認を求める通知が来ました。表示が消えるまで承認を押すのと、承認せず普段の入口から履歴を見るのと、どちらを選びますか。</p>
+</div>
+<p data-edit-id="device-choice-item0">承認しません。普段使うアプリを自分で開き、ログイン履歴や登録端末を確かめます。いつ、どのサービスで通知が出たかを控え、仕事用なら指定窓口にも伝えます。通知が来たという事実だけで、不正ログインが成功したとは断定できません。</p>
+<div class="prompt">
+<h3 data-edit-id="device-choice-item1-head">反対の条件</h3>
+<p data-edit-id="device-choice-item1">自分がその場で始めたログインで、対象サービスと表示された内容も合っているなら、承認はその操作を進めるための手段です。「承認をすべて拒否」ではなく、自分が始めた同じ操作かが条件です。</p>
+</div>
+<p class="refs">根拠：本人の意思を確認する仕組み <a href="#src-9" aria-label="出典9">［9］</a>、利用履歴の確認 <a href="#src-7" aria-label="出典7">［7］</a>、検知後に見るべき点 <a href="#src-4" aria-label="出典4">［4］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#device">前へ</a> <a href="#contents">目次</a> <a href="#restore-story">次へ</a></nav></section>
+<section id="restore-story" data-slide-id="restore-story"><div class="running"><span>第4章｜戻せる条件</span><span>18 / 29</span></div>
+<h2 data-edit-id="restore-story-title">復旧は、実際に読める写しに頼る</h2>
+<div class="lead">
+<p data-edit-id="restore-story-lead">2017年1月31日、GitLab.comでは運用作業中に本番のデータが誤って消され、サービスが停止しました。攻撃ではなく操作ミスでも、情報を使えなくなることがあります。</p>
+</div>
+<div class="chapter-guide">
+<p data-edit-id="restore-story-item0">この章の目標：写しの日付と再開時刻を区別する。第1章の「使えない」と「消えた」の違いを、実際の障害報告で確かめます。</p>
+</div>
+<table class="matrix"><caption>GitLabが区別して報告した対象 <a href="#src-8" aria-label="出典8">［8］</a></caption><thead><tr><th scope="col">対象</th><th scope="col">障害中</th><th scope="col">その後に判明したこと</th></tr></thead><tbody><tr><td><span class="mobile-label">対象：</span>コメントなどを記録するデータベース</td><td><span class="mobile-label">障害中：</span>サービス停止の影響を受けた</td><td><span class="mobile-label">その後に判明したこと：</span>一部の更新を取り戻せなかった</td></tr><tr><td><span class="mobile-label">対象：</span>ソースコードの保管庫・Wiki</td><td><span class="mobile-label">障害中：</span>サービス上では一時的に利用できなかった</td><td><span class="mobile-label">その後に判明したこと：</span>別に保存され、この事故でデータは消失していない</td></tr></tbody></table>
+<p data-edit-id="restore-story-item2">定期バックアップは設定されていましたが、保存処理が失敗し、失敗を知らせるメールも届いていませんでした。「動くはず」という設定と、実際に使える写しの有無を別に確かめる理由がここにあります。</p>
+<p class="refs">根拠：GitLabの事故報告「Broken recovery procedures」「Data loss impact」<a href="#src-8" aria-label="出典8">［8］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#device-choice">前へ</a> <a href="#contents">目次</a> <a href="#restore-example">次へ</a></nav></section>
+<section id="restore-example" data-slide-id="restore-example"><div class="running"><span>第4章｜戻せる条件</span><span>19 / 29</span></div>
+<h2 data-edit-id="restore-example-title">「6時間前」は復旧にかかった時間ではない</h2>
+<div class="lead">
+<p data-edit-id="restore-example-lead">2017年、GitLab.comでデータの一部が誤って削除されました。復旧に使えた写しは事故のおよそ6時間前のものです。これは写しの古さで、サービス再開までの長さではありません。</p>
+</div>
+<figure><div class="diagram"><svg viewBox="0 0 310 160" role="img" aria-labelledby="ages-ft ages-ds"><title id="ages-ft">復元に使えた二つの時点</title><desc id="ages-ds">事故時点を基準にした写しの古さ。片方はおよそ6時間前、もう一方はほぼ24時間前。比較の単位は時間で、停止時間ではない。</desc><text x="8" y="27" text-anchor="start" font-size="14" font-weight="700" fill="#242722">手動で作った写し</text><rect x="36" y="36" width="50.0" height="10" rx="0" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="90.0" y="47" text-anchor="start" font-size="13.5" font-weight="500" fill="#242722">約6時間</text><text x="8" y="88" text-anchor="start" font-size="14" font-weight="700" fill="#242722">定期的に作った写し</text><rect x="36" y="97" width="200.0" height="10" rx="0" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="240.0" y="108" text-anchor="start" font-size="13.5" font-weight="500" fill="#242722">約24時間</text><line x1="36" y1="135" x2="236" y2="135" stroke="#242722" stroke-width="1"/><text x="36" y="151" text-anchor="middle" font-size="13.5" font-weight="500" fill="#242722">0</text><text x="236" y="151" text-anchor="middle" font-size="13.5" font-weight="500" fill="#242722">24時間</text></svg></div><figcaption><b>図10</b>GitLabの事後報告の概数を読み替えた比較。同じ事故時点からどれだけ前かを示す。棒の長さは概数に比例する。<a href="#src-8" aria-label="出典8">［8］</a></figcaption></figure>
+<p data-edit-id="restore-example-item1">GitLabはほぼ24時間前の写しと比べ、新しい方を選びました。古い方を使うと、戻せない更新の範囲がさらに広がるからです。新しい方を選んでも、写しを取った後の更新がすべて戻るわけではありません。</p>
+<p class="refs">根拠：GitLabの当事者報告「LVM snapshots」「Recovering GitLab.com」<a href="#src-8" aria-label="出典8">［8］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#restore-story">前へ</a> <a href="#contents">目次</a> <a href="#restore-drill">次へ</a></nav></section>
+<section id="restore-drill" data-slide-id="restore-drill"><div class="running"><span>第4章｜戻せる条件</span><span>20 / 29</span></div>
+<h2 data-edit-id="restore-drill-title">「ある」と「戻せた」は別の記録</h2>
+<div class="lead">
+<p data-edit-id="restore-drill-lead">バックアップとは、失ったときに戻せるよう元とは別に残す写しです。保存の完了表示だけでは、必要な日の情報を読めるか分かりません。</p>
+</div>
+<figure><div class="diagram"><svg viewBox="0 0 310 160" role="img" aria-labelledby="restore-ft restore-ds"><title id="restore-ft">別の場所で読むところまで試す</title><desc id="restore-ds">元に戻すのではなく、まず別の場所へ写しを復元し、必要な記録の日時と中身を確かめる。</desc><rect x="5" y="5" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">準備</text><line x1="85" y1="24" x2="96" y2="24" stroke="#145B53" stroke-width="2"/><text x="103" y="29" text-anchor="start" font-size="14" font-weight="500" fill="#242722">必要な日の写しを選ぶ</text><rect x="5" y="53" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">復元</text><line x1="85" y1="72" x2="96" y2="72" stroke="#145B53" stroke-width="2"/><text x="103" y="77" text-anchor="start" font-size="14" font-weight="500" fill="#242722">別の場所に戻す</text><rect x="5" y="101" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">検査</text><line x1="85" y1="120" x2="96" y2="120" stroke="#145B53" stroke-width="2"/><text x="103" y="125" text-anchor="start" font-size="14" font-weight="500" fill="#242722">日時・中身・開ける人を確認</text></svg></div><figcaption><b>図11</b>模式図。本番の情報を上書きする手順ではない。<a href="#src-2" aria-label="出典2">［2］</a><a href="#src-4" aria-label="出典4">［4］</a></figcaption></figure>
+<p data-edit-id="restore-drill-item1">予約表なら、別の場所に戻した表を担当者が開き、予定していた日付と予約の中身を確かめます。元の表を上書きしません。試した日、写しの日付、戻せた範囲、試せなかったことを残せば、次の担当者がやり直せます。</p>
+<p class="refs">根拠：実践編の基本対策 <a href="#src-2" aria-label="出典2">［2］</a>／Protect <a href="#src-4" aria-label="出典4">［4］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#restore-example">前へ</a> <a href="#contents">目次</a> <a href="#restore-transfer">次へ</a></nav></section>
+<section id="restore-transfer" data-slide-id="restore-transfer"><div class="running"><span>第4章｜戻せる条件</span><span>21 / 29</span></div>
+<h2 data-edit-id="restore-transfer-title">「どこまで戻るか」と「いつ再開するか」を分ける</h2>
+<div class="lead">
+<p data-edit-id="restore-transfer-lead">練習用の仮定です。8時の予約表が最後に確認できた写しで、10時に受付が止まり、13時に再開しました。ほかの記録は使えないとします。更新が失われ得る幅と、利用者が待つ時間はそれぞれ何時間でしょう。</p>
+</div>
+<figure><div class="diagram"><svg viewBox="0 0 310 156" role="img" aria-labelledby="interval-ft interval-ds"><title id="interval-ft">どの時間を比べるか</title><desc id="interval-ds">練習では利用できる最後の写しは8時。停止は10時、再開は13時。8時から10時が2時間、10時から13時が3時間。</desc><line x1="26" y1="90" x2="281" y2="90" stroke="#242722" stroke-width="2"/><line x1="26" y1="83" x2="26" y2="97" stroke="#242722" stroke-width="2"/><text x="26" y="119" text-anchor="middle" font-size="13.5" font-weight="500" fill="#242722">8時</text><line x1="77" y1="83" x2="77" y2="97" stroke="#242722" stroke-width="2"/><text x="77" y="119" text-anchor="middle" font-size="13.5" font-weight="500" fill="#242722">9時</text><line x1="128" y1="83" x2="128" y2="97" stroke="#242722" stroke-width="2"/><text x="128" y="119" text-anchor="middle" font-size="13.5" font-weight="500" fill="#242722">10時</text><line x1="179" y1="83" x2="179" y2="97" stroke="#242722" stroke-width="2"/><text x="179" y="119" text-anchor="middle" font-size="13.5" font-weight="500" fill="#242722">11時</text><line x1="230" y1="83" x2="230" y2="97" stroke="#242722" stroke-width="2"/><text x="230" y="119" text-anchor="middle" font-size="13.5" font-weight="500" fill="#242722">12時</text><line x1="281" y1="83" x2="281" y2="97" stroke="#242722" stroke-width="2"/><text x="281" y="119" text-anchor="middle" font-size="13.5" font-weight="500" fill="#242722">13時</text><line x1="26" y1="69" x2="128" y2="69" stroke="#145B53" stroke-width="4"/><text x="77" y="58" text-anchor="middle" font-size="13.5" font-weight="700" fill="#145B53">更新の幅　2時間</text><line x1="128" y1="37" x2="281" y2="37" stroke="#913823" stroke-width="4"/><text x="205" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#913823">停止から再開　3時間</text><circle cx="26" cy="90" r="5" fill="#145B53"/><circle cx="128" cy="90" r="5" fill="#913823"/><circle cx="281" cy="90" r="5" fill="#145B53"/><text x="26" y="143" text-anchor="middle" font-size="14" font-weight="700" fill="#242722">写し</text><text x="128" y="143" text-anchor="middle" font-size="14" font-weight="700" fill="#913823">停止</text><text x="281" y="143" text-anchor="middle" font-size="14" font-weight="700" fill="#242722">再開</text></svg></div><figcaption><b>図12</b>練習用の仮定。点の間隔は1時間ごと。事故前の更新の幅と停止後に待つ長さを区別する。</figcaption></figure>
+<p data-edit-id="restore-transfer-item1">答えは、更新が失われ得る幅が2時間（10時−8時）、待つ時間が3時間（13時−10時）です。2時間分の予約がすべて消えたという意味ではありません。その間に何件追加されたかは不明です。</p>
+<div class="prompt">
+<h3 data-edit-id="restore-transfer-item2-head">別の条件</h3>
+<p data-edit-id="restore-transfer-item2">再開だけが12時に早まると、待つ時間は2時間になります。戻る表は8時のままなので、更新が失われ得る幅は縮まりません。</p>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#restore-drill">前へ</a> <a href="#contents">目次</a> <a href="#report">次へ</a></nav></section>
+<section id="report" data-slide-id="report"><div class="running"><span>第5章｜迷った時の初動</span><span>22 / 29</span></div>
+<h2 data-edit-id="report-title">確信がなくても、観察したことは報告できる</h2>
+<div class="lead">
+<p data-edit-id="report-lead">業務の資料を別の人に送ったかもしれない。正しく伝えるには、事故だったかを自分一人で決めるより、分かっていることと、まだ分からないことを分けます。</p>
+</div>
+<div class="chapter-guide">
+<p data-edit-id="report-item0">この章の目標：影響の広がりを抑え、次の担当に渡す。「だれに、なにが、いつ」を報告の形にします。</p>
+</div>
+<figure><div class="diagram"><svg viewBox="0 0 310 160" role="img" aria-labelledby="report-fig-ft report-fig-ds"><title id="report-fig-ft">報告で分ける三つの欄</title><desc id="report-fig-ds">事実は自分が確認した送信の時刻と宛先。可能性は宛先から外部の人も見えたかもしれないこと。不明は開封されたかどうか。</desc><rect x="5" y="5" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">確認済み</text><line x1="85" y1="24" x2="96" y2="24" stroke="#145B53" stroke-width="2"/><text x="103" y="29" text-anchor="start" font-size="14" font-weight="500" fill="#242722">時刻・対象・実際にした操作</text><rect x="5" y="53" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">可能性</text><line x1="85" y1="72" x2="96" y2="72" stroke="#145B53" stroke-width="2"/><text x="103" y="77" text-anchor="start" font-size="14" font-weight="500" fill="#242722">見られたかもしれない範囲</text><rect x="5" y="101" width="80" height="38" rx="3" fill="#E1EDE5" stroke="#145B53" stroke-width="2"/><text x="45" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#145B53">不明</text><line x1="85" y1="120" x2="96" y2="120" stroke="#145B53" stroke-width="2"/><text x="103" y="125" text-anchor="start" font-size="14" font-weight="500" fill="#242722">相手が開いたかどうか</text></svg></div><figcaption><b>図13</b>報告の記入見本。組織の実報告や特定サービスのログではない。<a href="#src-1" aria-label="出典1">［1］</a><a href="#src-4" aria-label="出典4">［4］</a></figcaption></figure>
+<p data-edit-id="report-item2">セキュリティ上の事故やその疑いを扱う出来事を、ここではインシデントと呼びます。時刻、資料名、操作、影響しそうな相手、すでにした対応を指定窓口へ。名簿の全件やパスワードを連絡文に貼る必要はありません。</p>
+<p class="refs">根拠：MIXI研修16頁 <a href="#src-1" aria-label="出典1">［1］</a>、Detect／Respond <a href="#src-4" aria-label="出典4">［4］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#restore-transfer">前へ</a> <a href="#contents">目次</a> <a href="#exposure">次へ</a></nav></section>
+<section id="exposure" data-slide-id="exposure"><div class="running"><span>第5章｜迷った時の初動</span><span>23 / 29</span></div>
+<h2 data-edit-id="exposure-title">受け取っただけか、入力したかで初動を変える</h2>
+<div class="lead">
+<p data-edit-id="exposure-lead">疑わしい通知でも、情報を入力する前と後では、守るべき範囲が違います。どちらも通知の中の連絡先を使わず、正規のサービスを自分で開くところから始めます。</p>
+</div>
+<table class="matrix"><caption>条件を一つずつ切り分ける <a href="#src-3" aria-label="出典3">［3］</a><a href="#src-7" aria-label="出典7">［7］</a></caption><thead><tr><th scope="col">確かめた条件</th><th scope="col">次の一手</th><th scope="col">理由</th></tr></thead><tbody><tr><td><span class="mobile-label">確かめた条件：</span>受信しただけ。何も開かず入力もしていない</td><td><span class="mobile-label">次の一手：</span>必要なら独立した窓口で確認。業務ならルールに沿って報告</td><td><span class="mobile-label">理由：</span>受信だけではパスワードを渡した証拠にならない</td></tr><tr><td><span class="mobile-label">確かめた条件：</span>偽画面にパスワードを入力した</td><td><span class="mobile-label">次の一手：</span>正規の入口から変更。使い回した先も個別に変更し、履歴を確認</td><td><span class="mobile-label">理由：</span>秘密を知る相手が増えた可能性がある</td></tr><tr><td><span class="mobile-label">確かめた条件：</span>カード情報も渡した</td><td><span class="mobile-label">次の一手：</span>カード裏面などで確認した発行会社の窓口に速やかに連絡</td><td><span class="mobile-label">理由：</span>ログインの変更だけではカードの不正利用に対処できない</td></tr></tbody></table>
+<p data-edit-id="exposure-item1">仕事用なら正規の社内窓口にも早く知らせ、組織の対応手順に従います。添付を開いたりアプリを入れたりした場合は、パスワード入力の有無だけで「何も起きていない」と扱わず、その操作も伝えます。</p>
+<p class="refs">根拠：FTCの受信後・応答後の区別 <a href="#src-3" aria-label="出典3">［3］</a>、IPAの情報別の対処 <a href="#src-7" aria-label="出典7">［7］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#report">前へ</a> <a href="#contents">目次</a> <a href="#transfer">次へ</a></nav></section>
+<section id="transfer" data-slide-id="transfer"><div class="running"><span>第5章｜迷った時の初動</span><span>24 / 29</span></div>
+<h2 data-edit-id="transfer-title">別の資料でも、確かめる条件は持ち運べる</h2>
+<div class="lead">
+<p data-edit-id="transfer-lead">独力で考える練習です。会合の資料が「公開された」と連絡が来ました。資料が①もともと公開する開催案内、②申込者の連絡先を含む非公開名簿だったら、最初に照合するものと、その後の対応はどう違いますか。</p>
+</div>
+<p data-edit-id="transfer-item0">共通する最初の一手は、メールのリンクではなく、ふだんの管理画面を自分で開き、対象のファイルと共有範囲を照合することです。見出しが同じでも、中身と読んでよい人は違います。</p>
+<div class="prompt">
+<h3 data-edit-id="transfer-item1-head">① 公開する案内だったら</h3>
+<p data-edit-id="transfer-item1">公開先・中身・時刻が計画どおりなら、公開だけを理由に取り下げません。ただし、内容が勝手に書き換わっていれば、公開してよい資料でも完全性の問題が残ります。</p>
+</div>
+<div class="prompt">
+<h3 data-edit-id="transfer-item2-head">② 非公開の名簿だったら</h3>
+<p data-edit-id="transfer-item2">権限のある担当者が意図しない公開を止め、何をいつから見られた可能性があるかを指定窓口へ伝えます。取り下げただけで閲覧や複製がなかったとは結論できません。</p>
+</div>
+<p class="refs">根拠：この練習は3つの目的 <a href="#src-5" aria-label="出典5">［5］</a> とアクセス制御・対応 <a href="#src-4" aria-label="出典4">［4］</a> の適用例。実事故ではない。</p>
+<nav class="pager" aria-label="ページ移動"><a href="#exposure">前へ</a> <a href="#contents">目次</a> <a href="#field-card">次へ</a></nav></section>
+<section id="field-card" data-slide-id="field-card"><div class="running"><span>実践の手引き</span><span>25 / 29</span></div>
+<h2 data-edit-id="field-card-title">困ったときの記録は四行で始められる</h2>
+<div class="lead">
+<p data-edit-id="field-card-lead">設定を次々に変える前に、対象・起きたこと・不明点・次に確かめる人を分けます。職場の緊急手順があるときは、記録を仕上げるまで連絡を遅らせません。</p>
+</div>
+<table class="matrix"><caption>記入例：共有した相手を間違えたかもしれない（練習用）</caption><thead><tr><th scope="col">項目</th><th scope="col">書き方の例</th></tr></thead><tbody><tr><td><span class="mobile-label">項目：</span>対象</td><td><span class="mobile-label">書き方の例：</span>当日の名簿。氏名と連絡先が含まれる</td></tr><tr><td><span class="mobile-label">項目：</span>見た事実</td><td><span class="mobile-label">書き方の例：</span>送信済み欄に予定外の宛先がある。確認した時刻を記録</td></tr><tr><td><span class="mobile-label">項目：</span>不明点</td><td><span class="mobile-label">書き方の例：</span>相手が開いたか、添付が保存されたかは不明</td></tr><tr><td><span class="mobile-label">項目：</span>次の確認</td><td><span class="mobile-label">書き方の例：</span>指定窓口に連絡。管理者と宛先・共有範囲・記録を照合する</td></tr></tbody></table>
+<p data-edit-id="field-card-item1">次に同じことを減らすなら、配布用の資料から不要な連絡先を外す、共有の範囲を点検する、戻すための写しを実際に試すなど、問題に合う一つを選びます。今回の誤送信そのものを防ぐのはどれか、すでに起きた後に役立つのはどれかを分けてください。</p>
+<p class="refs">根拠：教材で組み立てた記入例。報告と責任分担 <a href="#src-4" aria-label="出典4">［4］</a>、必要最小限の情報 <a href="#src-7" aria-label="出典7">［7］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#transfer">前へ</a> <a href="#contents">目次</a> <a href="#terms">次へ</a></nav></section>
+<section id="terms" data-slide-id="terms"><div class="running"><span>資料編｜語句一覧</span><span>26 / 29</span></div>
+<h2 data-edit-id="terms-title">相談するときの言葉</h2>
+<div class="lead">
+<p data-edit-id="terms-lead">同じものを指しているか、下の意味と照らしてください。三つの性質は、どれか一つだけを選ばなければならない分類ではありません。</p>
+</div>
+<dl><div class="indexterm"><dt>HTTPS</dt><dd>ブラウザーと接続先の間の通信を保護する仕組み。宛先が意図した相手かは別に確かめる。</dd></div><div class="indexterm"><dt>ゼロトラスト</dt><dd>場所だけで人や機器を信用せず、利用する情報ごとに認証や認可などの条件を評価する考え方。</dd></div><div class="indexterm"><dt>機密性</dt><dd>許可されていない人に情報を見せないこと。</dd></div><div class="indexterm"><dt>完全性</dt><dd>情報を不適切な変更・破壊から守ること。</dd></div><div class="indexterm"><dt>可用性</dt><dd>必要な人が必要なときに情報や仕組みを使えること。</dd></div><div class="indexterm"><dt>脅威・弱点・リスク</dt><dd>損害をもたらし得る原因、その影響を受けやすくする条件、起こりやすさと影響を踏まえた危険の見積もり。</dd></div><div class="indexterm"><dt>認証・認可</dt><dd>本人として確かめることと、その人に対象への操作を許すか決めること。</dd></div><div class="indexterm"><dt>最小権限</dt><dd>役割に必要な対象・操作の範囲だけを許すこと。</dd></div><div class="indexterm"><dt>フィッシング</dt><dd>本物を装った連絡などで情報や金銭を渡すよう誘う手口。</dd></div></dl>
+<p class="refs">根拠：定義・使い分け <a href="#src-1" aria-label="出典1">［1］</a><a href="#src-3" aria-label="出典3">［3］</a><a href="#src-4" aria-label="出典4">［4］</a><a href="#src-5" aria-label="出典5">［5］</a><a href="#src-10" aria-label="出典10">［10］</a><a href="#src-11" aria-label="出典11">［11］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#field-card">前へ</a> <a href="#contents">目次</a> <a href="#terms-tools">次へ</a></nav></section>
+<section id="terms-tools" data-slide-id="terms-tools"><div class="running"><span>資料編｜語句一覧</span><span>27 / 29</span></div>
+<h2 data-edit-id="terms-tools-title">備えと復旧の言葉</h2>
+<div class="lead">
+<p data-edit-id="terms-tools-lead">保存できた、復元できた、業務を再開できた。似ていますが、それぞれ確かめたことが違います。</p>
+</div>
+<dl><div class="indexterm"><dt>パスワードマネージャー</dt><dd>サービスごとに別のパスワードを用意し、その秘密を保管するための道具。</dd></div><div class="indexterm"><dt>多要素認証</dt><dd>知識・所持・身体の特徴など、異なる種類の手掛かりで本人を確認する仕組み。</dd></div><div class="indexterm"><dt>パスキー</dt><dd>登録したサービス向けの鍵を使うログイン方法。異なるサイトで同じ秘密の文字列を入力する方式とは違う。</dd></div><div class="indexterm"><dt>暗号化</dt><dd>適切な鍵がない人には内容が読めない形に変える仕組み。</dd></div><div class="indexterm"><dt>バックアップ・復元</dt><dd>失ったときに備える写しと、その写しから使える状態に戻す作業。</dd></div><div class="indexterm"><dt>スナップショット</dt><dd>ある時点の状態を切り取った記録。何を含み、原本が失われても使えるかは方式・置き場所で異なる。</dd></div><div class="indexterm"><dt>インシデント</dt><dd>情報や仕組みの安全が損なわれた、またはその疑いがあり対応を要する出来事。</dd></div><div class="indexterm"><dt>ランサム攻撃</dt><dd>データの利用妨害や暴露の脅しなどを伴い、金銭を要求する攻撃。</dd></div></dl>
+<p class="refs">根拠：基本対策 <a href="#src-2" aria-label="出典2">［2］</a><a href="#src-4" aria-label="出典4">［4］</a>、脅威 <a href="#src-6" aria-label="出典6">［6］</a>、復旧記録 <a href="#src-8" aria-label="出典8">［8］</a>、本人確認 <a href="#src-9" aria-label="出典9">［9］</a></p>
+<nav class="pager" aria-label="ページ移動"><a href="#terms">前へ</a> <a href="#contents">目次</a> <a href="#sources">次へ</a></nav></section>
+<section id="sources" data-slide-id="sources"><div class="running"><span>資料編｜出典</span><span>28 / 29</span></div>
+<h2 data-edit-id="sources-title">出典：基本の考え方と実例</h2>
+<div class="lead">
+<p data-edit-id="sources-lead">研修資料は考え方を学ぶ入口にし、図表の順位、用語の範囲、対処の条件はそれぞれの原典に戻って確かめました。図と練習は本書で作成しています。</p>
+</div>
+<ol class="srcs" start="1"><li id="src-1"><a href="https://speakerdeck.com/mixi_engineers/2026_new_grad_training_security">セキュリティ研修【MIXI 26新卒技術研修】</a><small>MIXI ENGINEERS｜研修表紙：2026年4月30日／公開ページ表示：2026年7月26日｜確認日：2027年1月2日</small>9–16頁（目的・復旧・報告）、18–21頁（脅威と対象）、88–89頁（アクセス制御）</li><li id="src-2"><a href="https://www.ipa.go.jp/security/guide/sme/ug65p90000019cbk-att/sme_guideline_v4.0.pdf">中小企業の情報セキュリティ対策ガイドライン</a><small>情報処理推進機構（IPA）｜第4.0版、2026年3月27日｜確認日：2027年1月2日</small>実践編・冊子20–21頁「情報セキュリティ6か条」、29頁「資産管理」、38頁「インシデント対応体制等の整備」</li><li id="src-3"><a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams">How To Recognize and Avoid Phishing Scams</a><small>米国連邦取引委員会（FTC）｜2022年9月｜確認日：2027年1月2日</small>実例のメール、What To Do if You Suspect a Phishing Attack、応答後の対処。米国の通報先を日本向けの窓口として転用していない。</li><li id="src-4"><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1300.pdf">NIST Cybersecurity Framework 2.0: Small Business Quick-Start Guide</a><small>米国国立標準技術研究所（NIST）｜SP 1300、2024年2月｜確認日：2027年1月2日</small>Identify／Protect／Detect／Respond／Recover。小規模組織向けの例であり、個人への法的義務ではない。</li><li id="src-5"><a href="https://csrc.nist.gov/files/pubs/fips/199/final/docs/fips-pub-199-final.pdf#page=6">Standards for Security Categorization of Federal Information and Information Systems</a><small>NIST｜FIPS 199、2004年2月｜確認日：2027年1月2日</small>§3 Security Objectives。米連邦の分類基準から三つの目的を参照。予約表は本書の説明例。</li></ol>
+<nav class="pager" aria-label="ページ移動"><a href="#terms-tools">前へ</a> <a href="#contents">目次</a> <a href="#sources-evidence">次へ</a></nav></section>
+<section id="sources-evidence" data-slide-id="sources-evidence"><div class="running"><span>資料編｜出典</span><span>29 / 29</span></div>
+<h2 data-edit-id="sources-evidence-title">出典：脅威表、事後報告、認証の条件</h2>
+<div class="lead">
+<p data-edit-id="sources-evidence-lead">実際に起きたことと、原則を別の場面に当てはめた例を分けています。時刻や条件が一致しない資料は、そのまま足し合わせていません。</p>
+</div>
+<ol class="srcs" start="6"><li id="src-6"><a href="https://www.ipa.go.jp/security/10threats/10threats2026.html">情報セキュリティ10大脅威 2026</a><small>IPA｜2026年1月29日公開、5月21日更新｜確認日：2027年1月2日</small>選定方法、組織向け順位表、個人向け五十音順の表。投票による選定と、事故の件数や発生率は別。</li><li id="src-7"><a href="https://www.ipa.go.jp/security/anshin/attention/2026/mgdayori20261026.html">自分の個人情報等が漏えいした際の「対処」と「日頃の対策」</a><small>IPA｜2026年10月26日｜確認日：2027年1月2日</small>消費者に向けた情報別の対処、正規サイトでの確認、利用履歴と使い回しの点検。</li><li id="src-8"><a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/">Postmortem of database outage of January 31</a><small>GitLab｜2017年2月10日｜確認日：2027年1月2日</small>Broken recovery procedures、LVM snapshots、Recovering GitLab.com、Data loss impact。2017年の一事故であり、現行サービスの評価ではない。</li><li id="src-9"><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">Digital Identity Guidelines: Authentication and Authenticator Management</a><small>NIST｜SP 800-63B-4、2025年7月｜確認日：2027年1月2日</small>§2 認証の保証水準、§3.2.5 Phishing Resistance。仕組みの説明に用い、すべてのサイトをこの米国基準で認定したものではない。</li><li id="src-10"><a href="https://support.google.com/chrome/answer/95617?hl=en">Check if a site’s connection is secure</a><small>Google Chrome ヘルプ｜公表日未確認｜確認日：2027年1月2日</small>What each security symbol means：Default (Secure)。通信の保護と意図した宛先の区別を参照し、特定アイコンの有無には依存しない。</li><li id="src-11"><a href="https://csrc.nist.gov/pubs/sp/800/207/final">Zero Trust Architecture</a><small>NIST｜SP 800-207、2020年8月｜確認日：2027年1月2日</small>Abstract。組織ネットワークで、物理的な場所・ネットワーク上の場所だけを信頼の根拠にしない原則。</li></ol>
+<div class="prompt">
+<h3 data-edit-id="sources-evidence-item1-head">分からないことも答えになる</h3>
+<p data-edit-id="sources-evidence-item1">GitLabの報告には消失した更新の終了時刻に記述差があります。本書は「事故の約6時間前の写しを選んだ」という記録のみを比較に使い、個別のデータの消失時刻や正確な件数は推定していません。</p>
+</div>
+<nav class="pager" aria-label="ページ移動"><a href="#sources">前へ</a> <a href="#contents">目次</a></nav></section>
+</main><script>document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('input,textarea,select,button,[contenteditable=true]'))return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;const a=[...document.querySelectorAll('section[data-slide-id]')];let j=0;for(let i=0;i<a.length;i++){if(a[i].getBoundingClientRect().top<=innerHeight*.35)j=i;}if(a[j+d]){e.preventDefault();location.hash=a[j+d].id;}});</script></body></html>
