@@ -10,7 +10,7 @@
 4. 「差分を表示」で読込時の版と比較します。別ファイルも比較元に指定できます。行の増減と、一意のスライドIDごとの追加・削除・変更・並べ替えの有無を表示します。追加・更新の「このページを表示」から編集画面へ移れます。編集を続けると前の結果は消えるので、もう一度比較してください。「開いたときのHTMLと比較」は比較元だけを切り替えます。編集中の原稿は元に戻りません。見た目のピクセル比較ではありません。
 5. 「HTMLを保存」でダウンロード。元ファイルは上書きせず、サーバーにも送信しません。未変更ならUTF-8原本のバイト列を維持します。編集時はBOMと一様なCRLFを維持し、混在改行はLFに統一します。
 
-見たまま編集は [基本見本](examples/starter.html)／[書籍型見本](examples/book-starter.html) 形式の一意な `section[data-slide-id]` と、属性が `data-edit-id` だけで各要素が単一行で書かれた `<h2 data-edit-id="a-title">見出し</h2>`、`p`、`li` が対象です（`h1`～`h6`）。書式は要素全体に適用します。対応外の高度なHTMLはソースで編集してください。入力はUTF-8・1 MiB以下、埋め込みは256 KiB以下です。
+見たまま編集は [基本見本](examples/starter.html)／[書籍型見本](examples/book-starter.html) 形式の一意な `section[data-slide-id]` と、属性が `data-edit-id` だけで各要素が単一行で書かれた `<h2 data-edit-id="a-title">見出し</h2>`、`p`、`li` が対象です（`h1`～`h6`）。書式は要素全体に適用します。対応外の高度なHTMLはソースで編集してください。入力はUTF-8・1 MiB以下、埋め込みは256 KiB以下です。保存も1 MiB（1,048,576バイト）までです。改行や先頭のBOMも含みます。超過時は、ソース欄の下書きは残りますが、見たまま編集や埋め込みによる上限超過の変更は取り込みません。
 
 **隔離表示と保存は別です。** 表示には許可した構造・インラインCSS・SVGの一部・埋め込み画像だけを使い、取り込んだスクリプト・フォーム・外部リンク遷移やネットワーク素材は動かしません。任意のHTMLを完全に再現するブラウザーではありません。ダウンロードには元のソース（読み込んだスクリプトなども含む）が残るため、出所不明の保存物を通常のブラウザータブで開かないでください。挿入機能で新しく作った埋め込みは静的な許可要素と隔離設定のみを保存します。
 
@@ -47,6 +47,7 @@
 python3 -m pip install playwright pypdf pillow
 python3 -m playwright install chromium
 python3 tests/editor_browser.py
+python3 tests/editor_size_browser.py
 python3 tests/book_copy.py examples/book-starter.html --check-starter
 python3 tests/book_starter_browser.py
 python3 tests/combined_starter.py

@@ -10,6 +10,8 @@ main{max-width:66rem;margin:auto;padding:1rem}
 section{background:#fff;min-height:18rem;padding:clamp(1.1rem,5vw,4rem);border-top:5px solid #176357;margin:0 0 1rem}
 h1,h2{font-size:clamp(1.7rem,5vw,3.8rem);line-height:1.15;margin:.6rem 0 1rem}
 p{font-size:clamp(1.02rem,2.7vw,1.45rem)}
+figure{margin:1.1rem 0 0;color:#152c2b}figure svg{display:block;width:min(100%,18rem);height:auto}figcaption{max-width:37em;margin-top:.4rem}
+@media(max-width:28rem){main{padding:8px}section{padding:16px 12px}}@page{size:A4 portrait;margin:16mm}@media print{body{background:white}main{padding:0}section{background:white;min-height:0;margin:0 0 8mm;padding:4mm 0;break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -22,7 +24,18 @@ p{font-size:clamp(1.02rem,2.7vw,1.45rem)}
 <section data-slide-id="evidence">
 <p>02 / 変更の確認</p>
 <h2 data-edit-id="evidence-title">直したページを開く</h2>
-<p data-edit-id="evidence-body">「更新：opening」の「このページを表示」を押すと、最初のページが開きます。見出しが「午後」に変わったことを確かめてから保存します。</p>
+<p data-edit-id="evidence-body">「更新：opening」の「このページを表示」を押すと、最初のページが開きます。見出しが「午後」なら、HTMLを別名で保存してください。保存したファイルを編集室で開き直し、「午後」と読めれば完了です。</p>
+<figure>
+<svg viewBox="0 0 244 132" role="img" aria-label="元のファイルと別名で保存したファイルの見出しを比較">
+<title>保存後に見比べる二つのファイル</title>
+<g fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9 H26 L35 18 V51 H4 Z M26 9 V18 H35"/><line x1="11" y1="30" x2="28" y2="30"/><line x1="11" y1="37" x2="26" y2="37"/></g>
+<g fill="currentColor" font-size="16"><text x="46" y="23">元のファイル</text><text x="46" y="47" font-weight="700">午前</text></g>
+<line x1="4" y1="65" x2="234" y2="65" stroke="currentColor"/>
+<g fill="none" stroke="#145b53" stroke-width="2"><path d="M4 78 H26 L35 87 V120 H4 Z M26 78 V87 H35"/><path d="M10 102 L16 108 L29 95" stroke-width="3"/></g>
+<g fill="currentColor" font-size="16"><text x="46" y="92">別名で保存したファイル</text><text x="46" y="116" font-weight="700">午後</text></g>
+</svg>
+<figcaption>図1　元のファイルでは「午前」のままです。別名保存した方を開いて「午後」なら、変更がファイルに残っています。</figcaption>
+</figure>
 </section>
 </main>
 </body>

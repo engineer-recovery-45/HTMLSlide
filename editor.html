@@ -51,7 +51,8 @@ label,#status,#diff-status,#slides-diff{overflow-wrap:anywhere}#name{width:17rem
       <h2 id="source-label"><label for="source">HTMLソース</label></h2>
       <p class="note">埋め込み先は本文の要素間にカーソルを置いて指定。文字を変えた後は「表示を更新」で確認できます。</p>
       <div class="bar"><span id="changed" role="status">未変更</span></div>
-      <textarea id="source" spellcheck="false" wrap="off"></textarea>
+      <textarea id="source" spellcheck="false" wrap="off" aria-describedby="size-error"></textarea>
+      <p id="size-error" class="note" hidden>保存するHTMLが1 MiBを超えています。入力は残っています。HTMLソースを短くしてから「表示を更新」してください。</p>
     </section>
   </div>
   <section class="panel results">
@@ -99,6 +100,8 @@ const deck = [
 'section{background:#fff;min-height:18rem;padding:clamp(1.1rem,5vw,4rem);border-top:5px solid #176357;margin:0 0 1rem}',
 'h1,h2{font-size:clamp(1.7rem,5vw,3.8rem);line-height:1.15;margin:.6rem 0 1rem}',
 'p{font-size:clamp(1.02rem,2.7vw,1.45rem)}',
+'figure{margin:1.1rem 0 0;color:#152c2b}figure svg{display:block;width:min(100%,18rem);height:auto}figcaption{max-width:37em;margin-top:.4rem}',
+'@media(max-width:28rem){main{padding:8px}section{padding:16px 12px}}@page{size:A4 portrait;margin:16mm}@media print{body{background:white}main{padding:0}section{background:white;min-height:0;margin:0 0 8mm;padding:4mm 0;break-inside:avoid}}',
 '</style>',
 '</head>',
 '<body>',
@@ -111,7 +114,18 @@ const deck = [
 '<section data-slide-id="evidence">',
 '<p>02 / 変更の確認</p>',
 '<h2 data-edit-id="evidence-title">直したページを開く</h2>',
-'<p data-edit-id="evidence-body">「更新：opening」の「このページを表示」を押すと、最初のページが開きます。見出しが「午後」に変わったことを確かめてから保存します。</p>',
+'<p data-edit-id="evidence-body">「更新：opening」の「このページを表示」を押すと、最初のページが開きます。見出しが「午後」なら、HTMLを別名で保存してください。保存したファイルを編集室で開き直し、「午後」と読めれば完了です。</p>',
+'<figure>',
+'<svg viewBox="0 0 244 132" role="img" aria-label="元のファイルと別名で保存したファイルの見出しを比較">',
+'<title>保存後に見比べる二つのファイル</title>',
+'<g fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9 H26 L35 18 V51 H4 Z M26 9 V18 H35"/><line x1="11" y1="30" x2="28" y2="30"/><line x1="11" y1="37" x2="26" y2="37"/></g>',
+'<g fill="currentColor" font-size="16"><text x="46" y="23">元のファイル</text><text x="46" y="47" font-weight="700">午前</text></g>',
+'<line x1="4" y1="65" x2="234" y2="65" stroke="currentColor"/>',
+'<g fill="none" stroke="#145b53" stroke-width="2"><path d="M4 78 H26 L35 87 V120 H4 Z M26 78 V87 H35"/><path d="M10 102 L16 108 L29 95" stroke-width="3"/></g>',
+'<g fill="currentColor" font-size="16"><text x="46" y="92">別名で保存したファイル</text><text x="46" y="116" font-weight="700">午後</text></g>',
+'</svg>',
+'<figcaption>図1　元のファイルでは「午前」のままです。別名保存した方を開いて「午後」なら、変更がファイルに残っています。</figcaption>',
+'</figure>',
 '</section>',
 '</main>',
 '</body>',
@@ -138,12 +152,13 @@ const byteSize = value => new TextEncoder().encode(value).length;
 const status = t => { $('status').textContent = t; };
 const current = () => source.value;
 const within = s => s.length <= MAX && byteSize(s) <= MAX;
-function output() {
-  if (current() === initialValue) return original;
-  let s = current();
-  if (/\r\n/.test(original) && !/\r|\n/.test(original.replace(/\r\n/g,''))) s = s.replace(/\n/g,'\r\n');
-  return (original.startsWith('\uFEFF') ? '\uFEFF' : '') + s;
+let keepBom=false, keepCrlf=false;
+function output(s=current()) {
+  if(s===initialValue)return original;
+  return (keepBom?'\uFEFF':'')+(keepCrlf?s.replace(/\n/g,'\r\n'):s);
 }
+// ソース欄では改行をLFで扱う。判定にはダウンロードと同じ文字列を使う。
+const fitsOutput = s => s.length<=MAX && within(output(s));
 function parse(value) {
   // template の中では外部リソースを読み込まない。生の要素は編集画面へ移さない。
   const t = document.createElement('template');
@@ -246,7 +261,7 @@ function replaceSlot(id,value,format){
   if(probe.length!==1||probe[0].textContent!==marker){status('HTML内の編集位置が曖昧なため変更しませんでした。');return false;}
   const escaped=esc(value);
   const patched=prefix+(format?'<' + format + '>'+escaped+'</'+format+'>':escaped)+suffix;
-  if(!within(patched)){status('文字を減らしてください。1 MiBを超える変更は反映していません。');return false;}
+  if(!fitsOutput(patched)){status('保存すると1 MiBを超えるため、この変更は反映していません。文を短くするか、編集室のHTMLソースを短くしてから、もう一度編集してください。');return false;}
   source.value=patched;
   expected=patched;
   updateState();
@@ -255,7 +270,10 @@ function replaceSlot(id,value,format){
 function updateState(){
   const changed = current()!==initialValue;
   $('changed').textContent=changed?'変更あり（元のファイルは変更しません）':'読込時と同じ';
-  $('save').disabled=!within(current());
+  const tooLarge=!fitsOutput(current());
+  $('save').disabled=tooLarge;
+  $('size-error').hidden=!tooLarge;
+  source.setAttribute('aria-invalid',String(tooLarge));
   if (comparedText!==null && comparedText!==current()) {
     comparedText=null;
     clearComparison('編集内容が変わりました。「差分を表示」で、もう一度比較してください。');
@@ -269,7 +287,7 @@ function clearComparison(message) {
 function draw(selectedId=$('slide').value){
   clearFormat();
   const s=current();
-  if (!within(s)) {status('1 MiBを超えるHTMLは扱えません。');return null;}
+  if(!fitsOutput(s)){status($('size-error').textContent);return null;}
   try {
     const base=parse(s), slides=getSlides(base);
     $('slide').replaceChildren(new Option('すべてのスライド',''));
@@ -318,8 +336,10 @@ function draw(selectedId=$('slide').value){
           sel.removeAllRanges();sel.addRange(range);
           commit();
         });
-        // IMEの確定前にDOMを正規化しない。ソースには現在の文字だけを反映する。
-        node.addEventListener('input',commit);
+        // IMEの変換中は表示を書き戻さず、確定時に採否を決める。
+        let acceptedText=node.textContent;
+        node.addEventListener('input',e=>{if(!e.isComposing)commit();});
+        node.addEventListener('compositionend',commit);
         function commit() {
           if(loadToken!==frameGeneration || expected!==current()) {
             status('ソースが先に変更されました。「表示を更新」してから画面で編集してください。');
@@ -327,7 +347,17 @@ function draw(selectedId=$('slide').value){
             return;
           }
           const normalized=node.textContent.replace(/[\r\n]+/g,' ');
-          if(!replaceSlot(id,normalized,allowed.get(id).format))return;
+          if(normalized===acceptedText)return;
+          const format=allowed.get(id).format;
+          if(!replaceSlot(id,normalized,format)){
+            // ソースへ反映できなかった文字を、保存済みのように画面だけに残さない。
+            if(format){
+              const wrapper=dom.createElement(format);wrapper.textContent=acceptedText;
+              node.replaceChildren(wrapper);
+            }else node.textContent=acceptedText;
+            return;
+          }
+          acceptedText=normalized;
           status('画面での変更をHTMLに反映しました。');
         }
       }
@@ -341,6 +371,8 @@ let frameGeneration=0;
 function setDocument(value,name) {
   ++sourceRevision;
   original=value;
+  keepBom=value.startsWith('\uFEFF');
+  keepCrlf=/\r\n/.test(value) && !/[\r\n]/.test(value.replace(/\r\n/g,''));
   initialValue=normalize(value);
   source.value=initialValue;
   $('name').value=name.replace(/\.(?:html?|HTML?)$/i,'')+'-edited.html';
@@ -367,7 +399,7 @@ $('open').addEventListener('change',async e=>{
   }catch(error){if(token===openRequest) status('開けませんでした。UTF-8、1 MiB以下のHTMLを選んでください。');}
 });
 $('example').onclick=()=>{if(current()===initialValue||confirm('保存していない変更を置き換えますか？')){++openRequest;setDocument(deck,'slides.html');}};
-source.addEventListener('input',()=>{clearFormat();updateState();status('ソースを変更しました。「表示を更新」で画面に反映できます。');});
+source.addEventListener('input',()=>{clearFormat();updateState();status($('save').disabled?$('size-error').textContent:'ソースを変更しました。「表示を更新」で画面に反映できます。');});
 $('slide').onchange=()=>draw();
 $('preview').onclick=()=>{const n=draw();if(n!==null)status('表示を更新しました。画面から編集できる箇所：'+n+'。');};
 $('apply-format').onclick=()=>{
@@ -402,7 +434,7 @@ $('embed').onclick=()=>{
     const doc=documentFor(body);
     const mark='<iframe id="'+anchor+'" sandbox="" referrerpolicy="no-referrer" title="'+esc(title)+'" style="width:100%;min-height:14rem;border:0" srcdoc="'+esc(doc)+'"></iframe>';
     const next=current().slice(0,source.selectionStart)+mark+current().slice(source.selectionEnd);
-    if(!within(next)){status('埋め込み後に1 MiBを超えます。');return;}
+    if(!fitsOutput(next)){status('埋め込み後のHTMLが1 MiBを超えるため、挿入しませんでした。断片または原稿を短くしてください。');return;}
     if(parse(next).querySelector('iframe#'+anchor)?.getAttribute('srcdoc')!==doc){
       status('HTML要素の間にカーソルを置いてから埋め込んでください。');
       return;
@@ -425,12 +457,12 @@ $('reset-ref').onclick=()=>{++referenceRequest;reference=null;compare();};
 $('compare').onclick=compare;
 
 function compare(){
-  const leftRaw=reference?.source??original,rightRaw=output();
-  if(!within(rightRaw)){
+  if(!fitsOutput(current())){
     comparedText=null;
     clearComparison('比較できません。編集するHTMLを1 MiB以下にしてください。');
     return;
   }
+  const leftRaw=reference?.source??original,rightRaw=output();
   comparedText=current();
   const left=normalize(leftRaw),right=normalize(rightRaw);
   const label='比較元：'+(reference?.name||'読込時の版');
